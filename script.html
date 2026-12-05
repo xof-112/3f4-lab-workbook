@@ -1274,3 +1274,201 @@
   links.forEach(a=>a.addEventListener("click",()=>{if(window.matchMedia("(max-width:980px)").matches)$("tocbox").removeAttribute("open");}));
 })();
 </script>
+<script>
+/* ---- B2-D-05 · Spielplatz Programm + OTF ---- */
+(function(){
+  const $=id=>document.getElementById(id);
+  const root=$("duo"); if(!root) return;
+  const NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;}
+  const de=(n,d)=>n.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+  /* Ketten als Folge von Vierer-Blöcken: A = Steps 1–4, B = 5–8, r = rückwärts (Skizze) */
+  const CHAINS=[["A"],["A","B"],["A","A","A","B"],["A","B","B","A"],["A","B","A","Ar"],["A","Br"],["B","A","Br","Ar"],["B"]];
+  const BLK={A:[0,1,2,3],B:[4,5,6,7],Ar:[3,2,1,0],Br:[7,6,5,4]};
+  const LENS=[16,32,64], DIRS=["FWD","BOUNCE","REV"], MODES=["TIE+SLD","RATCHET","RANDOM 2"];
+  const SCALES=[["Moll",[0,2,3,5,7,8,10]],["Blues",[0,3,5,6,7,10]],["Akebono",[0,2,3,7,8]],["Byzantine",[0,1,4,5,7,8,11]],["CONT",null]];
+  const ROOTS=[0,0,5,3]; /* SEQ.1: A – A – D – C */
+  const pitch=[0,7,3,10,0,5,7,12]; /* Poti-Werte in Halbtönen über A2 (0–14) */
+  const slideOn=[0,0,1,0,0,0,1,0];
+
+  /* Potis und Step-Tasten */
+  const pots=$("duoPots"), held=new Set(); const stepBtn=[];
+  for(let i=0;i<8;i++){
+    const d=document.createElement("div"); d.style.textAlign="center";
+    d.innerHTML='<input type="range" min="0" max="14" step="0.01" value="'+pitch[i]+'" aria-label="OTF Poti Step '+(i+1)+'" style="width:100%;accent-color:var(--cv)"><button type="button" class="btn" style="width:100%;margin-top:4px" aria-label="Step '+(i+1)+' halten (PLAY STEP)">'+(i+1)+'</button>';
+    const r=d.querySelector("input"), b=d.querySelector("button");
+    r.addEventListener("input",()=>{pitch[i]=+r.value;});
+    const on=e=>{e.preventDefault();held.add(i);b.setAttribute("aria-pressed","true");holdK=0;};
+    const off=()=>{if(held.delete(i)){b.setAttribute("aria-pressed","false");}};
+    b.addEventListener("pointerdown",on); b.addEventListener("pointerup",off); b.addEventListener("pointerleave",off); b.addEventListener("pointercancel",off);
+    b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){if(!held.has(i))on(e);}});
+    b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")off();});
+    stepBtn.push(b); pots.appendChild(d);
+  }
+  let mom=false;
+  const mb=$("duoMom");
+  const mOn=e=>{e.preventDefault();mom=true;mb.setAttribute("aria-pressed","true");};
+  const mOff=()=>{mom=false;mb.setAttribute("aria-pressed","false");};
+  mb.addEventListener("pointerdown",mOn); mb.addEventListener("pointerup",mOff); mb.addEventListener("pointerleave",mOff); mb.addEventListener("pointercancel",mOff);
+  mb.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter")mOn(e);}); mb.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")mOff();});
+
+  let seq=[], svgReady=false, chainG=null, chainCells=[], holdK=0;
+  /* Regler */
+  const S={bpm:124,chance:0,chain:1,len:16,dir:0,mode:1,scale:0,tr:0,slide:0.1,lag:0};
+  function bind(id,fn){const r=$(id);const f=()=>fn(+r.value);r.addEventListener("input",f);f();}
+  bind("duoBpm",v=>{S.bpm=v;$("duoBpmO").textContent=v+" BPM";});
+  bind("duoChance",v=>{S.chance=v/100;$("duoChanceO").textContent=v+" %";});
+  bind("duoChain",v=>{S.chain=v;$("duoChainO").textContent=(v+1)+" · "+CHAINS[v].map(x=>x.replace("r"," rück")).join(" ");buildSeq();});
+  bind("duoLen",v=>{S.len=LENS[v];$("duoLenO").textContent=S.len;buildSeq();});
+  bind("duoDir",v=>{S.dir=v;$("duoDirO").textContent=DIRS[v];buildSeq();});
+  bind("duoMode",v=>{S.mode=v;$("duoModeO").textContent=MODES[v];});
+  bind("duoScale",v=>{S.scale=v;$("duoScaleO").textContent=SCALES[v][0];});
+  bind("duoTr",v=>{S.tr=v;$("duoTrO").textContent=(v>0?"+":"")+v+(v===12?" (OCT)":"");});
+  bind("duoSlide",v=>{S.slide=v;$("duoSlideO").textContent=de(v,2)+" s";});
+  bind("duoLag",v=>{S.lag=v;$("duoLagO").textContent=(v>0?"Lag +":v<0?"Lead ":"")+v+" ms";});
+
+  /* Kette auf die Länge ausrollen, dann Richtung anwenden */
+  function buildSeq(){
+    const c=CHAINS[S.chain]||CHAINS[0], L=S.len||16; let s=[];
+    for(let k=0;s.length<L;k++) s=s.concat(BLK[c[k%c.length]]);
+    s=s.slice(0,L);
+    if(S.dir===2) s=s.slice().reverse();
+    else if(S.dir===1) s=s.concat(s.slice(1,-1).reverse());
+    seq=s; if(svgReady) drawChain();
+  }
+
+  /* Programm-Drums: Kick, Clap, Hat */
+  const BASE={k:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],c:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],h:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]};
+  let fillBar=null, fillArm=false;
+  $("duoFill").addEventListener("click",()=>{fillArm=true;$("duoFill").textContent="Fill kommt im nächsten Takt";});
+  function genFill(){const r=()=>Math.random();return{k:BASE.k.map((v,i)=>v||r()<.18?1:0),c:BASE.c.map((v,i)=>v||(i>=8&&r()<.45)?1:0),h:BASE.h.map(()=>r()<.8?1:0)};}
+
+  /* SVG */
+  const svg=$("duoSvg"); const cells={k:[],c:[],h:[]}; const leds=[];
+  function build(){
+    const lab=(y,t)=>svg.appendChild(el("text",{x:0,y:y+11,class:"t-ax"},t));
+    [["k","DRUM 1 Kick",8],["c","DRUM 2 Clap",28],["h","DRUM 3 Hat",48]].forEach(([key,t,y])=>{
+      lab(y,t);
+      for(let i=0;i<16;i++){const r=el("rect",{x:110+i*38,y:y,width:34,height:14,rx:2,class:"eu-off"});svg.appendChild(r);cells[key].push(r);}
+    });
+    lab(84,"OTF-Kette");
+    chainG=el("g",{}); svg.appendChild(chainG);
+    lab(140,"Step-Gates");
+    for(let i=0;i<8;i++){
+      const c=el("circle",{cx:130+i*76,cy:147,r:9,class:"eu-off"}); svg.appendChild(c); leds.push(c);
+      svg.appendChild(el("text",{x:130+i*76,y:176,class:"t-ax","text-anchor":"middle"},"GATE "+(i+1)));
+    }
+    svgReady=true; drawChain(); drawDrums();
+  }
+  function drawChain(){
+    while(chainG.firstChild) chainG.removeChild(chainG.firstChild); chainCells=[];
+    const n=seq.length, W=608/n;
+    seq.forEach((s,i)=>{
+      const r=el("rect",{x:110+i*W,y:80,width:Math.max(W-1.5,2),height:22,rx:1.5,class:s<4?"eu-on l2":"eu-on l1"});
+      chainG.appendChild(r); chainCells.push(r);
+      if(W>=14) chainG.appendChild(el("text",{x:110+i*W+W/2-0.75,y:95,class:"t-ax","text-anchor":"middle",style:"fill:var(--surface);font-size:10px"},s+1));
+    });
+    chainG.appendChild(el("text",{x:110,y:118,class:"t-ax"},"orange = Pattern A (1–4) · blau = Pattern B (5–8) · "+n+" Positionen"));
+  }
+  function drawDrums(pat){
+    const P=pat||BASE;
+    ["k","c","h"].forEach(key=>cells[key].forEach((r,i)=>r.setAttribute("class",P[key][i]?"eu-on":"eu-off")));
+  }
+  build();
+
+  /* Audio */
+  let ac=null, master, noise, lead=null;
+  function initAudio(){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain(); master.gain.value=0.45; master.connect(ac.destination);
+    const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; noise=b;
+    const o=ac.createOscillator(); o.type="sawtooth"; o.frequency.value=110;
+    const f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=500; f.Q.value=9;
+    const g=ac.createGain(); g.gain.value=0; o.connect(f); f.connect(g); g.connect(master); o.start();
+    lead={o,f,g};
+  }
+  $("duoSnd").addEventListener("click",e=>{
+    const b=e.currentTarget;
+    if(!ac){try{initAudio();}catch(err){b.textContent="Kein Audio";return;} if(run){visQ.length=0;nextT=now()+0.06;}}
+    if(ac.state==="suspended") ac.resume();
+    const on=b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",on?"true":"false"); master.gain.setTargetAtTime(on?0.45:0,ac.currentTime,0.02); b.textContent=on?"♪ Ton aus":"♪ Ton";
+  });
+  const sndOn=()=>ac&&$("duoSnd").getAttribute("aria-pressed")==="true";
+  function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.32);}
+  function nz(t,type,fq,dec,lvl){const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=fq;const g=ac.createGain();g.gain.setValueAtTime(lvl,t);g.gain.exponentialRampToValueAtTime(0.001,t+dec);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dec+0.02);}
+  function note(t,semi,len,glide,legato,acc){
+    const fr=110*Math.pow(2,semi/12);
+    if(glide>0) lead.o.frequency.setTargetAtTime(fr,t,Math.max(glide/3,0.005)); else lead.o.frequency.setValueAtTime(fr,t);
+    const fc=lead.f.frequency; fc.cancelScheduledValues(t); fc.setValueAtTime(acc?2600:1400,t); fc.setTargetAtTime(380,t,acc?0.12:0.07);
+    const g=lead.g.gain;
+    if(!legato){g.cancelScheduledValues(t); g.setValueAtTime(0.0001,t); g.linearRampToValueAtTime(0.32,t+0.004);}
+    g.setValueAtTime(0.32,t+len); g.setTargetAtTime(0.0001,t+len,0.015);
+  }
+
+  /* Takt */
+  let run=false, tick=0, nextT=0, timer=null, prevStep=-1;
+  const now=()=>ac?ac.currentTime:performance.now()/1000;
+  const visQ=[];
+  function quant(semi){
+    const sc=SCALES[S.scale][1]; if(!sc) return semi;
+    const oct=Math.floor(semi/12), r=semi-oct*12; let best=sc[0];
+    for(const v of sc) if(Math.abs(v-r)<Math.abs(best-r)) best=v;
+    if(Math.abs(12-r)<Math.abs(best-r)) return (oct+1)*12;
+    return oct*12+best;
+  }
+  function schedule(){
+    const T=now(), dt=60/S.bpm/4;
+    while(nextT<T+0.12){
+      const s16=tick%16, bar=Math.floor(tick/16);
+      if(s16===0){ if(fillBar) fillBar=null; if(fillArm){fillBar=genFill();fillArm=false;$("duoFill").textContent="Programm: Fill";} }
+      const P=fillBar||BASE;
+      let hk=P.k[s16], hc=P.c[s16], hh=P.h[s16];
+      if(!fillBar&&S.chance>0){ if(!hh&&Math.random()<S.chance*0.5) hh=1; if(s16===15&&Math.random()<S.chance) hc=1; }
+      const ratchH=!fillBar&&hh&&Math.random()<S.chance*0.3;
+      /* OTF-Step: PLAY STEP vor Kette */
+      let pos=tick%seq.length, step;
+      const H=[...held].sort((a,b)=>a-b);
+      if(H.length){ step=H[holdK%H.length]; holdK++; } else step=seq[pos];
+      let semi=pitch[step];
+      if(mom&&S.mode===2) semi=pitch[Math.floor(Math.random()*8)];
+      semi=quant(semi)+S.tr+($("duoRoot").checked?ROOTS[bar%4]:0);
+      const tie=mom&&S.mode===0, rat=mom&&S.mode===1;
+      const tN=Math.max(nextT+S.lag/1000,T);
+      const glide=(tie||slideOn[step])?S.slide:0;
+      const acc=step===0&&$("duoPing").checked;
+      if(sndOn()){
+        if(hk) kick(nextT); if(hc) nz(nextT,"bandpass",1500,0.14,0.5);
+        if(hh){ nz(nextT,"highpass",7000,0.04,0.22); if(ratchH) nz(nextT+dt/2,"highpass",7000,0.03,0.15); }
+        if(rat){ for(let k=0;k<3;k++) note(tN+k*dt/3,semi,dt/3*0.6,0,false,acc&&k===0); }
+        else note(tN,semi,dt*(tie?1.02:0.55),glide,tie&&prevStep>=0,acc);
+      }
+      prevStep=step;
+      visQ.push({t:nextT,s16,pos:H.length?-1:pos,step,pat:P,hc,hh,semi,bar});
+      tick++; nextT+=dt;
+    }
+  }
+  function frame(){
+    if(!run) return;
+    const T=now();
+    while(visQ.length&&visQ[0].t<=T){
+      const v=visQ.shift();
+      drawDrums(v.pat);
+      ["k","c","h"].forEach(key=>{const r=cells[key][v.s16]; r.setAttribute("class",(r.getAttribute("class")==="eu-on"?"eu-acc":"eu-off")+" eu-hit");});
+      chainCells.forEach((r,i)=>r.style.stroke=i===v.pos?"var(--ink)":"none");
+      chainCells.forEach((r,i)=>r.style.strokeWidth=i===v.pos?"2":"0");
+      leds.forEach((c,i)=>c.setAttribute("class",i===v.step?"fill-gate":"eu-off"));
+      const nn=["A","B","H","C","C#","D","D#","E","F","F#","G","G#"], m=Math.round(v.semi), name=nn[((m%12)+12)%12]+(2+Math.floor((m+9)/12));
+      $("duoR").textContent="Takt "+(v.bar+1)+" · Sechzehntel "+(v.s16+1)+" · OTF Step "+(v.step+1)+(held.size?" (PLAY STEP)":"")+(mom?" · MOMENTARY "+MODES[S.mode]:"")+" · Ton ≈ "+name+(fillBar?" · Fill":"");
+    }
+    requestAnimationFrame(frame);
+  }
+  $("duoRun").addEventListener("click",e=>{
+    const b=e.currentTarget; run=!run;
+    b.setAttribute("aria-pressed",run?"true":"false"); b.textContent=run?"■ Stopp":"▶ Start";
+    if(run){ tick=0; holdK=0; prevStep=-1; visQ.length=0; nextT=now()+0.06; timer=setInterval(schedule,25); schedule(); requestAnimationFrame(frame); }
+    else { clearInterval(timer); visQ.length=0; if(lead) lead.g.gain.setTargetAtTime(0.0001,ac.currentTime,0.02); drawDrums(); leds.forEach(c=>c.setAttribute("class","eu-off")); chainCells.forEach(r=>{r.style.stroke="none";}); $("duoR").textContent="Gestoppt."; }
+  });
+})();
+</script>

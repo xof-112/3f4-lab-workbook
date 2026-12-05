@@ -2,17 +2,19 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.5, 21. November 2026 (Bauplan, Band 1–3, 44 Modulporträts, Patch-Bibliothek KWP-01–20, Teil VI „Am Pult prüfen“; Farbsystem „Kante“)
+Stand: Fassung 2.8, 5. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Teil VI „Am Pult prüfen“ mit 345 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
 2. Auftrag nennen, z. B. „B3-06 ausarbeiten“.
 3. Claude entpackt das ZIP, baut mit `python3 build.py` und veröffentlicht `3f4-lab-workbook.html` auf dieselbe Artifact-URL.
-4. Vorher prüfen: Stimmt die Fassungsnummer hier mit der veröffentlichten Seite überein (Titelzeile „Fassung …“)? Sonst ist das ZIP veraltet. So geschehen bei 1.3 gegen 1.7 und am 21.11.2026: ZIP 1.11 gegen Seite 2.4 (die ZIPs 1.12–2.4 fehlten), siehe „Herkunft“.
+4. Vorher prüfen: Stimmt die Fassungsnummer hier mit der veröffentlichten Seite überein (Titelzeile „Fassung …“)? Sonst ist das ZIP veraltet. So geschehen bei 1.3 gegen 1.7 und am 21.11.2026: ZIP 1.11 gegen Seite 2.4 (die ZIPs 1.12–2.4 fehlten) und am 5.12.2026: Repo 2.5 gegen Seite 2.8 (2.6 und 2.7 fehlten), siehe „Herkunft“.
 5. Veröffentlichen mit publish_files (Datei 3f4-lab-workbook.html als index.html), die Seite ist rund 3 MB groß.
-6. Repo: https://github.com/xof-112/3f4-lab-workbook (Quelle ab 2.5, statt ZIP auch den Repo-Link nennen). Nach dem Build `docs/index.html` mit einchecken: Das ist die GitHub-Pages-Fassung unter https://xof-112.github.io/3f4-lab-workbook/
+6. Repo: https://github.com/xof-112/3f4-lab-workbook (Quelle ab 2.5, statt ZIP auch den Repo-Link nennen). Jede neue Fassung sofort ins Repo, damit kein Stand mehr verloren geht. Nach dem Build `docs/index.html` mit einchecken: Das ist die GitHub-Pages-Fassung unter https://xof-112.github.io/3f4-lab-workbook/
 
 ## Herkunft (wichtig)
+Fassung 2.8 wurde am 5.12.2026 aus der veröffentlichten Seite 2.8 zurückgewonnen: Die Bausätze 2.6 und 2.7 fehlten (nie ins Repo gelangt). Die Seite wurde entlang der Dateigrenzen von 2.5 zerlegt, alle `{{FIG}}`-, `{{KNOB}}`-, `{{READER}}`- und `{{BACK}}`-Platzhalter ließen sich zurückführen, `build.py` baut die Seite Byte für Byte nach (geprüft, sha256 58bdc1bf…139a). Neue Inhalte aus 2.6–2.8 (B2-D-05, Kapitel 10 Abschnitt „Zwei Sequencer, zwei Hände“, Patch 10D, KWP-21–26, Exkurs `#kwp-1983`) stehen fertig im HTML, ihre Grafiken und Regler als fertiges SVG.
+
 Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite wurde wortgetreu in die Dateien unten zerlegt, `build.py` baut sie Byte für Byte nach (geprüft). Folgen:
 - Texte, Tabellen, Modulübersicht, Rezeptverzeichnis, Verweisregister, Patch-Anker und Querverweis-Links stehen **fertig im HTML**. `register.py` gibt es nicht mehr: Die Fassung aus 1.11 kannte die Seiten aus 1.12–2.4 nicht (Modulporträts, B3-00 … B3-05, KWP) und brach daran ab. Neue IDs, Register-Zeilen und Fundstellen deshalb von Hand eintragen, Links als `<a class="xref" href="#…">`.
 - Aus Python kommen nur noch die 31 Grafiken im Dict `F` in `build.py` (figs*.py, Stand 1.11, deren Ausgabe noch exakt der Seite entsprach). Alle anderen Grafiken, auch die Patchpläne der Kapitel 08 und 09, die Pult-Karte (F-03), A-03 und alle neueren, stehen als fertiges SVG im HTML. Änderungen daran direkt im SVG oder neu in einer figsN.py.
@@ -20,16 +22,16 @@ Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite
 ## Aufbau
 | Datei | Inhalt |
 |---|---|
-| head.html | `<title>`, `<meta name="color-scheme" content="dark">`, Schriften, gesamtes CSS |
+| head.html | `<title>`, `<meta name="color-scheme" content="dark">`, Schriften, gesamtes CSS, am Ende die E-Book-Ansicht (`<style id="xof-ebook-theme">`) |
 | body1.html | Seitenleiste, Titel, Inhaltsverzeichnis, Teil I Bauplan, „Was sich geändert hat“ (`#aenderungen`, je Fassung ein `<h4 id="aend-NN">`) |
 | body2.html | Teil II Kopf + Band 1 Kapitel 01 |
 | ch02.html … ch10.html | Band 1 Kapitel 02–10 |
-| band2.html | Teil III Band 2 (A-01 … F-04, Modulübersicht, Verweisregister, Modulporträts `mp-…`) |
+| band2.html | Teil III Band 2 (A-01 … F-04, D-05 „Programm und OTF“, Modulübersicht, Verweisregister, Modulporträts `mp-…`) |
 | band3.html | Teil IV Band 3 (B3-00 … B3-05) |
-| kwp.html | Teil V Patch-Bibliothek „Klangwege im Pult“ (KWP-01 … KWP-20) |
+| kwp.html | Teil V Patch-Bibliothek „Klangwege im Pult“ (KWP-01 … KWP-26, Exkurs Bastl 1983 `#kwp-1983`, Stimmen `#kwp-1983-tune`) |
 | pruefen.html | Teil VI „Am Pult prüfen“: alle offenen Marken |
 | anhang.html | Quellen, Fußzeile (mit Fassungsnummer) |
-| script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
+| script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Duo-Spielplatz Programm/OTF mit Ton (Kap. 10, B2-D-05); Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
 | figs.py … figs7.py | Grafik-Generatoren (siehe „Herkunft“), Regler `knob()`, Patchplan-Generator `patchplan()` in figs2.py |
 | build.py | setzt alles zusammen → 3f4-lab-workbook.html (für das Artifact) und docs/index.html (GitHub Pages, mit DOCTYPE, charset, viewport; dazu docs/.nojekyll) |
 | shot.js | Playwright-Prüfung (Bildschirmfotos, Konsolenfehler) |
@@ -53,7 +55,10 @@ Die Seite ist immer dunkel, Aurora-Theme „Kante“. Es gibt keinen Hell/Dunkel
 --warn:#D8C24A; --warn-soft:#2E2A16; color-scheme:dark;
 ```
 
-Regeln: Farben nur über diese Variablen, keine festen Hex-Werte in SVG, Inline-Styles oder Script (Stand 2.5: keine vorhanden). SVG-Text erbt `fill:var(--ink)`. Auf kräftigen Signalfarben-Flächen dunkle Schrift `var(--bg)` (Kabelnummern, Formleisten-Teile ab Energie 4). Prüfung 2.5: alle 3.792 SVG-Texte gegen ihren Untergrund ≥ 3:1, HTML-Text ≥ 3,5:1 (ohne die absichtlich ausgeblendeten späteren Stufen der Patchpläne).
+Regeln: Farben nur über diese Variablen, keine festen Hex-Werte in SVG, Inline-Styles oder Script. Einzige Ausnahme ist der Block `xof-ebook-theme` am Ende von head.html.
+
+### E-Book-Ansicht
+Umschaltbar per Knopf oben rechts, Taste E oder `#ebook`: setzt `data-xof-theme="ebook"` auf `<html>` und belegt dieselben Variablen hell und kontraststark (Weiß/Schwarz, gedämpfte Signalfarben), einspaltig, ohne Animationen, E-Ink-tauglich. Neue Farben immer für beide Ansichten setzen. SVG-Text erbt `fill:var(--ink)`. Auf kräftigen Signalfarben-Flächen dunkle Schrift `var(--bg)` (Kabelnummern, Formleisten-Teile ab Energie 4). Prüfung 2.5: alle 3.792 SVG-Texte gegen ihren Untergrund ≥ 3:1, HTML-Text ≥ 3,5:1 (ohne die absichtlich ausgeblendeten späteren Stufen der Patchpläne).
 
 ## Konventionen
 - Kapitel: `<section class="part chapter" id="kN">`; B2-Seiten: `<article class="sample" id="b2-x0n">`; Modulporträts `mp-…`; B3 `b3-0n`; KWP `kwp-NN`

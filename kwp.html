@@ -1775,5 +1775,417 @@ while True:
 <p class="mono muted">Verweise: <a href="#k8">B1-08</a> · <a href="#k3">B1-03</a> · <a href="#b2-e01">B2-E-01</a> · <a href="#b2-e02">B2-E-02</a> · <a href="#b2-e04">B2-E-04</a> · <a href="#b3-03">B3-03</a> · <a href="#kwp-17">KWP-17</a> · <a href="#mod-bode">MOD-Bode</a> · <a href="#mod-lyra8-fx">MOD-Lyra8-FX</a> · <a href="#mp-four-play">MOD-FOUR PLAY</a> · <a href="#mp-a-106-5">MOD-A-106-5</a> · <a href="#mp-four-lfo">MOD-FOUR LFO</a> · <a href="#mp-281t">MOD-281t</a> · <a href="#mod-morphor-echo">MOD-Morphor Echo</a></p>
 {{BACK}}
 </article>
+
+<!-- ======================= KWP · BASTL 1983 ======================= -->
+<article class="sample" id="kwp-1983">
+<span class="sid">KWP · Exkurs · Polyphonie · Bastl 1983</span>
+<h3>Polyphonie mit dem Bastl 1983</h3>
+{{READER}}
+<p class="kwp-sub">Vier analoge Tonhöhen im Pult, ein Interface, das sie selbst stimmt</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Der 1983 steckt noch nicht im Pult; er soll den µYarns als MIDI-Interface ablösen. Die Karten <a class="xref" href="#kwp-21">KWP-21</a> bis <a class="xref" href="#kwp-26">26</a> sind für ihn geschrieben. <span class="st st-d">heute mit µYarns</span> Jede Karte hat eine eigene Variante für den jetzigen Stand.</p>
+<p>Im Pult gibt es genau vier analoge Tonhöhen-Eingänge: Cali, 258t OSC 1, 258t OSC 2 und Big-O. Der µYarns spielt sie heute schon vierstimmig, aber jeder Oszillator muss von Hand gestimmt werden, und jeder driftet für sich. Der Bastl 1983 ist ein vierkanaliges MIDI-to-CV-Interface mit einem LISTEN-Eingang pro Kanal: Er hört den Oszillator ab, den er steuert, und vermisst ihn <span class="tag tag-h">Hersteller</span>. Damit sind vier verschiedene VCOs nach einem Tastendruck untereinander gestimmt. Der Swarm braucht den 1983 nicht: Er hat einen eigenen MIDI-Eingang (TRS Typ B) und spielt intern polyphon; sein CV IN ist nicht auf 1 V/Oct kalibriert (<a class="xref" href="#b2-b05">B2-B-05</a>).</p>
+<div class="tbl w"><table>
+<thead><tr><th>Aufgabe</th><th>Bastl 1983</th><th>µYarns heute</th></tr></thead><tbody>
+<tr><td>Stimmen</td><td>4 × CV und GATE; CV −0,4 bis +7,2 V, 1 V/Oct, 12 Bit, kalibriert sich beim Start selbst <span class="tag tag-h">Hersteller</span></td><td>4 × CV und GATE (Gate +5 V)</td></tr>
+<tr><td>VCOs stimmen</td><td>LISTEN je Kanal; TUNE misst zwei Punkte pro Oktave über sieben Oktaven und rechnet die Halbtöne dazwischen; etwa 2 Cent genau <span class="tag tag-h">Hersteller</span></td><td>Ausgänge einmal kalibriert; die VCOs selbst stimmst Du von Hand</td></tr>
+<tr><td>Layouts</td><td>P 4 Stimmen poly · 3 drei poly plus eine mono · 2 zwei mono mit Velocity · 1 eine komplexe Monostimme · 4 vier mono · G 8 Gates · T 4 Gates mit Velocity · C 8 CCs · Q Quantizer <span class="tag tag-h">Hersteller</span></td><td>u. a. 4P und 2P; welche Mischformen es gibt, steht in <a class="xref" href="#mp-uyarns">MOD-µYarns</a></td></tr>
+<tr><td>Stimmverteilung</td><td>H hoher Ton zuerst · L tiefer Ton zuerst · O reihum, der neueste Ton hat Vorrang (Standard) <span class="tag tag-h">Hersteller</span></td><td>einstellbar im Menü</td></tr>
+<tr><td>CV-Eingänge</td><td>QA WINDOW · QB UPDATE · QC TRANSPOSE · QD PORTAMENTO, je 0 bis 5 V; im Layout Q werden sie zu Quantizer-Eingängen <span class="tag tag-h">Hersteller</span></td><td>keine</td></tr>
+<tr><td>Stimmungen</td><td>µTune 0–9: 0–5 gleichstufig A = 440 Hz, 6 gleichstufig A = 432 Hz, 7–9 rein in C, B und D; jeder Halbton editierbar <span class="tag tag-h">Hersteller</span></td><td>Stimmungssysteme wie beim Yarns-Vorbild <span class="tag tag-p" id="pr-344">am Gerät prüfen</span></td></tr>
+<tr><td>Spielhilfen</td><td>keine; dafür Notenpuffer mit WINDOW und UPDATE</td><td>Arpeggiator, Latch, Sequencer</td></tr>
+<tr><td>MIDI und Clock</td><td>nur MIDI IN (DIN); Clock und Reset in den Punkt-Layouts auf Kanal D oder über die Stiftleisten hinten, Teiler 24 bis 0,5 PPQN <span class="tag tag-h">Hersteller</span></td><td>MIDI IN und OUT, Clock-Ausgang</td></tr>
+<tr><td>Platz</td><td>7 HP, 24 mm tief, &lt; 60 mA (+12 V) und &lt; 20 mA (−12 V) <span class="tag tag-h">Hersteller</span></td><td>siehe <a class="xref" href="#mp-uyarns">MOD-µYarns</a></td></tr>
+</tbody></table></div>
+<div class="box-c">
+<h4 id="kwp-1983-tune">Stimmen mit LISTEN und TUNE · der Ablauf</h4>
+<ol>
+<li>Alle vier VCOs warm laufen lassen, eine Viertelstunde reicht.</li>
+<li>An jeden LISTEN-Eingang eine einfache Welle: Sinus, Dreieck, Puls oder Sägezahn <span class="tag tag-h">Hersteller</span>. Kein Wavefolder, kein FM, kein Filter dazwischen.</li>
+<li>V/OCT-Kabel kurz ziehen, den VCO auf eine tiefe Audiofrequenz stellen, nicht zu tief: Zu tiefe Töne lassen die Messung abbrechen <span class="tag tag-h">Hersteller</span>. Kabel wieder stecken.</li>
+<li>TUNE drücken. Das Display zeigt „T.“, eine Messung dauert 1 bis 5 Sekunden; bei Erfolg leuchtet die GATE-LED des Kanals <span class="tag tag-h">Hersteller</span>.</li>
+<li>Später reicht ein kurzer Druck: Er gleicht nur die Drift aus und ist schneller, auch mitten im Set (Anzeige „T“ ohne Punkt). TUNE länger als 2 Sekunden misst alles neu <span class="tag tag-h">Hersteller</span>. Im Hintergrund stimmt der 1983 nie.</li>
+<li>Nach dem Stimmen Grob- und Feinregler der VCOs nicht mehr anfassen; die Tabelle gilt für genau diese Stellung.</li>
+</ol>
+<p>MIDI-Kanal: LEARN mit SET + UP, dann eine Note auf dem gewünschten Kanal senden; Kanal 0 heißt omni <span class="tag tag-h">Hersteller</span>. Bei einem gebrauchten Gerät erst den Firmware-Stand ansehen und mit den Release Notes von Bastl vergleichen <span class="tag tag-p" id="pr-346">am Gerät prüfen</span>.</p>
+</div>
+<p class="bst">Die sechs Karten</p>
+<div class="refs">
+<div><b>Spielen</b><span class="id"><a href="#kwp-21">KWP-21</a></span> Vier Analoge, ein Akkord<br><span class="id"><a href="#kwp-22">KWP-22</a></span> Fläche und Bass</div>
+<div><b>Formen</b><span class="id"><a href="#kwp-23">KWP-23</a></span> Der atmende Akkord<br><span class="id"><a href="#kwp-26">KWP-26</a></span> Die Harmonie wandert</div>
+<div><b>Ohne Keyboard</b><span class="id"><a href="#kwp-24">KWP-24</a></span> Vier Stimmen ohne Tastatur</div>
+<div><b>Stimmung</b><span class="id"><a href="#kwp-25">KWP-25</a></span> Reine Akkorde</div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-21 ======================= -->
+<article class="sample" id="kwp-21">
+<span class="sid">KWP-21 · Patchkarte · Polyphonie · Bastl 1983</span>
+<h3>Vier Analoge, ein Akkord</h3>
+{{READER}}
+<p class="kwp-sub">Vier VCOs, vier Hüllkurven, vier VCAs, ein Filter: der Analog-Poly aus dem Pult</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout P. <span class="st st-d">heute mit µYarns</span> Layout 4P, ohne Auto-Tuning (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">KWP-22</a> bis <a class="xref" href="#kwp-26">26</a>.</p>
+<div class="facts">
+<div><b>31 Kabel</b><span>18 Audio, 8 CV, 4 Gate, 1 MIDI</span></div>
+<div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
+<div><b>≈ 45 min</b><span>Aufbau und Stimmen</span></div>
+<div><b>neu · 2.8</b><span>nicht in der Vorlage</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Jede Stimme ist eine eigene kleine Synth-Stimme: VCO, Hüllkurve, VCA. Erst danach treffen sich die vier in einem gemeinsamen Filter. Weil die vier VCOs verschieden sind, klingt jeder Akkord ein wenig anders, je nachdem, welche Note auf welchem Oszillator landet; das ist der Reiz der alten Analog-Polys mit einzelnen Stimmkarten. Der 1983 hält die vier trotzdem zusammen: Jeder Kanal hört über LISTEN seinen eigenen VCO ab.</dd>
+<dt>Module</dt><dd>1983 · Cali · 258t · Big-O · 2×4 Mult · 281t · A-130-8 · 4× Mixer · A-106-5 SEM · Milky Way · L6 · MIDI-Zentrale mit Masterkeyboard oder Exquis</dd>
+<dt>Prüfstatus</dt><dd>1983 nach Handbuch <span class="tag tag-h">Hersteller</span>. Welcher Cali-Ausgang die einfachste Welle für LISTEN liefert <span class="tag tag-p" id="pr-333">am Gerät prüfen</span>. Name des Tonhöheneingangs am Big-O und ob FOLD beim Stimmen ganz zu sein muss <span class="tag tag-p" id="pr-334">am Gerät prüfen</span>. Ob der 281t im Modus Sustained hält, solange das Gate steht <span class="tag tag-p" id="pr-335">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp21">KWP-21 · vier Stimmen, ein Filter</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · 1983: Layout P, Priorität O, µTune 0 (A = 440 Hz), MIDI-Kanal per LEARN · 258t: OSC 1 und OSC 2 ganz auf Sinus · Cali: Wave-Shape nahe Sinus · Big-O: FOLD zu · 281t Kanal 1–4: Sustained, Attack kurz, Release mittel · A-106-5: Mix ganz links (Tiefpass), FREQ auf 12 Uhr · 4× Mixer #1: alle Regler halb · L6 K1 und K2 zu</div><div class="why">Sinus für die Messung; die Klangfarbe kommt nach dem Stimmen.</div></div></li>
+<li><span class="n midi">1</span><div class="r"><div class="route">MIDI-Zentrale <b>DIN OUT</b> → 1983 <b>MIDI IN</b></div><div class="why">Masterkeyboard oder Exquis über den Host, auf dem gelernten Kanal.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">1983 <b>CV OUT A</b> → Cali <b>V/OCT</b></div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">1983 <b>CV OUT B</b> → 258t OSC 1 <b>1 V/Oct</b></div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">1983 <b>CV OUT C</b> → 258t OSC 2 <b>1 V/Oct</b></div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">1983 <b>CV OUT D</b> → Big-O Tonhöheneingang</div><div class="why">Buchsenname siehe Prüfstatus.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Cali Ausgang → 2×4 Mult Teil A <b>IN</b></div><div class="why">Ein Ausgang, zwei Ziele: Messung und Klang.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Mult A → 1983 <b>LISTEN A</b></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Mult A → A-130-8 <b>IN 1</b></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">258t OSC 1 <b>OUT 1</b> → 1983 <b>LISTEN B</b></div><div class="why">Jeder 258t-Oszillator hat zwei gleiche Ausgänge <span class="tag tag-h">Hersteller</span>: einer misst, einer klingt.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">258t OSC 1 <b>OUT 2</b> → A-130-8 <b>IN 2</b></div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">258t OSC 2 <b>OUT 1</b> → 1983 <b>LISTEN C</b></div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">258t OSC 2 <b>OUT 2</b> → A-130-8 <b>IN 3</b></div></div></li>
+<li><span class="n audio">13</span><div class="r"><div class="route">Big-O Ausgang → 2×4 Mult Teil B <b>IN</b></div></div></li>
+<li><span class="n audio">14</span><div class="r"><div class="route">Mult B → 1983 <b>LISTEN D</b></div></div></li>
+<li><span class="n audio">15</span><div class="r"><div class="route">Mult B → A-130-8 <b>IN 4</b></div></div></li>
+<li><span class="n gate">16</span><div class="r"><div class="route">1983 <b>GATE OUT A</b> → 281t <b>TRIG 1</b></div><div class="why">Im Layout P verhalten sich alle Gates wie erwartet <span class="tag tag-h">Hersteller</span>: Gate A gehört zur Note auf CV A.</div></div></li>
+<li><span class="n gate">17</span><div class="r"><div class="route">1983 <b>GATE OUT B</b> → 281t <b>TRIG 2</b></div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">1983 <b>GATE OUT C</b> → 281t <b>TRIG 3</b></div></div></li>
+<li><span class="n gate">19</span><div class="r"><div class="route">1983 <b>GATE OUT D</b> → 281t <b>TRIG 4</b></div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">281t <b>OUT 1</b> → A-130-8 <b>CV 1</b></div><div class="why">Der A-130-8 hat keine Regler; ohne CV bleibt der Kanal zu <span class="tag tag-h">Hersteller</span>. Die Hüllkurve ist der Lautstärkeregler.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">281t <b>OUT 2</b> → A-130-8 <b>CV 2</b></div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">281t <b>OUT 3</b> → A-130-8 <b>CV 3</b></div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route">281t <b>OUT 4</b> → A-130-8 <b>CV 4</b></div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → 4× Mixer #1 <b>IN 1</b></div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">A-130-8 <b>OUT 2</b> → 4× Mixer #1 <b>IN 2</b></div></div></li>
+<li><span class="n audio">26</span><div class="r"><div class="route">A-130-8 <b>OUT 3</b> → 4× Mixer #1 <b>IN 3</b></div></div></li>
+<li><span class="n audio">27</span><div class="r"><div class="route">A-130-8 <b>OUT 4</b> → 4× Mixer #1 <b>IN 4</b></div></div></li>
+<li><span class="n audio">28</span><div class="r"><div class="route">4× Mixer #1 <b>OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Vier Stimmen addieren sich: am Mixer-Ausgang mit dem ZeroScope nachsehen, ±5 V sind das Ziel.</div></div></li>
+<li><span class="n audio">29</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → Milky Way <b>IN 1</b></div></div></li>
+<li><span class="n audio">30</span><div class="r"><div class="route">Milky Way <b>OUT 1</b> → L6 <b>K1</b></div></div></li>
+<li><span class="n audio">31</span><div class="r"><div class="route">Milky Way <b>OUT 2</b> → L6 <b>K2</b></div><div class="why">Milky Way wie üblich: AIRWAYS, Algorithmus 1, wenig nass.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-21</p>
+<ul>
+<li><b>Stimmen.</b> Ablauf wie im <a href="#kwp-1983-tune">Exkurs</a>: VCOs warm, TUNE, alle vier GATE-LEDs leuchten.</li>
+<li><b>Klangfarbe danach.</b> 258t OSC 1 Richtung Sägezahn, OSC 2 Richtung Rechteck, Cali etwas heller als Sinus, Big-O eine Spur FOLD. Ein kurzer TUNE-Druck danach gleicht aus, was die Klangfarbe an der Tonhöhe verschoben hat.</li>
+<li><b>281t.</b> Attack ≈ 1 Uhr für Flächen, ganz links für Anschläge; Release so, dass ein losgelassener Akkord etwa eine Sekunde nachklingt.</li>
+<li><b>Filter.</b> SEM FREQ von 12 Uhr aus nach Gehör; Resonanz klein, sonst springt bei jedem Akkord eine andere Stimme heraus.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-21</b> Spiel einen Dreiklang, dann einen Vierklang. Jede Taste schaltet eine eigene GATE-LED. Die Töne stehen sauber zueinander, ohne Schwebung bei der Quinte. Spielst Du denselben Akkord mehrmals, wandern die Töne reihum über die vier VCOs, und die Farbe ändert sich leicht. Lass die Tasten los: Alle vier klingen gleichmäßig aus.</div>
+<p class="bst" id="kwp21-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">heute mit µYarns</span> <b>Derselbe Patch ohne 1983.</b> µYarns Layout 4P, seine CV- und GATE-Ausgänge 1–4 statt der 1983-Buchsen A–D; die vier LISTEN-Kabel (7, 9, 11, 14) und beide Mults entfallen, Cali und Big-O gehen direkt in den A-130-8. Vor dem Spielen jeden VCO mit dem Stimmgerät auf denselben Ton bringen, am besten auf zwei Oktaven prüfen. Rechne damit, dass Du nach einer halben Stunde nachstimmst.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eine Stimme hat Vorrang.</b> Priorität H oder L statt O: Kanal A wird dann zuerst belegt <span class="tag tag-h">Hersteller</span>. Leg die Stimme, die immer klingen soll, auf A.</li>
+<li><span class="st st-o">mit 1983</span> <b>Zwei Stimmen mit Anschlag.</b> Layout 2: CV A und C tragen die Tonhöhe, CV B und D die Velocity von 0 bis 7 V <span class="tag tag-h">Hersteller</span>. Velocity über einen Attenuverter an SEM CV 2 oder an den Cali-Wave-Shape: Fester gespielt wird heller.</li>
+<li><span class="st st-d">heute</span> <b>Swarm als fünfte Schicht.</b> Die MIDI-Zentrale schickt denselben Kanal zusätzlich an den Swarm (TRS Typ B). Der Swarm verdoppelt den Akkord digital; sein VCA sitzt vor dem Federhall (<a class="xref" href="#b2-b05">B2-B-05</a>).</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>GATE-LED bleibt nach TUNE dunkel</td><td>Welle an LISTEN zu komplex, VCO zu tief</td><td>Sinus oder Dreieck, tiefe Audiofrequenz, neu TUNE</td></tr>
+<tr><td>Eine Stimme verstimmt sich nach Minuten</td><td>VCO war noch nicht warm</td><td>kurz TUNE, das gleicht nur die Drift aus</td></tr>
+<tr><td>Eine Stimme bleibt stumm</td><td>281t-Kanal auf Transient oder keine CV am A-130-8</td><td>Modus prüfen, ZeroScope an 281t OUT</td></tr>
+<tr><td>Akkord verzerrt im SEM</td><td>vier Stimmen addiert</td><td>Mixer-Regler zurück, ZeroScope am Mixer-Ausgang</td></tr>
+<tr><td>Nach dem Klangfarbe-Drehen falsch</td><td>Morph oder Fold verschiebt die Tonhöhe leicht</td><td>kurz TUNE</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp21-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k2">B1-02</a></span> Synth Voices<br><span class="id"><a href="#k3">B1-03</a></span> Hüllkurven und VCAs</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b04">B2-B-04</a></span> Mehrstimmigkeit<br><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct</div>
+<div><b>KWP</b><span class="id"><a href="#kwp-01">KWP-01</a></span> Zwei Stimmen nach Oberheim<br><span class="id"><a href="#kwp-02">KWP-02</a></span> Drei Stimmen</div>
+<div><b>Module</b><span class="id"><a href="#mp-cali">MOD-Cali</a></span> · <span class="id"><a href="#mp-258t">MOD-258t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-22 ======================= -->
+<article class="sample" id="kwp-22">
+<span class="sid">KWP-22 · Patchkarte · Split · Bastl 1983</span>
+<h3>Fläche und Bass</h3>
+{{READER}}
+<p class="kwp-sub">Drei Stimmen tragen die Fläche, der Big-O gleitet als Bass auf eigenem Kanal</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout 3, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-d">heute mit µYarns</span> Wie <a class="xref" href="#kwp-02">KWP-02</a>: µYarns für die Fläche, Programm für den Bass.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 2 Audio, 1 CV, 1 MIDI</span></div>
+<div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
+<div><b>≈ 15 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Dub, Techno, Ambient</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Das Layout 3 teilt den 1983 in einen dreistimmigen Poly-Kanal und einen Mono-Kanal <span class="tag tag-h">Hersteller</span>, jeder mit eigenem MIDI-Kanal. Die linke Hand spielt den Bass mit Glide, die rechte die Akkorde; oder ein Sequencer spielt den Bass, und Du spielst nur die Fläche. Der Bass geht trocken und mono am Hall vorbei: Er bleibt in der Mitte und unten sauber.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Attenuverter Reihe 2 · Surges · Passivfader · Exquis</dd>
+<dt>Prüfstatus</dt><dd>Welche CV-OUT-Buchse im Layout 3 die Mono-Stimme trägt, sagt das Handbuch nicht <span class="tag tag-p" id="pr-337">am Gerät prüfen</span>; die Karte nimmt D an. Ob PORTAMENTO nur die Mono-Stimme oder alle Stimmen gleiten lässt <span class="tag tag-p" id="pr-338">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp22">KWP-22 · Split, Glide, trockener Bass</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: Layout 3; LEARN für den Poly-Kanal mit dem Masterkeyboard (Kanal 1), für den Mono-Kanal mit dem Exquis (Kanal 2) · 281t Kanal 4 auf Transient, Decay kurz · Big-O eine Oktave tiefer stimmen und neu TUNE</div><div class="why">Liegt die Mono-Stimme nicht auf D, die Kabel 5, 14 und 19 auf die richtige Buchse umstecken.</div></div></li>
+<li><span class="n midi">1</span><div class="r"><div class="route">Exquis → MIDI-Zentrale, Kanal 2 → 1983</div><div class="why">Beide Geräte laufen über denselben DIN-Ausgang in den 1983; nur die Kanäle trennen sie.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT A</b> → 1983 <b>QD PORTAMENTO</b></div><div class="why">Ohne Eingang liefert der Attenuverter nur seinen Offset: OFFSET A ist der Glide-Regler. Der Eingang nimmt 0 bis 5 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">A-130-8 <b>OUT 4</b> → Surges <b>IN</b></div><div class="why">Ersetzt Kabel 27 aus KWP-21: Der Bass verlässt den Poly-Mix.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Surges <b>OUT</b> → Passivfader → L6 <b>K3</b></div><div class="why">Trocken, Mitte. Der Surges rundet den Big-O nach oben ab.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-22</p>
+<ul>
+<li><b>Glide.</b> OFFSET A von ganz links langsam auf: Ab etwa 10 Uhr gleitet der Bass hörbar.</li>
+<li><b>Fläche.</b> 281t Kanal 1–3 Attack ≈ 1 Uhr, Release lang; SEM FREQ eher tief.</li>
+<li><b>Bass.</b> 281t Kanal 4 Transient, Decay ≈ eine Achtel; Surges so, dass der Grundton trägt.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-22</b> Drei Tasten auf dem Masterkeyboard: drei GATE-LEDs, die Fläche steht. Eine Taste auf dem Exquis: Der Bass spielt, ohne der Fläche eine Stimme zu stehlen. Zwei Basstöne legato: Der zweite gleitet hinüber.</div>
+<p class="bst" id="kwp22-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">heute mit µYarns</span> <b>Fläche aus dem µYarns, Bass aus dem Programm.</b> µYarns Layout 2P für Cali und 258t OSC 1 (Fläche), Programm SEQ.2 mit CV und Gate für den Big-O (Bass), wie in <a class="xref" href="#kwp-02">KWP-02</a>. Ob ein µYarns-Layout drei Poly-Stimmen plus eine Mono-Stimme anbietet <span class="tag tag-p" id="pr-339">am Gerät prüfen</span>. Glide macht dann der CatSynth Slew zwischen Programm-CV und Big-O.</li>
+<li><span class="st st-o">mit 1983</span> <b>Sequencer-Bass.</b> Statt des Exquis spielt ein Sequencer auf Kanal 2 über die MIDI-Zentrale. Du hast beide Hände für die Fläche und die Regler.</li>
+<li><span class="st st-o">mit 1983</span> <b>Bass mit Akzent.</b> Layout 1 nur für den Bass, wenn die Fläche gerade nicht gebraucht wird: CV B trägt die Velocity, GATE B einen 2-ms-Trigger beim Anschlag <span class="tag tag-h">Hersteller</span>. Die Velocity öffnet den Surges.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Bass klaut eine Flächenstimme</td><td>beide Geräte auf demselben Kanal oder Kanal 0 (omni)</td><td>LEARN je Zone neu</td></tr>
+<tr><td>Bass spielt auf dem falschen VCO</td><td>Mono-Stimme liegt nicht auf D</td><td>Kabel 5, 14, 19 umstecken, neu TUNE</td></tr>
+<tr><td>Auch die Fläche gleitet</td><td>PORTAMENTO wirkt auf alle Stimmen</td><td>Glide klein halten oder Slew nur am Big-O</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp22-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads und Drones<br><span class="id"><a href="#k9">B1-09</a></span> Arrangement</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b04">B2-B-04</a></span> Mehrstimmigkeit, Layering</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-02">B3-02</a></span> Deep Techno<br><span class="id"><a href="#kwp-02">KWP-02</a></span> Drei Stimmen, eine löst sich</div>
+<div><b>Module</b><span class="id"><a href="#mp-surges">MOD-Surges</a></span> · <span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span><br><span class="id"><a href="#mp-exquis">MOD-Exquis</a></span> · <span class="id"><a href="#mp-programm">MOD-Programm</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-23 ======================= -->
+<article class="sample" id="kwp-23">
+<span class="sid">KWP-23 · Patchkarte · Notenpuffer · Bastl 1983</span>
+<h3>Der atmende Akkord</h3>
+{{READER}}
+<p class="kwp-sub">Sieben Töne gehalten, vier klingen; ein LFO wählt, welche, und der Takt sagt, wann</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> WINDOW und UPDATE, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angenähert</span> µYarns-Arpeggio mit Latch, ohne CV.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 2 CV, 2 Trigger</span></div>
+<div><b><a class="xref" href="#k4">B1-04</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 15 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Ambient, generativ</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Hältst Du mehr Töne, als es Stimmen gibt, legt der 1983 die übrigen auf eine Warteliste <span class="tag tag-h">Hersteller</span>. WINDOW an QA verschiebt per Spannung, welcher Ausschnitt dieser Liste an die Ausgänge kommt. UPDATE an QB sorgt dafür, dass die Ausgänge nur bei einer steigenden Flanke wechseln <span class="tag tag-h">Hersteller</span>. Ein sehr langsamer LFO an WINDOW und ein Impuls pro Takt an UPDATE: Der Akkord schichtet sich im Raster um, ohne dass Du eine Taste bewegst. So entstehen die langsam kreisenden Harmonien, die Nils Frahm von Hand spielt.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · FOUR LFO · Attenuverter Reihe 4 · Programm · A-160-2 · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>Puffer, WINDOW und UPDATE nach Handbuch <span class="tag tag-h">Hersteller</span>. Wie der WINDOW-Modus C (Position) oder T (Trigger) im Menü gewählt wird <span class="tag tag-p" id="pr-340">am Gerät prüfen</span>. Ob der 1983 auch Töne, die nur über das Sustain-Pedal gehalten werden, in die Warteliste nimmt <span class="tag tag-p" id="pr-341">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp23">KWP-23 · WINDOW wandert, UPDATE hält den Takt</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: WINDOW im Modus C · 281t Kanal 1–4: Sustained, Attack und Release lang · Programm läuft · Akkord bereitlegen: sieben Töne, z. B. C, E, G, H, D′, F♯′, A′ (Cmaj13♯11)</div><div class="why">Mehr Töne als Stimmen, sonst bleibt die Warteliste leer.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">FOUR LFO <b>2 SINE</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">Sehr langsam, ein Zyklus etwa 30 Sekunden.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT A</b> → 1983 <b>QA WINDOW</b></div><div class="why">ATTEN A und OFFSET A so, dass die Spannung zwischen 0 und 5 V pendelt; mit dem ZeroScope einstellen.</div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → A-160-2 <b>CLOCK</b></div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → 1983 <b>QB UPDATE</b></div><div class="why">Den Teiler-Ausgang wählen, der etwa einen Impuls pro Takt gibt; beim ersten Hören lieber seltener.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-23</p>
+<ul>
+<li><b>Akkord.</b> Sieben Töne legato greifen und mit dem Sustain-Pedal halten; der 1983 versteht Sustain <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>WINDOW-Hub.</b> Erst klein: Bei ATTEN A ≈ 1 Uhr wechselt meist nur eine Stimme.</li>
+<li><b>Raum.</b> Milky Way nasser als in KWP-21; die Wechsel sollen ineinanderfließen.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-23</b> Vier Töne klingen. Bei jedem UPDATE-Impuls kann sich ein Ton ändern, aber nie zwischen zwei Impulsen. Über eine halbe Minute wandert der Klang von den tiefen zu den hohen Akkordtönen und zurück. Zieh das UPDATE-Kabel: Jetzt wechseln die Töne mitten im Takt, unruhiger.</div>
+<p class="bst" id="kwp23-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Gehaltenes Arpeggio.</b> Akkord greifen, START/STOP etwa eine Sekunde halten: Das Arpeggio rastet ein und läuft ohne Tasten weiter, wie in <a class="xref" href="#k4">B1-04</a> Patch <a class="xref" href="#p-4d">4D</a>. Auf vier Stimmen verteilt im Layout 4P mit Arpeggiator. Das gibt Bewegung im Takt, aber kein langsames Umschichten per CV.</li>
+<li><span class="st st-o">mit 1983</span> <b>WINDOW im Trigger-Modus.</b> Statt des LFO ein Trigger an QA: Jeder Impuls schaltet die Auswahl weiter, erst D, dann D + C, D + C + B, D + C + B + A <span class="tag tag-h">Hersteller</span>. Mit Pulses aus der Turing Machine wird daraus ein Akkord, der sich zufällig auffächert.</li>
+<li><span class="st st-o">mit 1983</span> <b>Die Matrix gibt den Takt.</b> Leo Leo <b>GATE OUT</b> an UPDATE statt des Teilers: Die Wechsel folgen dem Weg des Balls durch die Matrix (<a class="xref" href="#k6">B1-06</a>).</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>WINDOW ändert nichts</td><td>nicht mehr Töne gehalten als Stimmen</td><td>sieben Töne greifen</td></tr>
+<tr><td>Nichts wechselt mehr</td><td>UPDATE steckt, aber es kommen keine Flanken</td><td>Teiler-LED beobachten, Programm läuft?</td></tr>
+<tr><td>Wechsel zu hektisch</td><td>UPDATE zu oft, WINDOW-Hub zu groß</td><td>höheren Teiler, ATTEN A kleiner</td></tr>
+<tr><td>WINDOW klemmt an einem Ende</td><td>Spannung außerhalb 0 bis 5 V</td><td>OFFSET A nachstellen, ZeroScope</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp23-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads, Drones<br><span class="id"><a href="#k5">B1-05</a></span> Modulation</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="#b2-c03">B2-C-03</a></span> LFO, Zufall</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-04">KWP-04</a></span> Die Frahm-Fläche</div>
+<div><b>Module</b><span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span> · <span class="id"><a href="#mod-a-160-2">MOD-A-160-2</a></span><br><span class="id"><a href="#mp-masterkeyboard">MOD-Masterkeyboard</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-24 ======================= -->
+<article class="sample" id="kwp-24">
+<span class="sid">KWP-24 · Patchkarte · Quantizer · Bastl 1983</span>
+<h3>Vier Stimmen ohne Tastatur</h3>
+{{READER}}
+<p class="kwp-sub">Leo Leo, Turing Machine, Programm und Chaos spielen vier Stimmen, tonrein und gestimmt</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout Q, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angepasst</span> Drei Stimmen über A-156 und Penrose, ohne Korrektur pro VCO.</p>
+<div class="facts">
+<div><b>7 Kabel</b><span>auf KWP-21: 6 CV, 1 Trigger</span></div>
+<div><b><a class="xref" href="#k6">B1-06</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 25 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>generativ</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Im Layout Q werden QA bis QD zu vier Quantizer-Eingängen: Jede Spannung wird auf den nächsten erlaubten Halbton gerundet <span class="tag tag-h">Hersteller</span>. Anders als A-156 und Penrose stimmt der 1983 dabei über LISTEN jeden VCO mit, das Auto-Tuning bleibt aktiv <span class="tag tag-h">Hersteller</span>. Die GATE-Ausgänge schicken einen Trigger, sobald sich der quantisierte Ton ändert. Vier unabhängige Quellen ergeben so ein vierstimmiges Stück, das in der Tonart bleibt und auf allen vier VCOs sauber stimmt. Die Skala spielst Du einmal per MIDI ein.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Leo Leo · µTuring Machine · Programm · Chaos · Attenuverter Reihe 2</dd>
+<dt>Prüfstatus</dt><dd>Layout Q nach Handbuch <span class="tag tag-h">Hersteller</span>. Ob die Skala für alle vier Kanäle gemeinsam gilt oder je Kanal <span class="tag tag-p" id="pr-342">am Gerät prüfen</span>. Welchen Spannungsbereich Leo Leo und µTuring ausgeben, damit nichts über 5 V liegt <span class="tag tag-p" id="pr-343">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp24">KWP-24 · vier Quellen, ein Quantizer, vier gestimmte Stimmen</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt · Kabel 16–19 (GATE → 281t) bleiben · 1983: Layout Q; Skala einspielen: Töne legato halten, alle werden aufgenommen, bis Du loslässt, z. B. A, C, D, E, G <span class="tag tag-h">Hersteller</span> · 281t Kanal 1–4 auf Transient · Leo Leo, µTuring und Programm laufen an der Pult-Clock wie in <a class="xref" href="#k6">B1-06</a></div><div class="why">Die Gates sind jetzt kurze Trigger beim Tonwechsel; Sustained hätte nichts zu halten.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">Leo Leo <b>CV OUT</b> → 1983 <b>QA</b></div><div class="why">Stimme A, Cali: die Melodie der Matrix.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">µTuring Machine <b>CV</b> → Attenuverter (Reihe 2) <b>IN A</b></div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT A</b> → 1983 <b>QB</b></div><div class="why">Stimme B, 258t OSC 1. ATTEN A klein: zwei Oktaven Umfang reichen.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Programm <b>SEQ.2 CV</b> → 1983 <b>QC</b></div><div class="why">Stimme C, 258t OSC 2: die komponierte Linie.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Chaos <b>X1</b> → Attenuverter (Reihe 2) <b>IN B</b></div><div class="why">X liegt bei −5 bis +5 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT B</b> → 1983 <b>QD</b></div><div class="why">Stimme D, Big-O: der Bass. ATTEN B halb, OFFSET B so, dass 0 bis etwa 2 V ankommen.</div></div></li>
+<li><span class="n trig">7</span><div class="r"><div class="route">A-160-2 <b>÷ 8</b> → Chaos <b>t-CLOCK IN</b></div><div class="why">Der Bass wechselt selten.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-24</p>
+<ul>
+<li><b>Stimmen.</b> Vor dem Start einmal TUNE; das Auto-Tuning arbeitet auch im Layout Q <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>281t.</b> Transient, Decay je Stimme anders: A kurz, B und C mittel, D lang.</li>
+<li><b>Dichte.</b> Erst zwei Quellen laufen lassen, dann die dritte und vierte dazu.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-24</b> Jede Stimme spielt nur Töne der eingespielten Skala, und jede GATE-LED blitzt genau dann, wenn ihre Stimme den Ton wechselt. Bleibt eine Quelle stehen, bleibt auch ihre Stimme still. Alle vier VCOs stimmen untereinander, auch nach einer Viertelstunde.</div>
+<p class="bst" id="kwp24-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute ohne 1983</span> <b>Drei Stimmen mit A-156 und Penrose.</b> Leo Leo → A-156 Q1 → Cali, µTuring → A-156 Q2 → 258t OSC 1, Programm SEQ.2 → Penrose → 258t OSC 2. Die Anschläge kommen von den Gate-Ausgängen der Quellen statt vom Quantizer. Funktioniert, aber jeder VCO muss von Hand stimmen, und eine Stimme fehlt.</li>
+<li><span class="st st-o">mit 1983</span> <b>Skala live wechseln.</b> Mitten im Stück eine neue Skala legato einspielen: Alle vier Stimmen ziehen sofort mit. Das ist der Tonartwechsel ohne Kabel.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eine Quelle, vier Stimmen.</b> Leo Leo über den 1×8 Mult an alle vier Eingänge, davor je ein Attenuverter mit verschiedenem Offset: vierstimmige Parallelbewegung in der Skala, wie ein diatonischer Harmonizer.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Stimme klebt am höchsten Ton</td><td>Quelle über 5 V</td><td>abschwächen, ZeroScope</td></tr>
+<tr><td>Stimme rattert zwischen zwei Tönen</td><td>Spannung zittert an einer Grenze</td><td>Offset ein wenig verschieben oder Slew davor</td></tr>
+<tr><td>Kein Anschlag</td><td>281t auf Sustained</td><td>Transient</td></tr>
+<tr><td>Falsche Töne</td><td>Skala nicht legato eingespielt</td><td>alle Töne gleichzeitig halten, dann loslassen</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp24-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k6">B1-06</a></span> Sequencing, generativ</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct und Quantisierung<br><span class="id"><a href="#b2-d04">B2-D-04</a></span> generativ</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-04">B3-04</a></span> Generative Klanglandschaften<br><span class="id"><a href="#kwp-10">KWP-10</a></span> 8 Takte · Melodie</div>
+<div><b>Module</b><span class="id"><a href="#mp-leoleo">MOD-Leo Leo</a></span> · <span class="id"><a href="#mp-uturing">MOD-µTuring</a></span><br><span class="id"><a href="#mp-chaos">MOD-Chaos</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-25 ======================= -->
+<article class="sample" id="kwp-25">
+<span class="sid">KWP-25 · Patchkarte · Stimmung · Bastl 1983</span>
+<h3>Reine Akkorde</h3>
+{{READER}}
+<p class="kwp-sub">Dieselben vier Töne, einmal gleichstufig, einmal rein: Hör, wie die Schwebung verschwindet</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> µTune-Presets 7–9, auf <a class="xref" href="#kwp-21">KWP-21</a> ohne neues Kabel. <span class="st st-a">heute angepasst</span> Mit einem Stimmungssystem des µYarns, falls vorhanden.</p>
+<div class="facts">
+<div><b>0 Kabel</b><span>nur Einstellungen</span></div>
+<div><b><a class="xref" href="#b2-f01">B2-F-01</a></b><span>Hauptseite</span></div>
+<div><b>≈ 20 min</b><span>Hörübung</span></div>
+<div><b>neu · 2.8</b><span>Drone, Ambient</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>In der gleichstufigen Stimmung ist jede große Terz etwa 14 Cent größer als die reine Terz 5 : 4; zwei gehaltene Töne schweben deshalb gegeneinander. In reiner Stimmung stehen sie still, der Akkord wird ruhig und dicht. Der 1983 hat dafür fertige Tabellen: Preset 7 rein in C, 8 rein in B, 9 rein in D; dazu 0–5 gleichstufig mit A = 440 Hz und 6 mit A = 432 Hz <span class="tag tag-h">Hersteller</span>. Weil er die VCOs vorher vermessen hat, treffen sie die reinen Intervalle tatsächlich. Der Preis: Reine Stimmung gilt für eine Tonart; wer wegmoduliert, landet in schiefen Intervallen.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>µTune nach Handbuch: SET + TUNE öffnet die Presets, UP und DOWN blättern, jeder Halbton ist editierbar und speicherbar <span class="tag tag-h">Hersteller</span>. Stimmungssystem am µYarns siehe <a href="#kwp-1983">Exkurs</a>.</dd>
+</dl></div>
+<h4 id="p-kwp25">KWP-25 · gleichstufig gegen rein</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · alle VCOs auf Sinus oder Dreieck · 281t Sustained, Attack ≈ 1 Uhr, Release lang · Milky Way fast trocken · Akkord: C, G, E′, B′ (Cmaj7), mit dem Sustain-Pedal halten</div><div class="why">Einfache Wellen zuerst: Die Schwebung der Grundtöne ist dann gut zu hören. Mit Sägezähnen schweben auch die Obertöne.</div></div></li>
+</ol>
+<p class="mh">Ablauf</p>
+<ol>
+<li>µTune 0: Akkord halten, 20 Sekunden zuhören. Zähl die Schwebungen zwischen C und E′.</li>
+<li>SET + TUNE, Preset 7, Akkord wieder halten. Die Terz steht still, die Septime B′ sinkt hörbar ab: Die reine Septime 7 : 4 liegt etwa 31 Cent unter der gleichstufigen.</li>
+<li>Zurück auf 0, dann wieder 7: Der Wechsel macht den Unterschied deutlicher als jeder Einzelvergleich.</li>
+<li>Jetzt die Klangfarben aufziehen, 258t in Richtung Sägezahn: Im reinen Akkord verschmelzen die Obertöne zu einem einzigen Klang.</li>
+<li>Probe aufs Exempel: In Preset 7 einen E-Dur-Akkord spielen. Er klingt schief, weil die Tabelle für C gebaut ist.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt KWP-25</b> In Preset 0 schwebt der Akkord, besonders die Terz. In Preset 7 steht er still und klingt dichter, beinahe wie ein einziger Ton mit reichem Spektrum. Ein E-Dur-Akkord in Preset 7 klingt dagegen verstimmt.</div>
+<p class="bst" id="kwp25-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Reine Stimmung aus dem µYarns.</b> Das Yarns-Vorbild hat alternative Stimmungssysteme <span class="tag tag-p">am Gerät prüfen</span>. Damit der Vergleich trägt, muss jeder VCO vorher sehr genau stimmen, am besten mit dem Stimmgerät auf zwei Oktaven. Genau hier merkst Du, wie viel der 1983 abnimmt.</li>
+<li><span class="st st-o">mit 1983</span> <b>Drone in D.</b> Preset 9, nur D, A, F♯′ und C′ halten, darunter den Big-O eine Oktave tiefer. Eine stehende Fläche für <a class="xref" href="#b3-01">B3-01</a>.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eigene Tabelle.</b> In µTune jeden Halbton einzeln verschieben, etwa die Septime noch tiefer, und als Preset speichern. Die Tabellen gelten für alle Einstellungs-Presets gleich <span class="tag tag-h">Hersteller</span>.</li>
+<li><span class="st st-o">mit 1983</span> <b>432 Hz.</b> Preset 6 gegen Preset 0: Der ganze Akkord rutscht um etwa ein Drittel Halbton nach unten; Rings und Elements dann nach Gehör nachziehen.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Auch in Preset 7 schwebt es</td><td>VCO seit dem Stimmen verstellt oder warm geworden</td><td>kurz TUNE</td></tr>
+<tr><td>Kein Unterschied hörbar</td><td>Akkord in einer anderen Tonart als das Preset</td><td>Preset 7 mit C, 8 mit B, 9 mit D</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp25-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads, Drones</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-21">KWP-21</a></span> Vier Analoge</div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= KWP-26 ======================= -->
+<article class="sample" id="kwp-26">
+<span class="sid">KWP-26 · Patchkarte · Transposition · Bastl 1983</span>
+<h3>Die Harmonie wandert</h3>
+{{READER}}
+<p class="kwp-sub">Ein gehaltener Akkord, acht Fader am Muxlicer: daraus wird eine Akkordfolge</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> TRANSPOSE an QC, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angepasst</span> Nur per MIDI.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 1 CV, 3 Trigger</span></div>
+<div><b><a class="xref" href="#k9">B1-09</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 20 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Songform</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>TRANSPOSE an QC verschiebt alle Ausgänge um Halbtöne, Quinten oder Oktaven <span class="tag tag-h">Hersteller</span>. Der Muxlicer liefert mit seinen Fadern eine gestufte Spannung, ein Schritt pro Phrase: Aus einem einzigen gehaltenen Akkord wird eine Folge, etwa Grundstellung, Quinte höher, zurück, Quarte tiefer. UPDATE am Phrasenanfang sorgt dafür, dass der Wechsel auf der Eins landet. Das passt zur Songform aus <a class="xref" href="#kwp-13">KWP-13</a>.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Muxlicer · A-160-2 · Programm · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>Wie der Transpose-Modus (Halbton, Quinte, Oktave) gewählt wird und wie viele Stufen 0 bis 5 V ergeben <span class="tag tag-p" id="pr-345">am Gerät prüfen</span>. Welche ALL-IN-Spannung der Muxlicer liefert, wie in <a class="xref" href="#kwp-19">KWP-19</a> <span class="tag tag-p">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp26">KWP-26 · Muxlicer transponiert, UPDATE setzt auf die Eins</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: Transpose-Modus Halbtöne · Muxlicer: Länge 4, ALL IN frei, Fader 1 ganz unten · Akkord halten, z. B. A, C′, E′, G′ (Am7)</div><div class="why">Fader 1 unten heißt: Teil 1 klingt untransponiert.</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → A-160-2 <b>CLOCK</b></div><div class="why">Steckt schon, wenn <a class="xref" href="#kwp-23">KWP-23</a> aufgebaut war.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → Muxlicer <b>CLOCK IN</b></div><div class="why">Ein Schritt pro Phrase, etwa vier Takte.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Muxlicer <b>COM I/O</b> → 1983 <b>QC TRANSPOSE</b></div><div class="why">Die freien Mux-I/Os folgen über ALL IN der Fader-Spannung <span class="tag tag-h">Hersteller</span>; COM I/O gibt den Fader des aktiven Schritts aus. Über 5 V nimmt der Eingang nicht <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">Muxlicer <b>ALL GATES</b> → 1983 <b>QB UPDATE</b></div><div class="why">Die Ausgänge wechseln nur mit dem Schrittwechsel, also auf der Eins.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-26</p>
+<ul>
+<li><b>Fader.</b> Schritt für Schritt einstellen und dabei hören: Fader 2 auf +5 Halbtöne (Dm7), Fader 3 auf +7 (Em7), Fader 4 auf +3 (Cm7, ein dunkler Farbwechsel). Der Eingang kennt nur 0 bis 5 V, also nur Verschiebungen nach oben; die genaue Lage findest Du nach Gehör.</li>
+<li><b>281t.</b> Attack und Release lang: Die Wechsel sollen ineinander fließen.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-26</b> Der gehaltene Akkord wandert alle vier Takte auf eine neue Stufe, immer genau auf der Eins, und kehrt nach vier Schritten zurück. Alle vier Stimmen springen gemeinsam und bleiben gestimmt. Zieh das UPDATE-Kabel: Jetzt springt der Akkord, sobald Du einen Fader bewegst.</div>
+<p class="bst" id="kwp26-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Transposition per MIDI.</b> Den Akkord in der anderen Lage greifen oder die Oktav- bzw. Transpose-Taste des Masterkeyboards nutzen. Per CV in alle vier VCOs zugleich bräuchte man vier Addierer; das lohnt sich nicht.</li>
+<li><span class="st st-o">mit 1983</span> <b>Quinten statt Halbtöne.</b> Transpose-Modus Quinten: Jede Faderstufe springt eine Quinte, die Folge wandert durch den Quintenzirkel.</li>
+<li><span class="st st-o">mit 1983</span> <b>Als Spur der Songform.</b> In <a class="xref" href="#kwp-13">KWP-13</a> einen Ausgang der 8×8 an QC: Jeder Formteil bekommt seine eigene Stufe, neben Drums und Flächen.</li>
+<li><span class="st st-o">mit 1983</span> <b>Glide zwischen den Stufen.</b> PORTAMENTO an QD wie in <a class="xref" href="#kwp-22">KWP-22</a>: Der ganze Akkord gleitet zur neuen Stufe.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Transposition springt zu weit</td><td>ALL-IN-Spannung zu hoch, Fader zu weit auf</td><td>Fader kleiner, ALL IN prüfen</td></tr>
+<tr><td>Wechsel kommt einen Schritt zu spät</td><td>Muxlicer springt nach Reset auf Schritt 2</td><td>LEDs beim Start beobachten, wie in KWP-13</td></tr>
+<tr><td>Akkord verschwindet</td><td>Sustain-Pedal losgelassen</td><td>Akkord neu greifen</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp26-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k9">B1-09</a></span> Arrangement, Songform</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f02">B2-F-02</a></span> Songform-Bausteine<br><span class="id"><a href="#b2-d01">B2-D-01</a></span> Sequencer, Matrix</div>
+<div><b>KWP</b><span class="id"><a href="#kwp-13">KWP-13</a></span> Songform auf dem Muxlicer</div>
+<div><b>Module</b><span class="id"><a href="#mp-muxlicer">MOD-Muxlicer</a></span> · <span class="id"><a href="#mp-8x8">MOD-8x8</a></span></div>
+</div>
+{{BACK}}
+</article>
 </section>
 

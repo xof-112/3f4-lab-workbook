@@ -394,6 +394,60 @@ a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
 @media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
 code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
 </style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface2:#F1F1F1;--ink:#000000;--muted:#3A3A3A;--line:#6E6E6E;--audio:#0B4F8A;--cv:#8C4300;--audio-soft:#E3EDF6;--cv-soft:#F6EBDF;--panel:#E9E9E9;--gate:#1B6633;--trig:#8E1C5E;--gate-soft:#E2F0E6;--trig-soft:#F4E3EC;--warn:#6A5600;--warn-soft:#F6F0D2;}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+html:root[data-xof-theme="ebook"] .xof-theme-btn{border:2px solid #000;background:#fff;color:#000}
+@media print{.xof-theme-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"\u25D1 Bildschirm":"\u25D0 E-Book";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur Bildschirmansicht (Taste E)":"E-Book-Ansicht: wei\u00df, kontrastreich, ruhig (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
 
 <div class="shell" lang="de">
 <aside class="side">
@@ -443,6 +497,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
   <a href="#b2-d02">D-02 · Leo Leo</a>
   <a href="#b2-d03">D-03 · Clock, Reset, Logik</a>
   <a href="#b2-d04">D-04 · Euclid, Polyrhythmik</a>
+  <a href="#b2-d05">D-05 · Programm und OTF</a>
   <a href="#b2-e01">E-01 · Delay, Hall, Shift</a>
   <a href="#b2-e02">E-02 · Feedback</a>
   <a href="#b2-e03">E-03 · Stereo, Sends</a>
@@ -482,6 +537,13 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
   <a href="#kwp-18">KWP-18 · Hi-Hat, vier FX</a>
   <a href="#kwp-19">KWP-19 · Otte</a>
   <a href="#kwp-20">KWP-20 · Endlose Spirale</a>
+  <a href="#kwp-1983">KWP · Bastl 1983</a>
+  <a href="#kwp-21">KWP-21 · Vier Analoge</a>
+  <a href="#kwp-22">KWP-22 · Fläche und Bass</a>
+  <a href="#kwp-23">KWP-23 · Atmender Akkord</a>
+  <a href="#kwp-24">KWP-24 · Ohne Tastatur</a>
+  <a href="#kwp-25">KWP-25 · Reine Akkorde</a>
+  <a href="#kwp-26">KWP-26 · Harmonie wandert</a>
   <p class="grp">Teil VI · Am Pult prüfen</p>
   <a href="#teil6">Alle offenen Marken</a>
   <p class="grp">Anhang</p>
@@ -492,9 +554,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 
 <main>
 <header class="cover" id="start">
-  <p class="eyebrow">Fassung 2.5 · 21. November 2026 · 5 × 148 HP Klapppult</p>
+  <p class="eyebrow">Fassung 2.8 · 5. Dezember 2026 · 5 × 148 HP Klapppult</p>
   <h1>3F4-Lab Workbook</h1>
-  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.5 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 27 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
+  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.8 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 28 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und sechs Polyphonie-Karten für den Bastl 1983 und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
   <div class="bands">
     <div><b>B1</b><span>Lernen und Entdecken am Rack</span></div>
     <div><b>B2</b><span>Techniken, Module und Patch-Rezepte</span></div>
@@ -520,7 +582,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><a href="#band3">Band 3 · Übersicht</a></li>
 <li><a href="#kwp">Patch-Bibliothek KWP · Status</a></li>
 <li><a href="#regeln">Verweissystem und Regeln</a></li>
-<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.5</a></li>
+<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.8</a></li>
 </ol>
 <p class="tg">Band 1 · Lernen und Entdecken am Rack</p>
 <ol class="tl">
@@ -558,6 +620,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><a href="#b2-d02"><span class="ti">D-02</span>Leo Leo · The Matrix Programmer</a></li>
 <li><a href="#b2-d03"><span class="ti">D-03</span>Clock, Divider, Reset, Logik</a></li>
 <li><a href="#b2-d04"><span class="ti">D-04</span>Euclid, Polyrhythmik, generativ</a></li>
+<li><a href="#b2-d05"><span class="ti">D-05</span>Programm und OTF · Kopplung und Step-Gates</a></li>
 <li><a href="#b2-e01"><span class="ti">E-01</span>Delay, Reverb, Phaser, Frequency Shifting</a></li>
 <li><a href="#b2-e02"><span class="ti">E-02</span>Feedback-Architekturen</a></li>
 <li><a href="#b2-e03"><span class="ti">E-03</span>Stereo, Sends und Returns</a></li>
@@ -647,6 +710,13 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><a href="#kwp-18"><span class="ti">18</span>Die Hi-Hat wandert durch vier Effekte</a></li>
 <li><a href="#kwp-19"><span class="ti">19</span>Ottes Buch der Klänge</a></li>
 <li><a href="#kwp-20"><span class="ti">20</span>Die endlose Spirale</a></li>
+<li><a href="#kwp-1983"><span class="ti">1983</span>Polyphonie mit dem Bastl 1983 · Exkurs</a></li>
+<li><a href="#kwp-21"><span class="ti">21</span>Vier Analoge, ein Akkord</a></li>
+<li><a href="#kwp-22"><span class="ti">22</span>Fläche und Bass</a></li>
+<li><a href="#kwp-23"><span class="ti">23</span>Der atmende Akkord</a></li>
+<li><a href="#kwp-24"><span class="ti">24</span>Vier Stimmen ohne Tastatur</a></li>
+<li><a href="#kwp-25"><span class="ti">25</span>Reine Akkorde</a></li>
+<li><a href="#kwp-26"><span class="ti">26</span>Die Harmonie wandert</a></li>
 </ol>
 <p class="tg">Teil VI · Am Pult prüfen</p>
 <ol class="tl"><li><a href="#teil6"><span class="ti">VI</span>Alle offenen Marken, zum Abhaken</a></li></ol>
@@ -680,7 +750,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <text x="524" y="274" class="t-sub">Grundpatch + 5 Stile</text>
 <rect x="275" y="250" width="200" height="64" rx="3" class="box"/>
 <text x="289" y="276" class="t-lab">KWP · Bibliothek</text>
-<text x="289" y="296" class="t-sub">20 Patchkarten</text>
+<text x="289" y="296" class="t-sub">26 Patchkarten</text>
 <rect x="290" y="20" width="150" height="64" rx="3" class="box"/>
 <text x="304" y="46" class="t-lab">MOD · Module</text>
 <text x="304" y="66" class="t-sub">44 Porträts</text>
@@ -816,9 +886,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <details class="chap">
 <summary><span class="cn">10</span><span><span class="ct">Komposition, Performance, Aufnahme und Dokumentation</span><span class="cs">Das Rack als Instrument und als Produktionsumgebung</span></span><span class="ph">Phase 8</span></summary>
 <div class="cb"><dl class="kv"><dt>Lernziel</dt><dd>Ideen entwickeln, improvisieren, aufnehmen und reproduzierbar dokumentieren.</dd>
-<dt>Inhalte</dt><dd>Motiv, Wiederkehr, Variation · Spannungsbögen und Kontraste · Improvisation mit Reglern · Mutes, Stages, Makros · EN16, TEK2 und Exquis über Host und µYarns · Patch-Zustände dokumentieren, Patchkarte · Aufnahme mit dem L6 (32-Bit-Float-Mehrspur), Passivfader einpegeln, Mehrspur-Export · vom Experiment zur wiederholbaren Performance</dd>
-<dt>Praxis</dt><dd>Patch <a class="xref" href="#p-10a">10A</a> Spielfläche aus Makros, Mutes und Szenen · Patch <a class="xref" href="#p-10b">10B</a> Einpegeln und Mehrspuraufnahme · Patch <a class="xref" href="#p-10c">10C</a> Rückbau-Test nach Patchkarte · Pegelrechner und Patchkarte zum Ausfüllen</dd>
-<dt>Verweise</dt><dd><a class="xref" href="#b2-a02">B2-A-02</a> · <a class="xref" href="#b2-e03">B2-E-03</a> · <a class="xref" href="#b2-e04">B2-E-04</a> · B3-Formübungen · alle KWP mit Performance-Variante</dd></dl>
+<dt>Inhalte</dt><dd>Motiv, Wiederkehr, Variation · Spannungsbögen und Kontraste · Improvisation mit Reglern · Mutes, Stages, Makros · EN16, TEK2 und Exquis über Host und µYarns · Patch-Zustände dokumentieren, Patchkarte · Aufnahme mit dem L6 (32-Bit-Float-Mehrspur), Passivfader einpegeln, Mehrspur-Export · vom Experiment zur wiederholbaren Performance · zwei Sequencer, zwei Hände: Programm und Stylophone OTF</dd>
+<dt>Praxis</dt><dd>Patch <a class="xref" href="#p-10a">10A</a> Spielfläche aus Makros, Mutes und Szenen · Patch <a class="xref" href="#p-10b">10B</a> Einpegeln und Mehrspuraufnahme · Patch <a class="xref" href="#p-10c">10C</a> Rückbau-Test nach Patchkarte · Patch <a class="xref" href="#p-10d">10D</a> Duo aus Programm und OTF · Pegelrechner, Patchkarte zum Ausfüllen, Duo-Spielplatz</dd>
+<dt>Verweise</dt><dd><a class="xref" href="#b2-a02">B2-A-02</a> · <a class="xref" href="#b2-e03">B2-E-03</a> · <a class="xref" href="#b2-e04">B2-E-04</a> · <a class="xref" href="#b2-d05">B2-D-05</a> · B3-Formübungen · alle KWP mit Performance-Variante</dd></dl>
 <p><a href="#k10">→ Ausgearbeitet in Teil II</a></p></div></details>
 
 <h3 id="band2">Band 2 · Techniken, Module und Patch-Rezepte</h3>
@@ -829,7 +899,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td>A · Signalfluss und CV</td><td><span class="mono"><a href="#b2-a01">A-01</a></span> Audio, CV, Gate und Trigger · <span class="mono"><a href="#b2-a02">A-02</a></span> Pegel, Verstärkung, Clipping, Routing zum L6 · <span class="mono"><a href="#b2-a03">A-03</a></span> V/Oct, Quantisierung, Tonhöhe · <span class="mono"><a href="#b2-a04">A-04</a></span> Mults, Mixer, Attenuverter, Offset, Skalierung · <span class="mono"><a href="#b2-a05">A-05</a></span> Slew, S&amp;H, Logik, Präzisionsaddition</td></tr>
 <tr><td>B · Stimmen und Klangformung</td><td><span class="mono"><a href="#b2-b01">B-01</a></span> Klassische Voice-Architekturen · <span class="mono"><a href="#b2-b02">B-02</a></span> West Coast, FM, Wavefolding, LPG · <span class="mono"><a href="#b2-b03">B-03</a></span> Filterprinzipien und -kombinationen · <span class="mono"><a href="#b2-b04">B-04</a></span> Mehrstimmigkeit, Layering, Klangquellen · <span class="mono"><a href="#b2-b05">B-05</a></span> Quadrantid Swarm · <span class="mono"><a href="#b2-b06">B-06</a></span> Ringmodulation, XOR, Metall</td></tr>
 <tr><td>C · Dynamik und Modulation</td><td><span class="mono"><a href="#b2-c01">C-01</a></span> AD/ADSR, Function Generatoren, zyklische Hüllkurven · <span class="mono"><a href="#b2-c02">C-02</a></span> VCA-Typen, VCA-Matrix und Makros · <span class="mono"><a href="#b2-c03">C-03</a></span> LFO, Zufall, komplexe Modulation, Slew · <span class="mono"><a href="#b2-c04">C-04</a></span> Ein Modulator, viele Ziele</td></tr>
-<tr><td>D · Zeit und Rhythmus</td><td><span class="mono"><a href="#b2-d01">D-01</a></span> Sequencer und Matrix-Sequencing · <span class="mono"><a href="#b2-d02">D-02</a></span> Leo Leo · <span class="mono"><a href="#b2-d03">D-03</a></span> Clock, Divider, Reset, Logik · <span class="mono"><a href="#b2-d04">D-04</a></span> Euclid, Polyrhythmik, generative Rhythmen</td></tr>
+<tr><td>D · Zeit und Rhythmus</td><td><span class="mono"><a href="#b2-d01">D-01</a></span> Sequencer und Matrix-Sequencing · <span class="mono"><a href="#b2-d02">D-02</a></span> Leo Leo · <span class="mono"><a href="#b2-d03">D-03</a></span> Clock, Divider, Reset, Logik · <span class="mono"><a href="#b2-d04">D-04</a></span> Euclid, Polyrhythmik, generative Rhythmen · <span class="mono"><a href="#b2-d05">D-05</a></span> Programm und OTF, Kopplung und Step-Gates</td></tr>
 <tr><td>E · Effekte und Systemdesign</td><td><span class="mono"><a href="#b2-e01">E-01</a></span> Delay, Reverb, Phaser, Frequency Shifting · <span class="mono"><a href="#b2-e02">E-02</a></span> Feedback-Architekturen · <span class="mono"><a href="#b2-e03">E-03</a></span> Stereo, Sends und Returns · <span class="mono"><a href="#b2-e04">E-04</a></span> Signalarchitektur, Pegel, sichere Fehlersuche</td></tr>
 <tr><td>F · Musikalische Systeme</td><td><span class="mono"><a href="#b2-f01">F-01</a></span> Pad- und Drone-Techniken · <span class="mono"><a href="#b2-f02">F-02</a></span> Arrangement- und Songform-Bausteine · <span class="mono"><a href="#b2-f03">F-03</a></span> Patch-Rezepte und Modulübersichten · <span class="mono"><a href="#b2-f04">F-04</a></span> Verweisregister</td></tr>
 </tbody></table></div>
@@ -871,8 +941,14 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td class="mono"><a href="#kwp-18">KWP-18</a></td><td>Die Hi-Hat wandert durch vier Effekte</td><td class="mono"><a class="xref" href="#k8">B1-08</a></td><td><span class="st st-d">direkt umsetzbar</span></td><td>Alle Module stecken; die vier Effekte sind Morphor Echo, Lyra8-FX, Bode 1630 und Skies, wie in <a class="xref" href="#k8">B1-08</a>.</td></tr>
 <tr><td class="mono"><a href="#kwp-19">KWP-19</a></td><td>Ottes Buch der Klänge</td><td class="mono"><a class="xref" href="#k6">B1-06</a></td><td><span class="st st-d">direkt umsetzbar</span></td><td>Alle Module stecken; das Morphor Echo, auf das die Vorlage noch wartete, ist verbaut und steht als Variante.</td></tr>
 <tr><td class="mono"><a href="#kwp-20">KWP-20</a></td><td>Die endlose Spirale</td><td class="mono"><a class="xref" href="#k8">B1-08</a></td><td><span class="st st-d">direkt umsetzbar</span></td><td>Der Bode 1630 ist verbaut. <a class="xref" href="#k8">B1-08</a> Patch <a class="xref" href="#p-8c">8C</a> baut dieselbe Spirale mit dem Wasp im Rückweg.</td></tr>
+<tr><td class="mono"><a href="#kwp-21">KWP-21</a></td><td>Vier Analoge, ein Akkord</td><td class="mono"><a class="xref" href="#b2-b04">B2-B-04</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu, für den geplanten Bastl 1983. Heute schon mit µYarns im Layout 4P, nur ohne Auto-Tuning.</td></tr>
+<tr><td class="mono"><a href="#kwp-22">KWP-22</a></td><td>Fläche und Bass</td><td class="mono"><a class="xref" href="#b2-b04">B2-B-04</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu. Heute wie in <a class="xref" href="#kwp-02">KWP-02</a>: µYarns für die Fläche, Programm für den Bass.</td></tr>
+<tr><td class="mono"><a href="#kwp-23">KWP-23</a></td><td>Der atmende Akkord</td><td class="mono"><a class="xref" href="#k4">B1-04</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu. Heute nur angenähert: µYarns-Arpeggio mit Latch, ohne CV.</td></tr>
+<tr><td class="mono"><a href="#kwp-24">KWP-24</a></td><td>Vier Stimmen ohne Tastatur</td><td class="mono"><a class="xref" href="#k6">B1-06</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu. Heute dreistimmig mit A-156 und Penrose, ohne Korrektur pro VCO.</td></tr>
+<tr><td class="mono"><a href="#kwp-25">KWP-25</a></td><td>Reine Akkorde</td><td class="mono"><a class="xref" href="#b2-f01">B2-F-01</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu. Heute mit einem Stimmungssystem des µYarns, falls vorhanden; die VCOs müssen dann von Hand sehr genau stehen.</td></tr>
+<tr><td class="mono"><a href="#kwp-26">KWP-26</a></td><td>Die Harmonie wandert</td><td class="mono"><a class="xref" href="#k9">B1-09</a></td><td><span class="st st-o">mit 1983</span></td><td>Neu. Heute nur per MIDI: Akkord in anderer Lage spielen.</td></tr>
 </tbody></table></div>
-<p class="muted" style="font-size:15px">12 Karten direkt umsetzbar, 8 angepasst, 0 nur mit ausgelagerten Modulen. Fassungen mit ausgelagerten oder fehlenden Modulen (Behringer 112, TRIGS, Phaser) stehen als Varianten auf den Karten.</p>
+<p class="muted" style="font-size:15px">12 Karten direkt umsetzbar, 8 angepasst, 0 nur mit ausgelagerten Modulen. Dazu kommen sechs Karten für den geplanten Bastl 1983 (<a class="xref" href="#kwp-21">KWP-21</a> bis <a class="xref" href="#kwp-26">26</a>, Exkurs <a href="#kwp-1983">Bastl 1983</a>); was davon heute schon mit dem µYarns geht, steht auf jeder Karte als eigene Variante. Fassungen mit ausgelagerten oder fehlenden Modulen (Behringer 112, TRIGS, Phaser) stehen als Varianten auf den Karten.</p>
 
 <h3 id="regeln">Verweissystem und Redaktionsregeln</h3>
 <div class="tbl"><table>
@@ -897,7 +973,32 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 </ul>
 
 <h3 id="aenderungen">Was sich geändert hat</h3>
-<p>Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<p>Fassung 2.8 bringt die Polyphonie mit dem Bastl 1983 in die Patch-Bibliothek, mit µYarns-Varianten für heute. Fassung 2.7 holt das Duo aus Programm und Stylophone OTF in Kapitel <a class="xref" href="#k10-duo">10</a>. Fassung 2.6 bringt die Seite <a class="xref" href="#b2-d05">B2-D-05</a> zum Zusammenspiel von Programm und Stylophone OTF. Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<h4 id="aend-28">Fassung 2.8 · Polyphonie mit dem Bastl 1983</h4>
+<ul>
+<li><b>Neuer Exkurs <a href="#kwp-1983">Bastl 1983 im Pult</a>.</b> Was der 1983 gegenüber dem µYarns bringt, die Layouts, die vier CV-Eingänge, der Ablauf beim Stimmen über LISTEN und TUNE, und warum der Swarm eigenes MIDI behält.</li>
+<li><b>Sechs neue Patchkarten.</b> <a class="xref" href="#kwp-21">KWP-21</a> Vier Analoge, ein Akkord · <a class="xref" href="#kwp-22">KWP-22</a> Fläche und Bass · <a class="xref" href="#kwp-23">KWP-23</a> Der atmende Akkord · <a class="xref" href="#kwp-24">KWP-24</a> Vier Stimmen ohne Tastatur · <a class="xref" href="#kwp-25">KWP-25</a> Reine Akkorde · <a class="xref" href="#kwp-26">KWP-26</a> Die Harmonie wandert. Status „mit 1983“; jede Karte sagt in einer eigenen Variante, was heute schon mit dem µYarns geht.</li>
+<li><b>Verzeichnisse.</b> Inhaltsverzeichnis, Seitenleiste, KWP-Statustabelle in Teil I, Bestandteile-Grafik.</li>
+<li><b>Teil VI.</b> 13 neue Marken (333–346, ohne 336) zum 1983 und zu den neuen Karten; jetzt 345.</li>
+<li><b>Quellen.</b> Bastl-Handbuch und Produktseite des 1983.</li>
+<li><b>Fassungsnummer.</b> Aus Fassung 2.7 wird 2.8.</li>
+</ul>
+<h4 id="aend-27">Fassung 2.7 · das Duo in Kapitel 10</h4>
+<ul>
+<li><b>Kapitel <a class="xref" href="#k10">10</a>, neuer Abschnitt <a class="xref" href="#k10-duo">10 · Zwei Sequencer, zwei Hände</a>.</b> Rollen von Programm und Stylophone OTF, die vier Gesten am OTF, Live-Werkzeuge beider Geräte, Griffplan für einen Durchlauf, Rettungsnetz, Griffe auf einen Blick und der Duo-Spielplatz.</li>
+<li><b>Patch <a class="xref" href="#p-10d">10D</a> „Das Duo“.</b> Die Stimme 2A wechselt vom Programm zum OTF; Seq.1 transponiert den OTF, der Takt läuft über einen Mult. Mit Checkliste, Startwerten, Durchlauf und Kontrollpunkt. Ersetzt Patch D5A aus Fassung 2.6.</li>
+<li><b>Kapitel 10 sonst.</b> Steckbrief, Teil-2-Einleitung, Modulbedarf, drei neue Zeilen in der Tabelle zu Mutes, Stages und Makros, zwei Hörübungen, drei Variationen, Duo-Variante der Kompositionsaufgabe, drei Lernziele, sieben Fehlerbilder, Querverweise, Prüfliste.</li>
+<li><b><a class="xref" href="#b2-d05">B2-D-05</a> gestrafft.</b> Jetzt „Kopplung und Step-Gates“: Kennwerte im Pult, drei Sync-Wege, Tonart, acht Step-Gate-Rezepte, technische Fehlerbilder. Nichts steht doppelt.</li>
+<li><b>Teil VI.</b> Marke 330 gehört jetzt zu Kapitel 10, Patch 10D.</li>
+</ul>
+<h4 id="aend-26">Fassung 2.6 · Programm und OTF</h4>
+<ul>
+<li><b>Neue Seite <a class="xref" href="#b2-d05">B2-D-05</a>.</b> Rollenverteilung zwischen Cre8audio Programm und Stylophone OTF, die Live-Werkzeuge beider Geräte, drei Sync-Wege mit TIMING Lead/Lag, Tonart-Abgleich, Patch D5A auf dem Grundpatch <a class="xref" href="#b3-00">B3-00</a>, acht Rezepte für die Step-Gates, ein Set in sechs Teilen, Griffe auf einen Blick, Checkliste und Fehlerbilder.</li>
+<li><b>Spielplatz.</b> Das Duo im Browser: Programm-Drums mit Variation und Fill, OTF mit acht Potis, PLAY STEP, MOMENTARY, Kette, Länge, Richtung, Skala, Transpose, Slide und Lead/Lag, wahlweise mit Ton.</li>
+<li><b>Verzeichnisse.</b> Inhaltsverzeichnis, Seitenleiste, Gruppe D in der Band-2-Übersicht, Modulübersicht (MOD-OTF unter „Geräte außerhalb des Pults“), Rezepte nach Aufgabe, Verweisregister, Porträt MOD-Programm, Querverweise in <a class="xref" href="#k10">B1-10</a>.</li>
+<li><b>Teil VI.</b> Sieben neue Marken zum OTF (Sync-Format, MIDI, Reset, Lead/Lag, CV IN TRANSP, Buchsennamen, Step-Gates); jetzt 332.</li>
+<li><b>Fassungsnummer.</b> Aus Fassung 2.5 wird 2.6.</li>
+</ul>
 <h4 id="aend-25">Fassung 2.5 · Farbsystem „Kante“</h4>
 <ul>
 <li><b>Farben.</b> Die ganze Seite ist dunkel, mit dem Aurora-Theme „Kante“: Grund #1B1C1E, Schrift #C9CBD0. Die Signalfarben bleiben bei ihrer Bedeutung: <span class="a">Audio</span> blau #4F9DB5, <span class="c">CV</span> orange #D39B57, <span class="g">Gate</span> grün #6FB08A, <span class="t">Trigger</span> magenta #C77DA6.</li>
@@ -8619,16 +8720,16 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <p class="bst">00 · Steckbrief</p>
 <div class="facts">
   <div><b>≈ 3 × 90 min</b><span>Theorie, drei Stufen, Aufnahme</span></div>
-  <div><b>13 Kabel</b><span>davon 4 für MIDI und USB</span></div>
+  <div><b>19 Kabel</b><span>davon 4 für MIDI und USB</span></div>
   <div><b>12 Spuren</b><span>L6: 10 Kanalspuren + Summe</span></div>
   <div><b><a class="xref" href="#k5">B1-05</a>, <a class="xref" href="#k8">08</a>, <a class="xref" href="#k9">09</a></b><span>Voraussetzung</span></div>
 </div>
 <div class="box-c">
 <dl class="goal">
-  <dt>Lernziel</dt><dd>Du baust aus einem kurzen Motiv ein Stück, das durch Wiederkehr und Variation zusammenhält. Du spielst es mit wenigen, gut gewählten Griffen: Reglern, Mutes, Stages und Makros, die Du über EN16, TEK2 und Exquis auf den µYarns und den L6 legst. Du pegelst die Passivfader so ein, dass auch die Kanäle ohne 32-Bit-Float-Wandler nicht übersteuern, nimmst den Durchlauf mehrspurig auf, bringst die Spuren in eine DAW und dokumentierst den Patch auf einer Patchkarte so genau, dass Du ihn nach dem Abbauen wieder aufbauen kannst.</dd>
-  <dt>Theorie</dt><dd>Motiv · Wiederkehr und Variation · Spannungsbögen und Kontraste · Improvisation mit Reglern · Mutes, Stages und Makros · Controller über den µYarns · Patch-Zustände dokumentieren · Aufnahme mit dem L6 · Einpegeln · Mehrspur-Export · vom Experiment zur wiederholbaren Performance</dd>
-  <dt>Praxis</dt><dd>Patch <a class="xref" href="#p-10a">10A</a> „Die Spielfläche“ · Patch <a class="xref" href="#p-10b">10B</a> „Einpegeln und Mehrspur“ · Patch <a class="xref" href="#p-10c">10C</a> „Die wiederholbare Performance“ · dazu der Pegelrechner und die Patchkarte zum Ausfüllen</dd>
-  <dt>Prüfstatus</dt><dd>L6 nach Operation Manual <span class="tag tag-h">Hersteller</span>, µYarns nach dem Yarns-Handbuch zur Firmware 1.5 <span class="tag tag-h">Hersteller</span>, EN16, TEK2, MIDI-Host und Exquis nach Hersteller- und Händlerangaben <span class="tag tag-h">Hersteller</span>; die acht Passivfader vor dem L6 sind am Pult bestätigt <span class="tag tag-ok">verifiziert</span>. Ob der L6 die Kanalspuren vor oder nach LEVEL und EQ aufnimmt, welche CC- und Program-Change-Nummern er für Mutes und Szenen erwartet, welche Kennlinie die Passivfader haben und welchen Spannungsbereich der µYarns an CV 3 und CV 4 ausgibt, ist offen <span class="tag tag-p" id="pr-132">am Gerät prüfen</span>.</dd>
+  <dt>Lernziel</dt><dd>Du baust aus einem kurzen Motiv ein Stück, das durch Wiederkehr und Variation zusammenhält. Du spielst es mit wenigen, gut gewählten Griffen: Reglern, Mutes, Stages und Makros, die Du über EN16, TEK2 und Exquis auf den µYarns und den L6 legst. Du pegelst die Passivfader so ein, dass auch die Kanäle ohne 32-Bit-Float-Wandler nicht übersteuern, nimmst den Durchlauf mehrspurig auf, bringst die Spuren in eine DAW und dokumentierst den Patch auf einer Patchkarte so genau, dass Du ihn nach dem Abbauen wieder aufbauen kannst. Zum Schluss teilst Du Form und Stimme auf zwei Sequencer auf: Das Programm hält Drums, Akkorde und Form, das Stylophone OTF spielt die Stimme 2A unter Deinen Händen.</dd>
+  <dt>Theorie</dt><dd>Motiv · Wiederkehr und Variation · Spannungsbögen und Kontraste · Improvisation mit Reglern · Mutes, Stages und Makros · Controller über den µYarns · Patch-Zustände dokumentieren · Aufnahme mit dem L6 · Einpegeln · Mehrspur-Export · vom Experiment zur wiederholbaren Performance · zwei Sequencer, zwei Hände: Programm und OTF</dd>
+  <dt>Praxis</dt><dd>Patch <a class="xref" href="#p-10a">10A</a> „Die Spielfläche“ · Patch <a class="xref" href="#p-10b">10B</a> „Einpegeln und Mehrspur“ · Patch <a class="xref" href="#p-10c">10C</a> „Die wiederholbare Performance“ · Patch <a class="xref" href="#p-10d">10D</a> „Das Duo“ · dazu der Pegelrechner, die Patchkarte zum Ausfüllen und der Duo-Spielplatz</dd>
+  <dt>Prüfstatus</dt><dd>L6 nach Operation Manual <span class="tag tag-h">Hersteller</span>, µYarns nach dem Yarns-Handbuch zur Firmware 1.5 <span class="tag tag-h">Hersteller</span>, EN16, TEK2, MIDI-Host und Exquis nach Hersteller- und Händlerangaben <span class="tag tag-h">Hersteller</span>; die acht Passivfader vor dem L6 sind am Pult bestätigt <span class="tag tag-ok">verifiziert</span>. Ob der L6 die Kanalspuren vor oder nach LEVEL und EQ aufnimmt, welche CC- und Program-Change-Nummern er für Mutes und Szenen erwartet, welche Kennlinie die Passivfader haben und welchen Spannungsbereich der µYarns an CV 3 und CV 4 ausgibt, ist offen <span class="tag tag-p" id="pr-132">am Gerät prüfen</span>. Stylophone OTF nach Herstellerangaben und Bedienfeld <span class="tag tag-h">Hersteller</span>; Sync-Format, Reset und der Bereich von CV IN TRANSP sind offen (<a class="xref" href="#b2-d05-kenn">B2-D-05</a>).</dd>
 </dl>
 </div>
 
@@ -8836,6 +8937,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td>Teil am Muxlicer</td><td>ein Schritt = ein Teil (Kapitel <a class="xref" href="#k9">09</a>)</td><td>Stages für die ganze Form</td></tr>
 <tr><td>Szene am L6</td><td>drei Speicher A, B, C: Pegel, Pan, EQ, Sends, Mutes, Effekte; lang drücken speichert, kurz drücken ruft ab; Abruf auch per Program Change <span class="tag tag-h">Hersteller</span></td><td>eine Mischung als Stage: Intro, Hauptteil, Break</td></tr>
 <tr><td>Makro</td><td>µYarns CV 3 und CV 4 in die A-138m, Patch <a class="xref" href="#p-10a">10A</a></td><td>ein Encoder, drei Ziele, jedes mit eigener Richtung</td></tr>
+<tr><td>Kette am OTF</td><td><span class="jack">PATTERN CHAIN</span>, Länge, Richtung (Abschnitt <a class="xref" href="#k10-duo">10</a>)</td><td>eine Stage für die Stimme: andere Gestalt, dieselben Töne</td></tr>
+<tr><td>Makro über die Zeit</td><td><span class="jack">LOOP REC</span> am OTF, bis 128 Steps</td><td>nimmt Poti-Fahrten und Griffe auf und spielt sie ab; Tempo und Timing nicht</td></tr>
+<tr><td>Einwurf</td><td><span class="jack">MOMENTARY</span> am OTF, Pattern-Generator im Programm</td><td>wirkt nur, solange gedrückt, oder einmal; danach ist alles wie vorher</td></tr>
 </tbody></table></div>
 <p><b>Mutes und Szenen vertragen sich nicht blind.</b> Eine Szene am L6 speichert auch die Mutes. <span class="tag tag-h">Hersteller</span> Rufst Du sie ab, überschreibt sie, was Du vorher von Hand stummgeschaltet hast. Die Regel: Szenen nur an Teilgrenzen, Mutes innerhalb eines Teils. Und eine Szene wird gespeichert, wenn der Teil gut klingt, nicht vorher.</p>
 <p><b>Ein Makro ist ein kleines Arrangement.</b> Dreht der Encoder „Raum“ auf, wird der Hall größer, die Wellenform dunkler und Rings etwas leiser in der Helligkeit. Drei Wirkungen, die zusammen eine Geste ergeben: „weg“. Das Gegenstück „Glanz“ macht hell und nah. Weil beide in derselben Matrix landen, kannst Du ihre Ziele umverteilen, ohne ein Kabel zu ziehen.</p>
@@ -9142,12 +9246,173 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 </tbody></table></div>
 <p>Die Tabelle ist der eigentliche Plan einer Performance. <b>Was fest ist, steht auf der Karte. Was frei ist, ist Deine Musik.</b> Ohne die linke Spalte gibt es keine Wiederholung, ohne die rechte keinen Grund, das Stück noch einmal zu spielen.</p>
 
+<h4 id="k10-duo">10 · Zwei Sequencer, zwei Hände: Programm und OTF</h4>
+<p>In Kapitel <a class="xref" href="#k9">09</a> arbeitet das Programm in drei Rollen: als Zähler, als Spieler der Stimme 2A und als Transponierer. Für eine Performance ist das eine Rolle zu viel. Wer spielt, will die Stimme formen, ohne in Menüs zu blättern; wer die Form hält, braucht Speicher, Struktur und Ruhe. Das <b>Stylophone OTF</b> (On-The-Fly) übernimmt deshalb die Spielerrolle. Das Programm bleibt das Performance-Brain: 12 Kanäle (8 Drums, 4 Synth), bis zu 64 Steps, Akkorde und Arp, Pattern-Generator, Songs über die <span class="jack">(alt.)</span>-Screens und die LED-Matrix. Der OTF ist die Spielkonsole: ein Regler pro Funktion, eine monophone Stimme, kaum Menüs, alles blind greifbar.</p>
+<p>Daraus folgt eine Regel für jedes Stück im Duo: <b>Das Programm hält die Form, der OTF spielt darin.</b> Was Struktur braucht, gehört ins Programm. Was die Hände formen sollen, gehört auf den OTF. In der Tabelle aus Abschnitt <a class="xref" href="#k10-weg">9</a> steht das Programm damit fast ganz in der linken Spalte, der OTF fast ganz in der rechten.</p>
+<figure>
+  <div class="sv"><svg viewBox="0 0 760 410" role="img" aria-label="Rollenverteilung: Das Programm gibt Clock und Grundton an den OTF und spielt Drums und Akkorde. Der OTF spielt die Hauptstimme und liefert acht Step-Gates für Akzente, Pings und den CHANCE IN des Programm.">
+<defs><marker id="arK10d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-ink"/></marker></defs>
+<rect x="20" y="20" width="250" height="140" rx="3" class="box box-strong"/>
+<text x="36" y="48" class="t-lab">Programm · das Brain</text>
+<text x="36" y="72" class="t-sub">12 Kanäle · bis 64 Steps</text>
+<text x="36" y="92" class="t-sub">Akkorde · Arp · Pattern-Generator</text>
+<text x="36" y="112" class="t-sub">Songs · (alt.)-Screens · Matrix</text>
+<text x="36" y="140" class="t-ax">führt Tempo und Form</text>
+<rect x="490" y="20" width="250" height="140" rx="3" class="box"/>
+<text x="506" y="48" class="t-lab">OTF · die Spielkonsole</text>
+<text x="506" y="72" class="t-sub">8 Potis · 1 Stimme · Slide</text>
+<text x="506" y="92" class="t-sub">MOMENTARY · PLAY STEP</text>
+<text x="506" y="112" class="t-sub">PATTERN CHAIN · LOOP REC</text>
+<text x="506" y="140" class="t-ax">folgt dem Takt, formt die Stimme</text>
+<line x1="270" y1="50" x2="486" y2="50" class="wire-gate" marker-end="url(#arK10d)"/>
+<text x="380" y="42" class="t-ax" text-anchor="middle">CLOCK OUT → SYNC</text>
+<line x1="270" y1="92" x2="486" y2="92" class="wire-cv" marker-end="url(#arK10d)"/>
+<text x="380" y="84" class="t-ax" text-anchor="middle">SEQ.1 PITCH → CV IN TRANSP</text>
+<line x1="270" y1="134" x2="486" y2="134" class="wire-ink" style="stroke-dasharray:7 5" marker-end="url(#arK10d)"/>
+<text x="380" y="126" class="t-ax" text-anchor="middle">oder MIDI: Clock, Start, Stopp</text>
+<rect x="20" y="220" width="250" height="56" rx="3" class="box"/>
+<text x="36" y="244" class="t-lab" style="font-size:15px">Drums · DRUM 1–8</text>
+<text x="36" y="264" class="t-sub">Blck_Noir, Samples II</text>
+<rect x="20" y="300" width="250" height="56" rx="3" class="box"/>
+<text x="36" y="324" class="t-lab" style="font-size:15px">Synth · SEQ.1–4</text>
+<text x="36" y="344" class="t-sub">Akkorde, Pads, Arp, Grundton</text>
+<rect x="490" y="220" width="250" height="56" rx="3" class="box"/>
+<text x="506" y="244" class="t-lab" style="font-size:15px">Hauptstimme · CV, GATE</text>
+<text x="506" y="264" class="t-sub">Stimme 2A: 258t, 281t</text>
+<rect x="490" y="300" width="250" height="56" rx="3" class="box"/>
+<text x="506" y="324" class="t-lab" style="font-size:15px">8 Step-Gates · GATE 1–8</text>
+<text x="506" y="344" class="t-sub">Akzente, Glocke, Throws</text>
+<line x1="90" y1="160" x2="90" y2="216" class="wire-gate" marker-end="url(#arK10d)"/>
+<line x1="200" y1="160" x2="200" y2="296" class="wire-cv" marker-end="url(#arK10d)"/>
+<line x1="560" y1="160" x2="560" y2="216" class="wire-cv" marker-end="url(#arK10d)"/>
+<line x1="670" y1="160" x2="670" y2="296" class="wire-gate" marker-end="url(#arK10d)"/>
+<path d="M490,345 C420,345 400,392 330,392 L8,392 L8,90 L16,90" class="wire-gate" fill="none" marker-end="url(#arK10d)"/>
+<text x="200" y="384" class="t-ax" text-anchor="middle">Step-Gates → Samples II, Rings, Send</text>
+</svg></div>
+  <figcaption><b>Wer führt, wer spielt.</b> Das Programm liefert Takt und Grundton und spielt alles, was eine Struktur braucht: Drums, Akkorde, Song-Schritte. Der OTF folgt dem Takt und spielt eine Stimme, die Du mit beiden Händen formst. Seine acht Step-Gates gehen zurück ins Rack, an Drums, Rings und den Send. Der MIDI-Weg ersetzt die beiden oberen Kabel.</figcaption>
+</figure>
+<h4 id="k10-rollen">Wer macht was</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Aufgabe</th><th>Programm</th><th>OTF</th><th>Warum so</th></tr></thead>
+<tbody>
+<tr><td>Tempo, Clock</td><td>führt (intern oder aus dem Clock-Baum)</td><td>folgt über SYNC oder MIDI</td><td>Nur eine Quelle ist tempoführend (<a class="xref" href="#b2-d03">B2-D-03</a>).</td></tr>
+<tr><td>Drums</td><td>8 Spuren, Groove, Ratchets</td><td>höchstens Zusatz-Trigger über Step-Gates</td><td>Der Groove braucht Struktur und Speicher, keine Handarbeit.</td></tr>
+<tr><td>Harmonie</td><td>Akkorde, Arp, Pads auf SEQ.2–4</td><td>—</td><td>Der OTF ist monophon.</td></tr>
+<tr><td>Hauptstimme</td><td>geht, aber über Menüs</td><td>Lead, Bass, Acid mit Slide</td><td>Acht Potis gleichzeitig unter den Fingern, ohne Step-Anwahl.</td></tr>
+<tr><td>Form</td><td>Songs, Song-Schritte, Clock Division, Mutes</td><td>PATTERN CHAIN, Länge 16/32/64, Richtung</td><td>Das Programm baut die Teile, der OTF variiert innerhalb eines Teils.</td></tr>
+<tr><td>Variation, Zufall</td><td>Variation-Regler, CHANCE IN, Pattern-Generator</td><td>MOMENTARY, RANDOM 2, PLAY STEP</td><td>Zufall dosiert im Programm, Einwürfe von Hand am OTF.</td></tr>
+<tr><td>Improvisation festhalten</td><td>Live-Mode, Recall</td><td>LOOP REC bis 128 Steps</td><td>Beide behalten, was gerade gut war, auf verschiedene Art.</td></tr>
+<tr><td>Transposition</td><td>Transpose-Tastatur pro SEQ-Spur</td><td>Transpose-Poti, CV IN TRANSP</td><td>Das Programm hat keinen CV-Eingang für Tonhöhe; der OTF schon. Darum transponiert das Programm den OTF, nicht umgekehrt.</td></tr>
+</tbody></table></div>
+
+<h4 id="k10-gesten">Die vier Gesten am OTF</h4>
+<p>Die Regeln aus Abschnitt <a class="xref" href="#k10-regler">4</a> gelten am OTF besonders deutlich, weil er für sie gebaut ist.</p>
+<ul>
+<li><b>Spielregler und Stellregler.</b> Die acht Pitch/Duty-Potis, <span class="jack">PATTERN CHAIN</span> und der Transpose-Poti sind Spielregler. <span class="jack">SLIDE TIME</span>, <span class="jack">TIMING</span>, Swing und die Skala sind Stellregler: vor dem Stück einstellen, auf die Karte schreiben, nicht anfassen. Die Ausnahme ist der Skalenschalter als Farbwechsel im Break.</li>
+<li><b>Sichere Griffe.</b> <span class="jack">MOMENTARY</span> und <span class="jack">PLAY STEP</span> wirken nur, solange Du drückst. Loslassen stellt den sauberen Zustand wieder her, im Takt. Solche Griffe kann man riskant spielen, ohne dass etwas kaputtgeht.</li>
+<li><b>Fahrt</b>: eine Poti-Gruppe über acht Takte öffnen, etwa Steps 5–8 eine Oktave nach oben. <b>Sprung</b>: den Kettenschalter auf die Eins drehen. <b>Pendeln</b>: einen Step im Takt halten und loslassen, wie ein Stotterer von Hand. <b>Halten</b>: Step 1 gedrückt lassen, bis die Spannung trägt; die schwerste Geste, auch hier.</li>
+<li><b>Eine Hand hält, eine Hand bewegt.</b> Im Duo heißt das: links das Programm, rechts der OTF. Wechselt eine Hand das Gerät, ruht die andere.</li>
+</ul>
+
+<h4 id="k10-programm">Das Programm im Live-Betrieb</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Werkzeug</th><th>Griff</th><th>Wirkung</th><th>Wann</th></tr></thead>
+<tbody>
+<tr><td>Channel Variation</td><td><span class="jack">(alt.)</span> + Kanal-Knob, sechs Variation-Regler pro Kanal</td><td>Abweichungen in dosierter Menge, ohne die Sequenz zu ändern</td><td>Aufbau: über acht Takte hochfahren, auf der Eins zurück</td></tr>
+<tr><td>CHANCE IN</td><td>CV skaliert die Variation-Settings; offen steht er auf high <span class="tag tag-h">Hersteller</span> (Kap. 24)</td><td>Zufall von außen steuerbar</td><td>Energie vom Muxlicer-Fader, von einem LFO oder von OTF-Step-Gates (<a class="xref" href="#b2-d05-gates">B2-D-05</a>)</td></tr>
+<tr><td>Instant-Fill</td><td>Pattern-Generator mit <span class="jack">Record</span> aus: spielt das Ergebnis einmal und kehrt zurück <span class="tag tag-h">Hersteller</span> (Kap. 22.05)</td><td>Fill ohne Risiko für die Sequenz</td><td>Takt 8 einer Phrase, vor dem Drop</td></tr>
+<tr><td>Groove, Mikro-Timing</td><td>Channel-Knobs Shift, Length, Condition, Ratchet; die sieben Groove-Counter</td><td>Lebendige Rhythmik: Hats leicht verschoben, Ratchet auf der letzten Hat, Steps nur jedes zweite Mal</td><td>Wenn der Groove steht und zu glatt klingt</td></tr>
+<tr><td>Live-Improvisation</td><td>32-Pad-Keyboard im Live-Mode; <span class="jack">Recall</span> übernimmt den letzten nicht aufgenommenen Loop, überschreibt die Sequenz aber endgültig <span class="tag tag-h">Hersteller</span> (Kap. 07.05)</td><td>Eine gute Improvisation retten</td><td>Sofort nach dem gelungenen Durchgang, nicht erst am Ende</td></tr>
+<tr><td>Struktur-Tweaks</td><td>Clock Division (1–16 pro Spur, greift am ersten Step <span class="tag tag-h">Hersteller</span>), Direction Fwd/Bwd/Rnd, Transpose, Hold</td><td>Halbe Zeit, Rückwärts-Hats, neue Tonart, Stillstand</td><td>Break und Übergänge</td></tr>
+<tr><td>„Do-it-Now“</td><td>Blinkender Play-Button feuert vorgemerkte Wechsel sofort ab</td><td>Kein Warten bis zum Ende der Sequenz</td><td>Wenn der Wechsel auf die nächste Eins muss und nicht auf die übernächste</td></tr>
+</tbody></table></div>
+<p><b>Kopf oder Hand.</b> Alles hinter <span class="jack">(alt.)</span> ist Kopfarbeit: anwählen, ablesen, drehen. Leg diese Griffe in die ruhigen Takte und lass die Hände in den lauten am OTF. Wer im Peak im Programm-Menü steht, verpasst die Eins.</p>
+
+<h4 id="k10-otf">Der OTF im Live-Betrieb</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Werkzeug</th><th>Griff</th><th>Wirkung</th><th>Wann</th></tr></thead>
+<tbody>
+<tr><td>8 Pitch/Duty-Potis</td><td>Alle acht Steps liegen dauerhaft unter den Fingern</td><td>Tonhöhen und Gate-Längen beidhändig formen, ohne einen Step anzuwählen</td><td>Immer; die Grundgeste des OTF</td></tr>
+<tr><td>Live-Stuttering</td><td><span class="jack">PLAY STEP</span>: im Lauf eine oder mehrere Step-Tasten halten</td><td>Die gehaltenen Steps loopen sofort; beim Loslassen läuft die Sequenz nahtlos im Takt weiter</td><td>Spannung vor einer Grenze, Drone-Stotterer im Break</td></tr>
+<tr><td><span class="jack">MOMENTARY</span></td><td>Großer Taster, 3-Wege-Schalter: <span class="jack">TIE+SLD</span>, <span class="jack">RATCHET</span>, <span class="jack">RANDOM 2</span></td><td>Drücken = Effekt, Loslassen = sofort wieder sauber</td><td>Fills und Einwürfe, die nichts kaputt machen dürfen</td></tr>
+<tr><td><span class="jack">PATTERN CHAIN</span></td><td>Split in Pattern A (Steps 1–4) und B (5–8), ein Dreh am Schalter; dazu Länge 16/32/64 und <span class="jack">FWD</span>/<span class="jack">BOUNCE</span>/<span class="jack">REV</span> <span class="tag tag-h">Hersteller</span></td><td>Komplexe Variationen inklusive rückwärts laufender Teil-Patterns, ohne umzuprogrammieren</td><td>Pro Teil eine Kette; Wechsel auf der Eins</td></tr>
+<tr><td>Performance-Recorder</td><td><span class="jack">LOOP REC</span>, bis 128 Steps <span class="tag tag-h">Hersteller</span></td><td>Zeichnet Poti-Fahrten, Ketten, Momentary, Transpose und Skalenwechsel als Makro auf und loopt es; Tempo und Timing nicht</td><td>Eine Fahrt aufnehmen, dann die Hände frei haben fürs Programm</td></tr>
+<tr><td>Slide, Portamento</td><td>Slide pro Step, <span class="jack">SLIDE TIME</span> 0–5 s</td><td>Echter Glide für Acid und Bass</td><td>Kurz für 303-Linien, lang für Outros</td></tr>
+<tr><td>8 Einzel-Step-Gates</td><td><span class="jack">GATE</span>-Ausgang je Melodie-Step, plus Summen-Gate <span class="tag tag-h">Hersteller</span></td><td>Gezielte Filter-Pings, Akzente, Hüllkurven, Trigger fürs Modular</td><td>acht Rezepte in <a class="xref" href="#b2-d05-gates">B2-D-05</a></td></tr>
+<tr><td>Skala, Transpose</td><td>Drehschalter für Skalen (u. a. Blues, Byzantine, Raga Desh, Akebono, unquantisiert <span class="jack">CONT</span>), gerasterter Transpose-Poti −7 bis +OCT, <span class="jack">CV IN TRANSP</span></td><td>Tonart und Färbung mit einem Griff</td><td>Skalenwechsel als Farbwechsel im Break; CV-Transpose vom Programm</td></tr>
+<tr><td>Timing</td><td>Swing, <span class="jack">TIMING</span> Lead/Lag <span class="tag tag-h">Hersteller</span></td><td>Die Stimme vor oder hinter den Drums</td><td>Lag für einen schweren Bass, Lead gegen langsame Attacks</td></tr>
+</tbody></table></div>
+
+<h4 id="k10-set">Griffplan für einen Durchlauf</h4>
+<p>Die sechs Abschnitte unten fassen die acht Teile Deiner Form aus Patch <a class="xref" href="#p-9b">9B</a> zusammen; wie viele Muxlicer-Teile auf einen Abschnitt kommen, steht in der Formleiste. Pro Abschnitt gibt es einen Griff je Hand und ein Zeichen, auf das der nächste Abschnitt folgt.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Teil der Form</th><th>Programm (linke Hand)</th><th>OTF (rechte Hand)</th><th>Zeichen für den Wechsel</th></tr></thead>
+<tbody>
+<tr><td>Intro · 8 Takte</td><td>Hats und Pad (SEQ.2), Kick stumm</td><td>Kette A, Länge 16, Potis 1–4 nah beieinander</td><td>Kick-Mute auf die Eins von Takt 9</td></tr>
+<tr><td>Aufbau · 16 Takte</td><td>Kick rein, Variation-Regler über acht Takte hoch</td><td>Potis 5–8 öffnen, <span class="jack">LOOP REC</span> starten</td><td>Pattern-Generator-Fill in Takt 16</td></tr>
+<tr><td>Peak · 16 Takte</td><td>CHANCE hoch, Ratchets, Grundton +5 auf SEQ.1</td><td>Kette mit rückwärts laufendem B, Länge 32, <span class="jack">MOMENTARY</span> RATCHET in Takt 8</td><td>Riser aus <a class="xref" href="#p-9a">9A</a></td></tr>
+<tr><td>Break · 8 Takte</td><td>Kick stumm, Clock Division ÷ 2 auf den Hats</td><td><span class="jack">PLAY STEP</span>: Step 1 halten, Skala auf Akebono, <span class="jack">LOOP REC</span>-Makro läuft weiter</td><td>Do-it-Now auf die neue Sequenz</td></tr>
+<tr><td>Drop · 16 Takte</td><td>Kick, volle Variation, Pattern-Generator-Fill alle acht Takte</td><td>Step loslassen genau auf die Eins, Skala zurück, Kette A + B</td><td>Variation-Regler zurück auf null</td></tr>
+<tr><td>Outro · 8 Takte</td><td>Mutes nacheinander, Direction Rnd auf den Hats</td><td><span class="jack">REV</span>, <span class="jack">SLIDE TIME</span> lang, Transpose −7</td><td>Stopp am Programm</td></tr>
+</tbody></table></div>
+<p><b>Rettungsnetz.</b> Läuft etwas aus dem Ruder: <span class="jack">MOMENTARY</span> loslassen, <span class="jack">PLAY STEP</span> loslassen, Variation-Regler auf null. Diese drei Griffe bringen das Duo in jedem Teil auf den Grundzustand zurück, ohne die Clock anzuhalten. Die Notbremse für den Pegel bleibt der Passivfader (Abschnitt <a class="xref" href="#k10-regler">4</a>).</p>
+
+<h4 id="k10-cheat">Griffe auf einen Blick</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Ich will …</th><th>Programm</th><th>OTF</th></tr></thead>
+<tbody>
+<tr><td>sofort einen Fill</td><td>Pattern-Generator, <span class="jack">Record</span> aus</td><td><span class="jack">MOMENTARY</span> auf RATCHET</td></tr>
+<tr><td>Spannung ohne neue Noten</td><td>Variation-Regler, CHANCE IN</td><td><span class="jack">TIMING</span> Lag, <span class="jack">SLIDE TIME</span>, Duty-Potis kürzer</td></tr>
+<tr><td>stottern, anhalten</td><td>Hold</td><td><span class="jack">PLAY STEP</span></td></tr>
+<tr><td>eine neue Tonart</td><td>Transpose-Tastatur pro SEQ-Spur, SEQ.1 als Grundton</td><td>Transpose-Poti, <span class="jack">CV IN TRANSP</span></td></tr>
+<tr><td>Farbe statt Tonart</td><td>Skala pro Spur</td><td>Skalen-Drehschalter</td></tr>
+<tr><td>eine gute Stelle behalten</td><td><span class="jack">Recall</span></td><td><span class="jack">LOOP REC</span></td></tr>
+<tr><td>andersherum</td><td>Direction Fwd/Bwd/Rnd</td><td><span class="jack">FWD</span>/<span class="jack">BOUNCE</span>/<span class="jack">REV</span>, Kette mit Rückwärts-Pattern</td></tr>
+<tr><td>länger, kürzer</td><td>Length pro Kanal, Clock Division</td><td>Länge 16/32/64</td></tr>
+<tr><td>einen Wechsel jetzt, nicht später</td><td>Do-it-Now (blinkender Play)</td><td>Kettenschalter drehen</td></tr>
+<tr><td>zufällig, aber im Rahmen</td><td>Condition, Channel Variation</td><td><span class="jack">MOMENTARY</span> auf RANDOM 2</td></tr>
+</tbody></table></div>
+
+<div class="play" id="duo">
+<h4>Spielplatz · das Duo im Browser</h4>
+<p class="muted" style="font-size:15px;margin-bottom:6px">Oben das Programm mit Kick, Clap und Hats, darunter der OTF mit acht Potis. Die Kettenbelegung ist eine Skizze, nicht die des OTF; die Griffe verhalten sich wie beschrieben: Step-Tasten halten ist <span class="jack">PLAY STEP</span>, der große Taster ist <span class="jack">MOMENTARY</span>. Ohne Ton läuft die Anzeige stumm mit.</p>
+<div class="presets" style="margin:10px 0">
+<button type="button" class="btn" id="duoRun" aria-pressed="false">▶ Start</button>
+<button type="button" class="btn" id="duoSnd" aria-pressed="false">♪ Ton</button>
+<button type="button" class="btn" id="duoFill">Programm: Fill</button>
+<button type="button" class="btn" id="duoMom" aria-pressed="false" style="padding:6px 18px">MOMENTARY halten</button>
+</div>
+<div class="ctrls">
+<div><label for="duoBpm">Tempo <output id="duoBpmO">124 BPM</output></label><input type="range" id="duoBpm" min="80" max="150" step="1" value="124"></div>
+<div><label for="duoChance">Programm Variation (CHANCE) <output id="duoChanceO">0 %</output></label><input type="range" id="duoChance" min="0" max="100" step="1" value="0"></div>
+<div><label for="duoChain">OTF PATTERN CHAIN <output id="duoChainO"></output></label><input type="range" id="duoChain" min="0" max="7" step="1" value="1"></div>
+<div><label for="duoLen">OTF Länge <output id="duoLenO">16</output></label><input type="range" id="duoLen" min="0" max="2" step="1" value="0"></div>
+<div><label for="duoDir">OTF Richtung <output id="duoDirO">FWD</output></label><input type="range" id="duoDir" min="0" max="2" step="1" value="0"></div>
+<div><label for="duoMode">MOMENTARY-Schalter <output id="duoModeO">RATCHET</output></label><input type="range" id="duoMode" min="0" max="2" step="1" value="1"></div>
+<div><label for="duoScale">OTF Skala <output id="duoScaleO">Moll</output></label><input type="range" id="duoScale" min="0" max="4" step="1" value="0"></div>
+<div><label for="duoTr">OTF Transpose <output id="duoTrO">0</output></label><input type="range" id="duoTr" min="-7" max="12" step="1" value="0"></div>
+<div><label for="duoSlide">SLIDE TIME <output id="duoSlideO">0,10 s</output></label><input type="range" id="duoSlide" min="0" max="1.5" step="0.01" value="0.1"></div>
+<div><label for="duoLag">TIMING Lead/Lag <output id="duoLagO">0 ms</output></label><input type="range" id="duoLag" min="-30" max="30" step="1" value="0"></div>
+</div>
+<div class="presets" style="margin:4px 0 10px">
+<label class="btn" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="duoRoot"> SEQ.1 → CV IN TRANSP</label>
+<label class="btn" style="display:inline-flex;gap:6px;align-items:center"><input type="checkbox" id="duoPing" checked> GATE 1 → Filter-Ping</label>
+</div>
+<div id="duoPots" style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:8px 0"></div>
+<svg id="duoSvg" viewBox="0 0 720 200" role="img" aria-label="Laufanzeige: Programm-Drums über 16 Sechzehntel, darunter die OTF-Kette über die gewählte Länge und die acht Step-Gates"></svg>
+<p class="readout" id="duoR">Gestoppt.</p>
+<p class="muted" style="font-size:13.5px;margin:0">Skizze im Browser: Drums aus Rauschen und Sinus, Stimme aus Sägezahn und Tiefpass. Swing und die echten acht Ketten des OTF sind nicht nachgebildet.</p>
+</div>
+<p>Wie die beiden Geräte gekoppelt werden, welche Tonart-Einstellungen zusammenpassen und was die acht Step-Gates im Rack anstellen können, steht in <a class="xref" href="#b2-d05">B2-D-05</a>. Am Pult wird das Duo in Patch <a class="xref" href="#p-10d">10D</a> gebaut.</p>
+
 <!-- ---------- Teil 2 ---------- -->
 <h3 id="k10-praxis">Teil 2 · Praxis am Rack: spielen, aufnehmen, wieder aufbauen</h3>
-<p>Alle drei Stufen bauen auf Patch <a class="xref" href="#p-9c">9C</a> auf: Songpult, Riser, Stimme 2A aus Programm Seq.1, Rings über den Exquis, Hall am Send. In 10A bekommt der Patch eine Spielfläche aus Makros, Mutes und Szenen. In 10B wird er sauber eingepegelt und mehrspurig aufgenommen. In 10C wird er dokumentiert, abgebaut und nach der Karte wieder aufgebaut.</p>
+<p>Alle drei Stufen bauen auf Patch <a class="xref" href="#p-9c">9C</a> auf: Songpult, Riser, Stimme 2A aus Programm Seq.1, Rings über den Exquis, Hall am Send. In 10A bekommt der Patch eine Spielfläche aus Makros, Mutes und Szenen. In 10B wird er sauber eingepegelt und mehrspurig aufgenommen. In 10C wird er dokumentiert, abgebaut und nach der Karte wieder aufgebaut. In 10D gibt das Programm die Stimme 2A an das Stylophone OTF ab und wird zum Fundament eines Duos.</p>
 
 <p class="bst">01 · Idee und Funktionsprinzip</p>
 <p>In <b>Patch <a class="xref" href="#p-10a">10A</a></b> gehen EN16, TEK2 und Exquis über einen Hub in einen USB-MIDI-Host. Dessen erster Ausgang speist den µYarns, der zwei Encoder als Spannungen an CV 3 und CV 4 ausgibt. Zusammen mit dem Druck des Exquis laufen sie in drei Zeilen der A-138m, deren Spalten Hall, Wellenform und Rings bewegen: zwei Makros und ein Ausdruck. Der zweite Ausgang des Hosts steuert den L6: Die TEK2-Tasten schalten Kanäle stumm und rufen Szenen ab. In <b>Patch <a class="xref" href="#p-10b">10B</a></b> legst Du die Kick einzeln auf einen eigenen Kanal, pegelst alle Eingänge mit den Passivfadern ein und machst eine Prüfaufnahme. In <b>Patch <a class="xref" href="#p-10c">10C</a></b> spielst Du einen Durchlauf, füllst die Patchkarte aus, baust ab und wieder auf.</p>
+
+<p>In <b>Patch <a class="xref" href="#p-10d">10D</a></b> wandern Pitch und Gate der Stimme 2A vom Programm zum OTF. Das Programm gibt über Seq.1 nur noch den Grundton an den Transpose-Eingang des OTF und liefert über einen Mult den Takt. Damit liegt die Form in der linken Hand und die Stimme in der rechten.</p>
 
 <p class="bst">02 · Musikalischer Nutzen</p>
 <p>Nach diesem Kapitel hast Du ein Stück, das Du spielen, aufnehmen und wiederholen kannst, und eine Arbeitsweise, die für jeden späteren Patch gilt. Die Makros machen aus dem Songpult ein Instrument: Die Form läuft, Du gestaltest den Klang. Die Mehrspuraufnahme trennt Spielen und Mischen; Du musst beim Spielen nicht mehr an die Balance denken. Und die Patchkarte ist das Bindeglied zu Band 3 und zu „Klangwege im Pult“: Jeder Stil beginnt dort mit einem Patch, den Du wieder aufbauen kannst.</p>
@@ -9164,6 +9429,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td>Ziele</td><td>Milky Way CABIN PRESSURE CV · 258t OSC 1 WAVE CV · Rings BRIGHTNESS</td><td>10A</td></tr>
 <tr><td>Aufnahme</td><td>Zoom L6 mit microSD (Class 10 oder schneller) <span class="tag tag-h">Hersteller</span> · 8 CatSynth-Passivfader · ZeroScope</td><td>10B</td></tr>
 <tr><td>Dokumentation</td><td>Patchkarte (oben), Kamera, Malerkrepp, Stift</td><td>10C</td></tr>
+<tr><td>Duo</td><td>Stylophone OTF (<a class="xref" href="#mod-otf">MOD-OTF</a>) · zweiter 2×4 Mult für den Takt</td><td>10D</td></tr>
 </tbody></table></div>
 <div class="box-c">
 <h4>Ohne Host: der Exquis direkt am µYarns</h4>
@@ -9411,6 +9677,43 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 </ol>
 <div class="check"><b>Kontrollpunkt 10C</b> Jemand, der beide Takes hört, erkennt dasselbe Stück. Die Unterschiede liegen in der rechten Spalte der Tabelle aus Abschnitt 9: Griffzeitpunkte, Makrotiefe, Akkorde. Kein Unterschied liegt in der linken: Kanalplan, Pegel, Form, Grundklang. Auf der Karte stehen jetzt Ergänzungen, die beim ersten Ausfüllen fehlten.</div>
 
+<h4 id="p-10d">Stufe 4 · Patch 10D: das Duo</h4>
+<p>Die Stimme 2A wechselt den Spieler. Bisher spielt sie Programm Seq.1; ab hier spielt sie der OTF. Seq.1 bleibt im Patch, gibt aber nur noch den Grundton vor und transponiert damit den OTF. So funktioniert auch die Rückung im Peak aus <a class="xref" href="#p-9c">9C</a> weiter: Transponierst Du Seq.1, rückt die OTF-Stimme mit. Die Buchsennamen des OTF außer <span class="jack">CV IN TRANSP</span> stehen hier nach Herstellerbeschreibung (<a class="xref" href="#b2-d05">B2-D-05</a>).</p>
+<p class="mh">Vor dem Durchlauf</p>
+<ul class="todo">
+<li><input type="checkbox" id="d5c1"><label for="d5c1">Eine Clock-Quelle; das andere Gerät auf extern. Vier-Minuten-Probe bestanden.</label></li>
+<li><input type="checkbox" id="d5c2"><label for="d5c2">Beide gestoppt, OTF auf Step 1, Start nur am Programm geübt.</label></li>
+<li><input type="checkbox" id="d5c3"><label for="d5c3">Grundton und Skala gleich: Programm-Tonart, Skala von Seq.1/Seq.2, Exquis und OTF-Skalenschalter.</label></li>
+<li><input type="checkbox" id="d5c4"><label for="d5c4">Swing nur an einem Gerät.</label></li>
+<li><input type="checkbox" id="d5c5"><label for="d5c5">SEQ.1-Grundton auf 0 V gelegt, wenn er den OTF transponiert.</label></li>
+<li><input type="checkbox" id="d5c6"><label for="d5c6">Step-Gate-Kabel vorab gesteckt, die zugehörigen VCAs und Abschwächer zu.</label></li>
+<li><input type="checkbox" id="d5c7"><label for="d5c7">Programm-Varianten auf eigenen Plätzen; nie das Original überschreiben <span class="tag tag-h">Hersteller</span>.</label></li>
+<li><input type="checkbox" id="d5c8"><label for="d5c8">Freier LOOP-REC-Speicher am OTF · welche Kette in welchem Teil steht auf der Patchkarte.</label></li>
+</ul>
+<ol class="cables" start="14">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · 10A bis 10C stehen · Stimme 2A spielt noch aus Programm Seq.1 (Pitch an 258t 1V/OCT, Gate an 281t TRIG 1, Kanal 1 auf Attack/Hold/Decay) · OTF auf externe Clock · beide Sequencer gestoppt · Passivfader von Kanal 3 halb zu</div><div class="why">Erst wenn das Duo im Takt läuft, kommt die Stimme wieder auf ihren alten Pegel.</div></div></li>
+<li><span class="n trig">14</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → zweiter 2×4 Mult <b>IN</b></div><div class="why">Kabel 23 aus Kapitel <a class="xref" href="#k7">07</a> (Programm → Muxlicer) wird umgesteckt: Der Takt geht erst in den Mult, dann an beide Ziele. Der Ausgang bleibt auf ×1, ein Puls pro Sechzehntel.</div></div></li>
+<li><span class="n trig">15</span><div class="r"><div class="route">Mult → Muxlicer <b>CLOCK IN</b></div><div class="why">Das alte Ziel von Kabel 23. Die Form läuft weiter wie in 9B.</div></div></li>
+<li><span class="n trig">16</span><div class="r"><div class="route">Mult → OTF <b>SYNC</b></div><div class="why">Das Programm hängt am Clock-Baum des µYarns, der OTF am Programm: eine Uhr für alles (Weg B in <a class="xref" href="#b2-d05-sync">B2-D-05</a>). Passt ein Puls pro Sechzehntel nicht zum Sync-Format des OTF, nimmt er einen Ausgang des A-160-2. RESET OUT des Programm ist seit 9A belegt (Kabel 11); hat der OTF einen Reset-Eingang, bekommt er einen Abzweig davon.</div></div></li>
+<li><span class="n cv">17</span><div class="r"><div class="route">OTF <b>CV OUT</b> → 258t <b>1V/OCT</b></div><div class="why">Ersetzt das Kabel von Programm SEQ.1 PITCH. Die Stimme klingt wie vorher, nur der Spieler ist neu.</div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">OTF <b>GATE OUT</b> → 281t <b>TRIG 1</b></div><div class="why">Ersetzt das Kabel von SEQ.1 GATE. Kanal 1 bleibt auf Attack/Hold/Decay: Er hält, solange das Gate anliegt. Die Duty-Potis des OTF bestimmen damit, wie lang jeder Ton steht.</div></div></li>
+<li><span class="n cv">19</span><div class="r"><div class="route">Programm <b>SEQ.1 PITCH</b> → OTF <b>CV IN TRANSP</b></div><div class="why">Seq.1 spielt nur noch Grundtöne, einen pro Takt, auf denselben Stufen wie die Akkorde von Seq.2. Die Ausgänge liefern quantisiert 0–10 V <span class="tag tag-h">Hersteller</span> (Kap. 10.04); den tiefsten Grundton deshalb in die unterste Oktave legen, dann ist er 0 V. Welchen Bereich der Eingang annimmt und ob er in der Skala transponiert, <span class="tag tag-p" id="pr-330">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<p class="mh">Startwerte Patch <a class="xref" href="#p-10d">10D</a></p>
+<ul>
+<li><b>OTF:</b> Skala und Grundton wie im Programm · Transpose 0 · Länge 16 · Kette A + B · <span class="jack">FWD</span> · <span class="jack">SLIDE TIME</span> kurz (etwa 0,1 s), Slide auf Step 3 und 7 · <span class="jack">TIMING</span> in der Mitte · Swing aus · <span class="jack">MOMENTARY</span> auf <span class="jack">RATCHET</span>. Auf die acht Potis legst Du das Motiv aus Abschnitt <a class="xref" href="#k10-motiv">1</a>, Pattern A die erste Hälfte, Pattern B die zweite.</li>
+<li><b>Programm:</b> Seq.1 als Grundtonspur, Gate kurz · Seq.2 bleibt Arp für Rings · Chance In Amount (Kabel 24 vom Muxlicer) von Seq.1 auf die Hat-Kanäle legen: Mehr Energie im Teil heißt jetzt mehr Ratchets in den Hats statt in der Stimme · Variation-Regler zu.</li>
+<li><b>Pult:</b> Passivfader Kanal 3 zurück auf seine Markierung aus 10B, sobald das Duo im Takt läuft.</li>
+</ul>
+<h4>Spielen: ein Durchlauf im Duo</h4>
+<ol>
+<li><b>Ohne Griffe.</b> Start am Programm, die Form einmal durchlaufen lassen. Nur hören: Folgt die Stimme jedem Grundton? Kommt sie auf der Eins?</li>
+<li><b>Nach Griffplan.</b> Ein Durchlauf nach dem <a class="xref" href="#k10-set">Griffplan</a>: links das Programm, rechts der OTF, höchstens ein Griff pro Hand und Abschnitt. Dazu die Rückung im Peak wie in 9C, jetzt auf Seq.1 und Seq.2.</li>
+<li><b>Makro aufnehmen.</b> Im Aufbau eine Poti-Fahrt mit <span class="jack">LOOP REC</span> aufnehmen und laufen lassen. Die rechte Hand ist frei für <span class="jack">MOMENTARY</span> und <span class="jack">PLAY STEP</span>.</li>
+<li><b>Take 3.</b> Den Durchlauf mehrspurig aufnehmen wie in 10B und auf die Patchkarte schreiben: Skala, Kette pro Teil, LOOP-REC-Speicher, <span class="jack">SLIDE TIME</span>, <span class="jack">TIMING</span>, welche Programm-Kanäle Chance In bekommen.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt 10D</b> Start am Programm: Drums, Arp und die OTF-Stimme setzen auf derselben Eins ein, und der Muxlicer zählt die Teile wie in 9B. Mit jedem Takt rückt die Stimme auf den neuen Grundton, ihre Kontur bleibt. Die Rückung im Peak hebt Stimme und Arpeggio gemeinsam. <span class="jack">MOMENTARY</span> und <span class="jack">PLAY STEP</span> loslassen bringt die Stimme sofort zurück, ohne dass sie aus dem Takt fällt. Stopp und Start: alle wieder gemeinsam auf der Eins.</div>
+
 <!-- 08 Hörübung -->
 <p class="bst" id="k10-hoeren">08 · Hörübung: Was macht die Aufnahme hörbar?</p>
 <ol>
@@ -9418,6 +9721,8 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><b>Ohne Riser, ohne Hall.</b> K5 stumm, dann K1 und K2 stumm. Was fehlt der Form ohne Ankündigung, was dem Klang ohne Raum? Das ist die Probe auf Kapitel <a class="xref" href="#k8">08</a> und <a class="xref" href="#k9">09</a>.</li>
 <li><b>Motiv wiederfinden.</b> Hör nur K3 und markier jede Stelle, an der das Motiv in einer Variation wiederkommt. Findest Du alle, die Du gespielt hast?</li>
 <li><b>Zwei Takes, blind.</b> Lass jemanden Take 1 und Take 2 in zufälliger Reihenfolge abspielen. Erkennst Du, welcher welcher ist? Wenn nicht, ist der Patch wiederholbar.</li>
+<li><b>Vor oder hinter der Kick.</b> In 10D <span class="jack">TIMING</span> einmal deutlich auf Lag, einmal auf Lead, je acht Takte. Hör K3 gegen die Kick-Spur: Wann klingt die Stimme schwer, wann gehetzt, und wo sitzt sie für Dich richtig?</li>
+<li><b>Recall oder Loop Rec.</b> Vergleich die Spur aus einem Durchlauf mit <span class="jack">LOOP REC</span>-Makro mit einem, in dem Du jede Fahrt von Hand spielst. Hört man den Unterschied, oder nur Du?</li>
 </ol>
 
 <!-- 09 Variationen -->
@@ -9428,6 +9733,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><b>Druck als zweites Makro.</b> Exquis MOD zusätzlich über einen Mult an CV 2 des FOUR PLAY (Reihe 3): Wer fester drückt, holt Rings lauter nach vorn.</li>
 <li><b>Acht Tasten, acht Spannungen.</b> Die TEK2-Tasten auf Kanal 1 als Noten mit verschiedener Anschlagstärke: µYarns CV 2 springt auf acht Werte, die bis zur nächsten Note stehen bleiben. Das ist ein Stage-Wähler. Ob der Wert nach dem Loslassen gehalten wird, <span class="tag tag-p" id="pr-147">am Gerät prüfen</span>.</li>
 <li><b>Sound Pads als Stage.</b> Die vier Sound Pads des L6 spielen Dateien ab und können eine Stereomischung direkt aufnehmen. <span class="tag tag-h">Hersteller</span> Eine Hallfahne aus Take 1 auf ein Pad legen und im Break von Take 2 auslösen.</li>
+<li><b>Clap folgt der Kette.</b> In 10D OTF GATE 3 und GATE 7 über den Mixer an einen freien Samples-II-Trigger. Dreh die Kette von A + B auf A allein: Der zweite Clap verschwindet, ohne dass Du das Programm anfasst.</li>
+<li><b>Skala als Farbe.</b> Im Break den OTF-Skalenschalter von Moll auf Akebono oder Byzantine drehen, auf die Eins des nächsten Teils zurück. Seq.2 und Rings bleiben, nur die Stimme färbt sich.</li>
+<li><b>Stotterer auf der Grenze.</b> Im letzten Takt vor einem Teilwechsel Step 8 halten (<span class="jack">PLAY STEP</span>) und genau auf der Eins loslassen. Das wirkt wie ein Riser aus der Stimme selbst.</li>
 <li><b>Arpeggio halten.</b> Am µYarns START/STOP etwa eine Sekunde halten, während ein Arpeggio läuft: Es läuft nach dem Loslassen weiter, bis ein neuer Akkord kommt. <span class="tag tag-h">Hersteller</span></li>
 </ol>
 
@@ -9440,6 +9748,8 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><b>Klatsch zum Synchronisieren.</b> Wird zusätzlich gefilmt, zu Beginn jedes Takes einmal auf einen Drum-Trigger hauen: Der Schlag ist in Bild und Spur sichtbar.</li>
 <li><b>Akkorde auf dem Swarm.</b> Den Swarm auf MIDI-Kanal 3 stellen (beim Einschalten <span class="jack">shift</span> halten, Note senden, <span class="jack">start</span>) und im Host die Noten des Exquis oder des Masterkeyboards auf einen freien Ausgang zu ihm leiten. Im Poly-Modus spielen bis zu acht Töne, ihre Tonhöhen kommen von den acht Potis: vorher stimmen, dann greifen. Hüllkurve auf AR. Auf dem Kanalplan bekommt er einen eigenen L6-Kanal. Die Buchse ist TRS <b>Typ B</b>, also mit dem beiliegenden Adapter, nicht mit dem Typ-A-Kabel des Exquis. <span class="tag tag-h">Hersteller</span> Wie die Noten im Poly-Modus auf die Oszillatoren verteilt werden: Probe in <a class="xref" href="#b2-b05">B2-B-05</a>. <span class="tag tag-p" id="pr-148">am Gerät prüfen</span> → <a href="#b2-b05">B2-B-05</a></li>
 <li><b>Karte in die Bibliothek.</b> Den Text der Patchkarte in „Klangwege im Pult“ als neuen KWP-Eintrag übernehmen, mit Verweis auf den Take.</li>
+<li><b>Step-Gates ins Rack.</b> Die acht Einzel-Gates des OTF als Trigger für Glocke, Dub-Throw, UND-Akzent oder als Fenster für den CHANCE IN: Rezepte in <a class="xref" href="#b2-d05-gates">B2-D-05</a>.</li>
+<li><b>Duo ohne Clock-Baum.</b> Ohne µYarns-Takt führt das Programm allein (Weg A), oder beide hängen per MIDI zusammen (Weg C): <a class="xref" href="#b2-d05-sync">B2-D-05</a>.</li>
 <li><b>Set aus drei Stücken.</b> Drei Patchkarten, drei Szenen-Sätze, ein Wechselplan: Was wird zwischen den Stücken umgesteckt, was bleibt? Je weniger, desto besser.</li>
 </ul>
 
@@ -9451,6 +9761,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><b>Tag 2 · aus der Karte.</b> Nach dem Abbauen nur nach Karte neu aufbauen, Take 2. Karte verbessern.</li>
 <li><b>Tag 3 · aufführen und mischen.</b> Take 3 als Aufführung, ohne zu unterbrechen. Danach die Mehrspuren in der DAW mischen: nur Pegel, Pan und etwas EQ, keine neuen Effekte.</li>
 </ol>
+<p><b>Variante im Duo.</b> Leg das Motiv auf die acht Potis des OTF und spiel Tag 3 mit Patch <a class="xref" href="#p-10d">10D</a>. Die Bedingung bleibt: Jede Variation ändert nur eine Eigenschaft. Am OTF heißt das: Kette, Länge, Richtung, Skala oder Slide, nie zwei auf einmal.</p>
 <p>Am Ende stehen drei Takes, eine Karte und eine Mischung. Hör Take 1 und die Mischung von Take 3 hintereinander. Der Abstand zwischen beiden ist, was Du in diesem Band gelernt hast.</p>
 
 <!-- 12 Wiederholung -->
@@ -9465,6 +9776,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><input type="checkbox" id="k10l7"><label for="k10l7">Einen Take von der Karte in eine DAW bringen, mit richtigen Spurnamen und bündig.</label></li>
 <li><input type="checkbox" id="k10l8"><label for="k10l8">Eine Patchkarte so ausfüllen, dass ein Rückbau-Test gelingt.</label></li>
 <li><input type="checkbox" id="k10l9"><label for="k10l9">Für eine Performance festlegen, was fest und was frei ist.</label></li>
+<li><input type="checkbox" id="k10l10"><label for="k10l10">Die Rollen zwischen Programm und OTF begründen: was Struktur braucht, was die Hände formen.</label></li>
+<li><input type="checkbox" id="k10l11"><label for="k10l11">Zwei Sequencer an eine Uhr hängen und gemeinsam auf der Eins starten.</label></li>
+<li><input type="checkbox" id="k10l12"><label for="k10l12">MOMENTARY, PLAY STEP und LOOP REC als sichere Griffe in einem Durchlauf einsetzen.</label></li>
 </ul>
 <h4>Fehlercheck</h4>
 <div class="fault">
@@ -9506,14 +9820,42 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li>258t warmgelaufen? Nach dem Einschalten eine Viertelstunde, wie in Kapitel <a class="xref" href="#k2">02</a>.</li>
 <li>Was Du jetzt findest, kommt auf die Karte.</li>
 </ol></details>
+<details><summary>Die OTF-Stimme läuft nach einer Minute neben der Kick</summary><ol>
+<li>Zwei Uhren. Steht der OTF auf interner Clock? Auf extern stellen.</li>
+<li>Kommt an SYNC wirklich der Takt aus Kabel 16? Mit dem ZeroScope am Mult nachsehen.</li>
+<li>Passt das Format? Ein Puls pro Sechzehntel ist nicht für jeden Sync-Eingang richtig (<a class="xref" href="#b2-d05-sync">B2-D-05</a>).</li>
+</ol></details>
+<details><summary>Der OTF beginnt versetzt oder nicht auf Step 1</summary><ol>
+<li>Beide stoppen, OTF auf Step 1, dann nur am Programm starten.</li>
+<li>Hat der OTF einen Reset-Eingang, einen Abzweig von RESET OUT dorthin; kommen Reset und erster Puls gleichzeitig, siehe <a class="xref" href="#b2-d03">B2-D-03</a>.</li>
+</ol></details>
+<details><summary>Die Stimme springt bei jedem Grundton um Oktaven</summary><ol>
+<li>Seq.1 liegt nicht in der untersten Oktave: Der tiefste Grundton muss 0 V ergeben.</li>
+<li>Der Transpose-Eingang skaliert anders als 1 V/Oct. Kabel 19 über einen Attenuverter führen und nach Gehör abgleichen.</li>
+</ol></details>
+<details><summary>Töne beißen sich, obwohl alles in einer Skala steht</summary><ol>
+<li>Grundton am OTF anders als im Programm, oder der Skalenschalter steht auf <span class="jack">CONT</span>.</li>
+<li>Ein Skalenwechsel als Farbe ist vergessen worden und steht noch.</li>
+</ol></details>
+<details><summary>Der Groove holpert</summary><ol>
+<li>Swing an beiden Geräten. Er gehört dem Gerät mit den Hats, also dem Programm.</li>
+<li><span class="jack">TIMING</span> steht weit auf Lead.</li>
+</ol></details>
+<details><summary>Das LOOP-REC-Makro klingt anders als beim Aufnehmen</summary><ol>
+<li>Tempo und Timing gehören nicht ins Makro; ein Tempowechsel am Programm ändert nur die Geschwindigkeit.</li>
+<li>Kette oder Skala stehen beim Abspielen anders als beim Aufnehmen, und das Makro überschreibt sie wieder.</li>
+</ol></details>
+<details><summary>Nach Recall ist die Sequenz im Programm weg</summary><ol>
+<li>Recall überschreibt die Sequenz endgültig. <span class="tag tag-h">Hersteller</span> Vor dem Spielen die Sequenz auf einen freien Platz kopieren und nur dort improvisieren.</li>
+</ol></details>
 </div>
 
 <p class="bst" id="k10-ref">13 · Querverweise</p>
 <div class="refs">
 <div><b>Band 1</b><span class="id"><a href="#k5">B1-05</a></span> Makros, A-138m<br><span class="id"><a href="#k6">B1-06</a></span> Leo Leo, Stages 6.7<br><span class="id"><a href="#k7">B1-07</a></span> Clock-Baum, µYarns<br><span class="id"><a href="#k8">B1-08</a></span> Send, L6-Kanäle<br><span class="id"><a href="#k9">B1-09</a></span> Songpult, Formleiste</div>
-<div><b>Band 2</b><span class="id"><a href="#b2-e04">B2-E-04</a></span> Signalarchitektur, Pegel<br><span class="id"><a href="#b2-e03">B2-E-03</a></span> Stereo, Sends<br><span class="id"><a href="#b2-c02">B2-C-02</a></span> VCA-Matrix, Makros<br><span class="id"><a href="#b2-f02">B2-F-02</a></span> Songform-Bausteine<br><span class="id"><a href="#b2-b05">B2-B-05</a></span> Swarm über MIDI</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-e04">B2-E-04</a></span> Signalarchitektur, Pegel<br><span class="id"><a href="#b2-e03">B2-E-03</a></span> Stereo, Sends<br><span class="id"><a href="#b2-c02">B2-C-02</a></span> VCA-Matrix, Makros<br><span class="id"><a href="#b2-f02">B2-F-02</a></span> Songform-Bausteine<br><span class="id"><a href="#b2-b05">B2-B-05</a></span> Swarm über MIDI<br><span class="id"><a href="#b2-d05">B2-D-05</a></span> Programm und OTF</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-13">KWP-13</a></span> Songform auf dem Muxlicer<br><span class="id">KWP</span> alle mit Performance-Variante</div>
-<div><b>Module</b><span class="id"><a href="#mp-l6">MOD-L6</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span><br><span class="id"><a href="#mp-a-138m">MOD-A-138m</a></span> · <span class="id"><a href="#mp-exquis">MOD-Exquis</a></span><br><span class="id"><a href="#mod-en16">MOD-EN16</a></span> · <span class="id"><a href="#mod-tek2">MOD-TEK2</a></span> · <span class="id"><a href="#mp-swarm">MOD-Swarm</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-l6">MOD-L6</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span><br><span class="id"><a href="#mp-a-138m">MOD-A-138m</a></span> · <span class="id"><a href="#mp-exquis">MOD-Exquis</a></span><br><span class="id"><a href="#mod-en16">MOD-EN16</a></span> · <span class="id"><a href="#mod-tek2">MOD-TEK2</a></span> · <span class="id"><a href="#mp-swarm">MOD-Swarm</a></span><br><span class="id"><a href="#mp-programm">MOD-Programm</a></span> · <span class="id"><a href="#mod-otf">MOD-OTF</a></span></div>
 </div>
 <div class="box-c">
 <h4>Am Pult zu prüfen</h4>
@@ -9524,6 +9866,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <li><b>Exquis:</b> TRS Typ A am MIDI-Ausgang (Händlerangabe); MOD folgt dem Druck (Produktbeschreibung); ob USB und TRS gleichzeitig senden. <span class="tag tag-p" id="pr-153">am Gerät prüfen</span></li>
 <li><b>Passivfader:</b> Kennlinie linear oder logarithmisch. <span class="tag tag-p" id="pr-154">am Gerät prüfen</span></li>
 <li><b>A-138m:</b> ob die Ausgänge mit allen Reglern auf null wirklich 0 V führen (offen seit Kapitel <a class="xref" href="#k5">05</a>). <span class="tag tag-p" id="pr-155">am Gerät prüfen</span></li>
+<li><b>Stylophone OTF:</b> Bereich und Skalierung von CV IN TRANSP (Kabel 19 in <a class="xref" href="#p-10d">10D</a>); Sync-Format, Reset, MIDI und Lead/Lag stehen gesammelt in <a class="xref" href="#b2-d05-kenn">B2-D-05</a>.</li>
 </ul>
 </div>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
@@ -11044,6 +11387,80 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </article>
 
+<article class="sample" id="b2-d05">
+<span class="sid">B2-D-05 · Technikseite</span>
+<h3>Programm und OTF · Kopplung und Step-Gates</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<h4>Kurzdefinition</h4>
+<p>Zwei Sequencer im Setup, gegensätzlich gebaut: das <b>Cre8audio Programm</b> mit 12 Kanälen, bis zu 64 Steps, Akkorden, Arp und Song-Struktur, und das <b>Stylophone OTF</b> mit acht Potis, einer monophonen Stimme, Slide und acht Step-Gates. Diese Seite sammelt, was die beiden technisch verbindet: Takt, Tonart, Kennwerte und die Step-Gates. Rollenverteilung, Live-Griffe, Griffplan und Spielplatz stehen in Kapitel <a class="xref" href="#k10-duo">B1-10, Abschnitt 10</a>, der Aufbau am Pult in Patch <a class="xref" href="#p-10d">10D</a>.</p>
+<div class="facts">
+  <div><b>1</b><span>Uhr für beide</span></div>
+  <div><b>3</b><span>Sync-Wege</span></div>
+  <div><b>8</b><span>Step-Gates</span></div>
+  <div><b>0–10 V</b><span>SEQ-Pitch, quantisiert</span></div>
+</div>
+
+<h4 id="b2-d05-kenn">Kennwerte im Pult</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Anschluss oder Funktion</th><th>Wert</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>Programm CLOCK IN</td><td>Eingangsteiler; im Pult ÷ 6, ein Schritt pro Sechzehntel aus 24 PPQN</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Programm CLOCK OUT</td><td>× 1/2/4/6/12; im Pult × 1, ein Puls pro Sechzehntel</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Programm RESET OUT</td><td>5 V, 10 ms bei Start, Stopp und Reset</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Programm SEQ.1/SEQ.2 PITCH</td><td>quantisiert, 0–10 V; nur Seq.1 und Seq.2 haben analoge Ausgänge</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Programm CHANCE IN</td><td>skaliert die Variation-Settings; offen = high</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Programm DRUM 1–8</td><td>Gate, 10–200 ms, ab Werk 10 ms</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>OTF Format</td><td>Eurorack-kompatibel, 42 HP, 150 mA an +12 V; auch mit Batterien oder 12-V-Netzteil</td><td>laut ModularGrid</td></tr>
+<tr><td>OTF Sequenz</td><td>8 Steps, Länge 16/32/64, <span class="jack">FWD</span>/<span class="jack">BOUNCE</span>/<span class="jack">REV</span>, <span class="jack">PATTERN CHAIN</span> aus A (1–4) und B (5–8), <span class="jack">LOOP REC</span> bis 128 Steps</td><td><span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>OTF Tonhöhe</td><td>Skalen am Drehschalter (u. a. Blues, Byzantine, Raga Desh, Akebono, <span class="jack">CONT</span>), Transpose −7 bis +OCT, <span class="jack">SLIDE TIME</span> 0–5 s, <span class="jack">CV IN TRANSP</span></td><td>nach Bedienfeld</td></tr>
+<tr><td>OTF Ausgänge</td><td>CV OUT, GATE OUT (Summe), GATE 1–8 (je Step); Eingänge SYNC, MIDI, <span class="jack">CV IN TRANSP</span></td><td><span class="tag tag-p" id="pr-331">am Gerät prüfen</span></td></tr>
+</tbody></table></div>
+
+<h4 id="b2-d05-sync">Synchronisation</h4>
+<p>Grundsatz aus <a class="xref" href="#b2-d03">B2-D-03</a>: Nur eine Quelle gibt das Tempo vor. Für die Kopplung gibt es drei Wege. Allein am Programm ist Weg A der robusteste: Das Programm ist die Uhr, der OTF hängt mit einem Kabel daran. Im Pult mit Clock-Baum ist es Weg B; so baut ihn Patch <a class="xref" href="#p-10d">10D</a>.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Weg</th><th>Kabel</th><th>Einstellung</th><th>Stärke</th><th>Haken</th></tr></thead>
+<tbody>
+<tr><td>A · Programm führt</td><td>Programm <b>CLOCK OUT</b> → OTF <b>SYNC</b>; Programm <b>RESET OUT</b> → OTF, falls ein Reset-Eingang da ist</td><td>CLOCK OUT × 1/2/4/6/12 so wählen, dass ein Puls pro OTF-Step ankommt <span class="tag tag-h">Hersteller</span> (Programm). Welches Format SYNC erwartet, <span class="tag tag-p" id="pr-326">am Gerät prüfen</span></td><td>Tempo, Start und Stopp an einem Gerät</td><td>RESET OUT kommt bei Start, Stopp und Reset, 10 ms, 5 V <span class="tag tag-h">Hersteller</span>; was der OTF damit macht, steht nicht fest</td></tr>
+<tr><td>B · Clock-Baum führt</td><td>µYarns <b>GATE 3</b> → aktiver Mult → Programm <b>CLOCK IN</b> (÷ 6) und A-160-2 → OTF <b>SYNC</b></td><td>wie in <a class="xref" href="#k7">B1-07</a>; der OTF bekommt den Teilerausgang, der zu seinem Sync-Format passt</td><td>Das ganze Pult am selben Takt, auch Muxlicer und Grids</td><td>Ein Teiler mehr in der Kette; Reset-Bus muss den OTF mit erreichen</td></tr>
+<tr><td>C · MIDI</td><td>Programm <b>MIDI OUT</b> (TRS Typ A) → OTF <b>MIDI IN</b></td><td>OTF auf externe MIDI-Clock; Noten auf seinem Kanal transponieren ihn <span class="tag tag-h">Hersteller</span> (OTF: Transpose per MIDI). Buchsentyp, Kanal und ob Start/Stopp ausgewertet werden, <span class="tag tag-p" id="pr-327">am Gerät prüfen</span></td><td>Start, Stopp und Tempo in einem Kabel</td><td>Belegt die MIDI-Leitung, die sonst Exquis und Host nutzen (<a class="xref" href="#k9">B1-09</a>)</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Gemeinsam auf die Eins.</b> Beide stoppen, den OTF auf Step 1 bringen, dann nur am Programm starten. Ob der OTF beim Stopp der Clock von selbst auf Step 1 zurückgeht oder einen Reset braucht, <span class="tag tag-p" id="pr-328">am Gerät prüfen</span>. Hilft nichts davon, starte im MIDI-Weg C: Dort setzt der Start-Befehl beide zurück.</li>
+<li><b>TIMING Lead/Lag als Werkzeug.</b> Lag schiebt die Stimme hinter die Kick und macht einen Bass schwer, ohne den Groove zu ändern. Lead holt eine Stimme mit langsamem Attack oder eine Kette mit Latenz (MIDI, Host) wieder nach vorn. Der Bereich ist nicht angegeben, <span class="tag tag-p" id="pr-329">am Gerät prüfen</span>; stell ihn nach Gehör gegen DRUM 1.</li>
+<li><b>Swing nur an einem Gerät.</b> Schwingen beide, holpert der Groove doppelt. Entweder Groove-Counter im Programm und OTF gerade, oder OTF-Swing und Programm gerade. Faustregel: Der Swing gehört dem Gerät, das die Hats spielt, also dem Programm.</li>
+<li><b>Tempo bleibt draußen.</b> LOOP REC nimmt Tempo und Timing nicht auf. Ein Tempowechsel am Programm verändert also nicht die Gestalt des Makros, nur seine Geschwindigkeit.</li>
+<li><b>Vier-Minuten-Probe.</b> Kick vom Programm und Step 1 des OTF auf zwei L6-Kanäle, vier Minuten laufen lassen. Sind sie danach auseinander, gibt es zwei Uhren im Setup.</li>
+</ul>
+
+<h4 id="b2-d05-ton">Tonart abgleichen</h4>
+<p>Das Programm hat eine Tonart für alle SEQ-Spuren und eine Skala pro Spur <span class="tag tag-h">Hersteller</span>. Der OTF quantisiert in der Skala am Drehschalter. Damit beide zusammen klingen, müssen Grundton und Skala gleich sein; das stellst Du vor dem Set ein, nicht während. Danach wird der Skalenschalter des OTF zum Farbwechsel: Unter einem Moll-Pad aus dem Programm klingt Akebono weich und offen, Byzantine fremd und gespannt, Raga Desh hell. Das trägt einen Break von acht Takten, aber selten einen ganzen Teil. <span class="jack">CONT</span> (unquantisiert) passt über Drones und Geräusch, nicht über Akkorde.</p>
+
+<h4 id="b2-d05-gates">Rezepte für die acht Step-Gates</h4>
+<p>Die Step-Gates sind der Teil des OTF, den das Programm nicht hat: ein Ausgang pro Melodie-Step. Was an einem Step-Gate hängt, wandert mit, sobald Du die Kette, die Länge oder die Richtung änderst. Daraus entstehen Muster, die der Melodie folgen statt dem Takt. Ob bei Länge 32 und 64 und bei rückwärts laufenden Teil-Patterns der programmierte Step feuert oder die Position, und ob <span class="jack">RATCHET</span> auch die Einzel-Gates salvt, <span class="tag tag-p" id="pr-332">am Gerät prüfen</span>.</p>
+<ul>
+<li><b>Akzent auf die Phrase.</b> GATE 1 → 281t <b>TRIG 3</b> → Attenuverter → Cutoff-CV der Stimme: Step 1 jeder Phrase klingt heller. Dreh die Kette auf B allein: Der Akzent verschwindet, weil Step 1 nicht mehr spielt. → <a class="xref" href="#b2-c01">B2-C-01</a></li>
+<li><b>Ein Clap, der der Kette folgt.</b> GATE 3 und GATE 7 über den Mixer → Samples II <b>TRIG 5</b>. Bei Kette A + B klatscht es auf 3 und 7; bei A allein nur noch auf 3. Die Drums ändern sich mit der Melodie, ohne dass Du das Programm anfasst. → <a class="xref" href="#b2-d04">B2-D-04</a></li>
+<li><b>Variation nur an zwei Stellen.</b> GATE 4 und GATE 8 → Mixer <b>IN 1</b> und <b>IN 2</b>, Mixer <b>OUT</b> → Programm <b>CHANCE IN</b>. Offen steht der Eingang auf high <span class="tag tag-h">Hersteller</span>; mit Kabel ist die Variation zu, bis Step 4 oder 8 sie öffnet. Die Variation-Regler wirken dann nur an diesen Stellen, und jeder Kettenwechsel verschiebt sie. → <a class="xref" href="#b2-c04">B2-C-04</a></li>
+<li><b>Glocke als Echo der Stimme.</b> OTF <b>CV OUT</b> über den 1×8 Mult zusätzlich → Rings <b>V/OCT</b>; GATE 5 → Rings <b>STRUM</b>. Rings schlägt nur Step 5 an, in derselben Tonhöhe wie der Bass, nur höher und länger. Mit <span class="jack">REV</span> kommt die Glocke früher. → <a class="xref" href="#b2-b04">B2-B-04</a></li>
+<li><b>Dub-Throw auf den letzten Step.</b> Ein freier A-130-8-Kanal zwischen Mult A und Echo <b>IN</b>; GATE 8 → Volcan <b>TRIG 1</b>, Volcan <b>OUT 1</b> → dieser A-130-8-<b>CV</b>. Nur Step 8 geht ins Echo und hallt in die nächste Phrase. → <a class="xref" href="#b2-e03">B2-E-03</a></li>
+<li><b>Akzent nur, wenn beide wollen.</b> OTF GATE 2 und Programm <b>DRUM 3</b> (Hat) an das CatSynth Logic Gate auf AND, Ausgang → Samples II <b>TRIG 4</b>. Eine Seite muss ein Gate sein: Das OTF-Gate ist das Fenster, der Hat-Trigger der Anstoß. → <a class="xref" href="#b2-d03">B2-D-03</a></li>
+<li><b>Bongos im Takt der Melodie.</b> 258t <b>OSC 2 OUT</b> → DPLPG <b>IN 1</b>; GATE 2 und GATE 6 über den Mixer → DPLPG <b>TRIG 1</b>. Der Vaktrol klingt auf zwei Steps nach, wie in <a class="xref" href="#kwp-08">KWP-08</a>.</li>
+<li><b>Der OTF zählt für das Programm.</b> GATE 8 → Programm <b>RESET IN</b> nur im Break: Das Programm springt bei jedem Step 8 auf Schritt 1 zurück, die Drums stottern mit der Kettenlänge. Kabel ziehen, und das Programm läuft wieder durch; vorher den Takt mitzählen, damit es auf die Eins zurückfindet.</li>
+</ul>
+
+<h4>Fehlerbilder</h4>
+<ul>
+<li><b>Ein Step-Gate-Patch schweigt:</b> Die aktuelle Kette spielt den Step nicht; B allein spielt 1–4 nicht.</li>
+<li><b>Die Variation im Programm kommt nie:</b> Ein Kabel steckt in CHANCE IN, und die Quelle bleibt auf 0 V. Offen steht der Eingang auf high, gesteckt zählt die Spannung.</li>
+<li><b>Glocke oder Akzent kommt an der falschen Stelle:</b> Richtung auf <span class="jack">REV</span> oder <span class="jack">BOUNCE</span>, oder eine Kette mit rückwärts laufendem Teil-Pattern; das Step-Gate folgt dem Step, nicht dem Takt.</li>
+<li><b>OTF startet versetzt, obwohl er am Programm hängt:</b> Reset und erster Puls kommen gleichzeitig (<a class="xref" href="#b2-d03">B2-D-03</a>).</li>
+<li>Alles, was im Zusammenspiel klemmt (Drift, Oktavsprünge, holpernder Groove, Recall): Fehlercheck in <a class="xref" href="#k10-check">B1-10</a>.</li>
+</ul>
+<p class="mono muted">Verweise: <a href="#k7">B1-07</a> · <a href="#k9">B1-09</a> · <a href="#k10-duo">B1-10</a> · <a href="#p-10d">Patch 10D</a> · <a href="#b2-c04">B2-C-04</a> · <a href="#b2-d01">B2-D-01</a> · <a href="#b2-d03">B2-D-03</a> · <a href="#b2-d04">B2-D-04</a> · <a href="#b2-e03">B2-E-03</a> · <a href="#kwp-08">KWP-08</a> · <a href="#mp-programm">MOD-Programm</a> · <a href="#mod-otf">MOD-OTF</a></p>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
 <article class="sample" id="b2-e01">
 <span class="sid">B2-E-01 · Technikseite</span>
 <h3>Delay, Reverb, Phaser, Frequency Shifting</h3>
@@ -11728,7 +12145,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr id="mod-milky-way"><td class="mono">6</td><td><b>Endorphin.es Milky Way</b><br><span class="mono muted"><a class="xref" href="#mp-milky-way">MOD-Milky Way</a></span> · <a href="#mp-milky-way">Porträt</a></td><td>Stereo-Effekt, Hall-Return</td><td>B1 <a href="#k4">04</a> <a href="#k5">05</a> <a href="#k8">08</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-a04">A-04</a> <a href="#b2-b05">B-05</a> <a href="#b2-c04">C-04</a> <a href="#b2-e01">E-01</a> <a href="#b2-e02">E-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f01">F-01</a> · <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-02">02</a> <a href="#kwp-03">03</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-08">08</a> <a href="#kwp-09">09</a> <a href="#kwp-12">12</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-19">19</a></td></tr>
 <tr class="grp"><td colspan="4">Reihe 5 · Sequencer, Routing, Aufnahme</td></tr>
 <tr id="mod-8x8"><td class="mono">30</td><td><b>CatSynth 8×8 Matrix Mixer</b><br><span class="mono muted"><a class="xref" href="#mp-8x8">MOD-8x8</a></span> · <a href="#mp-8x8">Porträt</a></td><td>Routing, Mischen, Song-Arranger</td><td>B1 <a href="#k5">05</a> <a href="#k7">07</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a04">A-04</a> <a href="#b2-c04">C-04</a> <a href="#b2-d01">D-01</a> <a href="#b2-e03">E-03</a> <a href="#b2-f02">F-02</a> · <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-13">13</a></td></tr>
-<tr id="mod-programm"><td class="mono">40</td><td><b>Cre8audio Programm</b><br><span class="mono muted"><a class="xref" href="#mp-programm">MOD-Programm</a></span> · <a href="#mp-programm">Porträt</a></td><td>Performance-Sequencer</td><td>B1 <a href="#k4">04</a> <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k8">08</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a03">A-03</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-d04">D-04</a> <a href="#b2-e01">E-01</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-02">02</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-08">08</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-18">18</a> <a href="#kwp-19">19</a></td></tr>
+<tr id="mod-programm"><td class="mono">40</td><td><b>Cre8audio Programm</b><br><span class="mono muted"><a class="xref" href="#mp-programm">MOD-Programm</a></span> · <a href="#mp-programm">Porträt</a></td><td>Performance-Sequencer</td><td>B1 <a href="#k4">04</a> <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k8">08</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a03">A-03</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-d04">D-04</a> <a href="#b2-d05">D-05</a> <a href="#b2-e01">E-01</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-02">02</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-08">08</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-18">18</a> <a href="#kwp-19">19</a></td></tr>
 <tr id="mod-a-138m"><td class="mono">20</td><td><b>Doepfer A-138m</b><br><span class="mono muted"><a class="xref" href="#mp-a-138m">MOD-A-138m</a></span> · <a href="#mp-a-138m">Porträt</a></td><td>Matrix-Mischer 4 × 4</td><td>B1 <a href="#k5">05</a> <a href="#k8">08</a> <a href="#k10">10</a> · B2 <a href="#b2-a04">A-04</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> <a href="#b2-e01">E-01</a> <a href="#b2-e03">E-03</a> · KWP <a href="#kwp-10">10</a> <a href="#kwp-15">15</a></td></tr>
 <tr id="mod-ears"><td class="mono">4</td><td><b>Tunefish Ears</b><br><span class="mono muted">MOD-Ears</span></td><td>Kontaktmikro, externer Eingang</td><td><a href="#b3-03">B3-03</a></td></tr>
 <tr id="mod-straw"><td class="mono">3</td><td><b>Sinusoda Straw</b><br><span class="mono muted">MOD-Straw</span></td><td>DC-Eingang für den 96-W-Brick</td><td><span class="muted">noch in keinem Kapitel</span></td></tr>
@@ -11743,6 +12160,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr id="mod-tek2"><td><b>Intech Studio TEK2</b><br><span class="mono muted">MOD-TEK2</span></td><td>Tasten und Jograd, USB-MIDI</td><td>B1 <a href="#k10">10</a></td></tr>
 <tr id="mod-h4midi"><td><b>CME H4MIDI WC</b><br><span class="mono muted">MOD-H4MIDI</span></td><td>USB- und DIN-MIDI-Host (geplant)</td><td>B1 <a href="#k10">10</a> · B2 <a href="#b2-b05">B-05</a></td></tr>
 <tr id="mod-masterkeyboard"><td><b>88er Masterkeyboard</b><br><span class="mono muted"><a class="xref" href="#mp-masterkeyboard">MOD-Masterkeyboard</a></span> · <a href="#mp-masterkeyboard">Porträt</a></td><td>Tastatur über µYarns</td><td>B1 <a href="#k2">02</a> <a href="#k3">03</a> <a href="#k4">04</a> <a href="#k10">10</a> · B2 <a href="#b2-b05">B-05</a></td></tr>
+<tr id="mod-otf"><td><b>Stylophone OTF (On-The-Fly)</b><br><span class="mono muted"><a class="xref" href="#b2-d05">MOD-OTF</a></span></td><td>Performance-Sequencer, 8 Steps zu 16/32/64, monophon, 8 Step-Gates; Eurorack-kompatibel (42 HP, 150 mA an +12 V laut ModularGrid), auch mit Batterien oder 12-V-Netzteil</td><td>B1 <a href="#k10">10</a> · B2 <a href="#b2-d05">D-05</a></td></tr>
 </tbody></table></div>
 <h4>Rezepte nach Aufgabe</h4>
 <div class="tbl w"><table class="reg">
@@ -11757,6 +12175,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td>ein Makro für viele Ziele</td><td><a href="#p-5c">Patch 5C</a> · <a href="#p-5d">5D</a></td><td><a href="#b2-c04">B2-C-04</a> · <a href="#b2-a04">A-04</a></td></tr>
 <tr><td>Zufall, der nach Musik klingt</td><td><a href="#p-5b">Patch 5B</a> · <a href="#k6-3">Lektion 6.3</a></td><td><a href="#b2-a03">B2-A-03</a> · <a href="#b2-c03">C-03</a></td></tr>
 <tr><td>eine Sequenz auf dem Leo Leo</td><td><a href="#k6-1">Lektion 6.1</a> bis <a href="#k6-8">6.8</a></td><td><a href="#b2-d02">B2-D-02</a></td></tr>
+<tr><td>zwei Sequencer live zusammen spielen</td><td><a href="#p-10d">Patch 10D</a></td><td><a href="#k10-duo">B1-10</a> · <a href="#b2-d05">B2-D-05</a></td></tr>
 <tr><td>einen Groove mit sauberer Clock</td><td><a href="#p-7a">Patch 7A</a> · <a href="#p-7b">7B</a></td><td><a href="#b2-d03">B2-D-03</a> · <a href="#b2-d04">D-04</a></td></tr>
 <tr><td>Hall und Delay richtig einbinden</td><td><a href="#p-8a">Patch 8A</a> · <a href="#p-8b">8B</a></td><td><a href="#b2-e01">B2-E-01</a> · <a href="#b2-e03">E-03</a></td></tr>
 <tr><td>Feedback ohne Schrecken</td><td><a href="#p-8c">Patch 8C</a></td><td><a href="#b2-e02">B2-E-02</a></td></tr>
@@ -11903,6 +12322,7 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <tr><td class="mono"><a href="#b2-d02">B2-D-02</a></td><td>Leo Leo · The Matrix Programmer</td><td>B1 <a href="#k6">06</a> · B2 <a href="#b2-c03">C-03</a> <a href="#b2-d01">D-01</a></td></tr>
 <tr><td class="mono"><a href="#b2-d03">B2-D-03</a></td><td>Clock, Divider, Reset, Logik</td><td>B1 <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k9">09</a> · B2 <a href="#b2-a01">A-01</a> <a href="#b2-d01">D-01</a> <a href="#b2-d02">D-02</a> <a href="#b2-d04">D-04</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-02">B3-02</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-09">09</a> <a href="#kwp-11">11</a> <a href="#kwp-16">16</a></td></tr>
 <tr><td class="mono"><a href="#b2-d04">B2-D-04</a></td><td>Euclid, Polyrhythmik, generativ</td><td>B1 <a href="#k7">07</a> · B2 <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-f02">F-02</a> · <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-07">07</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-16">16</a> <a href="#kwp-19">19</a></td></tr>
+<tr><td class="mono"><a href="#b2-d05">B2-D-05</a></td><td>Programm und OTF, Kopplung und Step-Gates</td><td>B1 <a href="#k10">10</a></td></tr>
 <tr><td class="mono"><a href="#b2-e01">B2-E-01</a></td><td>Delay, Reverb, Phaser, Frequency Shifting</td><td>B1 <a href="#k4">04</a> <a href="#k8">08</a> · B2 <a href="#b2-b06">B-06</a> <a href="#b2-e02">E-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-f01">F-01</a> · <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-04">04</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-18">18</a> <a href="#kwp-20">20</a></td></tr>
 <tr><td class="mono"><a href="#b2-e02">B2-E-02</a></td><td>Feedback-Architekturen</td><td>B1 <a href="#k8">08</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-b05">B-05</a> <a href="#b2-e01">E-01</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> · <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-15">15</a> <a href="#kwp-17">17</a> <a href="#kwp-20">20</a></td></tr>
 <tr><td class="mono"><a href="#b2-e03">B2-E-03</a></td><td>Stereo, Sends und Returns</td><td>B1 <a href="#k8">08</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-b05">B-05</a> <a href="#b2-e01">E-01</a> <a href="#b2-e02">E-02</a> <a href="#b2-e04">E-04</a> <a href="#b2-f01">F-01</a> · <a href="#b3-00">B3-00</a> · KWP <a href="#kwp-15">15</a></td></tr>
@@ -12639,9 +13059,9 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 <h3>Cre8audio Programm</h3>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
 <p class="mono muted">MOD-Programm · Reihe 5 · Sequencer, Routing, Aufnahme · 40 HP</p>
-<p><b>Programm</b> · Performance-Sequencer. Kommt vor in 6 Kapiteln von Band 1, 9 Seiten von Band 2, 4 Stil-Lektionen und 17 Patchkarten.</p>
+<p><b>Programm</b> · Performance-Sequencer. Kommt vor in 6 Kapiteln von Band 1, 10 Seiten von Band 2, 4 Stil-Lektionen und 17 Patchkarten.</p>
 <dl class="goal">
-<dt>Fundstellen</dt><dd>B1 <a href="#k4">04</a> <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k8">08</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a03">A-03</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-d04">D-04</a> <a href="#b2-e01">E-01</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-02">02</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-08">08</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-18">18</a> <a href="#kwp-19">19</a></dd>
+<dt>Fundstellen</dt><dd>B1 <a href="#k4">04</a> <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k8">08</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a03">A-03</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-d04">D-04</a> <a href="#b2-d05">D-05</a> <a href="#b2-e01">E-01</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-02">02</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-08">08</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-18">18</a> <a href="#kwp-19">19</a></dd>
 <dt>Patches</dt><dd><a href="#p-7b">Patch 7B: mGrids, Samples II und Akzente per UND</a> <span class="muted">(<a class="xref" href="#k7">B1-07</a>)</span> · <a href="#p-7c">Patch 7C: Velocity, Ratchets und Krell im Raster</a> <span class="muted">(<a class="xref" href="#k7">B1-07</a>)</span> · <a href="#p-8b">Patch 8B: Echo mit Filter im Loop</a> <span class="muted">(<a class="xref" href="#k8">B1-08</a>)</span> · <a href="#p-9a">Patch 9A: Phrasenzähler und Riser</a> <span class="muted">(<a class="xref" href="#k9">B1-09</a>)</span> · <a href="#p-9b">Patch 9B: das Songpult</a> <span class="muted">(<a class="xref" href="#k9">B1-09</a>)</span> · <a href="#p-9c">Patch 9C: freie Hand mit Exquis, Rings und Transposition</a> <span class="muted">(<a class="xref" href="#k9">B1-09</a>)</span> · <a href="#p-10a">Patch 10A: die Spielfläche</a> <span class="muted">(<a class="xref" href="#k10">B1-10</a>)</span> · <a href="#p-10c">Patch 10C: die wiederholbare Performance</a> <span class="muted">(<a class="xref" href="#k10">B1-10</a>)</span> · <a href="#p-b302a">Patch B3-02A: Fundament: Takt, Kick, Hi-Hat</a> <span class="muted">(<a class="xref" href="#b3-02">B3-02</a>)</span> · <a href="#p-b302b">Patch B3-02B: Stimme und Raum im Takt</a> <span class="muted">(<a class="xref" href="#b3-02">B3-02</a>)</span> · <a href="#p-b305a">Patch B3-05A: Motiv und Akzent</a> <span class="muted">(<a class="xref" href="#b3-05">B3-05</a>)</span> · <a href="#p-b305b">Patch B3-05B: Puls, Teiler, Echo</a> <span class="muted">(<a class="xref" href="#b3-05">B3-05</a>)</span> · <a href="#p-kwp02">KWP-02 · Fläche aus dem 258t, Melodie aus dem Cali</a> <span class="muted">(<a class="xref" href="#kwp-02">KWP-02</a>)</span> · <a href="#p-kwp05">KWP-05 · Zwei Anregungen, eine Szene</a> <span class="muted">(<a class="xref" href="#kwp-05">KWP-05</a>)</span> · <span class="muted">und 12 weitere im <a href="#b2-f03">Rezeptverzeichnis</a></span></dd>
 <dt>Am Pult bestätigt</dt><dd><ul><li>… Ob die Programm-Transposition auch per MIDI oder pro Song-Schritt geht, wie der Exquis-Ausgang verdrahtet ist (TRS Typ A oder B), welche Achse die MOD-CV des Exquis steuert und wie die Eingänge am Elements-Nachbau …</li></ul></dd>
 <dt>Noch zu prüfen</dt><dd><ul><li>A-160-2, A-166, A-151, Grids-Firmware, Programm, Muxlicer, Samples II und Blck_Noir nach Herstellerunterlagen. Beschriftung der Blck_Noir-Trigger, Bedienung des mGrids und die Muxlicer-Ratchets per Fader sind noch am Pult zu prüfen [prüfen]. <a href="#pr-74">↗&nbsp;Stelle</a></li><li>… Programm RESET OUT · Gate · 5 V, 10 ms · · Arythmatik OUT 1–6 · Trigger · 5 V, Länge nicht angegeben · [prüfen] · A-160-2 · Gate oder Trigger · Gate: halbe Periode · Trigger: wie die Clock · · Leo Leo GATE OUT · Gate · nicht dokumentiert · <a href="#pr-77">↗&nbsp;Stelle</a></li><li>… Programm RESET OUT · Gate · 5 V, 10 ms · · Arythmatik OUT 1–6 · Trigger · 5 V, Länge nicht angegeben · [prüfen] · A-160-2 · Gate oder Trigger · Gate: halbe Periode · Trigger: wie die Clock · · Leo Leo GATE OUT · Gate · nicht dokumentiert · <a href="#pr-78">↗&nbsp;Stelle</a></li><li>CatSynth Logic Gate, 2 HP · Schiebeschalter OR, AND oder XOR; eine Inverter-Stufe, auf den Ausgang der ersten Stufe normalisiert · LED je Stufe; im Pult in Reihe 3 (<a class="xref" href="#kwp-13">KWP-13</a>: Muxlicer-EOC ODER Programm-Reset) · Schwelle: <a href="#pr-82">↗&nbsp;Stelle</a></li><li>Modul · bekommt · Einstellung · Reset · Status · mGrids · 24 PPQN · Auflösung 24 PPQN · ja · Bedienung: [prüfen] · Programm · 24 PPQN · externe Clock, Teiler ÷ 6 · ja · · Blck_Noir · 24 PPQN oder ÷ 6 · nur für Fills und Effekte · nein · Fills folgen dem Takt an CLOCK IN (0 bis +5 V); das Handbuch geht von 24 PPQN aus und empfiehlt … <a href="#pr-86">↗&nbsp;Stelle</a></li><li>… Ob die Programm-Transposition auch per MIDI oder pro Song-Schritt geht, wie der Exquis-Ausgang verdrahtet ist (TRS Typ A oder B), welche Achse die MOD-CV des Exquis steuert und wie die Eingänge am Elements-Nachbau beschriftet sind, ist offen [prüfen]. <a href="#pr-109">↗&nbsp;Stelle</a></li><li>Programm: ob Transpose nach dem Loslassen gehalten wird, wie die Transpose-Tastatur auf den Grundton bezogen ist, ob der Pitch-Regler chromatisch oder diatonisch verschiebt, ob Transpose per MIDI oder pro Song-Schritt geht, ob Mutes auf den Takt warten. <a href="#pr-126">↗&nbsp;Stelle</a></li><li>Mute im Programm · Mute-Screen, Kanaltasten (Kap. 18) · ob er auf den Takt wartet, <a href="#pr-134">↗&nbsp;Stelle</a></li><li class="muted">und 12 weitere in <a href="#teil6">Teil VI</a></li></ul></dd>
@@ -17244,14 +17664,426 @@ while True:
 <p class="mono muted">Verweise: <a href="#k8">B1-08</a> · <a href="#k3">B1-03</a> · <a href="#b2-e01">B2-E-01</a> · <a href="#b2-e02">B2-E-02</a> · <a href="#b2-e04">B2-E-04</a> · <a href="#b3-03">B3-03</a> · <a href="#kwp-17">KWP-17</a> · <a href="#mod-bode">MOD-Bode</a> · <a href="#mod-lyra8-fx">MOD-Lyra8-FX</a> · <a href="#mp-four-play">MOD-FOUR PLAY</a> · <a href="#mp-a-106-5">MOD-A-106-5</a> · <a href="#mp-four-lfo">MOD-FOUR LFO</a> · <a href="#mp-281t">MOD-281t</a> · <a href="#mod-morphor-echo">MOD-Morphor Echo</a></p>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </article>
+
+<!-- ======================= KWP · BASTL 1983 ======================= -->
+<article class="sample" id="kwp-1983">
+<span class="sid">KWP · Exkurs · Polyphonie · Bastl 1983</span>
+<h3>Polyphonie mit dem Bastl 1983</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Vier analoge Tonhöhen im Pult, ein Interface, das sie selbst stimmt</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Der 1983 steckt noch nicht im Pult; er soll den µYarns als MIDI-Interface ablösen. Die Karten <a class="xref" href="#kwp-21">KWP-21</a> bis <a class="xref" href="#kwp-26">26</a> sind für ihn geschrieben. <span class="st st-d">heute mit µYarns</span> Jede Karte hat eine eigene Variante für den jetzigen Stand.</p>
+<p>Im Pult gibt es genau vier analoge Tonhöhen-Eingänge: Cali, 258t OSC 1, 258t OSC 2 und Big-O. Der µYarns spielt sie heute schon vierstimmig, aber jeder Oszillator muss von Hand gestimmt werden, und jeder driftet für sich. Der Bastl 1983 ist ein vierkanaliges MIDI-to-CV-Interface mit einem LISTEN-Eingang pro Kanal: Er hört den Oszillator ab, den er steuert, und vermisst ihn <span class="tag tag-h">Hersteller</span>. Damit sind vier verschiedene VCOs nach einem Tastendruck untereinander gestimmt. Der Swarm braucht den 1983 nicht: Er hat einen eigenen MIDI-Eingang (TRS Typ B) und spielt intern polyphon; sein CV IN ist nicht auf 1 V/Oct kalibriert (<a class="xref" href="#b2-b05">B2-B-05</a>).</p>
+<div class="tbl w"><table>
+<thead><tr><th>Aufgabe</th><th>Bastl 1983</th><th>µYarns heute</th></tr></thead><tbody>
+<tr><td>Stimmen</td><td>4 × CV und GATE; CV −0,4 bis +7,2 V, 1 V/Oct, 12 Bit, kalibriert sich beim Start selbst <span class="tag tag-h">Hersteller</span></td><td>4 × CV und GATE (Gate +5 V)</td></tr>
+<tr><td>VCOs stimmen</td><td>LISTEN je Kanal; TUNE misst zwei Punkte pro Oktave über sieben Oktaven und rechnet die Halbtöne dazwischen; etwa 2 Cent genau <span class="tag tag-h">Hersteller</span></td><td>Ausgänge einmal kalibriert; die VCOs selbst stimmst Du von Hand</td></tr>
+<tr><td>Layouts</td><td>P 4 Stimmen poly · 3 drei poly plus eine mono · 2 zwei mono mit Velocity · 1 eine komplexe Monostimme · 4 vier mono · G 8 Gates · T 4 Gates mit Velocity · C 8 CCs · Q Quantizer <span class="tag tag-h">Hersteller</span></td><td>u. a. 4P und 2P; welche Mischformen es gibt, steht in <a class="xref" href="#mp-uyarns">MOD-µYarns</a></td></tr>
+<tr><td>Stimmverteilung</td><td>H hoher Ton zuerst · L tiefer Ton zuerst · O reihum, der neueste Ton hat Vorrang (Standard) <span class="tag tag-h">Hersteller</span></td><td>einstellbar im Menü</td></tr>
+<tr><td>CV-Eingänge</td><td>QA WINDOW · QB UPDATE · QC TRANSPOSE · QD PORTAMENTO, je 0 bis 5 V; im Layout Q werden sie zu Quantizer-Eingängen <span class="tag tag-h">Hersteller</span></td><td>keine</td></tr>
+<tr><td>Stimmungen</td><td>µTune 0–9: 0–5 gleichstufig A = 440 Hz, 6 gleichstufig A = 432 Hz, 7–9 rein in C, B und D; jeder Halbton editierbar <span class="tag tag-h">Hersteller</span></td><td>Stimmungssysteme wie beim Yarns-Vorbild <span class="tag tag-p" id="pr-344">am Gerät prüfen</span></td></tr>
+<tr><td>Spielhilfen</td><td>keine; dafür Notenpuffer mit WINDOW und UPDATE</td><td>Arpeggiator, Latch, Sequencer</td></tr>
+<tr><td>MIDI und Clock</td><td>nur MIDI IN (DIN); Clock und Reset in den Punkt-Layouts auf Kanal D oder über die Stiftleisten hinten, Teiler 24 bis 0,5 PPQN <span class="tag tag-h">Hersteller</span></td><td>MIDI IN und OUT, Clock-Ausgang</td></tr>
+<tr><td>Platz</td><td>7 HP, 24 mm tief, &lt; 60 mA (+12 V) und &lt; 20 mA (−12 V) <span class="tag tag-h">Hersteller</span></td><td>siehe <a class="xref" href="#mp-uyarns">MOD-µYarns</a></td></tr>
+</tbody></table></div>
+<div class="box-c">
+<h4 id="kwp-1983-tune">Stimmen mit LISTEN und TUNE · der Ablauf</h4>
+<ol>
+<li>Alle vier VCOs warm laufen lassen, eine Viertelstunde reicht.</li>
+<li>An jeden LISTEN-Eingang eine einfache Welle: Sinus, Dreieck, Puls oder Sägezahn <span class="tag tag-h">Hersteller</span>. Kein Wavefolder, kein FM, kein Filter dazwischen.</li>
+<li>V/OCT-Kabel kurz ziehen, den VCO auf eine tiefe Audiofrequenz stellen, nicht zu tief: Zu tiefe Töne lassen die Messung abbrechen <span class="tag tag-h">Hersteller</span>. Kabel wieder stecken.</li>
+<li>TUNE drücken. Das Display zeigt „T.“, eine Messung dauert 1 bis 5 Sekunden; bei Erfolg leuchtet die GATE-LED des Kanals <span class="tag tag-h">Hersteller</span>.</li>
+<li>Später reicht ein kurzer Druck: Er gleicht nur die Drift aus und ist schneller, auch mitten im Set (Anzeige „T“ ohne Punkt). TUNE länger als 2 Sekunden misst alles neu <span class="tag tag-h">Hersteller</span>. Im Hintergrund stimmt der 1983 nie.</li>
+<li>Nach dem Stimmen Grob- und Feinregler der VCOs nicht mehr anfassen; die Tabelle gilt für genau diese Stellung.</li>
+</ol>
+<p>MIDI-Kanal: LEARN mit SET + UP, dann eine Note auf dem gewünschten Kanal senden; Kanal 0 heißt omni <span class="tag tag-h">Hersteller</span>. Bei einem gebrauchten Gerät erst den Firmware-Stand ansehen und mit den Release Notes von Bastl vergleichen <span class="tag tag-p" id="pr-346">am Gerät prüfen</span>.</p>
+</div>
+<p class="bst">Die sechs Karten</p>
+<div class="refs">
+<div><b>Spielen</b><span class="id"><a href="#kwp-21">KWP-21</a></span> Vier Analoge, ein Akkord<br><span class="id"><a href="#kwp-22">KWP-22</a></span> Fläche und Bass</div>
+<div><b>Formen</b><span class="id"><a href="#kwp-23">KWP-23</a></span> Der atmende Akkord<br><span class="id"><a href="#kwp-26">KWP-26</a></span> Die Harmonie wandert</div>
+<div><b>Ohne Keyboard</b><span class="id"><a href="#kwp-24">KWP-24</a></span> Vier Stimmen ohne Tastatur</div>
+<div><b>Stimmung</b><span class="id"><a href="#kwp-25">KWP-25</a></span> Reine Akkorde</div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-21 ======================= -->
+<article class="sample" id="kwp-21">
+<span class="sid">KWP-21 · Patchkarte · Polyphonie · Bastl 1983</span>
+<h3>Vier Analoge, ein Akkord</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Vier VCOs, vier Hüllkurven, vier VCAs, ein Filter: der Analog-Poly aus dem Pult</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout P. <span class="st st-d">heute mit µYarns</span> Layout 4P, ohne Auto-Tuning (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">KWP-22</a> bis <a class="xref" href="#kwp-26">26</a>.</p>
+<div class="facts">
+<div><b>31 Kabel</b><span>18 Audio, 8 CV, 4 Gate, 1 MIDI</span></div>
+<div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
+<div><b>≈ 45 min</b><span>Aufbau und Stimmen</span></div>
+<div><b>neu · 2.8</b><span>nicht in der Vorlage</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Jede Stimme ist eine eigene kleine Synth-Stimme: VCO, Hüllkurve, VCA. Erst danach treffen sich die vier in einem gemeinsamen Filter. Weil die vier VCOs verschieden sind, klingt jeder Akkord ein wenig anders, je nachdem, welche Note auf welchem Oszillator landet; das ist der Reiz der alten Analog-Polys mit einzelnen Stimmkarten. Der 1983 hält die vier trotzdem zusammen: Jeder Kanal hört über LISTEN seinen eigenen VCO ab.</dd>
+<dt>Module</dt><dd>1983 · Cali · 258t · Big-O · 2×4 Mult · 281t · A-130-8 · 4× Mixer · A-106-5 SEM · Milky Way · L6 · MIDI-Zentrale mit Masterkeyboard oder Exquis</dd>
+<dt>Prüfstatus</dt><dd>1983 nach Handbuch <span class="tag tag-h">Hersteller</span>. Welcher Cali-Ausgang die einfachste Welle für LISTEN liefert <span class="tag tag-p" id="pr-333">am Gerät prüfen</span>. Name des Tonhöheneingangs am Big-O und ob FOLD beim Stimmen ganz zu sein muss <span class="tag tag-p" id="pr-334">am Gerät prüfen</span>. Ob der 281t im Modus Sustained hält, solange das Gate steht <span class="tag tag-p" id="pr-335">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp21">KWP-21 · vier Stimmen, ein Filter</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · 1983: Layout P, Priorität O, µTune 0 (A = 440 Hz), MIDI-Kanal per LEARN · 258t: OSC 1 und OSC 2 ganz auf Sinus · Cali: Wave-Shape nahe Sinus · Big-O: FOLD zu · 281t Kanal 1–4: Sustained, Attack kurz, Release mittel · A-106-5: Mix ganz links (Tiefpass), FREQ auf 12 Uhr · 4× Mixer #1: alle Regler halb · L6 K1 und K2 zu</div><div class="why">Sinus für die Messung; die Klangfarbe kommt nach dem Stimmen.</div></div></li>
+<li><span class="n midi">1</span><div class="r"><div class="route">MIDI-Zentrale <b>DIN OUT</b> → 1983 <b>MIDI IN</b></div><div class="why">Masterkeyboard oder Exquis über den Host, auf dem gelernten Kanal.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">1983 <b>CV OUT A</b> → Cali <b>V/OCT</b></div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">1983 <b>CV OUT B</b> → 258t OSC 1 <b>1 V/Oct</b></div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">1983 <b>CV OUT C</b> → 258t OSC 2 <b>1 V/Oct</b></div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">1983 <b>CV OUT D</b> → Big-O Tonhöheneingang</div><div class="why">Buchsenname siehe Prüfstatus.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Cali Ausgang → 2×4 Mult Teil A <b>IN</b></div><div class="why">Ein Ausgang, zwei Ziele: Messung und Klang.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Mult A → 1983 <b>LISTEN A</b></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Mult A → A-130-8 <b>IN 1</b></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">258t OSC 1 <b>OUT 1</b> → 1983 <b>LISTEN B</b></div><div class="why">Jeder 258t-Oszillator hat zwei gleiche Ausgänge <span class="tag tag-h">Hersteller</span>: einer misst, einer klingt.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">258t OSC 1 <b>OUT 2</b> → A-130-8 <b>IN 2</b></div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">258t OSC 2 <b>OUT 1</b> → 1983 <b>LISTEN C</b></div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">258t OSC 2 <b>OUT 2</b> → A-130-8 <b>IN 3</b></div></div></li>
+<li><span class="n audio">13</span><div class="r"><div class="route">Big-O Ausgang → 2×4 Mult Teil B <b>IN</b></div></div></li>
+<li><span class="n audio">14</span><div class="r"><div class="route">Mult B → 1983 <b>LISTEN D</b></div></div></li>
+<li><span class="n audio">15</span><div class="r"><div class="route">Mult B → A-130-8 <b>IN 4</b></div></div></li>
+<li><span class="n gate">16</span><div class="r"><div class="route">1983 <b>GATE OUT A</b> → 281t <b>TRIG 1</b></div><div class="why">Im Layout P verhalten sich alle Gates wie erwartet <span class="tag tag-h">Hersteller</span>: Gate A gehört zur Note auf CV A.</div></div></li>
+<li><span class="n gate">17</span><div class="r"><div class="route">1983 <b>GATE OUT B</b> → 281t <b>TRIG 2</b></div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">1983 <b>GATE OUT C</b> → 281t <b>TRIG 3</b></div></div></li>
+<li><span class="n gate">19</span><div class="r"><div class="route">1983 <b>GATE OUT D</b> → 281t <b>TRIG 4</b></div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">281t <b>OUT 1</b> → A-130-8 <b>CV 1</b></div><div class="why">Der A-130-8 hat keine Regler; ohne CV bleibt der Kanal zu <span class="tag tag-h">Hersteller</span>. Die Hüllkurve ist der Lautstärkeregler.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">281t <b>OUT 2</b> → A-130-8 <b>CV 2</b></div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">281t <b>OUT 3</b> → A-130-8 <b>CV 3</b></div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route">281t <b>OUT 4</b> → A-130-8 <b>CV 4</b></div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → 4× Mixer #1 <b>IN 1</b></div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">A-130-8 <b>OUT 2</b> → 4× Mixer #1 <b>IN 2</b></div></div></li>
+<li><span class="n audio">26</span><div class="r"><div class="route">A-130-8 <b>OUT 3</b> → 4× Mixer #1 <b>IN 3</b></div></div></li>
+<li><span class="n audio">27</span><div class="r"><div class="route">A-130-8 <b>OUT 4</b> → 4× Mixer #1 <b>IN 4</b></div></div></li>
+<li><span class="n audio">28</span><div class="r"><div class="route">4× Mixer #1 <b>OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Vier Stimmen addieren sich: am Mixer-Ausgang mit dem ZeroScope nachsehen, ±5 V sind das Ziel.</div></div></li>
+<li><span class="n audio">29</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → Milky Way <b>IN 1</b></div></div></li>
+<li><span class="n audio">30</span><div class="r"><div class="route">Milky Way <b>OUT 1</b> → L6 <b>K1</b></div></div></li>
+<li><span class="n audio">31</span><div class="r"><div class="route">Milky Way <b>OUT 2</b> → L6 <b>K2</b></div><div class="why">Milky Way wie üblich: AIRWAYS, Algorithmus 1, wenig nass.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-21</p>
+<ul>
+<li><b>Stimmen.</b> Ablauf wie im <a href="#kwp-1983-tune">Exkurs</a>: VCOs warm, TUNE, alle vier GATE-LEDs leuchten.</li>
+<li><b>Klangfarbe danach.</b> 258t OSC 1 Richtung Sägezahn, OSC 2 Richtung Rechteck, Cali etwas heller als Sinus, Big-O eine Spur FOLD. Ein kurzer TUNE-Druck danach gleicht aus, was die Klangfarbe an der Tonhöhe verschoben hat.</li>
+<li><b>281t.</b> Attack ≈ 1 Uhr für Flächen, ganz links für Anschläge; Release so, dass ein losgelassener Akkord etwa eine Sekunde nachklingt.</li>
+<li><b>Filter.</b> SEM FREQ von 12 Uhr aus nach Gehör; Resonanz klein, sonst springt bei jedem Akkord eine andere Stimme heraus.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-21</b> Spiel einen Dreiklang, dann einen Vierklang. Jede Taste schaltet eine eigene GATE-LED. Die Töne stehen sauber zueinander, ohne Schwebung bei der Quinte. Spielst Du denselben Akkord mehrmals, wandern die Töne reihum über die vier VCOs, und die Farbe ändert sich leicht. Lass die Tasten los: Alle vier klingen gleichmäßig aus.</div>
+<p class="bst" id="kwp21-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">heute mit µYarns</span> <b>Derselbe Patch ohne 1983.</b> µYarns Layout 4P, seine CV- und GATE-Ausgänge 1–4 statt der 1983-Buchsen A–D; die vier LISTEN-Kabel (7, 9, 11, 14) und beide Mults entfallen, Cali und Big-O gehen direkt in den A-130-8. Vor dem Spielen jeden VCO mit dem Stimmgerät auf denselben Ton bringen, am besten auf zwei Oktaven prüfen. Rechne damit, dass Du nach einer halben Stunde nachstimmst.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eine Stimme hat Vorrang.</b> Priorität H oder L statt O: Kanal A wird dann zuerst belegt <span class="tag tag-h">Hersteller</span>. Leg die Stimme, die immer klingen soll, auf A.</li>
+<li><span class="st st-o">mit 1983</span> <b>Zwei Stimmen mit Anschlag.</b> Layout 2: CV A und C tragen die Tonhöhe, CV B und D die Velocity von 0 bis 7 V <span class="tag tag-h">Hersteller</span>. Velocity über einen Attenuverter an SEM CV 2 oder an den Cali-Wave-Shape: Fester gespielt wird heller.</li>
+<li><span class="st st-d">heute</span> <b>Swarm als fünfte Schicht.</b> Die MIDI-Zentrale schickt denselben Kanal zusätzlich an den Swarm (TRS Typ B). Der Swarm verdoppelt den Akkord digital; sein VCA sitzt vor dem Federhall (<a class="xref" href="#b2-b05">B2-B-05</a>).</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>GATE-LED bleibt nach TUNE dunkel</td><td>Welle an LISTEN zu komplex, VCO zu tief</td><td>Sinus oder Dreieck, tiefe Audiofrequenz, neu TUNE</td></tr>
+<tr><td>Eine Stimme verstimmt sich nach Minuten</td><td>VCO war noch nicht warm</td><td>kurz TUNE, das gleicht nur die Drift aus</td></tr>
+<tr><td>Eine Stimme bleibt stumm</td><td>281t-Kanal auf Transient oder keine CV am A-130-8</td><td>Modus prüfen, ZeroScope an 281t OUT</td></tr>
+<tr><td>Akkord verzerrt im SEM</td><td>vier Stimmen addiert</td><td>Mixer-Regler zurück, ZeroScope am Mixer-Ausgang</td></tr>
+<tr><td>Nach dem Klangfarbe-Drehen falsch</td><td>Morph oder Fold verschiebt die Tonhöhe leicht</td><td>kurz TUNE</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp21-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k2">B1-02</a></span> Synth Voices<br><span class="id"><a href="#k3">B1-03</a></span> Hüllkurven und VCAs</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b04">B2-B-04</a></span> Mehrstimmigkeit<br><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct</div>
+<div><b>KWP</b><span class="id"><a href="#kwp-01">KWP-01</a></span> Zwei Stimmen nach Oberheim<br><span class="id"><a href="#kwp-02">KWP-02</a></span> Drei Stimmen</div>
+<div><b>Module</b><span class="id"><a href="#mp-cali">MOD-Cali</a></span> · <span class="id"><a href="#mp-258t">MOD-258t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-22 ======================= -->
+<article class="sample" id="kwp-22">
+<span class="sid">KWP-22 · Patchkarte · Split · Bastl 1983</span>
+<h3>Fläche und Bass</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Drei Stimmen tragen die Fläche, der Big-O gleitet als Bass auf eigenem Kanal</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout 3, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-d">heute mit µYarns</span> Wie <a class="xref" href="#kwp-02">KWP-02</a>: µYarns für die Fläche, Programm für den Bass.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 2 Audio, 1 CV, 1 MIDI</span></div>
+<div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
+<div><b>≈ 15 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Dub, Techno, Ambient</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Das Layout 3 teilt den 1983 in einen dreistimmigen Poly-Kanal und einen Mono-Kanal <span class="tag tag-h">Hersteller</span>, jeder mit eigenem MIDI-Kanal. Die linke Hand spielt den Bass mit Glide, die rechte die Akkorde; oder ein Sequencer spielt den Bass, und Du spielst nur die Fläche. Der Bass geht trocken und mono am Hall vorbei: Er bleibt in der Mitte und unten sauber.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Attenuverter Reihe 2 · Surges · Passivfader · Exquis</dd>
+<dt>Prüfstatus</dt><dd>Welche CV-OUT-Buchse im Layout 3 die Mono-Stimme trägt, sagt das Handbuch nicht <span class="tag tag-p" id="pr-337">am Gerät prüfen</span>; die Karte nimmt D an. Ob PORTAMENTO nur die Mono-Stimme oder alle Stimmen gleiten lässt <span class="tag tag-p" id="pr-338">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp22">KWP-22 · Split, Glide, trockener Bass</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: Layout 3; LEARN für den Poly-Kanal mit dem Masterkeyboard (Kanal 1), für den Mono-Kanal mit dem Exquis (Kanal 2) · 281t Kanal 4 auf Transient, Decay kurz · Big-O eine Oktave tiefer stimmen und neu TUNE</div><div class="why">Liegt die Mono-Stimme nicht auf D, die Kabel 5, 14 und 19 auf die richtige Buchse umstecken.</div></div></li>
+<li><span class="n midi">1</span><div class="r"><div class="route">Exquis → MIDI-Zentrale, Kanal 2 → 1983</div><div class="why">Beide Geräte laufen über denselben DIN-Ausgang in den 1983; nur die Kanäle trennen sie.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT A</b> → 1983 <b>QD PORTAMENTO</b></div><div class="why">Ohne Eingang liefert der Attenuverter nur seinen Offset: OFFSET A ist der Glide-Regler. Der Eingang nimmt 0 bis 5 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">A-130-8 <b>OUT 4</b> → Surges <b>IN</b></div><div class="why">Ersetzt Kabel 27 aus KWP-21: Der Bass verlässt den Poly-Mix.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Surges <b>OUT</b> → Passivfader → L6 <b>K3</b></div><div class="why">Trocken, Mitte. Der Surges rundet den Big-O nach oben ab.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-22</p>
+<ul>
+<li><b>Glide.</b> OFFSET A von ganz links langsam auf: Ab etwa 10 Uhr gleitet der Bass hörbar.</li>
+<li><b>Fläche.</b> 281t Kanal 1–3 Attack ≈ 1 Uhr, Release lang; SEM FREQ eher tief.</li>
+<li><b>Bass.</b> 281t Kanal 4 Transient, Decay ≈ eine Achtel; Surges so, dass der Grundton trägt.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-22</b> Drei Tasten auf dem Masterkeyboard: drei GATE-LEDs, die Fläche steht. Eine Taste auf dem Exquis: Der Bass spielt, ohne der Fläche eine Stimme zu stehlen. Zwei Basstöne legato: Der zweite gleitet hinüber.</div>
+<p class="bst" id="kwp22-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">heute mit µYarns</span> <b>Fläche aus dem µYarns, Bass aus dem Programm.</b> µYarns Layout 2P für Cali und 258t OSC 1 (Fläche), Programm SEQ.2 mit CV und Gate für den Big-O (Bass), wie in <a class="xref" href="#kwp-02">KWP-02</a>. Ob ein µYarns-Layout drei Poly-Stimmen plus eine Mono-Stimme anbietet <span class="tag tag-p" id="pr-339">am Gerät prüfen</span>. Glide macht dann der CatSynth Slew zwischen Programm-CV und Big-O.</li>
+<li><span class="st st-o">mit 1983</span> <b>Sequencer-Bass.</b> Statt des Exquis spielt ein Sequencer auf Kanal 2 über die MIDI-Zentrale. Du hast beide Hände für die Fläche und die Regler.</li>
+<li><span class="st st-o">mit 1983</span> <b>Bass mit Akzent.</b> Layout 1 nur für den Bass, wenn die Fläche gerade nicht gebraucht wird: CV B trägt die Velocity, GATE B einen 2-ms-Trigger beim Anschlag <span class="tag tag-h">Hersteller</span>. Die Velocity öffnet den Surges.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Bass klaut eine Flächenstimme</td><td>beide Geräte auf demselben Kanal oder Kanal 0 (omni)</td><td>LEARN je Zone neu</td></tr>
+<tr><td>Bass spielt auf dem falschen VCO</td><td>Mono-Stimme liegt nicht auf D</td><td>Kabel 5, 14, 19 umstecken, neu TUNE</td></tr>
+<tr><td>Auch die Fläche gleitet</td><td>PORTAMENTO wirkt auf alle Stimmen</td><td>Glide klein halten oder Slew nur am Big-O</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp22-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads und Drones<br><span class="id"><a href="#k9">B1-09</a></span> Arrangement</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b04">B2-B-04</a></span> Mehrstimmigkeit, Layering</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-02">B3-02</a></span> Deep Techno<br><span class="id"><a href="#kwp-02">KWP-02</a></span> Drei Stimmen, eine löst sich</div>
+<div><b>Module</b><span class="id"><a href="#mp-surges">MOD-Surges</a></span> · <span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span><br><span class="id"><a href="#mp-exquis">MOD-Exquis</a></span> · <span class="id"><a href="#mp-programm">MOD-Programm</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-23 ======================= -->
+<article class="sample" id="kwp-23">
+<span class="sid">KWP-23 · Patchkarte · Notenpuffer · Bastl 1983</span>
+<h3>Der atmende Akkord</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Sieben Töne gehalten, vier klingen; ein LFO wählt, welche, und der Takt sagt, wann</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> WINDOW und UPDATE, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angenähert</span> µYarns-Arpeggio mit Latch, ohne CV.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 2 CV, 2 Trigger</span></div>
+<div><b><a class="xref" href="#k4">B1-04</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 15 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Ambient, generativ</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Hältst Du mehr Töne, als es Stimmen gibt, legt der 1983 die übrigen auf eine Warteliste <span class="tag tag-h">Hersteller</span>. WINDOW an QA verschiebt per Spannung, welcher Ausschnitt dieser Liste an die Ausgänge kommt. UPDATE an QB sorgt dafür, dass die Ausgänge nur bei einer steigenden Flanke wechseln <span class="tag tag-h">Hersteller</span>. Ein sehr langsamer LFO an WINDOW und ein Impuls pro Takt an UPDATE: Der Akkord schichtet sich im Raster um, ohne dass Du eine Taste bewegst. So entstehen die langsam kreisenden Harmonien, die Nils Frahm von Hand spielt.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · FOUR LFO · Attenuverter Reihe 4 · Programm · A-160-2 · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>Puffer, WINDOW und UPDATE nach Handbuch <span class="tag tag-h">Hersteller</span>. Wie der WINDOW-Modus C (Position) oder T (Trigger) im Menü gewählt wird <span class="tag tag-p" id="pr-340">am Gerät prüfen</span>. Ob der 1983 auch Töne, die nur über das Sustain-Pedal gehalten werden, in die Warteliste nimmt <span class="tag tag-p" id="pr-341">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp23">KWP-23 · WINDOW wandert, UPDATE hält den Takt</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: WINDOW im Modus C · 281t Kanal 1–4: Sustained, Attack und Release lang · Programm läuft · Akkord bereitlegen: sieben Töne, z. B. C, E, G, H, D′, F♯′, A′ (Cmaj13♯11)</div><div class="why">Mehr Töne als Stimmen, sonst bleibt die Warteliste leer.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">FOUR LFO <b>2 SINE</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">Sehr langsam, ein Zyklus etwa 30 Sekunden.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT A</b> → 1983 <b>QA WINDOW</b></div><div class="why">ATTEN A und OFFSET A so, dass die Spannung zwischen 0 und 5 V pendelt; mit dem ZeroScope einstellen.</div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → A-160-2 <b>CLOCK</b></div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → 1983 <b>QB UPDATE</b></div><div class="why">Den Teiler-Ausgang wählen, der etwa einen Impuls pro Takt gibt; beim ersten Hören lieber seltener.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-23</p>
+<ul>
+<li><b>Akkord.</b> Sieben Töne legato greifen und mit dem Sustain-Pedal halten; der 1983 versteht Sustain <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>WINDOW-Hub.</b> Erst klein: Bei ATTEN A ≈ 1 Uhr wechselt meist nur eine Stimme.</li>
+<li><b>Raum.</b> Milky Way nasser als in KWP-21; die Wechsel sollen ineinanderfließen.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-23</b> Vier Töne klingen. Bei jedem UPDATE-Impuls kann sich ein Ton ändern, aber nie zwischen zwei Impulsen. Über eine halbe Minute wandert der Klang von den tiefen zu den hohen Akkordtönen und zurück. Zieh das UPDATE-Kabel: Jetzt wechseln die Töne mitten im Takt, unruhiger.</div>
+<p class="bst" id="kwp23-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Gehaltenes Arpeggio.</b> Akkord greifen, START/STOP etwa eine Sekunde halten: Das Arpeggio rastet ein und läuft ohne Tasten weiter, wie in <a class="xref" href="#k4">B1-04</a> Patch <a class="xref" href="#p-4d">4D</a>. Auf vier Stimmen verteilt im Layout 4P mit Arpeggiator. Das gibt Bewegung im Takt, aber kein langsames Umschichten per CV.</li>
+<li><span class="st st-o">mit 1983</span> <b>WINDOW im Trigger-Modus.</b> Statt des LFO ein Trigger an QA: Jeder Impuls schaltet die Auswahl weiter, erst D, dann D + C, D + C + B, D + C + B + A <span class="tag tag-h">Hersteller</span>. Mit Pulses aus der Turing Machine wird daraus ein Akkord, der sich zufällig auffächert.</li>
+<li><span class="st st-o">mit 1983</span> <b>Die Matrix gibt den Takt.</b> Leo Leo <b>GATE OUT</b> an UPDATE statt des Teilers: Die Wechsel folgen dem Weg des Balls durch die Matrix (<a class="xref" href="#k6">B1-06</a>).</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>WINDOW ändert nichts</td><td>nicht mehr Töne gehalten als Stimmen</td><td>sieben Töne greifen</td></tr>
+<tr><td>Nichts wechselt mehr</td><td>UPDATE steckt, aber es kommen keine Flanken</td><td>Teiler-LED beobachten, Programm läuft?</td></tr>
+<tr><td>Wechsel zu hektisch</td><td>UPDATE zu oft, WINDOW-Hub zu groß</td><td>höheren Teiler, ATTEN A kleiner</td></tr>
+<tr><td>WINDOW klemmt an einem Ende</td><td>Spannung außerhalb 0 bis 5 V</td><td>OFFSET A nachstellen, ZeroScope</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp23-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads, Drones<br><span class="id"><a href="#k5">B1-05</a></span> Modulation</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="#b2-c03">B2-C-03</a></span> LFO, Zufall</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-04">KWP-04</a></span> Die Frahm-Fläche</div>
+<div><b>Module</b><span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span> · <span class="id"><a href="#mod-a-160-2">MOD-A-160-2</a></span><br><span class="id"><a href="#mp-masterkeyboard">MOD-Masterkeyboard</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-24 ======================= -->
+<article class="sample" id="kwp-24">
+<span class="sid">KWP-24 · Patchkarte · Quantizer · Bastl 1983</span>
+<h3>Vier Stimmen ohne Tastatur</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Leo Leo, Turing Machine, Programm und Chaos spielen vier Stimmen, tonrein und gestimmt</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> Layout Q, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angepasst</span> Drei Stimmen über A-156 und Penrose, ohne Korrektur pro VCO.</p>
+<div class="facts">
+<div><b>7 Kabel</b><span>auf KWP-21: 6 CV, 1 Trigger</span></div>
+<div><b><a class="xref" href="#k6">B1-06</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 25 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>generativ</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Im Layout Q werden QA bis QD zu vier Quantizer-Eingängen: Jede Spannung wird auf den nächsten erlaubten Halbton gerundet <span class="tag tag-h">Hersteller</span>. Anders als A-156 und Penrose stimmt der 1983 dabei über LISTEN jeden VCO mit, das Auto-Tuning bleibt aktiv <span class="tag tag-h">Hersteller</span>. Die GATE-Ausgänge schicken einen Trigger, sobald sich der quantisierte Ton ändert. Vier unabhängige Quellen ergeben so ein vierstimmiges Stück, das in der Tonart bleibt und auf allen vier VCOs sauber stimmt. Die Skala spielst Du einmal per MIDI ein.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Leo Leo · µTuring Machine · Programm · Chaos · Attenuverter Reihe 2</dd>
+<dt>Prüfstatus</dt><dd>Layout Q nach Handbuch <span class="tag tag-h">Hersteller</span>. Ob die Skala für alle vier Kanäle gemeinsam gilt oder je Kanal <span class="tag tag-p" id="pr-342">am Gerät prüfen</span>. Welchen Spannungsbereich Leo Leo und µTuring ausgeben, damit nichts über 5 V liegt <span class="tag tag-p" id="pr-343">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp24">KWP-24 · vier Quellen, ein Quantizer, vier gestimmte Stimmen</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt · Kabel 16–19 (GATE → 281t) bleiben · 1983: Layout Q; Skala einspielen: Töne legato halten, alle werden aufgenommen, bis Du loslässt, z. B. A, C, D, E, G <span class="tag tag-h">Hersteller</span> · 281t Kanal 1–4 auf Transient · Leo Leo, µTuring und Programm laufen an der Pult-Clock wie in <a class="xref" href="#k6">B1-06</a></div><div class="why">Die Gates sind jetzt kurze Trigger beim Tonwechsel; Sustained hätte nichts zu halten.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">Leo Leo <b>CV OUT</b> → 1983 <b>QA</b></div><div class="why">Stimme A, Cali: die Melodie der Matrix.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">µTuring Machine <b>CV</b> → Attenuverter (Reihe 2) <b>IN A</b></div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT A</b> → 1983 <b>QB</b></div><div class="why">Stimme B, 258t OSC 1. ATTEN A klein: zwei Oktaven Umfang reichen.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Programm <b>SEQ.2 CV</b> → 1983 <b>QC</b></div><div class="why">Stimme C, 258t OSC 2: die komponierte Linie.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Chaos <b>X1</b> → Attenuverter (Reihe 2) <b>IN B</b></div><div class="why">X liegt bei −5 bis +5 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter (Reihe 2) <b>OUT B</b> → 1983 <b>QD</b></div><div class="why">Stimme D, Big-O: der Bass. ATTEN B halb, OFFSET B so, dass 0 bis etwa 2 V ankommen.</div></div></li>
+<li><span class="n trig">7</span><div class="r"><div class="route">A-160-2 <b>÷ 8</b> → Chaos <b>t-CLOCK IN</b></div><div class="why">Der Bass wechselt selten.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-24</p>
+<ul>
+<li><b>Stimmen.</b> Vor dem Start einmal TUNE; das Auto-Tuning arbeitet auch im Layout Q <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>281t.</b> Transient, Decay je Stimme anders: A kurz, B und C mittel, D lang.</li>
+<li><b>Dichte.</b> Erst zwei Quellen laufen lassen, dann die dritte und vierte dazu.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-24</b> Jede Stimme spielt nur Töne der eingespielten Skala, und jede GATE-LED blitzt genau dann, wenn ihre Stimme den Ton wechselt. Bleibt eine Quelle stehen, bleibt auch ihre Stimme still. Alle vier VCOs stimmen untereinander, auch nach einer Viertelstunde.</div>
+<p class="bst" id="kwp24-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute ohne 1983</span> <b>Drei Stimmen mit A-156 und Penrose.</b> Leo Leo → A-156 Q1 → Cali, µTuring → A-156 Q2 → 258t OSC 1, Programm SEQ.2 → Penrose → 258t OSC 2. Die Anschläge kommen von den Gate-Ausgängen der Quellen statt vom Quantizer. Funktioniert, aber jeder VCO muss von Hand stimmen, und eine Stimme fehlt.</li>
+<li><span class="st st-o">mit 1983</span> <b>Skala live wechseln.</b> Mitten im Stück eine neue Skala legato einspielen: Alle vier Stimmen ziehen sofort mit. Das ist der Tonartwechsel ohne Kabel.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eine Quelle, vier Stimmen.</b> Leo Leo über den 1×8 Mult an alle vier Eingänge, davor je ein Attenuverter mit verschiedenem Offset: vierstimmige Parallelbewegung in der Skala, wie ein diatonischer Harmonizer.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Stimme klebt am höchsten Ton</td><td>Quelle über 5 V</td><td>abschwächen, ZeroScope</td></tr>
+<tr><td>Stimme rattert zwischen zwei Tönen</td><td>Spannung zittert an einer Grenze</td><td>Offset ein wenig verschieben oder Slew davor</td></tr>
+<tr><td>Kein Anschlag</td><td>281t auf Sustained</td><td>Transient</td></tr>
+<tr><td>Falsche Töne</td><td>Skala nicht legato eingespielt</td><td>alle Töne gleichzeitig halten, dann loslassen</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp24-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k6">B1-06</a></span> Sequencing, generativ</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct und Quantisierung<br><span class="id"><a href="#b2-d04">B2-D-04</a></span> generativ</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-04">B3-04</a></span> Generative Klanglandschaften<br><span class="id"><a href="#kwp-10">KWP-10</a></span> 8 Takte · Melodie</div>
+<div><b>Module</b><span class="id"><a href="#mp-leoleo">MOD-Leo Leo</a></span> · <span class="id"><a href="#mp-uturing">MOD-µTuring</a></span><br><span class="id"><a href="#mp-chaos">MOD-Chaos</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-25 ======================= -->
+<article class="sample" id="kwp-25">
+<span class="sid">KWP-25 · Patchkarte · Stimmung · Bastl 1983</span>
+<h3>Reine Akkorde</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Dieselben vier Töne, einmal gleichstufig, einmal rein: Hör, wie die Schwebung verschwindet</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> µTune-Presets 7–9, auf <a class="xref" href="#kwp-21">KWP-21</a> ohne neues Kabel. <span class="st st-a">heute angepasst</span> Mit einem Stimmungssystem des µYarns, falls vorhanden.</p>
+<div class="facts">
+<div><b>0 Kabel</b><span>nur Einstellungen</span></div>
+<div><b><a class="xref" href="#b2-f01">B2-F-01</a></b><span>Hauptseite</span></div>
+<div><b>≈ 20 min</b><span>Hörübung</span></div>
+<div><b>neu · 2.8</b><span>Drone, Ambient</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>In der gleichstufigen Stimmung ist jede große Terz etwa 14 Cent größer als die reine Terz 5 : 4; zwei gehaltene Töne schweben deshalb gegeneinander. In reiner Stimmung stehen sie still, der Akkord wird ruhig und dicht. Der 1983 hat dafür fertige Tabellen: Preset 7 rein in C, 8 rein in B, 9 rein in D; dazu 0–5 gleichstufig mit A = 440 Hz und 6 mit A = 432 Hz <span class="tag tag-h">Hersteller</span>. Weil er die VCOs vorher vermessen hat, treffen sie die reinen Intervalle tatsächlich. Der Preis: Reine Stimmung gilt für eine Tonart; wer wegmoduliert, landet in schiefen Intervallen.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>µTune nach Handbuch: SET + TUNE öffnet die Presets, UP und DOWN blättern, jeder Halbton ist editierbar und speicherbar <span class="tag tag-h">Hersteller</span>. Stimmungssystem am µYarns siehe <a href="#kwp-1983">Exkurs</a>.</dd>
+</dl></div>
+<h4 id="p-kwp25">KWP-25 · gleichstufig gegen rein</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · alle VCOs auf Sinus oder Dreieck · 281t Sustained, Attack ≈ 1 Uhr, Release lang · Milky Way fast trocken · Akkord: C, G, E′, B′ (Cmaj7), mit dem Sustain-Pedal halten</div><div class="why">Einfache Wellen zuerst: Die Schwebung der Grundtöne ist dann gut zu hören. Mit Sägezähnen schweben auch die Obertöne.</div></div></li>
+</ol>
+<p class="mh">Ablauf</p>
+<ol>
+<li>µTune 0: Akkord halten, 20 Sekunden zuhören. Zähl die Schwebungen zwischen C und E′.</li>
+<li>SET + TUNE, Preset 7, Akkord wieder halten. Die Terz steht still, die Septime B′ sinkt hörbar ab: Die reine Septime 7 : 4 liegt etwa 31 Cent unter der gleichstufigen.</li>
+<li>Zurück auf 0, dann wieder 7: Der Wechsel macht den Unterschied deutlicher als jeder Einzelvergleich.</li>
+<li>Jetzt die Klangfarben aufziehen, 258t in Richtung Sägezahn: Im reinen Akkord verschmelzen die Obertöne zu einem einzigen Klang.</li>
+<li>Probe aufs Exempel: In Preset 7 einen E-Dur-Akkord spielen. Er klingt schief, weil die Tabelle für C gebaut ist.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt KWP-25</b> In Preset 0 schwebt der Akkord, besonders die Terz. In Preset 7 steht er still und klingt dichter, beinahe wie ein einziger Ton mit reichem Spektrum. Ein E-Dur-Akkord in Preset 7 klingt dagegen verstimmt.</div>
+<p class="bst" id="kwp25-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Reine Stimmung aus dem µYarns.</b> Das Yarns-Vorbild hat alternative Stimmungssysteme <span class="tag tag-p">am Gerät prüfen</span>. Damit der Vergleich trägt, muss jeder VCO vorher sehr genau stimmen, am besten mit dem Stimmgerät auf zwei Oktaven. Genau hier merkst Du, wie viel der 1983 abnimmt.</li>
+<li><span class="st st-o">mit 1983</span> <b>Drone in D.</b> Preset 9, nur D, A, F♯′ und C′ halten, darunter den Big-O eine Oktave tiefer. Eine stehende Fläche für <a class="xref" href="#b3-01">B3-01</a>.</li>
+<li><span class="st st-o">mit 1983</span> <b>Eigene Tabelle.</b> In µTune jeden Halbton einzeln verschieben, etwa die Septime noch tiefer, und als Preset speichern. Die Tabellen gelten für alle Einstellungs-Presets gleich <span class="tag tag-h">Hersteller</span>.</li>
+<li><span class="st st-o">mit 1983</span> <b>432 Hz.</b> Preset 6 gegen Preset 0: Der ganze Akkord rutscht um etwa ein Drittel Halbton nach unten; Rings und Elements dann nach Gehör nachziehen.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Auch in Preset 7 schwebt es</td><td>VCO seit dem Stimmen verstellt oder warm geworden</td><td>kurz TUNE</td></tr>
+<tr><td>Kein Unterschied hörbar</td><td>Akkord in einer anderen Tonart als das Preset</td><td>Preset 7 mit C, 8 mit B, 9 mit D</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp25-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads, Drones</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="#b2-a03">B2-A-03</a></span> V/Oct</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-21">KWP-21</a></span> Vier Analoge</div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
+
+<!-- ======================= KWP-26 ======================= -->
+<article class="sample" id="kwp-26">
+<span class="sid">KWP-26 · Patchkarte · Transposition · Bastl 1983</span>
+<h3>Die Harmonie wandert</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="kwp-sub">Ein gehaltener Akkord, acht Fader am Muxlicer: daraus wird eine Akkordfolge</p>
+<p class="kwp-st"><span class="st st-o">mit 1983</span> TRANSPOSE an QC, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>. <span class="st st-a">heute angepasst</span> Nur per MIDI.</p>
+<div class="facts">
+<div><b>4 Kabel</b><span>auf KWP-21: 1 CV, 3 Trigger</span></div>
+<div><b><a class="xref" href="#k9">B1-09</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 20 min</b><span>Umbau</span></div>
+<div><b>neu · 2.8</b><span>Songform</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>TRANSPOSE an QC verschiebt alle Ausgänge um Halbtöne, Quinten oder Oktaven <span class="tag tag-h">Hersteller</span>. Der Muxlicer liefert mit seinen Fadern eine gestufte Spannung, ein Schritt pro Phrase: Aus einem einzigen gehaltenen Akkord wird eine Folge, etwa Grundstellung, Quinte höher, zurück, Quarte tiefer. UPDATE am Phrasenanfang sorgt dafür, dass der Wechsel auf der Eins landet. Das passt zur Songform aus <a class="xref" href="#kwp-13">KWP-13</a>.</dd>
+<dt>Module</dt><dd>alles aus <a class="xref" href="#kwp-21">KWP-21</a> · Muxlicer · A-160-2 · Programm · Masterkeyboard mit Sustain-Pedal</dd>
+<dt>Prüfstatus</dt><dd>Wie der Transpose-Modus (Halbton, Quinte, Oktave) gewählt wird und wie viele Stufen 0 bis 5 V ergeben <span class="tag tag-p" id="pr-345">am Gerät prüfen</span>. Welche ALL-IN-Spannung der Muxlicer liefert, wie in <a class="xref" href="#kwp-19">KWP-19</a> <span class="tag tag-p">am Gerät prüfen</span>.</dd>
+</dl></div>
+<h4 id="p-kwp26">KWP-26 · Muxlicer transponiert, UPDATE setzt auf die Eins</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · <a class="xref" href="#kwp-21">KWP-21</a> steckt und ist gestimmt · 1983: Transpose-Modus Halbtöne · Muxlicer: Länge 4, ALL IN frei, Fader 1 ganz unten · Akkord halten, z. B. A, C′, E′, G′ (Am7)</div><div class="why">Fader 1 unten heißt: Teil 1 klingt untransponiert.</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → A-160-2 <b>CLOCK</b></div><div class="why">Steckt schon, wenn <a class="xref" href="#kwp-23">KWP-23</a> aufgebaut war.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → Muxlicer <b>CLOCK IN</b></div><div class="why">Ein Schritt pro Phrase, etwa vier Takte.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Muxlicer <b>COM I/O</b> → 1983 <b>QC TRANSPOSE</b></div><div class="why">Die freien Mux-I/Os folgen über ALL IN der Fader-Spannung <span class="tag tag-h">Hersteller</span>; COM I/O gibt den Fader des aktiven Schritts aus. Über 5 V nimmt der Eingang nicht <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">Muxlicer <b>ALL GATES</b> → 1983 <b>QB UPDATE</b></div><div class="why">Die Ausgänge wechseln nur mit dem Schrittwechsel, also auf der Eins.</div></div></li>
+</ol>
+<p class="mh">Startwerte KWP-26</p>
+<ul>
+<li><b>Fader.</b> Schritt für Schritt einstellen und dabei hören: Fader 2 auf +5 Halbtöne (Dm7), Fader 3 auf +7 (Em7), Fader 4 auf +3 (Cm7, ein dunkler Farbwechsel). Der Eingang kennt nur 0 bis 5 V, also nur Verschiebungen nach oben; die genaue Lage findest Du nach Gehör.</li>
+<li><b>281t.</b> Attack und Release lang: Die Wechsel sollen ineinander fließen.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt KWP-26</b> Der gehaltene Akkord wandert alle vier Takte auf eine neue Stufe, immer genau auf der Eins, und kehrt nach vier Schritten zurück. Alle vier Stimmen springen gemeinsam und bleiben gestimmt. Zieh das UPDATE-Kabel: Jetzt springt der Akkord, sobald Du einen Fader bewegst.</div>
+<p class="bst" id="kwp26-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-a">heute mit µYarns</span> <b>Transposition per MIDI.</b> Den Akkord in der anderen Lage greifen oder die Oktav- bzw. Transpose-Taste des Masterkeyboards nutzen. Per CV in alle vier VCOs zugleich bräuchte man vier Addierer; das lohnt sich nicht.</li>
+<li><span class="st st-o">mit 1983</span> <b>Quinten statt Halbtöne.</b> Transpose-Modus Quinten: Jede Faderstufe springt eine Quinte, die Folge wandert durch den Quintenzirkel.</li>
+<li><span class="st st-o">mit 1983</span> <b>Als Spur der Songform.</b> In <a class="xref" href="#kwp-13">KWP-13</a> einen Ausgang der 8×8 an QC: Jeder Formteil bekommt seine eigene Stufe, neben Drums und Flächen.</li>
+<li><span class="st st-o">mit 1983</span> <b>Glide zwischen den Stufen.</b> PORTAMENTO an QD wie in <a class="xref" href="#kwp-22">KWP-22</a>: Der ganze Akkord gleitet zur neuen Stufe.</li>
+</ul>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Transposition springt zu weit</td><td>ALL-IN-Spannung zu hoch, Fader zu weit auf</td><td>Fader kleiner, ALL IN prüfen</td></tr>
+<tr><td>Wechsel kommt einen Schritt zu spät</td><td>Muxlicer springt nach Reset auf Schritt 2</td><td>LEDs beim Start beobachten, wie in KWP-13</td></tr>
+<tr><td>Akkord verschwindet</td><td>Sustain-Pedal losgelassen</td><td>Akkord neu greifen</td></tr>
+</tbody></table></div>
+<p class="bst" id="kwp26-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k9">B1-09</a></span> Arrangement, Songform</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f02">B2-F-02</a></span> Songform-Bausteine<br><span class="id"><a href="#b2-d01">B2-D-01</a></span> Sequencer, Matrix</div>
+<div><b>KWP</b><span class="id"><a href="#kwp-13">KWP-13</a></span> Songform auf dem Muxlicer</div>
+<div><b>Module</b><span class="id"><a href="#mp-muxlicer">MOD-Muxlicer</a></span> · <span class="id"><a href="#mp-8x8">MOD-8x8</a></span></div>
+</div>
+<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
+</article>
 </section>
 
 
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Teil VI</span><h2>Am Pult zu prüfen · alle offenen Marken</h2></div>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
-<p>Hier stehen alle 325 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 325 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 345 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 345 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -17425,6 +18257,7 @@ while True:
 <li><label><input type="checkbox" data-pr="153"><span>Exquis: TRS Typ A am MIDI-Ausgang (Händlerangabe); MOD folgt dem Druck (Produktbeschreibung); ob USB und TRS gleichzeitig senden.</span></label> <a class="pr-go" href="#pr-153" aria-label="zur Stelle 153">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="154"><span>… werden (Prüfaufnahme in 10B); welcher CC-Wert stumm bedeutet; welche Program-Change-Nummern Szene A, B, C abrufen; ob ein einzelner L-Stecker an K3/K4 ohne MONO-Taste auch rechts ankommt (K5/K6: L (MONO) laut Zoom). [prüfen] µYarns: Spannungsbereich an CV 3 und CV 4 bei Wert 127; Revision des m-Brane (ab 1.1 nimmt der Eingang Typ A …</span></label> <a class="pr-go" href="#pr-154" aria-label="zur Stelle 154">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="155"><span>A-138m: ob die Ausgänge mit allen Reglern auf null wirklich 0 V führen (offen seit Kapitel <a class="xref" href="#k5">05</a>).</span></label> <a class="pr-go" href="#pr-155" aria-label="zur Stelle 155">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="330"><span>Patch 10D, Kabel 19: Welchen Spannungsbereich CV IN TRANSP annimmt, ob er 1 V/Oct folgt und ob er in der Skala transponiert; SEQ.1-Grundton auf 0 V legen.</span></label> <a class="pr-go" href="#pr-330" aria-label="zur Stelle 330">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-a01">B2-A-01</a> Audio, CV, Gate und Trigger</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="156"><span>… Andere Hersteller legen die Schwelle anders, oft bei 1 bis 3 V. Wo sie in Deinem Pult genau liegt, steht in der Tabelle unten oder ist [prüfen].</span></label> <a class="pr-go" href="#pr-156" aria-label="zur Stelle 156">↗&nbsp;Stelle</a></li>
@@ -17502,6 +18335,14 @@ while True:
 <li><label><input type="checkbox" data-pr="202"><span>… Einstellungen: TAP/RESET ½ s halten, Auflösung mit FILL 1, FILL am Linksanschlag schaltet die Spur stumm · intern 40–240 BPM, Swing nur intern · 25 mA an +12 V · (nach Grids-Handbuch) Bedienung</span></label> <a class="pr-go" href="#pr-202" aria-label="zur Stelle 202">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="203"><span>… Effekte mit CABIN PRESSURE und CABIN FEVER · AUX IN · Einzelausgänge vor, Mono/Stereo nach dem Filter · Trigger-Beschriftung</span></label> <a class="pr-go" href="#pr-203" aria-label="zur Stelle 203">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="204"><span>… Samples per USB-Stick, Wandlung auf 16 Bit/44,1 kHz · Einstellungen per Textdatei · Abspielgeschwindigkeit per CV · 135 mA an +12 V · CV-Eingang</span></label> <a class="pr-go" href="#pr-204" aria-label="zur Stelle 204">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#b2-d05">B2-D-05</a> Programm und OTF · Performance-Duo</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="326"><span>Weg A: CLOCK OUT des Programm so wählen, dass ein Puls pro OTF-Step ankommt. Welches Format SYNC am OTF erwartet (Pulse pro Step, PPQN, Buchse) und welche Multiplikation am Programm dazu passt.</span></label> <a class="pr-go" href="#pr-326" aria-label="zur Stelle 326">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="327"><span>Weg C · MIDI: Buchsentyp am OTF (TRS A/B oder DIN), Empfangskanal, ob er Start und Stopp auswertet und wie Noten ihn transponieren.</span></label> <a class="pr-go" href="#pr-327" aria-label="zur Stelle 327">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="328"><span>Gemeinsam auf die Eins: Geht der OTF beim Stopp der Clock von selbst auf Step 1, hat er einen Reset-Eingang, und was macht er mit RESET OUT des Programm?</span></label> <a class="pr-go" href="#pr-328" aria-label="zur Stelle 328">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="329"><span>TIMING Lead/Lag: Bereich in ms oder Bruchteilen eines Steps, gegen DRUM 1 nach Gehör einstellen.</span></label> <a class="pr-go" href="#pr-329" aria-label="zur Stelle 329">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="331"><span>Buchsennamen am OTF-Panel (CV OUT, GATE OUT, GATE 1–8, SYNC, MIDI) mit der Beschreibung abgleichen.</span></label> <a class="pr-go" href="#pr-331" aria-label="zur Stelle 331">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="332"><span>Step-Gates: Feuert bei Länge 32/64 und rückwärts laufenden Teil-Patterns der programmierte Step oder die Position? Salvt RATCHET auch die Einzel-Gates? Gate-Pegel messen.</span></label> <a class="pr-go" href="#pr-332" aria-label="zur Stelle 332">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-e01">B2-E-01</a> Delay, Reverb, Phaser, Frequency Shifting</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="205"><span>… zwei Delays, Zeit und Zeitmodulation je eigener Regler, je Stufe ein Schalter für die Modulationsquelle (eigener Ausgang oder Zeit-CV); gemeinsames Feedback mit CV; Distortion mit Drive, Mix, Drive-CV; MAIN OUT und DELAY OUT (vor der Distortion); 20 HP · längste Zeit gut 1 s (Test)</span></label> <a class="pr-go" href="#pr-205" aria-label="zur Stelle 205">↗&nbsp;Stelle</a></li>
@@ -17684,6 +18525,31 @@ while True:
 <h4 class="pr-h"><a href="#kwp-20">KWP-20</a> Die endlose Spirale</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="325"><span>… Der Bode hat SQUELCH THRESHOLD (−60 bis 0 dBu); die CTRL-Eingänge folgen SCALE, in EXP mit 1 V/Oct. Wie stark die CV in den linearen Stellungen wirkt [prüfen]. …</span></label> <a class="pr-go" href="#pr-325" aria-label="zur Stelle 325">↗&nbsp;Stelle</a></li>
 </ol>
+<h4 class="pr-h"><a href="#kwp-1983">KWP</a> Bastl 1983 · Exkurs</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="344"><span>µYarns: ob und wo es alternative Stimmungssysteme wie beim Yarns-Vorbild gibt.</span></label> <a class="pr-go" href="#pr-344" aria-label="zur Stelle 344">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="346"><span>Gebrauchter 1983: Firmware-Stand mit den Release Notes von Bastl vergleichen.</span></label> <a class="pr-go" href="#pr-346" aria-label="zur Stelle 346">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#kwp-21">KWP-21</a> Vier Analoge, ein Akkord</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="333"><span>Welcher Cali-Ausgang die einfachste Welle für LISTEN liefert.</span></label> <a class="pr-go" href="#pr-333" aria-label="zur Stelle 333">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="334"><span>Big-O: Name des Tonhöheneingangs; ob FOLD beim Stimmen ganz zu sein muss.</span></label> <a class="pr-go" href="#pr-334" aria-label="zur Stelle 334">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="335"><span>281t: ob Sustained hält, solange das Gate des 1983 steht.</span></label> <a class="pr-go" href="#pr-335" aria-label="zur Stelle 335">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#kwp-22">KWP-22</a> Fläche und Bass</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="337"><span>Layout 3: welche CV-OUT-Buchse die Mono-Stimme trägt (Karte nimmt D an).</span></label> <a class="pr-go" href="#pr-337" aria-label="zur Stelle 337">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="338"><span>PORTAMENTO: nur Mono-Stimme oder alle Stimmen.</span></label> <a class="pr-go" href="#pr-338" aria-label="zur Stelle 338">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="339"><span>µYarns: ob ein Layout drei Poly-Stimmen plus eine Mono-Stimme anbietet.</span></label> <a class="pr-go" href="#pr-339" aria-label="zur Stelle 339">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#kwp-23">KWP-23</a> Der atmende Akkord</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="340"><span>Wie WINDOW-Modus C (Position) oder T (Trigger) im Menü gewählt wird.</span></label> <a class="pr-go" href="#pr-340" aria-label="zur Stelle 340">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="341"><span>Ob nur per Sustain-Pedal gehaltene Töne in die Warteliste kommen.</span></label> <a class="pr-go" href="#pr-341" aria-label="zur Stelle 341">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#kwp-24">KWP-24</a> Vier Stimmen ohne Tastatur</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="342"><span>Layout Q: Skala gemeinsam für alle Kanäle oder je Kanal.</span></label> <a class="pr-go" href="#pr-342" aria-label="zur Stelle 342">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="343"><span>Ausgangsbereich von Leo Leo und µTuring (nichts über 5 V an QA bis QD).</span></label> <a class="pr-go" href="#pr-343" aria-label="zur Stelle 343">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#kwp-26">KWP-26</a> Die Harmonie wandert</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="345"><span>Transpose-Modus wählen (Halbton, Quinte, Oktave); wie viele Stufen 0 bis 5 V ergeben.</span></label> <a class="pr-go" href="#pr-345" aria-label="zur Stelle 345">↗&nbsp;Stelle</a></li>
+</ol>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </section>
 
@@ -17691,6 +18557,8 @@ while True:
 <div class="part-h"><span class="pn">Anhang</span><h2>Quellen</h2></div>
 <p>Herstellerangaben in diesem Heft stammen aus diesen Seiten (abgerufen am 3. und 6. November 2026). Was dort nicht stand, ist mit <span class="tag tag-p">am Gerät prüfen</span> markiert.</p>
 <ul class="src">
+<li>Ergänzt für Fassung 2.8 (5. Dezember 2026): <a href="https://bastl-instruments.com/content/files/manual-1983-web.pdf" target="_blank" rel="noopener">Bastl 1983 · Handbuch</a> (Layouts, CV-Eingänge, WINDOW und UPDATE, Quantizer, LISTEN und TUNE, µTune, Clock) · <a href="https://bastl-instruments.com/eurorack/modules/1983" target="_blank" rel="noopener">Bastl 1983 · Produktseite</a> (Maße, Strom) · <a href="https://modulargrid.net/e/bastl-instruments-1983" target="_blank" rel="noopener">ModularGrid 1983</a></li>
+<li>Ergänzt für Fassung 2.6 (27. November 2026): <a href="https://stylophone.com/product/stylophone-on-the-fly/" target="_blank" rel="noopener">Stylophone On-The-Fly · Produktseite</a> · <a href="https://modulargrid.net/e/stylophone-on-the-fly" target="_blank" rel="noopener">ModularGrid On-The-Fly</a> · <a href="https://synthtopia.com/content/2026/11/06/stylophone-on-the-fly-performance-sequencer-features-24-memories-loop-recording" target="_blank" rel="noopener">Synthtopia, 6. November 2026</a>. Bedienelemente des OTF, die dort nicht stehen, folgen Deiner Beschreibung des Geräts.</li>
 <li>Ergänzt für Fassung 2.3 (8. November 2026): <a href="https://github.com/Allen-Synthesis/EuroPi/blob/main/software/contrib/egressus_melodiam.md" target="_blank" rel="noopener">EuroPi · Egressus Melodiam, Skript-Doku</a> · <a href="https://github.com/Allen-Synthesis/EuroPi/blob/main/software/contrib/egressus_melodiam.py" target="_blank" rel="noopener">Quelltext egressus_melodiam.py</a> (Taktgrenzen, Rücksetzen, LFO-Zyklus, Bedienung)</li>
 <li>Ergänzt für Teil V (7. November 2026): <a href="https://doepfer.de/a115.htm" target="_blank" rel="noopener">Doepfer A-115 Audio Divider</a> · <a href="https://doepfer.de/A138f.htm" target="_blank" rel="noopener">Doepfer A-138f</a> · <a href="https://moogaudio.com/products/doepfer-a-185-2v" target="_blank" rel="noopener">Doepfer A-185-2 (Ausgänge, Normalisierung)</a> · <a href="https://modulargrid.net/e/modules/view/36376" target="_blank" rel="noopener">A-130-8 (Summen, Trimmer)</a> · <a href="https://www.bhphotovideo.com/c/product/1816305-REG/behringer_four_play_quad_voltage_controlled_amplifiers.html/overview" target="_blank" rel="noopener">Behringer FOUR PLAY · technische Daten</a> · <a href="https://www.bhphotovideo.com/c/product/1815832-REG/behringer_chaos_analog_random_sampler_module.html/overview" target="_blank" rel="noopener">Behringer Chaos · technische Daten</a> · <a href="https://www.soundseasy.com.au/collections/all/products/behringer-chaos-analog-random-sampler-eurorack-module" target="_blank" rel="noopener">Chaos t-Modi</a> · <a href="https://schneidersladen.de/dannysound-cali" target="_blank" rel="noopener">Dannysound Cali (lineare und logarithmische FM)</a> · <a href="https://ogabrielluiz.github.io/voltpages/modules/tiptop-audio--buchla-258t/" target="_blank" rel="noopener">258t FM-Eingang</a> · Vorlage: <a href="https://claude.ai/artifact/Xk55u5yzqZhCHzSwSvtWzK" target="_blank" rel="noopener">Klangwege im Pult</a> und „740HP Rack-Schema“ (Ist-Stand 25.10.2026)</li>
 <li><a href="https://analoguehaven.com/tiptop-audio/258t/manual.pdf" target="_blank" rel="noopener">Tiptop Audio 258t · Handbuch</a> und <a href="https://ogabrielluiz.github.io/voltpages/modules/tiptop-audio--buchla-258t/" target="_blank" rel="noopener">Modulübersicht 258t</a></li>
@@ -17737,7 +18605,7 @@ while True:
 <li>Godfried Toussaint, „The Euclidean Algorithm Generates Traditional Musical Rhythms“, Proceedings BRIDGES 2005</li>
 </ul>
 </section>
-<footer>3F4-Lab Workbook · Fassung 2.5 · 21. November 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-20">KWP-20</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
+<footer>3F4-Lab Workbook · Fassung 2.7 · 27. November 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-20">KWP-20</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
 </main>
 </div>
 
@@ -19015,5 +19883,203 @@ while True:
     targets.forEach(t=>io.observe(t));
   }
   links.forEach(a=>a.addEventListener("click",()=>{if(window.matchMedia("(max-width:980px)").matches)$("tocbox").removeAttribute("open");}));
+})();
+</script>
+<script>
+/* ---- B2-D-05 · Spielplatz Programm + OTF ---- */
+(function(){
+  const $=id=>document.getElementById(id);
+  const root=$("duo"); if(!root) return;
+  const NS="http://www.w3.org/2000/svg";
+  function el(tag,attrs,txt){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e;}
+  const de=(n,d)=>n.toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d});
+
+  /* Ketten als Folge von Vierer-Blöcken: A = Steps 1–4, B = 5–8, r = rückwärts (Skizze) */
+  const CHAINS=[["A"],["A","B"],["A","A","A","B"],["A","B","B","A"],["A","B","A","Ar"],["A","Br"],["B","A","Br","Ar"],["B"]];
+  const BLK={A:[0,1,2,3],B:[4,5,6,7],Ar:[3,2,1,0],Br:[7,6,5,4]};
+  const LENS=[16,32,64], DIRS=["FWD","BOUNCE","REV"], MODES=["TIE+SLD","RATCHET","RANDOM 2"];
+  const SCALES=[["Moll",[0,2,3,5,7,8,10]],["Blues",[0,3,5,6,7,10]],["Akebono",[0,2,3,7,8]],["Byzantine",[0,1,4,5,7,8,11]],["CONT",null]];
+  const ROOTS=[0,0,5,3]; /* SEQ.1: A – A – D – C */
+  const pitch=[0,7,3,10,0,5,7,12]; /* Poti-Werte in Halbtönen über A2 (0–14) */
+  const slideOn=[0,0,1,0,0,0,1,0];
+
+  /* Potis und Step-Tasten */
+  const pots=$("duoPots"), held=new Set(); const stepBtn=[];
+  for(let i=0;i<8;i++){
+    const d=document.createElement("div"); d.style.textAlign="center";
+    d.innerHTML='<input type="range" min="0" max="14" step="0.01" value="'+pitch[i]+'" aria-label="OTF Poti Step '+(i+1)+'" style="width:100%;accent-color:var(--cv)"><button type="button" class="btn" style="width:100%;margin-top:4px" aria-label="Step '+(i+1)+' halten (PLAY STEP)">'+(i+1)+'</button>';
+    const r=d.querySelector("input"), b=d.querySelector("button");
+    r.addEventListener("input",()=>{pitch[i]=+r.value;});
+    const on=e=>{e.preventDefault();held.add(i);b.setAttribute("aria-pressed","true");holdK=0;};
+    const off=()=>{if(held.delete(i)){b.setAttribute("aria-pressed","false");}};
+    b.addEventListener("pointerdown",on); b.addEventListener("pointerup",off); b.addEventListener("pointerleave",off); b.addEventListener("pointercancel",off);
+    b.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){if(!held.has(i))on(e);}});
+    b.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")off();});
+    stepBtn.push(b); pots.appendChild(d);
+  }
+  let mom=false;
+  const mb=$("duoMom");
+  const mOn=e=>{e.preventDefault();mom=true;mb.setAttribute("aria-pressed","true");};
+  const mOff=()=>{mom=false;mb.setAttribute("aria-pressed","false");};
+  mb.addEventListener("pointerdown",mOn); mb.addEventListener("pointerup",mOff); mb.addEventListener("pointerleave",mOff); mb.addEventListener("pointercancel",mOff);
+  mb.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter")mOn(e);}); mb.addEventListener("keyup",e=>{if(e.key===" "||e.key==="Enter")mOff();});
+
+  let seq=[], svgReady=false, chainG=null, chainCells=[], holdK=0;
+  /* Regler */
+  const S={bpm:124,chance:0,chain:1,len:16,dir:0,mode:1,scale:0,tr:0,slide:0.1,lag:0};
+  function bind(id,fn){const r=$(id);const f=()=>fn(+r.value);r.addEventListener("input",f);f();}
+  bind("duoBpm",v=>{S.bpm=v;$("duoBpmO").textContent=v+" BPM";});
+  bind("duoChance",v=>{S.chance=v/100;$("duoChanceO").textContent=v+" %";});
+  bind("duoChain",v=>{S.chain=v;$("duoChainO").textContent=(v+1)+" · "+CHAINS[v].map(x=>x.replace("r"," rück")).join(" ");buildSeq();});
+  bind("duoLen",v=>{S.len=LENS[v];$("duoLenO").textContent=S.len;buildSeq();});
+  bind("duoDir",v=>{S.dir=v;$("duoDirO").textContent=DIRS[v];buildSeq();});
+  bind("duoMode",v=>{S.mode=v;$("duoModeO").textContent=MODES[v];});
+  bind("duoScale",v=>{S.scale=v;$("duoScaleO").textContent=SCALES[v][0];});
+  bind("duoTr",v=>{S.tr=v;$("duoTrO").textContent=(v>0?"+":"")+v+(v===12?" (OCT)":"");});
+  bind("duoSlide",v=>{S.slide=v;$("duoSlideO").textContent=de(v,2)+" s";});
+  bind("duoLag",v=>{S.lag=v;$("duoLagO").textContent=(v>0?"Lag +":v<0?"Lead ":"")+v+" ms";});
+
+  /* Kette auf die Länge ausrollen, dann Richtung anwenden */
+  function buildSeq(){
+    const c=CHAINS[S.chain]||CHAINS[0], L=S.len||16; let s=[];
+    for(let k=0;s.length<L;k++) s=s.concat(BLK[c[k%c.length]]);
+    s=s.slice(0,L);
+    if(S.dir===2) s=s.slice().reverse();
+    else if(S.dir===1) s=s.concat(s.slice(1,-1).reverse());
+    seq=s; if(svgReady) drawChain();
+  }
+
+  /* Programm-Drums: Kick, Clap, Hat */
+  const BASE={k:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],c:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],h:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0]};
+  let fillBar=null, fillArm=false;
+  $("duoFill").addEventListener("click",()=>{fillArm=true;$("duoFill").textContent="Fill kommt im nächsten Takt";});
+  function genFill(){const r=()=>Math.random();return{k:BASE.k.map((v,i)=>v||r()<.18?1:0),c:BASE.c.map((v,i)=>v||(i>=8&&r()<.45)?1:0),h:BASE.h.map(()=>r()<.8?1:0)};}
+
+  /* SVG */
+  const svg=$("duoSvg"); const cells={k:[],c:[],h:[]}; const leds=[];
+  function build(){
+    const lab=(y,t)=>svg.appendChild(el("text",{x:0,y:y+11,class:"t-ax"},t));
+    [["k","DRUM 1 Kick",8],["c","DRUM 2 Clap",28],["h","DRUM 3 Hat",48]].forEach(([key,t,y])=>{
+      lab(y,t);
+      for(let i=0;i<16;i++){const r=el("rect",{x:110+i*38,y:y,width:34,height:14,rx:2,class:"eu-off"});svg.appendChild(r);cells[key].push(r);}
+    });
+    lab(84,"OTF-Kette");
+    chainG=el("g",{}); svg.appendChild(chainG);
+    lab(140,"Step-Gates");
+    for(let i=0;i<8;i++){
+      const c=el("circle",{cx:130+i*76,cy:147,r:9,class:"eu-off"}); svg.appendChild(c); leds.push(c);
+      svg.appendChild(el("text",{x:130+i*76,y:176,class:"t-ax","text-anchor":"middle"},"GATE "+(i+1)));
+    }
+    svgReady=true; drawChain(); drawDrums();
+  }
+  function drawChain(){
+    while(chainG.firstChild) chainG.removeChild(chainG.firstChild); chainCells=[];
+    const n=seq.length, W=608/n;
+    seq.forEach((s,i)=>{
+      const r=el("rect",{x:110+i*W,y:80,width:Math.max(W-1.5,2),height:22,rx:1.5,class:s<4?"eu-on l2":"eu-on l1"});
+      chainG.appendChild(r); chainCells.push(r);
+      if(W>=14) chainG.appendChild(el("text",{x:110+i*W+W/2-0.75,y:95,class:"t-ax","text-anchor":"middle",style:"fill:var(--surface);font-size:10px"},s+1));
+    });
+    chainG.appendChild(el("text",{x:110,y:118,class:"t-ax"},"orange = Pattern A (1–4) · blau = Pattern B (5–8) · "+n+" Positionen"));
+  }
+  function drawDrums(pat){
+    const P=pat||BASE;
+    ["k","c","h"].forEach(key=>cells[key].forEach((r,i)=>r.setAttribute("class",P[key][i]?"eu-on":"eu-off")));
+  }
+  build();
+
+  /* Audio */
+  let ac=null, master, noise, lead=null;
+  function initAudio(){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain(); master.gain.value=0.45; master.connect(ac.destination);
+    const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; noise=b;
+    const o=ac.createOscillator(); o.type="sawtooth"; o.frequency.value=110;
+    const f=ac.createBiquadFilter(); f.type="lowpass"; f.frequency.value=500; f.Q.value=9;
+    const g=ac.createGain(); g.gain.value=0; o.connect(f); f.connect(g); g.connect(master); o.start();
+    lead={o,f,g};
+  }
+  $("duoSnd").addEventListener("click",e=>{
+    const b=e.currentTarget;
+    if(!ac){try{initAudio();}catch(err){b.textContent="Kein Audio";return;} if(run){visQ.length=0;nextT=now()+0.06;}}
+    if(ac.state==="suspended") ac.resume();
+    const on=b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",on?"true":"false"); master.gain.setTargetAtTime(on?0.45:0,ac.currentTime,0.02); b.textContent=on?"♪ Ton aus":"♪ Ton";
+  });
+  const sndOn=()=>ac&&$("duoSnd").getAttribute("aria-pressed")==="true";
+  function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);g.gain.setValueAtTime(0.9,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.3);o.connect(g);g.connect(master);o.start(t);o.stop(t+0.32);}
+  function nz(t,type,fq,dec,lvl){const s=ac.createBufferSource();s.buffer=noise;const f=ac.createBiquadFilter();f.type=type;f.frequency.value=fq;const g=ac.createGain();g.gain.setValueAtTime(lvl,t);g.gain.exponentialRampToValueAtTime(0.001,t+dec);s.connect(f);f.connect(g);g.connect(master);s.start(t,Math.random()*0.5);s.stop(t+dec+0.02);}
+  function note(t,semi,len,glide,legato,acc){
+    const fr=110*Math.pow(2,semi/12);
+    if(glide>0) lead.o.frequency.setTargetAtTime(fr,t,Math.max(glide/3,0.005)); else lead.o.frequency.setValueAtTime(fr,t);
+    const fc=lead.f.frequency; fc.cancelScheduledValues(t); fc.setValueAtTime(acc?2600:1400,t); fc.setTargetAtTime(380,t,acc?0.12:0.07);
+    const g=lead.g.gain;
+    if(!legato){g.cancelScheduledValues(t); g.setValueAtTime(0.0001,t); g.linearRampToValueAtTime(0.32,t+0.004);}
+    g.setValueAtTime(0.32,t+len); g.setTargetAtTime(0.0001,t+len,0.015);
+  }
+
+  /* Takt */
+  let run=false, tick=0, nextT=0, timer=null, prevStep=-1;
+  const now=()=>ac?ac.currentTime:performance.now()/1000;
+  const visQ=[];
+  function quant(semi){
+    const sc=SCALES[S.scale][1]; if(!sc) return semi;
+    const oct=Math.floor(semi/12), r=semi-oct*12; let best=sc[0];
+    for(const v of sc) if(Math.abs(v-r)<Math.abs(best-r)) best=v;
+    if(Math.abs(12-r)<Math.abs(best-r)) return (oct+1)*12;
+    return oct*12+best;
+  }
+  function schedule(){
+    const T=now(), dt=60/S.bpm/4;
+    while(nextT<T+0.12){
+      const s16=tick%16, bar=Math.floor(tick/16);
+      if(s16===0){ if(fillBar) fillBar=null; if(fillArm){fillBar=genFill();fillArm=false;$("duoFill").textContent="Programm: Fill";} }
+      const P=fillBar||BASE;
+      let hk=P.k[s16], hc=P.c[s16], hh=P.h[s16];
+      if(!fillBar&&S.chance>0){ if(!hh&&Math.random()<S.chance*0.5) hh=1; if(s16===15&&Math.random()<S.chance) hc=1; }
+      const ratchH=!fillBar&&hh&&Math.random()<S.chance*0.3;
+      /* OTF-Step: PLAY STEP vor Kette */
+      let pos=tick%seq.length, step;
+      const H=[...held].sort((a,b)=>a-b);
+      if(H.length){ step=H[holdK%H.length]; holdK++; } else step=seq[pos];
+      let semi=pitch[step];
+      if(mom&&S.mode===2) semi=pitch[Math.floor(Math.random()*8)];
+      semi=quant(semi)+S.tr+($("duoRoot").checked?ROOTS[bar%4]:0);
+      const tie=mom&&S.mode===0, rat=mom&&S.mode===1;
+      const tN=Math.max(nextT+S.lag/1000,T);
+      const glide=(tie||slideOn[step])?S.slide:0;
+      const acc=step===0&&$("duoPing").checked;
+      if(sndOn()){
+        if(hk) kick(nextT); if(hc) nz(nextT,"bandpass",1500,0.14,0.5);
+        if(hh){ nz(nextT,"highpass",7000,0.04,0.22); if(ratchH) nz(nextT+dt/2,"highpass",7000,0.03,0.15); }
+        if(rat){ for(let k=0;k<3;k++) note(tN+k*dt/3,semi,dt/3*0.6,0,false,acc&&k===0); }
+        else note(tN,semi,dt*(tie?1.02:0.55),glide,tie&&prevStep>=0,acc);
+      }
+      prevStep=step;
+      visQ.push({t:nextT,s16,pos:H.length?-1:pos,step,pat:P,hc,hh,semi,bar});
+      tick++; nextT+=dt;
+    }
+  }
+  function frame(){
+    if(!run) return;
+    const T=now();
+    while(visQ.length&&visQ[0].t<=T){
+      const v=visQ.shift();
+      drawDrums(v.pat);
+      ["k","c","h"].forEach(key=>{const r=cells[key][v.s16]; r.setAttribute("class",(r.getAttribute("class")==="eu-on"?"eu-acc":"eu-off")+" eu-hit");});
+      chainCells.forEach((r,i)=>r.style.stroke=i===v.pos?"var(--ink)":"none");
+      chainCells.forEach((r,i)=>r.style.strokeWidth=i===v.pos?"2":"0");
+      leds.forEach((c,i)=>c.setAttribute("class",i===v.step?"fill-gate":"eu-off"));
+      const nn=["A","B","H","C","C#","D","D#","E","F","F#","G","G#"], m=Math.round(v.semi), name=nn[((m%12)+12)%12]+(2+Math.floor((m+9)/12));
+      $("duoR").textContent="Takt "+(v.bar+1)+" · Sechzehntel "+(v.s16+1)+" · OTF Step "+(v.step+1)+(held.size?" (PLAY STEP)":"")+(mom?" · MOMENTARY "+MODES[S.mode]:"")+" · Ton ≈ "+name+(fillBar?" · Fill":"");
+    }
+    requestAnimationFrame(frame);
+  }
+  $("duoRun").addEventListener("click",e=>{
+    const b=e.currentTarget; run=!run;
+    b.setAttribute("aria-pressed",run?"true":"false"); b.textContent=run?"■ Stopp":"▶ Start";
+    if(run){ tick=0; holdK=0; prevStep=-1; visQ.length=0; nextT=now()+0.06; timer=setInterval(schedule,25); schedule(); requestAnimationFrame(frame); }
+    else { clearInterval(timer); visQ.length=0; if(lead) lead.g.gain.setTargetAtTime(0.0001,ac.currentTime,0.02); drawDrums(); leds.forEach(c=>c.setAttribute("class","eu-off")); chainCells.forEach(r=>{r.style.stroke="none";}); $("duoR").textContent="Gestoppt."; }
+  });
 })();
 </script>
