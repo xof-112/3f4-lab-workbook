@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.12, 15. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Standard-Patches ab STP-01 „Der 258-Bass“, Teil VI „Am Pult prüfen“ mit 359 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
+Stand: Fassung 2.13, 15. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Standard-Patches ab STP-01 „Der 258-Bass“, Teil VI „Am Pult prüfen“ mit 357 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
@@ -34,7 +34,7 @@ Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite
 | anhang.html | Quellen, Fußzeile (mit Fassungsnummer) |
 | script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Duo-Spielplatz Programm/OTF mit Ton (Kap. 10, B2-D-05); Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
 | figs.py … figs7.py | Grafik-Generatoren (siehe „Herkunft“), Regler `knob()`, Patchplan-Generator `patchplan()` in figs2.py |
-| figs8.py | Standard-Patches: `pp_stp01` (Patchplan, Stufen G satt · W wobbelig · F fies · S spacig), `fig_stp01_spek` (Spektrum und Schwebung), `pp_stp01_groove` (Groove-Zusatz, Stufen C Chaos · T µTuring); Marker-Präfix `s01` |
+| figs8.py | Standard-Patches: `pp_stp01` (Patchplan, Stufen G satt · W wobbelig · F fies · S spacig), `fig_stp01_spek` (Spektrum und Schwebung), `pp_stp01_groove` (Groove-Zusatz mit µTuring + Pulses, eine Stufe T); Marker-Präfix `s01` |
 | build.py | setzt alles zusammen → 3f4-lab-workbook.html (für das Artifact) und docs/index.html (GitHub Pages, mit DOCTYPE, charset, viewport; dazu docs/.nojekyll) |
 | shot.js | Playwright-Prüfung (Bildschirmfotos, Konsolenfehler) |
 
