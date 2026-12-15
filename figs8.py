@@ -121,3 +121,41 @@ def fig_stp01_spek():
     o.append(f'<text x="{x1}" y="{H-6}" class="t-ax" text-anchor="end">2 s</text>')
     o.append('</svg>')
     return "\n".join(o)
+
+
+def pp_stp01_groove():
+    M = {}
+
+    def mod(i, x, y, w, h, t, s, st, jacks):
+        M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
+    ALL = "C T"
+    mod("env", 20, 20, 150, 110, "281t", "Kanal 1 · Loop", ALL,
+        {"p1": ("PULSE OUT 1", 160, 95, "o", "l")})
+    mod("div", 220, 20, 130, 110, "A-160-2", "Teiler", ALL,
+        {"clk": ("CLOCK", 235, 85, "i", "r"), "d2": ("÷ 2", 335, 110, "o", "l")})
+    mod("chaos", 410, 20, 170, 160, "Chaos", "t · Münzwurf", "C",
+        {"tin": ("t-TAKT", 425, 85, "i", "r"), "t1": ("t1", 565, 80, "o", "l"),
+         "t2": ("t2", 565, 115, "o", "l"), "t3": ("t3", 565, 150, "o", "l")})
+    mod("tur", 410, 210, 170, 160, "µTuring", "+ Pulses", "T",
+        {"clk": ("CLOCK", 425, 260, "i", "r"), "pa": ("PULS A", 565, 260, "o", "l"),
+         "pb": ("PULS B", 565, 300, "o", "l"), "pc": ("PULS C", 565, 340, "o", "l")})
+    mod("bn", 660, 20, 160, 350, "Blck_Noir", "Drums", ALL,
+        {"bd": ("BD TRIG", 675, 95, "i", "r"), "hh": ("CH TRIG", 675, 185, "i", "r"),
+         "sd": ("SD TRIG", 675, 275, "i", "r"), "out": ("MONO OUT", 805, 340, "o", "l")})
+    mod("l6", 870, 20, 120, 350, "Fader·L6", "", ALL,
+        {"k5": ("KANAL 5", 885, 340, "i", "r")})
+    C = [
+        (15, "trig", ("env", "p1"), ("div", "clk"), ALL),
+        (16, "trig", ("div", "d2"), ("chaos", "tin"), "C"),
+        (17, "trig", ("chaos", "t1"), ("bn", "bd"), "C"),
+        (18, "trig", ("chaos", "t2"), ("bn", "hh"), "C"),
+        (19, "trig", ("chaos", "t3"), ("bn", "sd"), "C"),
+        (20, "trig", ("div", "d2"), ("tur", "clk"), "T"),
+        (21, "trig", ("tur", "pa"), ("bn", "bd"), "T"),
+        (22, "trig", ("tur", "pb"), ("bn", "hh"), "T"),
+        (23, "trig", ("tur", "pc"), ("bn", "sd"), "T"),
+        (24, "audio", ("bn", "out"), ("l6", "k5"), ALL),
+    ]
+    return patchplan(1010, 390, M, C, "C",
+                     "Patchplan Groove zu STP-01: PULSE OUT 1 des 281t in den A-160-2, dessen Ausgang durch 2 taktet entweder den Chaos im Münzwurf-Modus "
+                     "oder die µTuring Machine mit Pulses-Expander; drei Trigger-Ausgänge spielen Bassdrum, Hi-Hat und Snare des Blck_Noir.")

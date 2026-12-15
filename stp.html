@@ -30,7 +30,7 @@
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
-<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für den Groove A-160-2, Behringer Chaos oder µTuring Machine mit Pulses und Blck_Noir</dd>
 <dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN, FOLD und Fold-CV <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus, die Beschriftung der Drive-Buchsen am Big-O und für Variante 3 die Fader-Stellung für 180° und der Ausgangspegel des FOUR LFO.</dd>
 </dl></div>
 
@@ -40,6 +40,7 @@
 <a class="s3" href="#stp01-v2"><b>fies</b><span>Variante 2 · Big-O Fold und Drive vor dem SEM</span></a>
 <a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
+<p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t gibt über einen Teiler den Takt für Bassdrum, Hi-Hat und Snare, per Chaos oder µTuring.</p>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
   <button type="button" data-stage="G" aria-pressed="true">Grundpatch · satt</button>
@@ -163,6 +164,36 @@
 <p class="check"><b>Kontrollpunkt Variante 3</b> Fader 1 langsam: Du hörst Sinus und Rechteck im Wechsel, die LEDs von LFO 1 und 2 blinken abwechselnd. Fader 1 hochziehen: Der Wechsel wird zum Flattern, dann zu einem neuen, schillernden Ton über dem Bass. Fader 2 Richtung 0°: Beide Kanäle gehen gleichzeitig auf und zu, das Umschalten verschwindet, übrig bleibt Tremolo.</p>
 </div>
 
+<div class="stp-var gr">
+<h4 id="stp01-groove">Zusatz · Groove aus dem Loop</h4>
+<p><b>Der Bass gibt den Takt.</b> Passt zu jeder Stufe. Der 281t, der den Filter bewegt, liefert über PULSE OUT 1 auch die Uhr für die Drums: einmal pro Zyklus ein Impuls, im A-160-2 halbiert, dann entscheidet der Zufall, welche Trommel spielt. Zwei Wege, die beide gut funktionieren: der <b>Chaos im Münzwurf-Modus</b> oder die <b>µTuring Machine mit Pulses</b>.</p>
+<div class="stages" role="group" aria-label="Weg anzeigen" data-for="ppstp01g">
+  <button type="button" data-stage="C" aria-pressed="true">Weg A · Chaos</button>
+  <button type="button" data-stage="T" aria-pressed="false">Weg B · µTuring + Pulses</button>
+</div>
+<figure>
+<div class="sv" id="ppstp01g">{{FIG:pp_stp01_groove}}</div>
+<div class="legend"><span><i style="background:var(--trig)"></i>Trigger</span><span><i style="background:var(--audio)"></i>Audio</span><span>Zahl = Kabel</span></div>
+<figcaption class="ppcap" data-cap-C="&lt;b&gt;Weg A, Chaos.&lt;/b&gt; 281t PULSE OUT 1 in den A-160-2 (15), ÷ 2 an den t-Takt des Chaos (16), t1 Bassdrum, t2 Hi-Hat, t3 Snare (17–19)." data-cap-T="&lt;b&gt;Weg B, µTuring + Pulses.&lt;/b&gt; Dieselbe Uhr (15), ÷ 2 an CLOCK der µTuring (20), drei Pulses-Ausgänge auf Bassdrum, Hi-Hat und Snare (21–23)."><b>Weg A, Chaos.</b> 281t PULSE OUT 1 in den A-160-2 (15), ÷ 2 an den t-Takt des Chaos (16), t1 Bassdrum, t2 Hi-Hat, t3 Snare (17–19).</figcaption>
+</figure>
+<ol class="cables">
+<li><span class="n trig">15</span><div class="r"><div class="route">281t <b>PULSE OUT 1</b> → A-160-2 <b>CLOCK</b></div><div class="why">PULSE OUT gibt am Ende des Decays einen Impuls <span class="tag tag-h">Hersteller</span>, im Loop also einmal pro Zyklus. Ob er im Loop zuverlässig feuert <span class="tag tag-p" id="pr-357">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n trig">16</span><div class="r"><div class="route">A-160-2 <b>÷ 2</b> → Chaos <b>Takteingang der t-Sektion</b></div><div class="why">Ein Schlag auf zwei Filterzyklen. ÷ 2 gibt es in jedem Teilersatz des A-160-2 <span class="tag tag-h">Hersteller</span>. Wie die Buchse am Chaos heißt <span class="tag tag-p" id="pr-358">am Gerät prüfen</span>. Den t-Modus auf Münzwurf stellen, die Modus-LED leuchtet dann grün <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">17</span><div class="r"><div class="route">Chaos <b>t1</b> → Blck_Noir <b>BD</b></div><div class="why">Die t-Ausgänge geben Trigger mit 0 und +8 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">18</span><div class="r"><div class="route">Chaos <b>t2</b> → Blck_Noir <b>Hi-Hat</b> (geschlossen)</div><div class="why">Beim Marbles-Vorbild ist t2 der durchgereichte Takt <span class="tag tag-h">Hersteller</span>: Die Hi-Hat spielt jeden Schlag.</div></div></li>
+<li><span class="n trig">19</span><div class="r"><div class="route">Chaos <b>t3</b> → Blck_Noir <b>SD</b></div><div class="why">t1 und t3 sind die beiden Seiten der Münze: Bei jedem Takt feuert genau einer von beiden <span class="tag tag-h">Hersteller</span>. Ob das Chaos t1, t2 und t3 wie das Vorbild belegt, steht schon in Teil VI.</div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → Passivfader → L6 <b>K5</b></div><div class="why">Ein freier Kanal neben dem Bass auf K3. Wie die Trigger-Buchsen des Blck_Noir beschriftet sind, ist im Porträt offen <span class="tag tag-p">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<p><b>Weg B · µTuring Machine mit Pulses.</b> Kabel 16 bis 19 abziehen, dafür <b>20</b> A-160-2 ÷ 2 → µTuring <b>CLOCK</b>, <b>21–23</b> drei verschiedene Pulses-Ausgänge → BD, Hi-Hat, SD. Ein Pulses-Ausgang feuert nur, wenn sein Bit gesetzt ist <span class="tag tag-h">Hersteller</span>. LENGTH legt fest, nach wie vielen Schlägen sich das Muster wiederholt; der große Regler entscheidet, wie oft ein Bit kippt. Am Rechtsanschlag rastet das Muster ein und wiederholt sich unverändert <span class="tag tag-h">Hersteller</span>.</p>
+<ul>
+<li><b>Chaos BIAS</b> verschiebt die Münze: links mehr Bassdrum, rechts mehr Snare (oder umgekehrt), in der Mitte fünfzig zu fünfzig. Welche Richtung welche ist <span class="tag tag-p" id="pr-359">am Gerät prüfen</span>.</li>
+<li><b>Chaos JITTER</b> zu lassen: Sonst stolpert der Takt, und die Hi-Hat verliert das Raster.</li>
+<li><b>µTuring</b> für die Hi-Hat einen Ausgang wählen, der oft feuert, für die Snare einen seltenen. Eine Folge, die gefällt, mit dem großen Regler am Rechtsanschlag festhalten.</li>
+</ul>
+<p><b>Learning.</b> Groove und Filter teilen sich eine Uhr. Der Impuls kommt am Ende des Decays, also genau dann, wenn der 281t den Cutoff zurückschnappen lässt: Jede Trommel sitzt an derselben Stelle der Filterbewegung. Drehst Du ATTACK 1 oder DECAY 1, ändern sich Tempo und Filterhub zusammen. Für einen spielbaren Groove muss der Zyklus kürzer werden als in der Grundeinstellung; das macht den Bass bewegter, aber das ist der Preis der gemeinsamen Uhr. Die beiden Wege unterscheiden sich im Gedächtnis. Der Chaos wirft bei jedem Schlag neu, und Bassdrum und Snare schließen sich aus: Es kracht nie gleichzeitig, der Groove pendelt zwischen „Bum“ und „Tschak“. Die µTuring merkt sich ihr Muster und verändert es langsam; Bassdrum und Snare können zusammenfallen, dafür entstehen wiederkehrende Figuren.</p>
+<p class="check"><b>Kontrollpunkt Groove</b> Die LED des A-160-2-Ausgangs blinkt bei jedem zweiten Zurückschnappen des Filters. Hi-Hat gleichmäßig (Weg A), darunter abwechselnd und zufällig Bassdrum oder Snare. Dreh DECAY 1 ein Stück zurück: Alles wird schneller, Bass und Drums zusammen.</p>
+</div>
+
 <p class="bst">Wenn es nicht klingt</p>
 <div class="tbl w"><table>
 <thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
@@ -174,6 +205,8 @@
 <tr><td>Zerrt mehr als gewollt</td><td>Mixer und LEVEL zusammen zu heiß</td><td>Mixer-Kanäle zurück oder LEVEL Richtung 5</td></tr>
 <tr><td>Variante 3: ein Oszillator fehlt</td><td>CV-Kabel fehlt; ohne CV bleibt ein A-130-8-Kanal zu</td><td>Kabel 12 und 13 prüfen, LFO-LEDs beobachten</td></tr>
 <tr><td>Variante 3: kein Umschalten, nur Pumpen</td><td>nicht im PHASE-Modus oder Fader 2 nahe 0°</td><td>TOGGLE bis PHASE leuchtet, Fader 2 auf 180°</td></tr>
+<tr><td>Groove: keine Drums</td><td>PULSE OUT feuert nicht oder Chaos-t-Sektion taktet intern</td><td>LED am A-160-2 beobachten, t-Takt auf extern, Kabel 16 prüfen</td></tr>
+<tr><td>Groove: viel zu langsam</td><td>281t-Zyklus lang, dazu ÷ 2</td><td>DECAY 1 und ATTACK 1 kürzer oder einen kleineren Teiler am A-160-2</td></tr>
 <tr><td>Variante 2 nur noch Krach</td><td>FOLD und DRIVE beide hoch, SEM-Eingang übersteuert</td><td>FOLD zurück, LEVEL zurück, Resonanz erst danach</td></tr>
 </tbody></table></div>
 <p class="bst" id="stp01-ref">Querverweise</p>
@@ -181,7 +214,7 @@
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mp-chaos">MOD-CHAOS</a></span> · <span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
 </div>
 {{BACK}}
 </article>
