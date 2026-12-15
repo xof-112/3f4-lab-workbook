@@ -400,13 +400,13 @@ a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
 @media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
 code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
 /* Standard-Patches (STP, seit 2.9) */
-.stp-steig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
 .stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
 .stp-steig a:last-child{border-right:none}
 .stp-steig a:hover{background:var(--surface2)}
 .stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
 .stp-steig span{font-size:14px;color:var(--muted)}
-.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
 .stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
 .stp-learn>*:last-child{margin-bottom:0}
 .stp-learn h4{margin-top:0;color:var(--gate)}
@@ -414,9 +414,11 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 .stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
 .stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
 .stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
 .stp-var>*:last-child{margin-bottom:0}
 .stp-var h4{margin-top:0}
-.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
 </style>
 <!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
@@ -583,9 +585,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 <main>
 <header class="cover" id="start">
-  <p class="eyebrow">Fassung 2.9 · 15. Dezember 2026 · 5 × 148 HP Klapppult</p>
+  <p class="eyebrow">Fassung 2.10 · 15. Dezember 2026 · 5 × 148 HP Klapppult</p>
   <h1>3F4-Lab Workbook</h1>
-  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.9 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 28 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und sechs Polyphonie-Karten für den Bastl 1983, dazu die Standard-Patches mit ihren Learnings, und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
+  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.10 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 28 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und sechs Polyphonie-Karten für den Bastl 1983, dazu die Standard-Patches mit ihren Learnings, und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
   <div class="bands">
     <div><b>B1</b><span>Lernen und Entdecken am Rack</span></div>
     <div><b>B2</b><span>Techniken, Module und Patch-Rezepte</span></div>
@@ -612,7 +614,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><a href="#kwp">Patch-Bibliothek KWP · Status</a></li>
 <li><a href="#kwp-stp">Standard-Patches STP</a></li>
 <li><a href="#regeln">Verweissystem und Regeln</a></li>
-<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.9</a></li>
+<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.10</a></li>
 </ol>
 <p class="tg">Band 1 · Lernen und Entdecken am Rack</p>
 <ol class="tl">
@@ -1016,7 +1018,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </ul>
 
 <h3 id="aenderungen">Was sich geändert hat</h3>
-<p>Fassung 2.9 eröffnet die Standard-Patches mit dem 258-Bass. Fassung 2.8 bringt die Polyphonie mit dem Bastl 1983 in die Patch-Bibliothek, mit µYarns-Varianten für heute. Fassung 2.7 holt das Duo aus Programm und Stylophone OTF in Kapitel <a class="xref" href="#k10-duo">10</a>. Fassung 2.6 bringt die Seite <a class="xref" href="#b2-d05">B2-D-05</a> zum Zusammenspiel von Programm und Stylophone OTF. Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<p>Fassung 2.10 ergänzt den 258-Bass um Variante 3 „spacig“. Fassung 2.9 eröffnet die Standard-Patches mit dem 258-Bass. Fassung 2.8 bringt die Polyphonie mit dem Bastl 1983 in die Patch-Bibliothek, mit µYarns-Varianten für heute. Fassung 2.7 holt das Duo aus Programm und Stylophone OTF in Kapitel <a class="xref" href="#k10-duo">10</a>. Fassung 2.6 bringt die Seite <a class="xref" href="#b2-d05">B2-D-05</a> zum Zusammenspiel von Programm und Stylophone OTF. Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<h4 id="aend-210">Fassung 2.10 · 258-Bass, Variante 3</h4>
+<ul>
+<li><b><a class="xref" href="#stp01-v3">STP-01 Variante 3 „spacig“</a>.</b> Statt des Mixers zwei Kanäle des A-130-8, gegenphasig geöffnet vom FOUR LFO im PHASE-Modus, Summe in Folder und Drive, Faltung vom LFO 3 bewegt. Learning: zwei VCAs als Umschalter, bei hohem Tempo Amplitudenmodulation mit unharmonischen Seitenbändern. Patchplan um Stufe 4 erweitert, Steigerung jetzt satt → wobbelig → fies → spacig.</li>
+<li><b>Teil VI.</b> Drei neue Marken (354–356); jetzt 355.</li>
+<li><b>Quellen.</b> Behringer FOUR LFO (PHASE- und QUAD-Modus, Bereich bis 500 Hz).</li>
+</ul>
 <h4 id="aend-29">Fassung 2.9 · Standard-Patches</h4>
 <ul>
 <li><b>Neue Kategorie <a href="#stp">Standard-Patches · Learnings aus dem Pult</a>.</b> Ein eigener Abschnitt in Teil V, direkt hinter den Klangwege-Karten: bewährte Grund-Patches aus dem Pult, je mit Patchplan, Kabelliste, Reglern als Uhrzeit, Learnings und Varianten als Steigerung. IDs <span class="mono">STP-NN</span>.</li>
@@ -12683,7 +12691,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p class="mono muted">MOD-FOUR LFO · Reihe 2 · Takt, Modulation, Zufall, Logik · 14 HP</p>
 <p><b>FOUR LFO</b> · vierfacher LFO. Kommt vor in 3 Kapiteln von Band 1, 6 Seiten von Band 2, 0 Stil-Lektionen und 7 Patchkarten.</p>
 <dl class="goal">
-<dt>Fundstellen</dt><dd>B1 <a href="#k5">05</a> <a href="#k7">07</a> <a href="#k8">08</a> · B2 <a href="#b2-a01">A-01</a> <a href="#b2-a03">A-03</a> <a href="#b2-a04">A-04</a> <a href="#b2-b06">B-06</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> · KWP <a href="#kwp-06">06</a> <a href="#kwp-12">12</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-17">17</a> <a href="#kwp-19">19</a> <a href="#kwp-20">20</a></dd>
+<dt>Fundstellen</dt><dd>B1 <a href="#k5">05</a> <a href="#k7">07</a> <a href="#k8">08</a> · B2 <a href="#b2-a01">A-01</a> <a href="#b2-a03">A-03</a> <a href="#b2-a04">A-04</a> <a href="#b2-b06">B-06</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> · KWP <a href="#kwp-06">06</a> <a href="#kwp-12">12</a> <a href="#kwp-14">14</a> <a href="#kwp-15">15</a> <a href="#kwp-17">17</a> <a href="#kwp-19">19</a> <a href="#kwp-20">20</a> · STP <a href="#stp01-v3">01</a></dd>
 <dt>Patches</dt><dd><a href="#p-5a">Patch 5A: Formen und Tempi</a> <span class="muted">(<a class="xref" href="#k5">B1-05</a>)</span> · <a href="#p-5b">Patch 5B: Zufall, Stufen, Gleiten</a> <span class="muted">(<a class="xref" href="#k5">B1-05</a>)</span> · <a href="#p-5s">Exkurs 5S · Im Takt: Sync, Reset und Auslösen</a> <span class="muted">(<a class="xref" href="#k5">B1-05</a>)</span> · <a href="#p-5c">Patch 5C: ein Makro, drei Ziele</a> <span class="muted">(<a class="xref" href="#k5">B1-05</a>)</span> · <a href="#p-5d">Patch 5D: die Matrix mischt und verteilt</a> <span class="muted">(<a class="xref" href="#k5">B1-05</a>)</span> · <a href="#p-8c">Patch 8C: die Spirale</a> <span class="muted">(<a class="xref" href="#k8">B1-08</a>)</span> · <a href="#p-kwp06">KWP-06 · Drei Schichten</a> <span class="muted">(<a class="xref" href="#kwp-06">KWP-06</a>)</span> · <a href="#p-kwp12">KWP-12A · Freilaufender Scanner · FOUR LFO</a> <span class="muted">(<a class="xref" href="#kwp-12">KWP-12</a>)</span> · <a href="#p-kwp12d">KWP-12D · Morph 4, richtig gebaut (Merker M1) · A-130-8</a> <span class="muted">(<a class="xref" href="#kwp-12">KWP-12</a>)</span> · <a href="#p-kwp14">KWP-14 · Der Testaufbau</a> <span class="muted">(<a class="xref" href="#kwp-14">KWP-14</a>)</span> · <a href="#p-kwp15">KWP-15 · Vier Taps, abgedunkelter Rückweg, leichtes Leiern</a> <span class="muted">(<a class="xref" href="#kwp-15">KWP-15</a>)</span> · <a href="#p-kwp17">KWP-17 · Filterspirale mit dem Wasp</a> <span class="muted">(<a class="xref" href="#kwp-17">KWP-17</a>)</span> · <a href="#p-kwp19">KWP-19 · Arpeggio, zwei wechselnde Stimmen, Triller</a> <span class="muted">(<a class="xref" href="#kwp-19">KWP-19</a>)</span> · <a href="#p-kwp20">KWP-20 · Shift, Delay, regelbarer Rückweg</a> <span class="muted">(<a class="xref" href="#kwp-20">KWP-20</a>)</span></dd>
 <dt>Am Pult bestätigt</dt><dd><span class="muted">noch nichts eigens bestätigt</span></dd>
 <dt>Noch zu prüfen</dt><dd><ul><li>Synchronisieren. Der LFO übernimmt das Tempo einer Clock. Am FOUR LFO hat jeder Kanal eine Buchse, die per MODE-Schalter auf SYNC gestellt wird; dann folgt der Kanal einer externen Clock. In welchem Verhältnis der Fader dann zum Clock-Tempo steht, ist [prüfen]. <a href="#pr-44">↗&nbsp;Stelle</a></li><li>Die erste Bewegung: ein Sinus, der das Filter um seine Reglerstellung pendeln lässt. Der Polarizer an CV2 bestimmt den Hub. Wie viel Volt der FOUR LFO ausgibt, nennt Behringer nicht; beim Batumi-Vorbild schwingen SAW/ASSIGN und SQUARE zwischen −5 und +5 V. <a href="#pr-51">↗&nbsp;Stelle</a></li><li>FOUR LFO: Ausgangspegel von SINE, ASSIGN und SQUARE; Verhältnis von Fader und Clock in SYNC; Aufgabe der Fader 2–4 in QUAD. <a href="#pr-62">↗&nbsp;Stelle</a></li><li>Am Pult zu prüfen FOUR LFO: Ausgangspegel von SINE, ASSIGN und SQUARE; Verhältnis von Fader und Clock in SYNC; Aufgabe der Fader 2–4 in QUAD. [prüfen] 281t und Volcan: Was ein Trigger im Loop auslöst (Prüftabelle Exkurs 5S); Ausgangspegel des Volcan. … <a href="#pr-64">↗&nbsp;Stelle</a></li><li>Quelle · Trigger im Loop · Sync zum Takt · FOUR LFO · RESET setzt zurück · SYNC · Verhältnis [prüfen] · 281t · [prüfen] · nur über Neustart oder Attack/Decay · Volcan · [prüfen] · nur über Neustart oder Loop aus · EuroPi · Egressus · kein Reset-Eingang; eine Pause über 3,75 s setzt auf Schritt 1 zurück · folgt dem Takt an DIN und … <a href="#pr-188">↗&nbsp;Stelle</a></li><li>Quelle · Trigger im Loop · Sync zum Takt · FOUR LFO · RESET setzt zurück · SYNC · Verhältnis [prüfen] · 281t · [prüfen] · nur über Neustart oder Attack/Decay · Volcan · [prüfen] · nur über Neustart oder Loop aus · EuroPi · Egressus · kein Reset-Eingang; eine Pause über 3,75 s setzt auf Schritt 1 zurück · folgt dem Takt an DIN und … <a href="#pr-189">↗&nbsp;Stelle</a></li><li>Quelle · Trigger im Loop · Sync zum Takt · FOUR LFO · RESET setzt zurück · SYNC · Verhältnis [prüfen] · 281t · [prüfen] · nur über Neustart oder Attack/Decay · Volcan · [prüfen] · nur über Neustart oder Loop aus · EuroPi · Egressus · kein Reset-Eingang; eine Pause über 3,75 s setzt auf Schritt 1 zurück · folgt dem Takt an DIN und … <a href="#pr-190">↗&nbsp;Stelle</a></li><li>FOUR LFO (Modi FREE, QUAD, PHASE, DIVIDE; Reset/Sync pro Kanal) und FOUR PLAY nach Herstellerangaben. Ausgangsbereich des FOUR LFO [prüfen]. Das EuroPi-Skript ist eine ungetestete Skizze aus der Vorlage [prüfen]. <a href="#pr-294">↗&nbsp;Stelle</a></li></ul></dd>
@@ -13050,7 +13058,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p class="mono muted">MOD-A-130-8 · Reihe 4 · Resonatoren, Filter, VCAs, Effekte · 6 HP</p>
 <p><b>A-130-8</b> · acht lineare VCAs mit Summen. Kommt vor in 8 Kapiteln von Band 1, 12 Seiten von Band 2, 6 Stil-Lektionen und 10 Patchkarten.</p>
 <dl class="goal">
-<dt>Fundstellen</dt><dd>B1 <a href="#k1">01</a> <a href="#k2">02</a> <a href="#k3">03</a> <a href="#k4">04</a> <a href="#k5">05</a> <a href="#k6">06</a> <a href="#k8">08</a> <a href="#k9">09</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-a04">A-04</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-b06">B-06</a> <a href="#b2-c02">C-02</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> <a href="#b2-e02">E-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-03">B3-03</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-03">03</a> <a href="#kwp-04">04</a> <a href="#kwp-08">08</a> <a href="#kwp-11">11</a> <a href="#kwp-12">12</a> <a href="#kwp-13">13</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-20">20</a></dd>
+<dt>Fundstellen</dt><dd>B1 <a href="#k1">01</a> <a href="#k2">02</a> <a href="#k3">03</a> <a href="#k4">04</a> <a href="#k5">05</a> <a href="#k6">06</a> <a href="#k8">08</a> <a href="#k9">09</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-a04">A-04</a> <a href="#b2-b01">B-01</a> <a href="#b2-b05">B-05</a> <a href="#b2-b06">B-06</a> <a href="#b2-c02">C-02</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> <a href="#b2-e02">E-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-00">B3-00</a> <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-03">B3-03</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-03">03</a> <a href="#kwp-04">04</a> <a href="#kwp-08">08</a> <a href="#kwp-11">11</a> <a href="#kwp-12">12</a> <a href="#kwp-13">13</a> <a href="#kwp-15">15</a> <a href="#kwp-16">16</a> <a href="#kwp-17">17</a> <a href="#kwp-20">20</a> · STP <a href="#stp01-v3">01</a></dd>
 <dt>Patches</dt><dd><a href="#p-1a">Patch 1A: der Grundton</a> <span class="muted">(<a class="xref" href="#k1">B1-01</a>)</span> · <a href="#p-2a">Patch 2A: die spielbare Stimme</a> <span class="muted">(<a class="xref" href="#k2">B1-02</a>)</span> · <a href="#p-2b">Patch 2B: drei Filter, ein Ton</a> <span class="muted">(<a class="xref" href="#k2">B1-02</a>)</span> · <a href="#p-3a">Patch 3A: ein Anschlag, ein VCA</a> <span class="muted">(<a class="xref" href="#k3">B1-03</a>)</span> · <a href="#p-3c">Patch 3C: linear oder exponentiell</a> <span class="muted">(<a class="xref" href="#k3">B1-03</a>)</span> · <a href="#p-4a">Patch 4A: der Drone bekommt Raum</a> <span class="muted">(<a class="xref" href="#k4">B1-04</a>)</span> · <a href="#p-4b">Patch 4B: eine Fläche über dem Orgelpunkt</a> <span class="muted">(<a class="xref" href="#k4">B1-04</a>)</span> · <a href="#p-8a">Patch 8A: ein Raum am Send</a> <span class="muted">(<a class="xref" href="#k8">B1-08</a>)</span> · <a href="#p-8b">Patch 8B: Echo mit Filter im Loop</a> <span class="muted">(<a class="xref" href="#k8">B1-08</a>)</span> · <a href="#p-9a">Patch 9A: Phrasenzähler und Riser</a> <span class="muted">(<a class="xref" href="#k9">B1-09</a>)</span> · <a href="#p-9b">Patch 9B: das Songpult</a> <span class="muted">(<a class="xref" href="#k9">B1-09</a>)</span> · <a href="#p-b300">Patch B3-00: der Grundpatch</a> <span class="muted">(<a class="xref" href="#b3-00">B3-00</a>)</span> · <a href="#p-b300v">Variante B3-00V: Wasp und Skies</a> <span class="muted">(<a class="xref" href="#b3-00">B3-00</a>)</span> · <a href="#p-b303a">Patch B3-03A: Fremde Wege</a> <span class="muted">(<a class="xref" href="#b3-03">B3-03</a>)</span> · <span class="muted">und 9 weitere im <a href="#b2-f03">Rezeptverzeichnis</a></span></dd>
 <dt>Am Pult bestätigt</dt><dd><ul><li>Lötbrücken offen (Werkszustand): Eine CV-Buchse ohne Stecker hält den Kanal zu.</li><li>Die Gleichspannung aus dem Offset öffnet den VCA. Ab Werk ist der A-130-8 auf 0 bis +5 V abgeglichen: 0 V zu, +5 V voll offen. Die Lötbrücken Deines Exemplars sind offen (Werkszustand): Ohne Kabel in CV 1 bleibt …</li><li>A-130-8: Lötbrücken offen (Werkszustand), keine CV- oder Signal-Verkettung.</li><li>A-130-8 · linear, bei 5 V CV voll offen; Lötbrücken offen, eine CV-Buchse ohne Stecker hält den Kanal also zu</li><li>Nichts zu hören · VCA zu, weil seine CV fehlt (A-130-8 ohne CV bleibt zu); Passivfader zu; Kanal am L6 stumm oder Szene gewechselt · CV-Buchse des VCA, Kanal-LED, Mute</li></ul></dd>
 <dt>Noch zu prüfen</dt><dd><ul><li>Attenuverter Reihe 2: Bereich des Offsets, also ob er die 5 V für den voll offenen A-130-8 erreicht. <a href="#pr-220">↗&nbsp;Stelle</a></li><li>SIG IN verträgt +12 dBu, etwa ±4,4 V Spitze. Ein voller Grundpatch-Ton aus dem A-130-8 kann knapp darüber liegen. Ob der Bode bei OFFSET A auf dem Arbeitspunkt schon zerrt, [prüfen]; wenn ja, OFFSET A eine Spur zurück. <a href="#pr-240">↗&nbsp;Stelle</a></li><li>Echo FEEDBACK-Regler bei externem Rückweg · Wirkung offen [prüfen] · A-130-8-Kanal mit Attenuverter-OFFSET im Rückweg, wie <a class="xref" href="#k8">B1-08</a> Patch <a class="xref" href="#p-8b">8B</a> · <a class="xref" href="#kwp-15">KWP-15</a>, <a class="xref" href="#kwp-17">17</a>, <a class="xref" href="#kwp-20">20</a> <a href="#pr-269">↗&nbsp;Stelle</a></li><li>Rückweg: Tap 4 → SEM → zusätzlich A-130-8 Kanal 2 als Feedback-Regler, wie <a class="xref" href="#k8">B1-08</a> Patch <a class="xref" href="#p-8b">8B</a>. FEEDBACK IN ersetzt die interne Rückführung ganz; ob der FEEDBACK-Regler den externen Weg noch dosiert, ist offen [prüfen]. Der VCA macht das unabhängig davon. <a href="#pr-307">↗&nbsp;Stelle</a></li><li>Feedback-Regler: A-130-8 Kanal 3 mit dem OFFSET des Attenuverters, wie in <a class="xref" href="#k8">B1-08</a> Patch <a class="xref" href="#p-8b">8B</a>; ob der FEEDBACK-Regler des Echos den externen Weg dosiert, ist offen [prüfen]. <a href="#pr-315">↗&nbsp;Stelle</a></li></ul></dd>
@@ -18145,7 +18153,7 @@ while True:
 <h3 id="stp-uebersicht">Die Karten</h3>
 <div class="tbl w"><table class="reg"><thead><tr><th>STP</th><th>Titel</th><th>Learning in einem Satz</th><th>verwandt</th></tr></thead><tbody>
 <tr class="grp"><td colspan="4">Bass und Drone</td></tr>
-<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
+<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
 </tbody></table></div>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 
@@ -18164,31 +18172,33 @@ while True:
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
-<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O</dd>
-<dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN und FOLD <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus und die Beschriftung der Drive-Buchsen am Big-O.</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO</dd>
+<dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN, FOLD und Fold-CV <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus, die Beschriftung der Drive-Buchsen am Big-O und für Variante 3 die Fader-Stellung für 180° und der Ausgangspegel des FOUR LFO.</dd>
 </dl></div>
 
 <div class="stp-steig" role="navigation" aria-label="Steigerung von STP-01">
 <a class="s1" href="#stp01-grund"><b>satt</b><span>Grundpatch · Sinus + Rechteck, Resonanz 10</span></a>
 <a class="s2" href="#stp01-v1"><b>wobbelig</b><span>Variante 1 · Resonanz 4, Polarizer hoch</span></a>
 <a class="s3" href="#stp01-v2"><b>fies</b><span>Variante 2 · Big-O Fold und Drive vor dem SEM</span></a>
+<a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
   <button type="button" data-stage="G" aria-pressed="true">Grundpatch · satt</button>
   <button type="button" data-stage="W" aria-pressed="false">Variante 1 · wobbelig</button>
   <button type="button" data-stage="F" aria-pressed="false">Variante 2 · fies</button>
+  <button type="button" data-stage="S" aria-pressed="false">Variante 3 · spacig</button>
 </div>
 <figure>
-<div class="sv" id="ppstp01"><svg class="pp" viewBox="0 0 1020 440" role="img" aria-label="Patchplan STP-01: 258t OSC 1 und OSC 2 über den Mixer in den SEM, SEM-Ausgang über einen Passivfader direkt in den L6, 281t Kanal 1 im Loop auf CV2 des SEM. In Variante 2 läuft die Mischung erst durch Wavefolder und Drive des Capt’n Big-O.">
-<g class="mod" data-st="G W F">
+<div class="sv" id="ppstp01"><svg class="pp" viewBox="0 0 1020 720" role="img" aria-label="Patchplan STP-01: 258t OSC 1 und OSC 2 über den Mixer in den SEM, SEM-Ausgang über einen Passivfader direkt in den L6, 281t Kanal 1 im Loop auf CV2 des SEM. In Variante 2 läuft die Mischung erst durch Wavefolder und Drive des Capt’n Big-O. In Variante 3 ersetzen zwei Kanäle des A-130-8 den Mixer; der FOUR LFO schaltet sie gegenphasig um und bewegt die Faltung.">
+<g class="mod" data-st="G W F S">
 <rect class="m" x="20" y="20" width="150" height="110" rx="3"/>
 <text class="mt" x="32" y="44">281t</text>
 <text class="ms" x="32" y="60">Kanal 1 · Loop</text>
 <circle class="jk o" cx="160" cy="95" r="7"/>
 <text class="jl" x="148" y="99" text-anchor="end">OUT 1</text>
 </g>
-<g class="mod" data-st="G W F">
+<g class="mod" data-st="G W F S">
 <rect class="m" x="20" y="170" width="150" height="170" rx="3"/>
 <text class="mt" x="32" y="194">258t</text>
 <text class="ms" x="32" y="210">110 Hz · 112 Hz</text>
@@ -18208,8 +18218,8 @@ while True:
 <circle class="jk o" cx="345" cy="265" r="7"/>
 <text class="jl" x="333" y="269" text-anchor="end">OUT</text>
 </g>
-<g class="mod off" data-st="F">
-<rect class="m" x="410" y="300" width="230" height="120" rx="3"/>
+<g class="mod off" data-st="F S">
+<rect class="m" x="410" y="300" width="230" height="160" rx="3"/>
 <text class="mt" x="422" y="324">Capt’n Big-O</text>
 <text class="ms" x="422" y="340">Fold → Drive</text>
 <circle class="jk" cx="425" cy="350" r="7"/>
@@ -18220,8 +18230,36 @@ while True:
 <text class="jl" x="437" y="399">DRIVE IN</text>
 <circle class="jk o" cx="625" cy="395" r="7"/>
 <text class="jl" x="613" y="399" text-anchor="end">DRIVE OUT</text>
+<circle class="jk" cx="425" cy="440" r="7"/>
+<text class="jl" x="437" y="444">FOLD-CV</text>
 </g>
-<g class="mod" data-st="G W F">
+<g class="mod off" data-st="S">
+<rect class="m" x="20" y="470" width="150" height="175" rx="3"/>
+<text class="mt" x="32" y="494">FOUR LFO</text>
+<text class="ms" x="32" y="510">PHASE-Modus</text>
+<circle class="jk o" cx="160" cy="505" r="7"/>
+<text class="jl" x="148" y="509" text-anchor="end">SINE 3</text>
+<circle class="jk o" cx="160" cy="565" r="7"/>
+<text class="jl" x="148" y="569" text-anchor="end">SINE 1</text>
+<circle class="jk o" cx="160" cy="615" r="7"/>
+<text class="jl" x="148" y="619" text-anchor="end">SINE 2</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="230" y="520" width="150" height="190" rx="3"/>
+<text class="mt" x="242" y="544">A-130-8</text>
+<text class="ms" x="242" y="560">zwei Kanäle</text>
+<circle class="jk" cx="245" cy="575" r="7"/>
+<text class="jl" x="257" y="579">IN 2</text>
+<circle class="jk" cx="245" cy="610" r="7"/>
+<text class="jl" x="257" y="614">IN 3</text>
+<circle class="jk" cx="245" cy="645" r="7"/>
+<text class="jl" x="257" y="649">CV 2</text>
+<circle class="jk" cx="245" cy="680" r="7"/>
+<text class="jl" x="257" y="684">CV 3</text>
+<circle class="jk o" cx="365" cy="610" r="7"/>
+<text class="jl" x="353" y="614" text-anchor="end">Σ 1-4</text>
+</g>
+<g class="mod" data-st="G W F S">
 <rect class="m" x="690" y="20" width="160" height="180" rx="3"/>
 <text class="mt" x="702" y="44">A-106-5</text>
 <text class="ms" x="702" y="60">SEM · LP</text>
@@ -18232,7 +18270,7 @@ while True:
 <circle class="jk o" cx="835" cy="165" r="7"/>
 <text class="jl" x="835" y="187" text-anchor="middle">MIX-OUT</text>
 </g>
-<g class="mod" data-st="G W F">
+<g class="mod" data-st="G W F S">
 <rect class="m" x="890" y="20" width="110" height="180" rx="3"/>
 <text class="mt" x="902" y="44">Fader·L6</text>
 <text class="ms" x="902" y="60">ohne VCA</text>
@@ -18242,14 +18280,20 @@ while True:
 <g class="cg" data-st="G W F"><path class="cab audio" d="M160,235 C200,235 205,235 245,235"/><g class="badge audio"><circle cx="202.5" cy="235" r="11"/><text x="202.5" y="239" text-anchor="middle">1</text></g></g>
 <g class="cg" data-st="G W F"><path class="cab audio" d="M160,295 C200,295 205,295 245,295"/><g class="badge audio"><circle cx="202.5" cy="295" r="11"/><text x="202.5" y="299" text-anchor="middle">2</text></g></g>
 <g class="cg" data-st="G W"><path class="cab audio" d="M345,265 C507,265 543,125 705,125"/><g class="badge audio"><circle cx="525" cy="195" r="11"/><text x="525" y="199" text-anchor="middle">3</text></g></g>
-<g class="cg" data-st="G W F"><path class="cab audio" d="M835,165 C875,165 865,115 905,115"/><g class="badge audio"><circle cx="870" cy="140" r="11"/><text x="870" y="144" text-anchor="middle">4</text></g></g>
-<g class="cg" data-st="G W F"><path class="cab cv" d="M160,95 C405.2,95 459.8,70 705,70"/><g class="badge cv"><circle cx="432.5" cy="82.5" r="11"/><text x="432.5" y="86.5" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="G W F S"><path class="cab audio" d="M835,165 C875,165 865,115 905,115"/><g class="badge audio"><circle cx="870" cy="140" r="11"/><text x="870" y="144" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="G W F S"><path class="cab cv" d="M160,95 C405.2,95 459.8,70 705,70"/><g class="badge cv"><circle cx="432.5" cy="82.5" r="11"/><text x="432.5" y="86.5" text-anchor="middle">5</text></g></g>
 <g class="cg off" data-st="F"><path class="cab audio" d="M345,265 C385,265 385,350 425,350"/><g class="badge audio"><circle cx="385" cy="307.5" r="11"/><text x="385" y="311.5" text-anchor="middle">6</text></g></g>
-<g class="cg off" data-st="F"><path class="cab audio" d="M625,350 C695,356.8 355,388.2 425,395"/><g class="badge audio"><circle cx="525" cy="372.5" r="11"/><text x="525" y="376.5" text-anchor="middle">7</text></g></g>
-<g class="cg off" data-st="F"><path class="cab audio" d="M625,395 C665,395 665,125 705,125"/><g class="badge audio"><circle cx="665" cy="260" r="11"/><text x="665" y="264" text-anchor="middle">8</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M625,350 C695,356.8 355,388.2 425,395"/><g class="badge audio"><circle cx="525" cy="372.5" r="11"/><text x="525" y="376.5" text-anchor="middle">7</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M625,395 C665,395 665,125 705,125"/><g class="badge audio"><circle cx="665" cy="260" r="11"/><text x="665" y="264" text-anchor="middle">8</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M160,235 C200,235 205,575 245,575"/><g class="badge audio"><circle cx="202.5" cy="405" r="11"/><text x="202.5" y="409" text-anchor="middle">9</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M160,295 C200,295 205,610 245,610"/><g class="badge audio"><circle cx="202.5" cy="452.5" r="11"/><text x="202.5" y="456.5" text-anchor="middle">10</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M365,610 C405,610 385,350 425,350"/><g class="badge audio"><circle cx="395" cy="480" r="11"/><text x="395" y="484" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="S"><path class="cab cv" d="M160,565 C200,565 205,645 245,645"/><g class="badge cv"><circle cx="202.5" cy="605" r="11"/><text x="202.5" y="609" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="S"><path class="cab cv" d="M160,615 C200,615 205,680 245,680"/><g class="badge cv"><circle cx="202.5" cy="647.5" r="11"/><text x="202.5" y="651.5" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="S"><path class="cab cv" d="M160,505 C279.2,505 305.8,440 425,440"/><g class="badge cv"><circle cx="292.5" cy="472.5" r="11"/><text x="292.5" y="476.5" text-anchor="middle">14</text></g></g>
 </svg></div>
 <div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
-<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, satt.&lt;/b&gt; Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5)." data-cap-W="&lt;b&gt;Variante 1, wobbelig.&lt;/b&gt; Dieselben fünf Kabel. Es ändern sich nur zwei Regler am SEM: Resonanz auf 4, Polarizer deutlich nach rechts." data-cap-F="&lt;b&gt;Variante 2, fies.&lt;/b&gt; Kabel 3 fällt weg. Die Mischung läuft in den Wavefolder des Big-O (6), von FOLD in den Drive (7) und vom Drive in den SEM (8)."><b>Grundpatch, satt.</b> Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5).</figcaption>
+<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, satt.&lt;/b&gt; Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5)." data-cap-W="&lt;b&gt;Variante 1, wobbelig.&lt;/b&gt; Dieselben fünf Kabel. Es ändern sich nur zwei Regler am SEM: Resonanz auf 4, Polarizer deutlich nach rechts." data-cap-F="&lt;b&gt;Variante 2, fies.&lt;/b&gt; Kabel 3 fällt weg. Die Mischung läuft in den Wavefolder des Big-O (6), von FOLD in den Drive (7) und vom Drive in den SEM (8)." data-cap-S="&lt;b&gt;Variante 3, spacig.&lt;/b&gt; Die Oszillatoren laufen in zwei Kanäle des A-130-8 (9, 10), deren Summe in den Folder (11). Der FOUR LFO öffnet die Kanäle gegenphasig (12, 13) und bewegt die Faltung (14); Fold, Drive und SEM wie in Variante 2."><b>Grundpatch, satt.</b> Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5).</figcaption>
 </figure>
 
 <h4 id="stp01-grund">STP-01 · Grundpatch: Sinus, Rechteck, SEM</h4>
@@ -18386,6 +18430,28 @@ while True:
 <p class="check"><b>Kontrollpunkt Variante 2</b> FOLD langsam auf: Der Ton wird erst knurrig, dann metallisch, und das Pulsieren klingt nach Zähnen statt nach Atem. Mit DRIVE wird er dichter und lauter. Wird es nur noch Rauschen, FOLD zurück; wird es zu laut, SEM LEVEL zurück.</p>
 </div>
 
+<div class="stp-var v3">
+<h4 id="stp01-v3">Variante 3 · spacig</h4>
+<p><b>Umschalten statt Mischen.</b> Ausgangspunkt ist Variante 2. Die beiden Oszillatoren gehen nicht mehr in den Mixer, sondern in zwei Kanäle des A-130-8. Der FOUR LFO öffnet sie im PHASE-Modus gegenphasig, um 180° versetzt, und das so schnell wie möglich. Die Summe der beiden Kanäle läuft in den Folder, von dort weiter wie gehabt über den Drive in den SEM. Kabel 1, 2 und 6 abziehen, dafür:</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · FOUR LFO mit TOGGLE auf PHASE · Fader 2 auf 180° · Fader 1 erst langsam, zum Hören · A-130-8 Kanal 2 und 3 frei, Kanal 1 und 4 ohne Signal</div><div class="why">Im PHASE-Modus setzt Fader 1 das Tempo für alle vier LFOs, die Fader 2 bis 4 setzen ihre Phase gegen LFO 1 <span class="tag tag-h">Hersteller</span>. Wo Fader 2 genau 180° erreicht <span class="tag tag-p" id="pr-354">am Gerät prüfen</span>. Ohne Suchen geht es im QUAD-Modus: Dort läuft LFO 3 fest 180° hinter LFO 1 <span class="tag tag-h">Hersteller</span>; dann SINE 3 statt SINE 2 nehmen.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → A-130-8 <b>IN 2</b></div><div class="why">SHAPE 1 bleibt auf Sinus. Genau so nutzt <a class="xref" href="#k1">B1-01</a> den A-130-8 als Mischer.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">258t <b>OSC 2 OUT</b> → A-130-8 <b>IN 3</b></div><div class="why">SHAPE 2 bleibt auf Rechteck.</div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">A-130-8 <b>Summenbuchse 1-4</b> → Big-O <b>F.IN</b></div><div class="why">Die Summe ist laut Doepfer bewusst leiser, damit sie nicht übersteuert <span class="tag tag-h">Hersteller</span>. Der Folder bekommt also weniger Pegel als in Variante 2; FOLD darf weiter auf. Ob das reicht <span class="tag tag-p" id="pr-356">am Gerät prüfen</span>. Kabel 7 und 8 bleiben.</div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">FOUR LFO <b>SINE 1</b> → A-130-8 <b>CV 2</b></div><div class="why">Der A-130-8 ist auf 0 bis +5 V abgeglichen: 0 V zu, +5 V voll offen; eine CV-Buchse ohne Stecker hält den Kanal zu <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">FOUR LFO <b>SINE 2</b> → A-130-8 <b>CV 3</b></div><div class="why">Derselbe Sinus, um 180° verschoben: Wenn Kanal 2 offen ist, ist Kanal 3 zu, und umgekehrt.</div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">FOUR LFO <b>SINE 3</b> → Big-O <b>Fold-CV</b></div><div class="why"><i>Vorschlag.</i> Weil LFO 3 im PHASE-Modus am Tempo von LFO 1 hängt, bewegt sich die Faltung im Takt des Umschaltens; mit Fader 3 verschiebst Du, wo im Zyklus sie am stärksten faltet. Jede andere Quelle an Fold-CV geht genauso.</div></div></li>
+</ol>
+<p class="mh">FOUR LFO in Variante 3</p>
+<ul>
+<li><b>Fader 1:</b> erst langsam zum Hören, dann ganz hoch. Der FOUR LFO reicht laut Behringer bis 500 Hz <span class="tag tag-h">Hersteller</span>, oben also weit in den Hörbereich.</li>
+<li><b>Fader 2:</b> 180° gegen LFO 1. <b>Fader 3:</b> nach Gehör, verschiebt den Faltungshub gegen das Umschalten.</li>
+<li><b>Ausgänge:</b> SINE für weiches Überblenden, SQUARE für hartes Umschalten. Wie weit die Ausgänge schwingen, nennt Behringer nicht; beim Batumi-Vorbild sind es −5 bis +5 V <span class="tag tag-p" id="pr-355">am Gerät prüfen</span>.</li>
+</ul>
+<p><b>Learning.</b> Zwei VCAs mit gegenphasiger Steuerspannung sind ein Umschalter. Schwingt der LFO tatsächlich von −5 bis +5 V, öffnet jeder Kanal nur in seiner positiven Halbwelle, denn unter 0 V bleibt der A-130-8 zu. Mit 180° greifen die Halbwellen ineinander: Sinus, Rechteck, Sinus, Rechteck, nie beide zugleich. Damit verschwindet die 2-Hz-Schwebung weitgehend, denn schweben können nur Töne, die gleichzeitig klingen. Langsam ist das Umschalten ein Rhythmus zwischen zwei Klangfarben. Ab etwa 20 Hz hörst Du keinen Wechsel mehr, sondern eine Amplitudenmodulation: Um jeden Teilton entstehen Seitenbänder im Abstand der LFO-Frequenz. Weil die nicht zu 110 oder 112 Hz passen, klingt das unharmonisch, metallisch, glockig: spacig. Der Folder vervielfacht diese Seitenbänder, und Kabel 14 lässt die Faltung im selben Takt atmen.</p>
+<p class="check"><b>Kontrollpunkt Variante 3</b> Fader 1 langsam: Du hörst Sinus und Rechteck im Wechsel, die LEDs von LFO 1 und 2 blinken abwechselnd. Fader 1 hochziehen: Der Wechsel wird zum Flattern, dann zu einem neuen, schillernden Ton über dem Bass. Fader 2 Richtung 0°: Beide Kanäle gehen gleichzeitig auf und zu, das Umschalten verschwindet, übrig bleibt Tremolo.</p>
+</div>
+
 <p class="bst">Wenn es nicht klingt</p>
 <div class="tbl w"><table>
 <thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
@@ -18395,6 +18461,8 @@ while True:
 <tr><td>Filter bewegt sich nicht</td><td>Polarizer genau auf null oder 281t nicht im Loop</td><td>Polarizer auf 12:30, Modusschalter prüfen, LED beobachten</td></tr>
 <tr><td>Klingt nasal oder spitz</td><td>FREQ zu weit offen, Resonanzbuckel zu hoch</td><td>FREQ zurück Richtung 3,8</td></tr>
 <tr><td>Zerrt mehr als gewollt</td><td>Mixer und LEVEL zusammen zu heiß</td><td>Mixer-Kanäle zurück oder LEVEL Richtung 5</td></tr>
+<tr><td>Variante 3: ein Oszillator fehlt</td><td>CV-Kabel fehlt; ohne CV bleibt ein A-130-8-Kanal zu</td><td>Kabel 12 und 13 prüfen, LFO-LEDs beobachten</td></tr>
+<tr><td>Variante 3: kein Umschalten, nur Pumpen</td><td>nicht im PHASE-Modus oder Fader 2 nahe 0°</td><td>TOGGLE bis PHASE leuchtet, Fader 2 auf 180°</td></tr>
 <tr><td>Variante 2 nur noch Krach</td><td>FOLD und DRIVE beide hoch, SEM-Eingang übersteuert</td><td>FOLD zurück, LEVEL zurück, Resonanz erst danach</td></tr>
 </tbody></table></div>
 <p class="bst" id="stp01-ref">Querverweise</p>
@@ -18402,7 +18470,7 @@ while True:
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span></div>
 </div>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </article>
@@ -18411,8 +18479,8 @@ while True:
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Teil VI</span><h2>Am Pult zu prüfen · alle offenen Marken</h2></div>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
-<p>Hier stehen alle 352 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 352 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 355 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 355 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -18887,6 +18955,9 @@ while True:
 <li><label><input type="checkbox" data-pr="351"><span>SEM LEVEL 6,5: wie stark der Eingang schon verzerrt (mit Level 4 vergleichen).</span></label> <a class="pr-go" href="#pr-351" aria-label="zur Stelle 351">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="352"><span>Capt’n Big-O: Beschriftung der Drive-Buchsen und worauf der Drive-Eingang ohne Stecker normalisiert ist.</span></label> <a class="pr-go" href="#pr-352" aria-label="zur Stelle 352">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="353"><span>STP-01 Variante 2: ob SEM LEVEL gegen die 5 V aus dem Drive zurückgenommen werden muss.</span></label> <a class="pr-go" href="#pr-353" aria-label="zur Stelle 353">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="354"><span>FOUR LFO im PHASE-Modus: Stellung von Fader 2 für 180° gegen LFO 1.</span></label> <a class="pr-go" href="#pr-354" aria-label="zur Stelle 354">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="355"><span>FOUR LFO: Spannungsbereich der Ausgänge SINE und SQUARE (Batumi-Vorbild ±5 V) und damit, ob der A-130-8 nur in der positiven Halbwelle öffnet.</span></label> <a class="pr-go" href="#pr-355" aria-label="zur Stelle 355">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="356"><span>STP-01 Variante 3: ob der leisere Pegel der A-130-8-Summenbuchse für den Folder reicht.</span></label> <a class="pr-go" href="#pr-356" aria-label="zur Stelle 356">↗&nbsp;Stelle</a></li>
 </ol>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </section>
@@ -18895,6 +18966,7 @@ while True:
 <div class="part-h"><span class="pn">Anhang</span><h2>Quellen</h2></div>
 <p>Herstellerangaben in diesem Heft stammen aus diesen Seiten (abgerufen am 3. und 6. November 2026). Was dort nicht stand, ist mit <span class="tag tag-p">am Gerät prüfen</span> markiert.</p>
 <ul class="src">
+<li>Ergänzt für Fassung 2.10 (15. Dezember 2026): <a href="https://www.behringer.com/de/products/0720-ACN" target="_blank" rel="noopener">Behringer FOUR LFO · Produktseite</a> (PHASE: Fader 2–4 setzen die Phase gegen LFO 1; QUAD: 90°, 180°, 270°) · <a href="https://thomannmusic.com/behringer_four_lfo.htm" target="_blank" rel="noopener">Thomann · FOUR LFO</a> (Bereich 500 Hz bis 28 Stunden)</li>
 <li>Ergänzt für Fassung 2.9 (15. Dezember 2026), Standard-Patches: <a href="https://doepfer.de/a1065.htm" target="_blank" rel="noopener">Doepfer A-106-5 SEM Filter</a> (Eingänge, Polarizer an CV2, Verzerrung ab Mittelstellung) · <a href="https://modulargrid.net/e/cre8audio-capt-n-big-o" target="_blank" rel="noopener">Cre8audio Capt’n Big-O · ModularGrid</a> und <a href="https://www.perfectcircuit.com/cre8audio-captn-big-o.html" target="_blank" rel="noopener">Perfect Circuit</a> (Wavefolder auf Sinus normalisiert, Drive mit 75-facher Verstärkung, 5 V Ausgang) · <a href="https://analoguehaven.com/tiptop-audio/258t/manual.pdf" target="_blank" rel="noopener">Tiptop 258t · Handbuch</a> (SHAPE, 5 Hz bis 20 kHz) · <a href="https://analoguehaven.com/tiptop-audio/281t/manual.pdf" target="_blank" rel="noopener">Tiptop 281t · Handbuch</a> (Cyclic, 1 ms bis 10 s)</li>
 <li>Ergänzt für Fassung 2.8 (5. Dezember 2026): <a href="https://bastl-instruments.com/content/files/manual-1983-web.pdf" target="_blank" rel="noopener">Bastl 1983 · Handbuch</a> (Layouts, CV-Eingänge, WINDOW und UPDATE, Quantizer, LISTEN und TUNE, µTune, Clock) · <a href="https://bastl-instruments.com/eurorack/modules/1983" target="_blank" rel="noopener">Bastl 1983 · Produktseite</a> (Maße, Strom) · <a href="https://modulargrid.net/e/bastl-instruments-1983" target="_blank" rel="noopener">ModularGrid 1983</a></li>
 <li>Ergänzt für Fassung 2.6 (27. November 2026): <a href="https://stylophone.com/product/stylophone-on-the-fly/" target="_blank" rel="noopener">Stylophone On-The-Fly · Produktseite</a> · <a href="https://modulargrid.net/e/stylophone-on-the-fly" target="_blank" rel="noopener">ModularGrid On-The-Fly</a> · <a href="https://synthtopia.com/content/2026/11/06/stylophone-on-the-fly-performance-sequencer-features-24-memories-loop-recording" target="_blank" rel="noopener">Synthtopia, 6. November 2026</a>. Bedienelemente des OTF, die dort nicht stehen, folgen Deiner Beschreibung des Geräts.</li>
@@ -18944,7 +19016,7 @@ while True:
 <li>Godfried Toussaint, „The Euclidean Algorithm Generates Traditional Musical Rhythms“, Proceedings BRIDGES 2005</li>
 </ul>
 </section>
-<footer>3F4-Lab Workbook · Fassung 2.9 · 15. Dezember 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-26">KWP-26</a>, Exkurs Bastl 1983, Standard-Patches ab <a class="xref" href="#stp-01">STP-01</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
+<footer>3F4-Lab Workbook · Fassung 2.10 · 15. Dezember 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-26">KWP-26</a>, Exkurs Bastl 1983, Standard-Patches ab <a class="xref" href="#stp-01">STP-01</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
 </main>
 </div>
 

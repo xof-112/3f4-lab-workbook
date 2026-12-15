@@ -11,35 +11,48 @@ def pp_stp01():
 
     def mod(i, x, y, w, h, t, s, st, jacks):
         M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
-    ALL = "G W F"
+    ALL = "G W F S"
     mod("env", 20, 20, 150, 110, "281t", "Kanal 1 · Loop", ALL,
         {"o1": ("OUT 1", 160, 95, "o", "l")})
     mod("vco", 20, 170, 150, 170, "258t", "110 Hz · 112 Hz", ALL,
         {"o1": ("OSC 1 OUT", 160, 235, "o", "l"), "o2": ("OSC 2 OUT", 160, 295, "o", "l")})
-    mod("mix", 230, 170, 130, 170, "Mixer", "CatSynth 4×", ALL,
+    mod("mix", 230, 170, 130, 170, "Mixer", "CatSynth 4×", "G W F",
         {"i1": ("IN 1", 245, 235, "i", "r"), "i2": ("IN 2", 245, 295, "i", "r"),
          "out": ("OUT", 345, 265, "o", "l")})
-    mod("bigo", 410, 300, 230, 120, "Capt’n Big-O", "Fold → Drive", "F",
+    mod("bigo", 410, 300, 230, 160, "Capt’n Big-O", "Fold → Drive", "F S",
         {"fin": ("F.IN", 425, 350, "i", "r"), "fold": ("FOLD", 625, 350, "o", "l"),
-         "din": ("DRIVE IN", 425, 395, "i", "r"), "dout": ("DRIVE OUT", 625, 395, "o", "l")})
+         "din": ("DRIVE IN", 425, 395, "i", "r"), "dout": ("DRIVE OUT", 625, 395, "o", "l"),
+         "fcv": ("FOLD-CV", 425, 440, "i", "r")})
+    mod("four", 20, 470, 150, 175, "FOUR LFO", "PHASE-Modus", "S",
+        {"o3": ("SINE 3", 160, 505, "o", "l"), "o1": ("SINE 1", 160, 565, "o", "l"), "o2": ("SINE 2", 160, 615, "o", "l")})
+    mod("vca", 230, 520, 150, 190, "A-130-8", "zwei Kanäle", "S",
+        {"in2": ("IN 2", 245, 575, "i", "r"), "in3": ("IN 3", 245, 610, "i", "r"),
+         "cv2": ("CV 2", 245, 645, "i", "r"), "cv3": ("CV 3", 245, 680, "i", "r"),
+         "sum": ("Σ 1-4", 365, 610, "o", "l")})
     mod("sem", 690, 20, 160, 180, "A-106-5", "SEM · LP", ALL,
         {"cv2": ("CV2 IN", 705, 70, "i", "r"), "aud": ("AUDIO IN", 705, 125, "i", "r"),
          "mix": ("MIX-OUT", 835, 165, "o", "b")})
     mod("l6", 890, 20, 110, 180, "Fader·L6", "ohne VCA", ALL,
         {"k3": ("KANAL 3", 905, 115, "i", "b")})
     C = [
-        (1, "audio", ("vco", "o1"), ("mix", "i1"), ALL),
-        (2, "audio", ("vco", "o2"), ("mix", "i2"), ALL),
+        (1, "audio", ("vco", "o1"), ("mix", "i1"), "G W F"),
+        (2, "audio", ("vco", "o2"), ("mix", "i2"), "G W F"),
         (3, "audio", ("mix", "out"), ("sem", "aud"), "G W"),
         (4, "audio", ("sem", "mix"), ("l6", "k3"), ALL),
         (5, "cv", ("env", "o1"), ("sem", "cv2"), ALL),
         (6, "audio", ("mix", "out"), ("bigo", "fin"), "F"),
-        (7, "audio", ("bigo", "fold"), ("bigo", "din"), "F"),
-        (8, "audio", ("bigo", "dout"), ("sem", "aud"), "F"),
+        (7, "audio", ("bigo", "fold"), ("bigo", "din"), "F S"),
+        (8, "audio", ("bigo", "dout"), ("sem", "aud"), "F S"),
+        (9, "audio", ("vco", "o1"), ("vca", "in2"), "S"),
+        (10, "audio", ("vco", "o2"), ("vca", "in3"), "S"),
+        (11, "audio", ("vca", "sum"), ("bigo", "fin"), "S"),
+        (12, "cv", ("four", "o1"), ("vca", "cv2"), "S"),
+        (13, "cv", ("four", "o2"), ("vca", "cv3"), "S"),
+        (14, "cv", ("four", "o3"), ("bigo", "fcv"), "S"),
     ]
-    return patchplan(1020, 440, M, C, "G",
+    return patchplan(1020, 720, M, C, "G",
                      "Patchplan STP-01: 258t OSC 1 und OSC 2 über den Mixer in den SEM, SEM-Ausgang über einen Passivfader direkt in den L6, "
-                     "281t Kanal 1 im Loop auf CV2 des SEM. In Variante 2 läuft die Mischung erst durch Wavefolder und Drive des Capt’n Big-O.")
+                     "281t Kanal 1 im Loop auf CV2 des SEM. In Variante 2 läuft die Mischung erst durch Wavefolder und Drive des Capt’n Big-O. In Variante 3 ersetzen zwei Kanäle des A-130-8 den Mixer; der FOUR LFO schaltet sie gegenphasig um und bewegt die Faltung.")
 
 
 def fig_stp01_spek():
