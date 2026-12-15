@@ -12,6 +12,8 @@
 <div class="tbl w"><table class="reg"><thead><tr><th>STP</th><th>Titel</th><th>Learning in einem Satz</th><th>verwandt</th></tr></thead><tbody>
 <tr class="grp"><td colspan="4">Bass und Drone</td></tr>
 <tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA, mit Phasenspiel; Lyra-Variante als Testplan.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
+<tr class="grp"><td colspan="4">Bausteine</td></tr>
+<tr><td class="mono"><a href="#stp-02">STP-02</a></td><td>Sanfter Sidechain</td><td>Platz in der Zeit statt im Spektrum: Eine umgedrehte Hüllkurve duckt den A-130-8-Bus bei jeder Kick um ein paar dB. Fest vorgepatcht, mit Varianten 909, pumpend und nur nass.</td><td class="mono"><a class="xref" href="#b2-a04">B2-A-04</a>, <a class="xref" href="#b2-c02">B2-C-02</a></td></tr>
 </tbody></table></div>
 {{BACK}}
 
@@ -215,6 +217,7 @@
 <li><b>Dichte</b> über die Wahl der Ausgänge: einzelne Bits feuern seltener, Kombinationen öfter. Für eine ruhige Snare ein hohes, einzelnes Bit.</li>
 </ul>
 <p><b>Learning.</b> Groove und Filter teilen sich eine Uhr. Der Impuls kommt am Ende des Decays, also genau dann, wenn der 281t den Cutoff zurückschnappen lässt: Jede Trommel sitzt an derselben Stelle der Filterbewegung. Drehst Du ATTACK 1 oder DECAY 1, ändern sich Tempo und Filterhub zusammen; für einen schnelleren Groove den Teiler weglassen oder den Zyklus kürzer stellen. Dass die Turing hier besser passt als reiner Zufall, liegt am Schieberegister: Bei jedem Takt rücken die Bits eine Stelle weiter <span class="tag tag-h">Hersteller</span>. Bit 4 spielt also dieselbe Folge wie Bit 1, nur drei Schritte später. Bassdrum und Snare antworten sich wie in einem Kanon, und weil die Folge wiederkehrt, entstehen Figuren, die man wiedererkennt und mitspielen kann. Der große Regler entscheidet, wie viel davon sich langsam verändert.</p>
+<p>Damit die Bassdrum gegen den Bass gut durchkommt, passt der Baustein <a class="xref" href="#stp-02">STP-02 Sanfter Sidechain</a>: Bit 1 über einen Mult an Bassdrum und 281t Kanal 4, der Bass läuft dann durch Kanal 5 des A-130-8 statt direkt auf den Fader.</p>
 <p class="check"><b>Kontrollpunkt Groove</b> Die LEDs der Turing rücken bei jedem zweiten Zurückschnappen des Filters einen Schritt weiter. Nach LENGTH Schritten kommt dieselbe Figur wieder. Dreh den großen Regler ein Stück zur Mitte: Die Figur beginnt sich zu verändern. Zurück an den Rechtsanschlag: Sie bleibt stehen.</p>
 </div>
 
@@ -244,6 +247,127 @@
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
 <div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= STP-02 ======================= -->
+<article class="sample" id="stp-02">
+<span class="sid">STP-02 · Standard-Patch · Baustein Mischung</span>
+<h3>Sanfter Sidechain</h3>
+{{READER}}
+<p class="kwp-sub">Die Kick kommt durch, alles andere macht kurz Platz</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Als Baustein festgelegt am 15. Dezember 2026: ein Sidechain, der grundsätzlich vorgepatcht im Pult steckt und in vielen Patches mitläuft. Die Werte sind Startwerte des Buchs <i>(Vorschlag)</i>, bis sie am Pult gespielt sind.</p>
+<div class="facts">
+<div><b>9 Kabel</b><span>3 CV, 2 Trigger, 4 Audio (Grundbaustein)</span></div>
+<div><b>Baustein</b><span>bleibt gesteckt, Stimmen kommen dazu</span></div>
+<div><b>≈ 10 min</b><span>Aufbau mit Einpegeln</span></div>
+<div><b>neu · 2.15</b><span>Standard-Patches</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Derselbe Trigger, der die Kick spielt, startet eine kurze Hüllkurve. Der Attenuverter dreht sie um und hebt sie mit OFFSET auf den Ruhepegel „VCA offen“. Diese Spannung steuert die Kanäle des A-130-8, durch die Bass, Flächen und Effekte laufen: Bei jedem Kickschlag werden sie kurz leiser und kommen dann zurück. Die Kick selbst läuft an diesem Bus vorbei und bleibt voll. Sanft heißt: nur ein paar Dezibel, gerade so viel, dass die Kick Platz hat, ohne dass man ein Pumpen hört.</dd>
+<dt>Module</dt><dd>aktiver Mult (CatSynth) · Tiptop 281t (Kanal 4) · CatSynth Attenuverter · CatSynth 1×8 Mult · Doepfer A-130-8 (Kanäle 5–8 als Sidechain-Bus) · Passivfader · L6; als Kick Blck_Noir oder SoundForce Samples II</dd>
+<dt>Als Baustein</dt><dd>Die Kanäle 5 bis 8 des A-130-8 sind der <b>Sidechain-Bus</b>. Was dort hineingeht, wird geduckt; ihre Summe läuft auf einen eigenen L6-Kanal. Was nicht geduckt werden soll, also die Kick, Hi-Hats oder ein trockener Weg, geht direkt auf den L6. Ein neuer Patch braucht dann nur noch ein Kabel: Stimme in einen freien Kanal 5–8. Die CV verteilt der 1×8 Mult.</dd>
+<dt>Prüfstatus</dt><dd>A-130-8 auf 0 bis +5 V, CV-Buchse ohne Stecker hält den Kanal zu <span class="tag tag-ok">verifiziert</span>. Attenuverter-OFFSET ohne Eingang als Spannungsquelle <span class="tag tag-ok">verifiziert</span>; ob er mit Eingang die +5 V erreicht, ist in Teil VI schon offen. Neu offen sind die DECAY-Stellung für etwa 200 ms, die Summe 5–8 und die Kick-Belegung des Samples II.</dd>
+</dl></div>
+
+<div class="stp-steig" role="navigation" aria-label="Stufen von STP-02">
+<a class="s1" href="#stp02-grund"><b>sanft</b><span>Grundbaustein · ein paar dB, kaum hörbar</span></a>
+<a class="s2" href="#stp02-v1"><b>909</b><span>Variante 1 · Samples II als Kick</span></a>
+<a class="s3" href="#stp02-v2"><b>pumpend</b><span>Variante 2 · tief und lang, als Effekt</span></a>
+<a class="s4" href="#stp02-v3"><b>nur nass</b><span>Variante 3 · trocken bleibt, Effekt duckt</span></a>
+</div>
+
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp02">
+  <button type="button" data-stage="G" aria-pressed="true">Grundbaustein · sanft</button>
+  <button type="button" data-stage="S" aria-pressed="false">Variante 1 · 909</button>
+  <button type="button" data-stage="P" aria-pressed="false">Variante 2 · pumpend</button>
+  <button type="button" data-stage="N" aria-pressed="false">Variante 3 · nur nass</button>
+</div>
+<figure>
+<div class="sv" id="ppstp02">{{FIG:pp_stp02}}</div>
+<div class="legend"><span><i style="background:var(--trig)"></i>Trigger</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--audio)"></i>Audio</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
+<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundbaustein, sanft.&lt;/b&gt; Kick-Trigger über den Mult an Kick und 281t (1–3), Hüllkurve umgedreht und verteilt (4–6), die Stimme durch Kanal 5 (7), Summe 5–8 und Kick getrennt auf den L6 (8, 9)." data-cap-S="&lt;b&gt;Variante 1, 909.&lt;/b&gt; Dieselben Kabel, nur spielt der Samples II die Kick (2, 9). Der Sidechain bleibt unverändert." data-cap-P="&lt;b&gt;Variante 2, pumpend.&lt;/b&gt; Keine neuen Kabel. Attenuverter weiter links, DECAY 4 länger: Aus dem Platzmachen wird ein hörbares Atmen." data-cap-N="&lt;b&gt;Variante 3, nur nass.&lt;/b&gt; Die Stimme geht trocken auf Kanal 4 (12), nur der DELAY OUT des Lyra läuft durch Kanal 6 (10, 11). Kabel 6 und 7 fallen weg."><b>Grundbaustein, sanft.</b> Kick-Trigger über den Mult an Kick und 281t (1–3), Hüllkurve umgedreht und verteilt (4–6), die Stimme durch Kanal 5 (7), Summe 5–8 und Kick getrennt auf den L6 (8, 9).</figcaption>
+</figure>
+
+<h4 id="stp02-grund">STP-02 · Grundbaustein: sanft</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · 281t Kanal 4: Modusschalter auf Attack/Decay · Attenuverter A auf 12 Uhr, OFFSET A zu · L6 K3 und K5 zu · Kick-Quelle wählen: der Trigger, der sonst direkt die Kick spielt (µTuring Bit 1, Drum-Kanal des Programm, Grids)</div><div class="why">Kanal 4 ist ein Vorschlag, weil STP-01 Kanal 1 belegt; jeder freie AD-Generator geht, zum Beispiel der Volcan. Der Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Kick-Trigger → aktiver Mult <b>IN</b></div><div class="why">Ein Trigger, zwei Ziele: Kick und Hüllkurve starten im selben Moment. Wer mehrere Kick-Quellen nutzt, steckt nur dieses eine Kabel um.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Mult <b>OUT</b> → Blck_Noir <b>BD</b></div><div class="why">Statt des bisherigen Direktkabels zur Kick. Die Trigger-Beschriftung des Blck_Noir ist im Porträt noch offen.</div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Mult <b>OUT</b> → 281t <b>TRIG 4</b></div><div class="why">Jeder Kanal hat einen eigenen TRIG-Eingang <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <b>OUT 4</b> → Attenuverter <b>IN A</b></div><div class="why">Die Hüllkurve läuft von 0 auf bis zu 10 V und zurück <span class="tag tag-h">Hersteller</span>, also stärker als nötig. Der Attenuverter nimmt davon nur einen Bruchteil.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → 1×8 Mult <b>IN</b></div><div class="why">Links von 12 Uhr dreht der Attenuverter um: Aus der Spitze nach oben wird eine Delle nach unten. OFFSET hebt das Ganze auf den Ruhepegel.</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">1×8 Mult <b>OUT</b> → A-130-8 <b>CV 5</b></div><div class="why">Für jeden weiteren Kanal des Busses ein Kabel vom 1×8 Mult an CV 6, 7, 8. Ohne Stecker bliebe der Kanal zu <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Stimme, z. B. SEM <b>MIX-OUT</b> aus <a class="xref" href="#stp-01">STP-01</a> → A-130-8 <b>IN 5</b></div><div class="why">Ersetzt dort Kabel 4 (SEM direkt auf den Fader). Weitere Stimmen in IN 6 bis 8.</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">A-130-8 <b>Summe 5-8</b> → Passivfader → L6 <b>K3</b></div><div class="why">Der Bus als ein L6-Kanal. Die Summe ist bewusst leiser <span class="tag tag-h">Hersteller</span>; ob der Pegel am L6 reicht <span class="tag tag-p" id="pr-362">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → Passivfader → L6 <b>K5</b></div><div class="why">Die Kick bleibt außerhalb des Busses, sonst würde sie sich selbst ducken.</div></div></li>
+</ol>
+<p class="mh">Startwerte STP-02 · Grundbaustein (Vorschlag)</p>
+<div class="knobs">
+{{KNOB:7|281t ATTACK 4|Minimum}}
+{{KNOB:11|281t DECAY 4|kurz · ≈ 200 ms}}
+{{KNOB:11|ATTENUVERTER A|umgedreht · wenig|b}}
+{{KNOB:15|OFFSET A|bis VCA voll offen}}
+</div>
+<ul>
+<li><b>Ruhepegel zuerst.</b> Ohne Kick (Kabel 3 gezogen) OFFSET A aufdrehen, bis der Bass am L6 so laut ist wie vorher ohne VCA. Das ist etwa +5 V: Dort ist der A-130-8 voll offen <span class="tag tag-ok">verifiziert</span>. Was oberhalb von +5 V passiert, verstärkt oder begrenzt <span class="tag tag-p" id="pr-363">am Gerät prüfen</span>.</li>
+<li><b>Tiefe.</b> Kabel 3 wieder stecken, Attenuverter A von 12 Uhr langsam nach links. Der A-130-8 ist linear: Zieht die Delle 2,5 V von 5 V ab, ist die Stimme halb so laut, rund −6 dB. Sanft sind −3 bis −6 dB, also 1,5 bis 2,5 V; das liegt nahe 11 Uhr.</li>
+<li><b>Länge.</b> DECAY 4 so, dass die Stimme zurück ist, bevor die nächste Kick kommt: bei Viertel-Kicks um 120 BPM höchstens 500 ms, sanft eher 150 bis 250 ms. Welche Stellung das ist <span class="tag tag-p" id="pr-361">am Gerät prüfen</span>.</li>
+<li><b>Attack</b> am Minimum (1 ms <span class="tag tag-h">Hersteller</span>): Die Delle muss mit dem Kickschlag da sein, nicht danach.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt STP-02</b> Kick allein (K3 zu): Sie klingt wie immer. Bass dazu (K3 auf): Bei jedem Schlag wird er kurz etwas leiser, man hört es kaum, aber die Kick steht klarer. Attenuverter A zurück auf 12 Uhr: Die Kick verschwimmt wieder im Bass. Das ist der Unterschied, um den es geht.</div>
+
+<div class="stp-learn">
+<h4 id="stp02-learn">Learning · Platz in der Zeit statt Platz im Spektrum</h4>
+<p>Kick und Bass teilen sich den Bereich unter 150 Hz. Ein EQ würde einem von beiden dauerhaft etwas wegnehmen. Der Sidechain nimmt dem Bass nur dann etwas weg, wenn die Kick wirklich spielt, und gibt es ihm danach zurück. Darum klingt der Bass zwischen den Schlägen voll, und trotzdem setzt sich die Kick durch.</p>
+<p>Umdrehen und Verschieben sind dabei das ganze Geheimnis. Eine Hüllkurve kann einen VCA nur öffnen. Der Attenuverter macht aus „öffnen bei der Kick“ ein „schließen bei der Kick“, und OFFSET legt fest, dass der Kanal in der Ruhe offen steht. Dieselben zwei Handgriffe tauchen überall auf, wo etwas „gegen“ ein Ereignis arbeiten soll; mehr dazu in <a class="xref" href="#b2-a04">B2-A-04</a>.</p>
+<p>Weil der A-130-8 linear arbeitet, wirkt die Delle in Spannung gleichmäßig, in Lautheit aber oben sanft und unten schnell. Kleine Tiefen klingen deshalb unauffällig, große kippen schnell ins Pumpen. Genau darum fängt der Baustein mit wenig an.</p>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp02-v1">Variante 1 · 909</h4>
+<p><b>Samples II als Kick.</b> Kabel 2 und 9 gehen an den Samples II statt an den Blck_Noir; der Sidechain bleibt, wie er ist. Der Samples II bringt die klassischen Kits mit, von 606 bis 909 und weitere.</p>
+<p><b>Learning.</b> Eine trockene, kurze 909-Kick hat einen klaren Anschlag und wenig Ausklang. Gegen einen tiefen, schwebenden Bass wie <a class="xref" href="#stp-01">STP-01</a> setzt sie sich leichter durch als eine stark bearbeitete Kick; der Sidechain kann dann noch sanfter sein. Der Blck_Noir bleibt die erste Wahl, wenn seine Effekte gefragt sind. Welche Buchse der Samples II triggert und wo die 909-Kick liegt <span class="tag tag-p" id="pr-364">am Gerät prüfen</span>.</p>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp02-v2">Variante 2 · pumpend</h4>
+<p><b>Nur zwei Regler.</b> Attenuverter A weiter nach links (etwa 9 Uhr), DECAY 4 länger, bis die Stimme erst kurz vor der nächsten Kick wieder voll da ist.</p>
+<div class="knobs">
+{{KNOB:9|ATTENUVERTER A|tief|b}}
+{{KNOB:13|281t DECAY 4|lang}}
+</div>
+<p><b>Learning.</b> Jetzt zieht die Delle mehr als 5 V ab, der Kanal geht kurz ganz zu, und die lange Rückkehr wird hörbar: Der Bus atmet im Takt. Das ist kein Platzmachen mehr, sondern ein Rhythmusinstrument, typisch für House und Techno. Mit der Decay-Länge stellst Du das Gefühl: kurz ist straff, lang ist schwer.</p>
+</div>
+
+<div class="stp-var v3">
+<h4 id="stp02-v3">Variante 3 · nur nass</h4>
+<p><b>Trocken bleibt, Effekt duckt.</b> Die Stimme geht direkt auf den L6, nur der Effektweg läuft durch den Bus. Beispiel mit dem Lyra aus <a class="xref" href="#stp01-v4">STP-01 Variante 4</a>: Kabel 6 und 7 ziehen, dafür:</p>
+<ol class="cables">
+<li><span class="n cv">10</span><div class="r"><div class="route">1×8 Mult <b>OUT</b> → A-130-8 <b>CV 6</b></div><div class="why">Derselbe umgedrehte Puls wie im Grundbaustein.</div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">Lyra8-FX <b>DELAY OUT</b> → A-130-8 <b>IN 6</b></div><div class="why">DELAY OUT gibt nur das Delay aus, vor der Distortion <span class="tag tag-h">Hersteller</span>, also den nassen Anteil.</div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">Stimme trocken → Passivfader → L6 <b>K4</b></div><div class="why">Die Stimme selbst wird nicht geduckt, beim Lyra also zusätzlich zum Eingang des Lyra gemultet. Beim Lyra DELAY MIX dafür zu, damit MAIN OUT nicht doppelt nass ist.</div></div></li>
+</ol>
+<p><b>Learning.</b> Bei jedem Schlag tritt das Echo kurz zurück und blüht danach auf. Die Kick bleibt sauber, und der Effekt füllt die Lücken statt sie zuzuschmieren. Das ist dasselbe Prinzip wie der Sidechain an einem Delay im Studio, hier mit zwei Kabeln. Zusammen mit dem Dry/Wet über zwei gegenphasige VCA-Kanäle aus <a class="xref" href="#stp01-v3">STP-01 Variante 3</a> lässt sich der nasse Anteil zusätzlich langsam wandern lassen.</p>
+</div>
+
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Bus ist stumm</td><td>OFFSET A zu oder CV-Kabel fehlt</td><td>OFFSET A auf, Kabel 6 prüfen; ohne CV bleibt der Kanal zu</td></tr>
+<tr><td>Bus leiser als vorher</td><td>OFFSET unter +5 V</td><td>OFFSET A weiter auf, bei gezogenem Kabel 3 gegen den alten Pegel vergleichen</td></tr>
+<tr><td>Bus wird bei der Kick lauter statt leiser</td><td>Attenuverter rechts von 12 Uhr</td><td>Attenuverter A nach links</td></tr>
+<tr><td>Kein Ducken</td><td>281t nicht in AD oder Kabel 3 fehlt</td><td>Modusschalter, LED von Kanal 4 bei jeder Kick beobachten</td></tr>
+<tr><td>Pumpt, obwohl es sanft sein soll</td><td>zu tief oder zu lang</td><td>Attenuverter A Richtung 12 Uhr, DECAY 4 kürzer</td></tr>
+<tr><td>Klickt beim Ducken</td><td>Attack zu kurz bei tiefer Delle</td><td>Attack eine Spur länger oder weniger tief</td></tr>
+<tr><td>Kick wird mitgeduckt</td><td>Kick läuft durch den Bus</td><td>Kick direkt auf den L6 (Kabel 9)</td></tr>
+</tbody></table></div>
+<p class="bst" id="stp02-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1 · 2</b><span class="id"><a href="#k3">B1-03</a></span> Hüllkurven und VCA<br><span class="id"><a href="#b2-a04">B2-A-04</a></span> Attenuverter und Offset<br><span class="id"><a href="#b2-c02">B2-C-02</a></span> VCA-Typen</div>
+<div><b>Standard-Patches</b><span class="id"><a href="#stp-01">STP-01</a></span> Der 258-Bass, mit Groove<br><span class="id"><a href="#stp01-v4">STP-01 V4</a></span> Lyra statt Big-O</div>
+<div><b>Module</b><span class="id"><a href="#mp-281t">MOD-281t</a></span> · <span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-mult">MOD-Mult</a></span> · <span class="id"><a href="#mp-mult-1x8">MOD-1×8 Mult</a></span><br><span class="id"><a href="#mp-samples-ii">MOD-Samples-II</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
 </div>
 {{BACK}}
 </article>

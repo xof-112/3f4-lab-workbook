@@ -152,3 +152,57 @@ def pp_stp01_groove():
     return patchplan(1010, 280, M, C, "T",
                      "Patchplan Groove zu STP-01: PULSE OUT 1 des 281t, wahlweise über den Teiler A-160-2, taktet die µTuring Machine; "
                      "drei Pulses-Ausgänge spielen Bassdrum, Hi-Hat und Snare des Blck_Noir, dessen Summe läuft über einen Passivfader in den L6.")
+
+
+# STP-02 „Sanfter Sidechain“ · Stufen G (Grundbaustein) · S (Samples-II-Kick) · P (Pumpen) · N (nur das Nasse)
+def pp_stp02():
+    M = {}
+
+    def mod(i, x, y, w, h, t, s, st, jacks):
+        M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
+    ALL = "G S P N"
+    mod("kick", 20, 20, 150, 120, "Kick-Trigger", "µTuring · Programm", ALL,
+        {"o": ("TRIG", 155, 80, "o", "l")})
+    mod("mult", 220, 20, 130, 130, "aktiver Mult", "CatSynth", ALL,
+        {"i": ("IN", 235, 70, "i", "r"), "a": ("OUT", 335, 95, "o", "l"), "b": ("OUT", 335, 130, "o", "l")})
+    mod("env", 400, 20, 150, 130, "281t", "Kanal 4 · AD", ALL,
+        {"t": ("TRIG 4", 415, 95, "i", "r"), "o": ("OUT 4", 535, 95, "o", "l")})
+    mod("att", 600, 20, 150, 130, "Attenuverter", "umdrehen + OFFSET", ALL,
+        {"i": ("IN A", 615, 95, "i", "r"), "o": ("OUT A", 735, 95, "o", "l")})
+    mod("m8", 800, 20, 130, 130, "1×8 Mult", "CatSynth aktiv", ALL,
+        {"i": ("IN", 815, 70, "i", "r"), "a": ("OUT", 915, 95, "o", "l"), "b": ("OUT", 915, 130, "o", "l")})
+    mod("smp", 20, 220, 150, 150, "Samples II", "909-Kick", "S",
+        {"t": ("TRIG", 35, 270, "i", "r"), "o": ("OUT", 155, 350, "o", "l")})
+    mod("bn", 220, 220, 150, 150, "Blck_Noir", "Drums", "G P N",
+        {"t": ("BD TRIG", 235, 270, "i", "r"), "o": ("MONO OUT", 355, 350, "o", "l")})
+    mod("voice", 420, 200, 150, 85, "SEM", "Stimme, z. B. STP-01", ALL,
+        {"o": ("MIX-OUT", 555, 268, "o", "l")})
+    mod("lyra", 420, 305, 150, 95, "Lyra8-FX", "nasser Weg", "N",
+        {"o": ("DELAY OUT", 555, 378, "o", "l")})
+    mod("vca", 630, 200, 170, 210, "A-130-8", "Kanal 5 · 6", ALL,
+        {"c5": ("CV 5", 645, 258, "i", "r"), "c6": ("CV 6", 645, 292, "i", "r"),
+         "i5": ("IN 5", 645, 330, "i", "r"), "i6": ("IN 6", 645, 368, "i", "r"),
+         "s": ("SUMME 5-8", 785, 312, "o", "l")})
+    mod("l6", 860, 200, 150, 210, "Fader·L6", "", ALL,
+        {"k3": ("KANAL 3", 875, 312, "i", "r"), "k4": ("KANAL 4", 875, 348, "i", "r"),
+         "k5": ("KANAL 5", 875, 384, "i", "r")})
+    C = [
+        (1, "trig", ("kick", "o"), ("mult", "i"), ALL),
+        (2, "trig", ("mult", "a"), ("bn", "t"), "G P N"),
+        (2, "trig", ("mult", "a"), ("smp", "t"), "S"),
+        (3, "trig", ("mult", "b"), ("env", "t"), ALL),
+        (4, "cv", ("env", "o"), ("att", "i"), ALL),
+        (5, "cv", ("att", "o"), ("m8", "i"), ALL),
+        (6, "cv", ("m8", "a"), ("vca", "c5"), "G S P"),
+        (7, "audio", ("voice", "o"), ("vca", "i5"), "G S P"),
+        (8, "audio", ("vca", "s"), ("l6", "k3"), ALL),
+        (9, "audio", ("bn", "o"), ("l6", "k5"), "G P N"),
+        (9, "audio", ("smp", "o"), ("l6", "k5"), "S"),
+        (10, "cv", ("m8", "b"), ("vca", "c6"), "N"),
+        (11, "audio", ("lyra", "o"), ("vca", "i6"), "N"),
+        (12, "audio", ("voice", "o"), ("l6", "k4"), "N"),
+    ]
+    return patchplan(1030, 430, M, C, "G",
+                     "Patchplan STP-02 Sanfter Sidechain: Der Kick-Trigger geht über einen Mult an die Kick und an Kanal 4 des 281t. "
+                     "Dessen Hüllkurve wird im Attenuverter umgedreht und mit OFFSET auf Ruhepegel gehoben, über den 1×8 Mult an die CV-Eingänge "
+                     "des A-130-8 verteilt und senkt dort Stimmen und Effekte bei jedem Kickschlag kurz ab. Die Kick selbst läuft ungeduckt auf den L6.")
