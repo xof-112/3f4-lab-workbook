@@ -1,4 +1,5 @@
 <title>3F4-Lab Workbook</title>
+<meta name="claude:search" content="Ein dunkles, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
 <meta name="color-scheme" content="dark">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -393,6 +394,25 @@ a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
 .modp .mp-use{font-size:15px;overflow-wrap:anywhere}
 @media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
 code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
 </style>
 <!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
 <style id="xof-ebook-theme">

@@ -1,10 +1,10 @@
 # 3F4-Lab Workbook · Bausatz – setzt alle Teile zu 3f4-lab-workbook.html zusammen.
 # Seit Fassung 2.5 aus der veröffentlichten Seite 2.4 zurückgewonnen: Texte, Tabellen, Register und die meisten
 # Grafiken stehen fertig im HTML. Nur die Grafiken im Dict F kommen noch aus Python (figs*.py).
-import re, figs, figs2, figs3, figs4, figs5, figs6, figs7
+import re, figs, figs2, figs3, figs4, figs5, figs6, figs7, figs8
 ORDER = ("head.html", "body1.html", "body2.html", "ch02.html", "ch03.html", "ch04.html", "ch05.html",
          "ch06.html", "ch07.html", "ch08.html", "ch09.html", "ch10.html",
-         "band2.html", "band3.html", "kwp.html", "pruefen.html", "anhang.html", "script.html")
+         "band2.html", "band3.html", "kwp.html", "stp.html", "pruefen.html", "anhang.html", "script.html")
 html = "\n".join(open(p, encoding="utf-8").read() for p in ORDER)
 html = re.sub(r"\{\{INC:([\w.]+)\}\}", lambda m: open(m.group(1), encoding="utf-8").read(), html)
 F = {"signals": figs.fig_signals, "arch": figs.fig_arch, "levels": figs.fig_levels,
@@ -16,7 +16,8 @@ F = {"signals": figs.fig_signals, "arch": figs.fig_arch, "levels": figs.fig_leve
      "zeitebenen": figs5.fig_zeitebenen, "matrix9": figs5.fig_matrix9, "riser": figs5.fig_riser, "boegen": figs5.fig_boegen,
      "motiv": figs6.fig_motiv, "ctrl10": figs6.fig_ctrl10, "pegel": figs6.fig_pegel, "weg": figs6.fig_weg,
      "suche": figs6.fig_suche, "pp_ch10": figs6.pp_ch10,
-     "a01": figs7.fig_a01, "a02clip": figs7.fig_a02clip, "a02route": figs7.fig_a02route}
+     "a01": figs7.fig_a01, "a02clip": figs7.fig_a02clip, "a02route": figs7.fig_a02route,
+     "pp_stp01": figs8.pp_stp01, "stp01_spek": figs8.fig_stp01_spek}
 html = re.sub(r"\{\{FIG:(\w+)\}\}", lambda m: F[m.group(1)](), html)
 def kn(m):
     return figs.knob(float(m.group(1)), m.group(2), m.group(3), bip=bool(m.group(4)))

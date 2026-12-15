@@ -1,0 +1,162 @@
+<section class="part" id="stp">
+<div class="part-h"><span class="pn">Teil V</span><h2>Standard-Patches · Learnings aus dem Pult</h2></div>
+{{READER}}
+<p>Die Klangwege-Karten (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-26">KWP-26</a>) kommen aus einer Vorlage und wurden an das Pult angepasst. Die Standard-Patches gehen den umgekehrten Weg: Sie sind am Pult entstanden, haben sich dort bewährt und werden hier festgehalten, damit Du sie in zehn Minuten wieder stecken kannst. Jede Karte trägt eine feste ID <span class="mono">STP-NN</span> und erklärt neben dem Patch das <b>Learning</b>: warum er so klingt, wie er klingt. Wer das verstanden hat, braucht die Karte beim nächsten Mal nicht mehr.</p>
+<div class="box-c"><dl class="goal">
+<dt>Herkunft</dt><dd>Werte und Signalweg stammen aus einer eigenen Session am Pult; sie sind der Ausgangspunkt, nicht die Lehrbuch-Fassung. Reglerstellungen stehen als Uhrzeit, bei Doepfer-Reglern zusätzlich als Skalenwert (0 bis 10, 0 = 7 Uhr, 5 = 12 Uhr, 10 = 17 Uhr). Ergänzungen des Buchs, etwa Startwerte, die in der Session nicht notiert wurden, sind als <i>Vorschlag</i> gekennzeichnet.</dd>
+<dt>Aufbau</dt><dd>Kern-Idee · Patchplan mit Stufen · Kabelliste mit Buchsennamen · Startwerte als Regler · Kontrollpunkt · Learnings · Varianten als Steigerung · Fehlersuche · Querverweise. Die Varianten bauen aufeinander auf: Sie ändern erst Regler, dann den Signalweg.</dd>
+<dt>Status</dt><dd><span class="st st-d">am Pult bewährt</span> alle Module stecken im Pult, die Werte sind gespielt und gehört. Herstellerangaben sind markiert <span class="tag tag-h">Hersteller</span>, Offenes steht als <span class="tag tag-p">am Gerät prüfen</span> und ist in <a href="#teil6">Teil VI</a> gesammelt.</dd>
+<dt>Abgrenzung</dt><dd>Ein Standard-Patch ist kein Stil (dafür <a class="xref" href="#b3-00">Band 3</a>) und keine Lektion (dafür <a class="xref" href="#k1">Band 1</a>). Er ist ein Rezept, das Du ohne Vorwissen nachstecken und mit dem Learning dann selbst weiterdrehen kannst.</dd>
+</dl></div>
+<h3 id="stp-uebersicht">Die Karten</h3>
+<div class="tbl w"><table class="reg"><thead><tr><th>STP</th><th>Titel</th><th>Learning in einem Satz</th><th>verwandt</th></tr></thead><tbody>
+<tr class="grp"><td colspan="4">Bass und Drone</td></tr>
+<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
+</tbody></table></div>
+{{BACK}}
+
+<!-- ======================= STP-01 ======================= -->
+<article class="sample" id="stp-01">
+<span class="sid">STP-01 · Standard-Patch · Bass und Drone</span>
+<h3>Der 258-Bass</h3>
+{{READER}}
+<p class="kwp-sub">Satt, fett und vibrierend, ganz ohne LFO</p>
+<p class="kwp-st"><span class="st st-d">am Pult bewährt</span> Gespielt am 15. Dezember 2026. Drone- und Dauerbass: keine Tonhöhen-CV, kein Gate, kein VCA.</p>
+<div class="facts">
+<div><b>5 Kabel</b><span>4 Audio, 1 CV</span></div>
+<div><b><a class="xref" href="#b3-00">B3-00</a></b><span>gleicher Kern wie der Grundpatch</span></div>
+<div><b>≈ 10 min</b><span>Aufbau mit Stimmen</span></div>
+<div><b>neu · 2.9</b><span>Standard-Patches</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O</dd>
+<dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN und FOLD <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus und die Beschriftung der Drive-Buchsen am Big-O.</dd>
+</dl></div>
+
+<div class="stp-steig" role="navigation" aria-label="Steigerung von STP-01">
+<a class="s1" href="#stp01-grund"><b>satt</b><span>Grundpatch · Sinus + Rechteck, Resonanz 10</span></a>
+<a class="s2" href="#stp01-v1"><b>wobbelig</b><span>Variante 1 · Resonanz 4, Polarizer hoch</span></a>
+<a class="s3" href="#stp01-v2"><b>fies</b><span>Variante 2 · Big-O Fold und Drive vor dem SEM</span></a>
+</div>
+
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
+  <button type="button" data-stage="G" aria-pressed="true">Grundpatch · satt</button>
+  <button type="button" data-stage="W" aria-pressed="false">Variante 1 · wobbelig</button>
+  <button type="button" data-stage="F" aria-pressed="false">Variante 2 · fies</button>
+</div>
+<figure>
+<div class="sv" id="ppstp01">{{FIG:pp_stp01}}</div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
+<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, satt.&lt;/b&gt; Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5)." data-cap-W="&lt;b&gt;Variante 1, wobbelig.&lt;/b&gt; Dieselben fünf Kabel. Es ändern sich nur zwei Regler am SEM: Resonanz auf 4, Polarizer deutlich nach rechts." data-cap-F="&lt;b&gt;Variante 2, fies.&lt;/b&gt; Kabel 3 fällt weg. Die Mischung läuft in den Wavefolder des Big-O (6), von FOLD in den Drive (7) und vom Drive in den SEM (8)."><b>Grundpatch, satt.</b> Beide Oszillatoren über den Mixer in den SEM (1–3), der SEM ohne VCA über einen Passivfader in den L6 (4), der 281t im Loop auf CV2 (5).</figcaption>
+</figure>
+
+<h4 id="stp01-grund">STP-01 · Grundpatch: Sinus, Rechteck, SEM</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · L6-Kanal und Passivfader zu · Mixer IN 1 und IN 2 zu · SEM LEVEL zu · 281t Kanal 1: Modusschalter auf Loop (Cyclic) · OSC 1 mit dem Stimmgerät auf 110 Hz (A2) · OSC 2 zunächst gleich, dann mit FINE 2 nach oben, bis Du zwei Pulse pro Sekunde zählst</div><div class="why">Ohne Kabel an CYCLE schaltet nur der Modusschalter den Loop <span class="tag tag-h">Hersteller</span>; er sitzt links unter der CYCLE-Buchse <span class="tag tag-ok">verifiziert</span>. Die 112 Hz stellst Du am schnellsten nach Gehör: Zwei Schwebungen pro Sekunde sind genau 2 Hz Abstand.</div></div></li>
+<li><span class="n audio">1</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → Mixer <b>IN 1</b></div><div class="why">SHAPE 1 ganz links: Sinus. OSC 1 morpht von Sinus zu Säge <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">258t <b>OSC 2 OUT</b> → Mixer <b>IN 2</b></div><div class="why">SHAPE 2 auf Rechteck. OSC 2 morpht von Sinus zu Rechteck <span class="tag tag-h">Hersteller</span>; ob der Rechtsanschlag ein reines Rechteck ist <span class="tag tag-p" id="pr-347">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Mixer <b>OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Wie im Grundpatch <a class="xref" href="#b3-00">B3-00</a>. Zwei Oszillatoren mit je etwa 10 Vpp; darum die Mixer-Kanäle nur halb auf.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → Passivfader → L6 <b>K3</b></div><div class="why">Kein VCA: Der Bass steht, bis Du den Fader zuziehst. Jeder freie L6-Kanal geht; K1 und K2 bleiben für den Raum aus <a class="xref" href="#b3-00">B3-00</a>.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <b>OUT 1</b> → A-106-5 <b>CV2 IN</b></div><div class="why">Kanal 1 im Loop gibt 0 bis 10 V aus <span class="tag tag-h">Hersteller</span>. CV2 hat einen Polarizer, 12 Uhr ist null <span class="tag tag-h">Hersteller</span>; CV1 bliebe ohne Abschwächer und würde den ganzen Regelweg überfahren.</div></div></li>
+</ol>
+<p class="mh">Startwerte STP-01 · Grundpatch</p>
+<div class="knobs">
+{{KNOB:7|258t SHAPE 1|Sinus}}
+{{KNOB:17|258t SHAPE 2|Rechteck}}
+{{KNOB:12|MIXER IN 1 · 2|je halb (Vorschlag)}}
+{{KNOB:15|281t ATTACK 1|15 Uhr · langsam}}
+{{KNOB:9|281t DECAY 1|9 Uhr · kurz}}
+{{KNOB:10.8|SEM FREQ|3,8 · ≈ 10:30}}
+{{KNOB:17|SEM RESONANZ|10 · Maximum}}
+{{KNOB:13.5|SEM LEVEL|6,5}}
+{{KNOB:12|CV2 POLARIZER|12 Uhr · 12:30 fett|b}}
+{{KNOB:7|SEM LP/HP-MIX|LP10 · Tiefpass}}
+</div>
+<ul>
+<li><b>Tonhöhe.</b> OSC 1 auf 110 Hz, OSC 2 auf 112 Hz. Der 258t läuft ohne Bereichsumschalter von 5 Hz bis 20 kHz <span class="tag tag-h">Hersteller</span>; für den feinen Abstand nimm FINE 2, nicht FREQ 2.</li>
+<li><b>281t.</b> Am Panel heißen die Regler ATTACK und DECAY; DECAY ist hier das, was man sonst Release nennt. Beide reichen von 1 ms bis 10 s <span class="tag tag-h">Hersteller</span>. Attack 15 Uhr und Decay 9 Uhr ergeben eine langsam steigende und schnell fallende Rampe. Wie lang ein Zyklus genau ist, zählst Du an der LED <span class="tag tag-p" id="pr-349">am Gerät prüfen</span>.</li>
+<li><b>Polarizer.</b> Bei genau 12 Uhr ist CV2 stumm <span class="tag tag-h">Hersteller</span>, dann arbeitet nur die Schwebung. Eine halbe Stunde nach rechts (12:30) holt den 281t dazu: „super fett“. Ob die Null an Deinem Exemplar genau bei 12 Uhr liegt <span class="tag tag-p" id="pr-348">am Gerät prüfen</span>.</li>
+<li><b>Frequenz.</b> 3,8 auf der Skala, etwa 10:30. Wo der Cutoff damit liegt <span class="tag tag-p" id="pr-350">am Gerät prüfen</span>; hörbar ist, dass der Resonanzbuckel über den Obertönen von OSC 2 sitzt, nicht auf dem Grundton.</li>
+<li><b>Level.</b> 6,5 liegt über der Mitte. Ab etwa Mittelstellung beginnt der SEM-Eingang mit VCO-Pegeln zu verzerren <span class="tag tag-h">Hersteller</span>: Ein Teil des „Satten“ ist sanfte Sättigung. Wie viel, hörst Du im Vergleich mit Level 4 <span class="tag tag-p" id="pr-351">am Gerät prüfen</span>.</li>
+<li><b>Resonanz.</b> 10, ganz auf. Der SEM schwingt nicht selbst <span class="tag tag-h">Hersteller</span>; die Resonanz betont nur die Cutoff-Gegend und bleibt rund.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt STP-01</b> Fader langsam auf: Ein tiefer, voller Ton, der zweimal pro Sekunde anschwillt. Stell den Polarizer genau auf 12 Uhr und zieh Kabel 5: Das Pulsieren bleibt, denn es kommt aus den Oszillatoren. Steck es wieder und dreh auf 12:30: Jetzt atmet zusätzlich der Filter, langsam auf und schnell zu. Zieh zum Schluss kurz Kabel 1: Ohne den Sinus verschwindet das Pulsieren fast ganz, übrig bleibt ein dünneres Rechteck.</div>
+
+<div class="stp-learn">
+<h4 id="stp01-learn">Learning 1 · Das Vibrieren ist eine Schwebung</h4>
+<p>Zwei Töne mit fast gleicher Frequenz laufen abwechselnd in Phase und gegen Phase. In Phase addieren sie sich, gegen Phase löschen sie sich teilweise aus. Das geschieht so oft pro Sekunde, wie die Frequenzen auseinanderliegen: 112 − 110 = <b>2 Hz</b>. Kein LFO, keine Modulation, nur Physik. Das Spielfeld zum Hören steht in Kapitel <a class="xref" href="#beat">01</a>, die Kennwerte in <a class="xref" href="#b2-f01">B2-F-01</a>.</p>
+<div class="tbl"><table>
+<thead><tr><th>Verstimmung bei 110 Hz</th><th>in Cent</th><th>Schwebungsrate</th><th>klingt nach</th><th>eine Oktave höher</th></tr></thead><tbody>
+<tr><td>+ 0,5 Hz</td><td>≈ 8</td><td>0,5 Hz · alle 2 s</td><td>langsames Wandern</td><td>1 Hz</td></tr>
+<tr><td>+ 1 Hz</td><td>≈ 16</td><td>1 Hz · jede Sekunde</td><td>ruhiges Atmen</td><td>2 Hz</td></tr>
+<tr><td><b>+ 2 Hz</b></td><td><b>≈ 31</b></td><td><b>2 Hz · dieser Patch</b></td><td><b>Pulsieren, Vibrieren</b></td><td>4 Hz</td></tr>
+<tr><td>+ 3 Hz</td><td>≈ 47</td><td>3 Hz</td><td>deutliches Pumpen</td><td>6 Hz</td></tr>
+<tr><td>+ 5 Hz</td><td>≈ 77</td><td>5 Hz</td><td>Flirren, Tremolo</td><td>10 Hz</td></tr>
+<tr><td>+ 8 Hz</td><td>≈ 122</td><td>8 Hz</td><td>unruhig, fast rau</td><td>16 Hz</td></tr>
+<tr><td>+ 10 Hz</td><td>≈ 151</td><td>10 Hz</td><td>rau, kippt in einen zweiten Ton</td><td>20 Hz</td></tr>
+</tbody></table></div>
+<p>Die Rate hängt am Abstand in Hertz, nicht am Intervall. Darum steht die letzte Spalte da: Spielst Du denselben Patch eine Oktave höher (beide Oszillatoren verdoppeln ihre Frequenz, der Abstand in Cent bleibt), schwebt er doppelt so schnell. Das ist der Grund, warum dieser Bass ohne Tonhöhen-CV am besten funktioniert: Er hat genau ein Tempo.</p>
+<h4>Learning 2 · Sinus als Fundament, Rechteck als Obertonlieferant</h4>
+<p>Schweben können nur Teiltöne, die einen Partner in der Nähe haben. Der Sinus hat nur seinen Grundton bei 110 Hz. Das Rechteck hat Teiltöne bei 112, 336, 560, 784 Hz und so weiter (nur ungerade Vielfache, mit 1/3, 1/5, 1/7 der Stärke). Also schwebt allein der Grundton, ruhig und gleichmäßig mit 2 Hz. Stünden beide Oszillatoren auf Rechteck, schwebten auch die Obertöne: der dritte mit 6 Hz (330 gegen 336), der fünfte mit 10 Hz. Das klingt schneller und rauer. Gegensätzliche Wellenformen halten die Bewegung unten und sauber.</p>
+<p>Daher auch der Eindruck aus der Session: Das Filter scheint nur noch die Obertöne von OSC 2 zu bewegen. Genau so ist es. Der Sinus hat oberhalb des Cutoffs nichts, was das Filter wegnehmen könnte; er bleibt stehen, wo das Rechteck heller und dunkler wird.</p>
+<p><i>Gegensätzliche Wellenformen.</i> SHAPE von OSC 1 ganz nach links auf Sinus, OSC 2 bleibt auf Rechteck. OSC 1 wird zum ruhigen Sub-Fundament, und das Filter scheint nur noch die Obertöne von OSC 2 zu bewegen.</p>
+<figure>
+<div class="sv">{{FIG:stp01_spek}}</div>
+<figcaption><b>Wer schwebt mit wem.</b> Oben: Nur 110 und 112 Hz bilden ein Paar; die ungeraden Obertöne des Rechtecks stehen allein und damit ruhig. Die gestrichelte SEM-Kurve sitzt über diesen Obertönen, der 281t schiebt sie hin und her (Lage schematisch). Unten: die Summe der beiden Grundtöne, zwei Anschwellungen pro Sekunde.</figcaption>
+</figure>
+<h4>Learning 3 · Der 281t als langsamer Filterhub, der Polarizer als Dosierung</h4>
+<p>Im Loop startet sich der 281t am Ende jedes Decays selbst neu <span class="tag tag-h">Hersteller</span> und wird so zu einem LFO mit einstellbarer Form. Attack 15 Uhr und Decay 9 Uhr ergeben eine schiefe Welle: Der Cutoff steigt langsam und fällt schnell zurück. Der Polarizer an CV2 entscheidet über Stärke und Richtung. Rechts von 12 Uhr öffnet die Rampe das Filter, links davon schließt sie es; 12 Uhr ist null. Darum der große Unterschied zwischen 12:00 und 12:30: Eine halbe Stunde reicht, damit die Rampe die Resonanz über die Obertöne von OSC 2 schiebt.</p>
+<p>Mit Resonanz 10 zeigt der SEM, warum er beliebt ist: Er schwingt nicht selbst, die Spitze bleibt rund und pfeift nicht <span class="tag tag-h">Hersteller</span>. Der Bass klingt dadurch voll statt spitz, auch wenn das Filter weit offen ist.</p>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp01-v1">Variante 1 · wobbelig</h4>
+<p><b>Nur zwei Regler.</b> Resonanz von 10 auf 4 zurück, den Polarizer deutlich nach rechts. Kabel bleiben, wie sie sind.</p>
+<div class="knobs">
+{{KNOB:11|SEM RESONANZ|4}}
+{{KNOB:14.5|CV2 POLARIZER|hoch · ≈ 14:30|b}}
+</div>
+<p><b>Learning.</b> Mit weniger Resonanz ist der Buckel breiter und tiefer: Das Filter wird hörbar als Bewegung statt als Ton. Der höhere Polarizer gibt dem 281t den großen Hub. Jetzt laufen zwei Rhythmen übereinander, das 2-Hz-Pulsieren der Oszillatoren und der langsame, schiefe Filterhub: richtig schön wobbelig. Die 14:30 sind ein Startwert des Buchs; nach Gehör so weit, bis der Hub die Schwebung nicht mehr überdeckt.</p>
+<p class="check"><b>Kontrollpunkt Variante 1</b> Der Ton öffnet sich langsam bis in ein hohles „Wah“ und klappt dann zu; darunter pulsiert er weiter zweimal pro Sekunde. Dreh den Polarizer über 12 Uhr nach links: Die Bewegung kehrt sich um, das Filter schließt langsam und springt auf.</p>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp01-v2">Variante 2 · fies</h4>
+<p><b>Big-O vor den SEM.</b> Beide Oszillatoren zu gleichen Anteilen mischen, die Summe durch den Wavefolder und den Drive des Capt’n Big-O schicken und erst dann ins Filter. Kabel 3 abziehen, dafür:</p>
+<ol class="cables">
+<li><span class="n audio">6</span><div class="r"><div class="route">Mixer <b>OUT</b> → Big-O <b>F.IN</b></div><div class="why">Mixer IN 1 und IN 2 gleich weit auf. F.IN ist der Folder-Eingang; ohne Stecker faltet er den eigenen Sinus des Big-O <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Big-O <b>FOLD</b> → Big-O <b>Drive-Eingang</b></div><div class="why">Der Drive ist im Kern ein 75-fach übersteuerter VCA mit einem eigenen Eingang für fremde Signale <span class="tag tag-h">Hersteller</span>. Wie die Drive-Buchsen auf dem Panel heißen und worauf der Eingang ohne Stecker normalisiert ist <span class="tag tag-p" id="pr-352">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Big-O <b>Drive-Ausgang</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Der Drive gibt etwa 5 V aus <span class="tag tag-h">Hersteller</span>. Mit Level 6,5 verzerrt der SEM-Eingang zusätzlich; ob Du LEVEL zurücknehmen willst <span class="tag tag-p" id="pr-353">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<div class="knobs">
+{{KNOB:12|MIXER IN 1 · 2|gleich auf}}
+{{KNOB:9|BIG-O FOLD|wenig, dann hoch}}
+{{KNOB:10|BIG-O DRIVE|nach Gehör}}
+{{KNOB:12|SEM LEVEL|eher zurück}}
+</div>
+<p><b>Learning.</b> Der Folder bekommt die Summe, also auch den Sinus. Damit ist das ruhige Sub-Fundament weg: Der Folder macht aus der ganzen Mischung neue Obertöne, und das Filter muss jetzt alles bändigen, nicht mehr nur die Obertöne von OSC 2. Dazu kommt etwas, das vorher nicht da war. Wie stark ein Folder faltet, hängt am Pegel. Die Schwebung lässt den Pegel der Summe zweimal pro Sekunde anschwellen und einbrechen; also wird der Klang zweimal pro Sekunde hell und wieder dunkel. Aus dem Lautstärke-Pulsieren wird ein Klangfarben-Pulsieren. Der Drive drückt anschließend die Lautstärkeunterschiede platt und lässt nur die Farbe übrig: richtig fies.</p>
+<p class="check"><b>Kontrollpunkt Variante 2</b> FOLD langsam auf: Der Ton wird erst knurrig, dann metallisch, und das Pulsieren klingt nach Zähnen statt nach Atem. Mit DRIVE wird er dichter und lauter. Wird es nur noch Rauschen, FOLD zurück; wird es zu laut, SEM LEVEL zurück.</p>
+</div>
+
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Kein Pulsieren, nur ein Ton</td><td>OSC 2 gleich gestimmt oder zu weit weg</td><td>FINE 2 nachstellen, zwei Pulse pro Sekunde zählen</td></tr>
+<tr><td>Pulsieren zu schnell oder rau</td><td>Abstand größer als 3 Hz</td><td>FINE 2 zurück, Tabelle in Learning 1</td></tr>
+<tr><td>Klingt dünn</td><td>SHAPE 1 nicht ganz links oder IN 1 zu leise</td><td>SHAPE 1 an den Anschlag, IN 1 so laut wie IN 2</td></tr>
+<tr><td>Filter bewegt sich nicht</td><td>Polarizer genau auf null oder 281t nicht im Loop</td><td>Polarizer auf 12:30, Modusschalter prüfen, LED beobachten</td></tr>
+<tr><td>Klingt nasal oder spitz</td><td>FREQ zu weit offen, Resonanzbuckel zu hoch</td><td>FREQ zurück Richtung 3,8</td></tr>
+<tr><td>Zerrt mehr als gewollt</td><td>Mixer und LEVEL zusammen zu heiß</td><td>Mixer-Kanäle zurück oder LEVEL Richtung 5</td></tr>
+<tr><td>Variante 2 nur noch Krach</td><td>FOLD und DRIVE beide hoch, SEM-Eingang übersteuert</td><td>FOLD zurück, LEVEL zurück, Resonanz erst danach</td></tr>
+</tbody></table></div>
+<p class="bst" id="stp01-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
+<div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
+</div>
+{{BACK}}
+</article>
+</section>
