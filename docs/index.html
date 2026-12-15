@@ -415,10 +415,11 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 .stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
 .stp-var.v2{border-left-color:var(--trig)}
 .stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
 .stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
 .stp-var>*:last-child{margin-bottom:0}
 .stp-var h4{margin-top:0}
-.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
 @media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
 </style>
@@ -586,9 +587,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 <main>
 <header class="cover" id="start">
-  <p class="eyebrow">Fassung 2.13 · 15. Dezember 2026 · 5 × 148 HP Klapppult</p>
+  <p class="eyebrow">Fassung 2.14 · 15. Dezember 2026 · 5 × 148 HP Klapppult</p>
   <h1>3F4-Lab Workbook</h1>
-  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.13 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 28 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und sechs Polyphonie-Karten für den Bastl 1983, dazu die Standard-Patches mit ihren Learnings, und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
+  <p class="lede">Ein zusammenhängendes Lern- und Nachschlagewerk für genau dieses Rack. Die Fassung 2.14 ist der redigierte Endstand mit den ersten Handbuch-Abgleichen: der Bauplan aller Bände, alle zehn Kapitel von Band 1, alle 28 Seiten aus Band 2 mit Modulübersicht, Verweisregister und 44 Modulporträts, Band 3 mit Grundpatch, fünf Stil-Lektionen und einem Stilvergleich, als Teil V die Patch-Bibliothek mit zwanzig Patchkarten aus „Klangwege im Pult“ und sechs Polyphonie-Karten für den Bastl 1983, dazu die Standard-Patches mit ihren Learnings, und als Teil VI die Liste aller Stellen, die noch am Pult zu prüfen sind. Jede ID im Text ist ein Link, und jedes Kapitel lässt sich vorlesen.</p>
   <div class="bands">
     <div><b>B1</b><span>Lernen und Entdecken am Rack</span></div>
     <div><b>B2</b><span>Techniken, Module und Patch-Rezepte</span></div>
@@ -615,7 +616,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><a href="#kwp">Patch-Bibliothek KWP · Status</a></li>
 <li><a href="#kwp-stp">Standard-Patches STP</a></li>
 <li><a href="#regeln">Verweissystem und Regeln</a></li>
-<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.13</a></li>
+<li><a href="#aenderungen">Was sich geändert hat · Fassung 2.14</a></li>
 </ol>
 <p class="tg">Band 1 · Lernen und Entdecken am Rack</p>
 <ol class="tl">
@@ -1019,7 +1020,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </ul>
 
 <h3 id="aenderungen">Was sich geändert hat</h3>
-<p>Fassung 2.13 stellt den Groove ganz auf die µTuring Machine um. Fassung 2.12 ergänzt den Groove um den Weg ohne Teiler. Fassung 2.11 gibt dem 258-Bass einen Groove aus dem 281t-Loop. Fassung 2.10 ergänzt den 258-Bass um Variante 3 „spacig“. Fassung 2.9 eröffnet die Standard-Patches mit dem 258-Bass. Fassung 2.8 bringt die Polyphonie mit dem Bastl 1983 in die Patch-Bibliothek, mit µYarns-Varianten für heute. Fassung 2.7 holt das Duo aus Programm und Stylophone OTF in Kapitel <a class="xref" href="#k10-duo">10</a>. Fassung 2.6 bringt die Seite <a class="xref" href="#b2-d05">B2-D-05</a> zum Zusammenspiel von Programm und Stylophone OTF. Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<p>Fassung 2.14 gibt dem 258-Bass das Phasenspiel und eine Lyra-Variante zum Testen. Fassung 2.13 stellt den Groove ganz auf die µTuring Machine um. Fassung 2.12 ergänzt den Groove um den Weg ohne Teiler. Fassung 2.11 gibt dem 258-Bass einen Groove aus dem 281t-Loop. Fassung 2.10 ergänzt den 258-Bass um Variante 3 „spacig“. Fassung 2.9 eröffnet die Standard-Patches mit dem 258-Bass. Fassung 2.8 bringt die Polyphonie mit dem Bastl 1983 in die Patch-Bibliothek, mit µYarns-Varianten für heute. Fassung 2.7 holt das Duo aus Programm und Stylophone OTF in Kapitel <a class="xref" href="#k10-duo">10</a>. Fassung 2.6 bringt die Seite <a class="xref" href="#b2-d05">B2-D-05</a> zum Zusammenspiel von Programm und Stylophone OTF. Fassung 2.5 stellt die Seite auf das dunkle Farbsystem „Kante“ um. Fassung 2.4 gibt der Formleiste in Kapitel <a class="xref" href="#k9">09</a> einen Ton. Fassung 2.3 bindet die EuroPi mit Egressus Melodiam als Modulationsquelle ein. Fassung 2.2 baut die Vorlesefunktion um. Fassung 2.1 gleicht offene Marken mit Handbüchern, Kurzanleitungen und Herstellerseiten ab. Fassung 2.0 war die Schlussredaktion über das ganze Werk: neue Wege durch das Buch und eine einheitliche Sprache.</p>
+<h4 id="aend-214">Fassung 2.14 · 258-Bass, Phasenspiel und Lyra-Test</h4>
+<ul>
+<li><b><a class="xref" href="#stp01-phase">STP-01 Variante 3 · Phasenspiel</a>.</b> Fader 2 des FOUR LFO als Spielregler zwischen 180° (abwechselnd durchschlagend) und 0° (gleichzeitig durchschlagend, Schwebung zurück, stärkere Faltung). Mit Learning und zwei neuen Zeilen in der Fehlersuche.</li>
+<li><b><a class="xref" href="#stp01-v4">STP-01 Variante 4 · Lyra statt Big-O</a></b> als Testplan, noch nicht gespielt: Lyra8-FX direkt hinter den Oszillatoren, vor dem SEM, Delayzeit und Feedback per CV oder Selbstmodulation; Kabel 21–24.</li>
+<li><b>Teil VI.</b> Zwei neue Marken (359, 360); jetzt 359.</li>
+</ul>
 <h4 id="aend-213">Fassung 2.13 · Groove mit der µTuring Machine</h4>
 <ul>
 <li><b><a class="xref" href="#stp01-groove">STP-01 Groove</a> neu gefasst.</b> Der Weg über den Chaos ist entfallen; der Groove läuft nur noch über die µTuring Machine mit Pulses, getaktet vom 281t, der A-160-2 ist optional. Neues Learning: Das Schieberegister macht aus Bassdrum und Snare einen Kanon derselben Folge. Patchplan, Fehlersuche und Querverweise angepasst.</li>
@@ -12205,7 +12212,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr id="mod-blck-noir"><td class="mono">30</td><td><b>Endorphin.es Blck_Noir</b><br><span class="mono muted">MOD-Blck_Noir</span></td><td>Drum-Stimmen</td><td>B1 <a href="#k6">06</a> <a href="#k7">07</a> · B2 <a href="#b2-b05">B-05</a> <a href="#b2-d04">D-04</a> · <a href="#b3-02">B3-02</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-09">09</a> <a href="#kwp-11">11</a> <a href="#kwp-16">16</a></td></tr>
 <tr id="mod-samples-ii"><td class="mono">4</td><td><b>SoundForce Samples II</b><br><span class="mono muted"><a class="xref" href="#mp-samples-ii">MOD-Samples-II</a></span> · <a href="#mp-samples-ii">Porträt</a></td><td>Sample-Player</td><td>B1 <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-d04">D-04</a> <a href="#b2-e04">E-04</a> · KWP <a href="#kwp-13">13</a> <a href="#kwp-18">18</a></td></tr>
 <tr id="mod-four-play"><td class="mono">12</td><td><b>Behringer FOUR PLAY</b><br><span class="mono muted"><a class="xref" href="#mp-four-play">MOD-FOUR PLAY</a></span> · <a href="#mp-four-play">Porträt</a></td><td>vierfacher VCA</td><td>B1 <a href="#k1">01</a> <a href="#k2">02</a> <a href="#k3">03</a> <a href="#k4">04</a> <a href="#k5">05</a> <a href="#k6">06</a> <a href="#k8">08</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-b01">B-01</a> <a href="#b2-b02">B-02</a> <a href="#b2-b05">B-05</a> <a href="#b2-b06">B-06</a> <a href="#b2-c02">C-02</a> <a href="#b2-c03">C-03</a> <a href="#b2-c04">C-04</a> <a href="#b2-d04">D-04</a> <a href="#b2-e02">E-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · KWP <a href="#kwp-01">01</a> <a href="#kwp-02">02</a> <a href="#kwp-03">03</a> <a href="#kwp-05">05</a> <a href="#kwp-06">06</a> <a href="#kwp-07">07</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-12">12</a> <a href="#kwp-13">13</a> <a href="#kwp-14">14</a> <a href="#kwp-16">16</a> <a href="#kwp-20">20</a></td></tr>
-<tr id="mod-lyra8-fx"><td class="mono">20</td><td><b>SOMA Lyra8-FX</b><br><span class="mono muted">MOD-Lyra8-FX</span></td><td>Delay und Verzerrung</td><td>B1 <a href="#k8">08</a> · B2 <a href="#b2-e01">E-01</a> <a href="#b2-e02">E-02</a> · <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-18">18</a> <a href="#kwp-20">20</a></td></tr>
+<tr id="mod-lyra8-fx"><td class="mono">20</td><td><b>SOMA Lyra8-FX</b><br><span class="mono muted">MOD-Lyra8-FX</span></td><td>Delay und Verzerrung</td><td>B1 <a href="#k8">08</a> · B2 <a href="#b2-e01">E-01</a> <a href="#b2-e02">E-02</a> · <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-18">18</a> <a href="#kwp-20">20</a> · STP <a href="#stp01-v4">01</a></td></tr>
 <tr class="grp"><td colspan="4">Reihe 4 · Resonatoren, Filter, VCAs, Effekte</td></tr>
 <tr id="mod-muxlicer"><td class="mono">16</td><td><b>Befaco Muxlicer</b><br><span class="mono muted"><a class="xref" href="#mp-muxlicer">MOD-Muxlicer</a></span> · <a href="#mp-muxlicer">Porträt</a></td><td>Sequential Switch, Sequencer</td><td>B1 <a href="#k5">05</a> <a href="#k6">06</a> <a href="#k7">07</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a01">A-01</a> <a href="#b2-c04">C-04</a> <a href="#b2-d01">D-01</a> <a href="#b2-d03">D-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f02">F-02</a> · <a href="#b3-01">B3-01</a> <a href="#b3-02">B3-02</a> <a href="#b3-04">B3-04</a> · KWP <a href="#kwp-07">07</a> <a href="#kwp-09">09</a> <a href="#kwp-10">10</a> <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-18">18</a> <a href="#kwp-19">19</a></td></tr>
 <tr id="mod-rings"><td class="mono">14</td><td><b>Rings (Tunefish)</b><br><span class="mono muted"><a class="xref" href="#mp-rings">MOD-Rings</a></span> · <a href="#mp-rings">Porträt</a></td><td>Resonator</td><td>B1 <a href="#k2">02</a> <a href="#k4">04</a> <a href="#k6">06</a> <a href="#k9">09</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-b04">B-04</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> <a href="#b2-f01">F-01</a> · <a href="#b3-01">B3-01</a> <a href="#b3-03">B3-03</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · KWP <a href="#kwp-03">03</a> <a href="#kwp-04">04</a> <a href="#kwp-05">05</a> <a href="#kwp-12">12</a> <a href="#kwp-13">13</a> <a href="#kwp-15">15</a> <a href="#kwp-19">19</a></td></tr>
@@ -12478,7 +12485,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr><td class="mono"><a href="#mp-l6">MOD-L6</a></td><td>Zoom LiveTrak L6</td><td>B1 <a href="#k1">01</a> <a href="#k8">08</a> <a href="#k10">10</a> · B2 <a href="#b2-a02">A-02</a> <a href="#b2-e03">E-03</a> <a href="#b2-e04">E-04</a> · <a href="#b3-00">B3-00</a> · KWP <a href="#kwp-01">01</a></td></tr>
 <tr><td class="mono"><a href="#mp-leoleo">MOD-LeoLeo</a></td><td>Voxmachina Leo Leo</td><td>B1 <a href="#k6">06</a></td></tr>
 <tr><td class="mono"><a href="#mod-logic">MOD-Logic</a></td><td>CatSynth Slimline Switchable Logic Gate</td><td>KWP <a href="#kwp-13">13</a></td></tr>
-<tr><td class="mono"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></td><td>SOMA Lyra8-FX</td><td>B1 <a href="#k8">08</a> · <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-18">18</a> <a href="#kwp-20">20</a></td></tr>
+<tr><td class="mono"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></td><td>SOMA Lyra8-FX</td><td>B1 <a href="#k8">08</a> · <a href="#b3-03">B3-03</a> · KWP <a href="#kwp-18">18</a> <a href="#kwp-20">20</a> · STP <a href="#stp01-v4">01</a></td></tr>
 <tr><td class="mono"><a href="#mp-masterkeyboard">MOD-Masterkeyboard</a></td><td>88er Masterkeyboard</td><td><span class="muted">noch nirgends zitiert</span></td></tr>
 <tr><td class="mono"><a href="#mp-mgrids">MOD-mGrids</a></td><td>Michigan Synth Works MicroGrids (mGrids)</td><td>B1 <a href="#k7">07</a> · B2 <a href="#b2-d04">D-04</a> · <a href="#b3-02">B3-02</a> · KWP <a href="#kwp-11">11</a> <a href="#kwp-13">13</a> <a href="#kwp-18">18</a></td></tr>
 <tr><td class="mono"><a href="#mp-milky-way">MOD-Milky Way</a></td><td>Endorphin.es Milky Way</td><td>B1 <a href="#k4">04</a> <a href="#k8">08</a> · B2 <a href="#b2-e01">E-01</a> <a href="#b2-f01">F-01</a> · <a href="#b3-01">B3-01</a> · KWP <a href="#kwp-02">02</a> <a href="#kwp-03">03</a> <a href="#kwp-04">04</a> <a href="#kwp-08">08</a> <a href="#kwp-15">15</a></td></tr>
@@ -18169,7 +18176,7 @@ while True:
 <h3 id="stp-uebersicht">Die Karten</h3>
 <div class="tbl w"><table class="reg"><thead><tr><th>STP</th><th>Titel</th><th>Learning in einem Satz</th><th>verwandt</th></tr></thead><tbody>
 <tr class="grp"><td colspan="4">Bass und Drone</td></tr>
-<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
+<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA, mit Phasenspiel; Lyra-Variante als Testplan.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
 </tbody></table></div>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 
@@ -18188,7 +18195,7 @@ while True:
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
-<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für den Groove µTuring Machine mit Pulses, Blck_Noir und optional A-160-2</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für Variante 4 (noch zu testen) SOMA Lyra8-FX statt Big-O; für den Groove µTuring Machine mit Pulses, Blck_Noir und optional A-160-2</dd>
 <dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN, FOLD und Fold-CV <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus, die Beschriftung der Drive-Buchsen am Big-O und für Variante 3 die Fader-Stellung für 180° und der Ausgangspegel des FOUR LFO.</dd>
 </dl></div>
 
@@ -18199,6 +18206,7 @@ while True:
 <a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
 <p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt.</p>
+<p class="kwp-st">Noch nicht gespielt ist <a href="#stp01-v4">Variante 4 „Lyra statt Big-O“</a>: der Lyra8-FX direkt hinter den Oszillatoren, mit modulierter Delayzeit, Feedback und Selbstmodulation. Sie steht als Testplan auf der Karte.</p>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
   <button type="button" data-stage="G" aria-pressed="true">Grundpatch · satt</button>
@@ -18466,7 +18474,34 @@ while True:
 <li><b>Ausgänge:</b> SINE für weiches Überblenden, SQUARE für hartes Umschalten. Wie weit die Ausgänge schwingen, nennt Behringer nicht; beim Batumi-Vorbild sind es −5 bis +5 V <span class="tag tag-p" id="pr-355">am Gerät prüfen</span>.</li>
 </ul>
 <p><b>Learning.</b> Zwei VCAs mit gegenphasiger Steuerspannung sind ein Umschalter. Schwingt der LFO tatsächlich von −5 bis +5 V, öffnet jeder Kanal nur in seiner positiven Halbwelle, denn unter 0 V bleibt der A-130-8 zu. Mit 180° greifen die Halbwellen ineinander: Sinus, Rechteck, Sinus, Rechteck, nie beide zugleich. Damit verschwindet die 2-Hz-Schwebung weitgehend, denn schweben können nur Töne, die gleichzeitig klingen. Langsam ist das Umschalten ein Rhythmus zwischen zwei Klangfarben. Ab etwa 20 Hz hörst Du keinen Wechsel mehr, sondern eine Amplitudenmodulation: Um jeden Teilton entstehen Seitenbänder im Abstand der LFO-Frequenz. Weil die nicht zu 110 oder 112 Hz passen, klingt das unharmonisch, metallisch, glockig: spacig. Der Folder vervielfacht diese Seitenbänder, und Kabel 14 lässt die Faltung im selben Takt atmen.</p>
+<p class="mh" id="stp01-phase">Spielweise · Phasenspiel</p>
+<p>Fader 2 ist in dieser Variante der eigentliche Spielregler; die Idee stammt aus der Session am 15. Dezember 2026. Bei 180° greifen die Kanäle ineinander: Sinus und Rechteck schlagen <b>abwechselnd</b> durch, die Schwebung ist weitgehend weg. Schiebst Du Fader 2 Richtung 0°, laufen beide LFOs auf derselben Phase: Beide Kanäle öffnen <b>gleichzeitig</b>, die 2-Hz-Schwebung kommt zurück, und weil jetzt beide Oszillatoren zugleich in den Folder laufen, faltet er stärker. Jeder Hub schlägt gemeinsam und härter durch. Dazwischen überlappen sich die Halbwellen teilweise, ein Stück gemeinsam, ein Stück im Wechsel.</p>
+<ul>
+<li><b>Als Spannungsbogen:</b> abwechselnd ist Entspannung, gleichzeitig ist Druck. Fader 2 im Lauf zwischen beiden Stellungen hin und her schieben, ohne Filter oder Pegel anzufassen.</li>
+<li><b>Mit langsamem Fader 1</b> hörst Du den Unterschied als Rhythmus (Wechselschlag gegen Doppelschlag), mit schnellem als Klangfarbe.</li>
+<li><b>Pegel im Blick:</b> In Phase bekommt der Folder fast doppelt so viel Signal. Wird es dort zu wild, FOLD ein Stück zurück.</li>
+</ul>
+<p><b>Learning.</b> Dasselbe Prinzip wie die Schwebung aus Learning 1, eine Ebene höher: Die Phase entscheidet, ob sich zwei Dinge addieren oder abwechseln. Bei den Oszillatoren erledigt das die Verstimmung von selbst, beim FOUR LFO stellst Du es von Hand.</p>
 <p class="check"><b>Kontrollpunkt Variante 3</b> Fader 1 langsam: Du hörst Sinus und Rechteck im Wechsel, die LEDs von LFO 1 und 2 blinken abwechselnd. Fader 1 hochziehen: Der Wechsel wird zum Flattern, dann zu einem neuen, schillernden Ton über dem Bass. Fader 2 Richtung 0°: Beide Kanäle gehen gleichzeitig auf und zu, das Umschalten verschwindet, übrig bleibt Tremolo.</p>
+</div>
+
+<div class="stp-var v4">
+<h4 id="stp01-v4">Variante 4 · Lyra statt Big-O</h4>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Testplan aus der Session am 15. Dezember 2026: statt Folder und Drive den Lyra8-FX direkt hinter die beiden Oszillatoren setzen und dort Delayzeit und Feedback modulieren oder die Selbstmodulation nutzen.</p>
+<p><b>Lyra vor den SEM.</b> Ausgangspunkt ist Variante 2, nur ersetzt der Lyra8-FX den Big-O. Kabel 6, 7 und 8 abziehen (aus dem Grundpatch: Kabel 3), dafür:</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Lyra DELAY MIX und DISTORTION MIX zu · beide Delayzeiten kurz · FEEDBACK niedrig · Modulationstiefe beider Stufen zu · IN-Regler zu</div><div class="why">Der Lyra8-FX hat zwei Delays mit je eigenem Zeitregler und eigener Zeitmodulation, ein gemeinsames Feedback und dahinter eine Distortion; MAIN OUT führt beides, DELAY OUT nur das Delay vor der Distortion <span class="tag tag-h">Hersteller</span>. Mit beiden Mix-Reglern zu klingt es wie der Grundpatch: ein guter Ausgangspunkt zum Vergleichen.</div></div></li>
+<li><span class="n audio">21</span><div class="r"><div class="route">Mixer <b>OUT</b> → Lyra8-FX <b>AUDIO IN</b></div><div class="why">Beide Oszillatoren wie im Grundpatch: Sinus und Rechteck, je halb auf. Der IN-Regler bestimmt, wie viel Signal verarbeitet wird <span class="tag tag-h">Hersteller</span>, und treibt schnell in die Sättigung.</div></div></li>
+<li><span class="n audio">22</span><div class="r"><div class="route">Lyra8-FX <b>MAIN OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Der SEM sitzt dahinter und bändigt, was der Lyra anrichtet. Ob SEM LEVEL gegen den Pegel aus MAIN OUT zurück muss <span class="tag tag-p" id="pr-359">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route"><i>Vorschlag.</i> FOUR LFO <b>SINE 1</b> → Lyra8-FX <b>DELAY TIME CV</b></div><div class="why">Die Zeit-CV wirkt auf beide Stufen, dosiert über den Modulationsregler der jeweiligen Stufe <span class="tag tag-h">Hersteller</span>. Langsam, damit die Delayzeit wandert. Jede freie, langsame Quelle geht, etwa ein zweiter Kanal des 281t im Loop.</div></div></li>
+<li><span class="n cv">24</span><div class="r"><div class="route"><i>Vorschlag.</i> FOUR LFO <b>SINE 2</b> → Lyra8-FX <b>FEEDBACK CV</b></div><div class="why">Feedback hat einen eigenen CV-Eingang mit Abschwächer <span class="tag tag-h">Hersteller</span>. Wie stark beide CV-Eingänge auf die Pegel des FOUR LFO reagieren <span class="tag tag-p" id="pr-360">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<ul>
+<li><b>Selbstmodulation:</b> Den Schalter einer Stufe von CV auf SELF stellen. Dann moduliert der eigene Delay-Ausgang die Zeit bzw. Abtastrate dieser Stufe, ohne Kabel <span class="tag tag-h">Hersteller</span>; der Modulationsregler der Stufe dosiert. Erst eine Stufe, dann beide.</li>
+<li><b>Reihenfolge beim Testen:</b> DELAY MIX auf, kurze Zeiten · Zeiten langsam auseinander · FEEDBACK hoch · Zeit-CV oder SELF zuschalten · ganz zum Schluss DISTORTION MIX als Ersatz für den Drive.</li>
+</ul>
+<p><b>Was zu erwarten ist.</b> Kurze Delayzeiten legen eine leicht verzögerte Kopie über den Bass; das wirkt wie ein Kammfilter, bewegt wie ein Chorus <span class="tag tag-h">Hersteller</span>. Weil der Bass schon mit 2 Hz schwebt, überlagern sich dann zwei Bewegungen: die Schwebung der Oszillatoren und das Wandern der Kopie, sobald die Zeit-CV oder SELF die Delayzeit verschiebt. Dabei ändert sich kurz die Tonhöhe der Kopie, gegen den stehenden Ton entsteht eine weitere, unruhige Schwebung. Die Selbstmodulation bringt dazu ein sprödes Aufbrechen ins Signal, bevor die Distortion zugreift <span class="tag tag-h">Hersteller</span>. Anders als beim Big-O bleibt der Sinus als Fundament länger erhalten, denn das Delay ist stark gefiltert und faltet nichts. Ob das als Bass trägt oder eher als Fläche, ist die Frage für den Test.</p>
+<p class="check"><b>Kontrollpunkt Variante 4</b> Beide Mix-Regler zu: Der Grundpatch ist wieder da. DELAY MIX auf: Der Bass wird hohler und breiter. Mit SELF beginnt er zu flattern und zu brechen. Mit DISTORTION MIX wird er dichter. Wird es nur noch Brei, FEEDBACK zuerst zurück.</p>
 </div>
 
 <div class="stp-var gr">
@@ -18565,6 +18600,9 @@ while True:
 <tr><td>Groove: immer dasselbe</td><td>großer Regler am Rechtsanschlag</td><td>ein Stück Richtung Mitte</td></tr>
 <tr><td>Groove: zerfällt</td><td>großer Regler zu nah an der Mitte</td><td>Richtung Rechtsanschlag</td></tr>
 <tr><td>Groove: viel zu langsam</td><td>281t-Zyklus lang, dazu ÷ 2</td><td>A-160-2 weglassen oder DECAY 1 und ATTACK 1 kürzer</td></tr>
+<tr><td>Variante 3: Phasenspiel bringt keinen Druck</td><td>Fader 2 nicht nah genug an 0° oder Folder schon am Anschlag</td><td>Fader 2 weiter Richtung 0°, FOLD etwas zurück, damit Platz nach oben bleibt</td></tr>
+<tr><td>Variante 4: kein Unterschied zum Grundpatch</td><td>DELAY MIX und DISTORTION MIX zu oder IN-Regler zu</td><td>IN auf, dann DELAY MIX</td></tr>
+<tr><td>Variante 4: kippt in Dauerrauschen</td><td>FEEDBACK zu hoch, dazu SELF</td><td>FEEDBACK zurück, SELF-Stufe auf CV</td></tr>
 <tr><td>Variante 2 nur noch Krach</td><td>FOLD und DRIVE beide hoch, SEM-Eingang übersteuert</td><td>FOLD zurück, LEVEL zurück, Resonanz erst danach</td></tr>
 </tbody></table></div>
 <p class="bst" id="stp01-ref">Querverweise</p>
@@ -18572,7 +18610,7 @@ while True:
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
 </div>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </article>
@@ -18581,8 +18619,8 @@ while True:
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Teil VI</span><h2>Am Pult zu prüfen · alle offenen Marken</h2></div>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
-<p>Hier stehen alle 357 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 357 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 359 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 359 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -19062,6 +19100,8 @@ while True:
 <li><label><input type="checkbox" data-pr="356"><span>STP-01 Variante 3: ob der leisere Pegel der A-130-8-Summenbuchse für den Folder reicht.</span></label> <a class="pr-go" href="#pr-356" aria-label="zur Stelle 356">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="357"><span>281t im Loop: ob PULSE OUT 1 bei jedem Zyklus zuverlässig feuert und die µTuring sicher taktet.</span></label> <a class="pr-go" href="#pr-357" aria-label="zur Stelle 357">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="358"><span>µTuring Pulses: Beschriftung der Ausgänge und welche Kombinationen der Expander bietet (Vorschlag: Bit 1 Bassdrum, 1+2 Hi-Hat, Bit 4 Snare).</span></label> <a class="pr-go" href="#pr-358" aria-label="zur Stelle 358">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="359"><span>STP-01 Variante 4: ob SEM LEVEL gegen den Pegel aus dem Lyra8-FX MAIN OUT zurückgenommen werden muss.</span></label> <a class="pr-go" href="#pr-359" aria-label="zur Stelle 359">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="360"><span>Lyra8-FX: wie stark DELAY TIME CV und FEEDBACK CV auf die Pegel des FOUR LFO reagieren.</span></label> <a class="pr-go" href="#pr-360" aria-label="zur Stelle 360">↗&nbsp;Stelle</a></li>
 </ol>
 <a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>
 </section>
@@ -19120,7 +19160,7 @@ while True:
 <li>Godfried Toussaint, „The Euclidean Algorithm Generates Traditional Musical Rhythms“, Proceedings BRIDGES 2005</li>
 </ul>
 </section>
-<footer>3F4-Lab Workbook · Fassung 2.13 · 15. Dezember 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-26">KWP-26</a>, Exkurs Bastl 1983, Standard-Patches ab <a class="xref" href="#stp-01">STP-01</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
+<footer>3F4-Lab Workbook · Fassung 2.14 · 15. Dezember 2026 · Bauplan, Band 1 (<a class="xref" href="#k1">B1-01</a> bis <a class="xref" href="#k10">B1-10</a>), Band 2 (<a class="xref" href="#b2-a01">B2-A-01</a> bis <a class="xref" href="#b2-f04">B2-F-04</a> mit Modulübersicht, Verweisregister und 44 Modulporträts), Band 3 (<a class="xref" href="#b3-00">B3-00</a> bis <a class="xref" href="#b3-05">B3-05</a> mit Stilvergleich), Teil V Patch-Bibliothek (<a class="xref" href="#kwp-01">KWP-01</a> bis <a class="xref" href="#kwp-26">KWP-26</a>, Exkurs Bastl 1983, Standard-Patches ab <a class="xref" href="#stp-01">STP-01</a>), Teil VI Am Pult prüfen · xof, 2026</footer>
 </main>
 </div>
 

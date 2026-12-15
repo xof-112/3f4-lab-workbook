@@ -11,7 +11,7 @@
 <h3 id="stp-uebersicht">Die Karten</h3>
 <div class="tbl w"><table class="reg"><thead><tr><th>STP</th><th>Titel</th><th>Learning in einem Satz</th><th>verwandt</th></tr></thead><tbody>
 <tr class="grp"><td colspan="4">Bass und Drone</td></tr>
-<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
+<tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA, mit Phasenspiel; Lyra-Variante als Testplan.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
 </tbody></table></div>
 {{BACK}}
 
@@ -30,7 +30,7 @@
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
-<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für den Groove µTuring Machine mit Pulses, Blck_Noir und optional A-160-2</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für Variante 4 (noch zu testen) SOMA Lyra8-FX statt Big-O; für den Groove µTuring Machine mit Pulses, Blck_Noir und optional A-160-2</dd>
 <dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN, FOLD und Fold-CV <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus, die Beschriftung der Drive-Buchsen am Big-O und für Variante 3 die Fader-Stellung für 180° und der Ausgangspegel des FOUR LFO.</dd>
 </dl></div>
 
@@ -41,6 +41,7 @@
 <a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
 <p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt.</p>
+<p class="kwp-st">Noch nicht gespielt ist <a href="#stp01-v4">Variante 4 „Lyra statt Big-O“</a>: der Lyra8-FX direkt hinter den Oszillatoren, mit modulierter Delayzeit, Feedback und Selbstmodulation. Sie steht als Testplan auf der Karte.</p>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
   <button type="button" data-stage="G" aria-pressed="true">Grundpatch · satt</button>
@@ -161,7 +162,34 @@
 <li><b>Ausgänge:</b> SINE für weiches Überblenden, SQUARE für hartes Umschalten. Wie weit die Ausgänge schwingen, nennt Behringer nicht; beim Batumi-Vorbild sind es −5 bis +5 V <span class="tag tag-p" id="pr-355">am Gerät prüfen</span>.</li>
 </ul>
 <p><b>Learning.</b> Zwei VCAs mit gegenphasiger Steuerspannung sind ein Umschalter. Schwingt der LFO tatsächlich von −5 bis +5 V, öffnet jeder Kanal nur in seiner positiven Halbwelle, denn unter 0 V bleibt der A-130-8 zu. Mit 180° greifen die Halbwellen ineinander: Sinus, Rechteck, Sinus, Rechteck, nie beide zugleich. Damit verschwindet die 2-Hz-Schwebung weitgehend, denn schweben können nur Töne, die gleichzeitig klingen. Langsam ist das Umschalten ein Rhythmus zwischen zwei Klangfarben. Ab etwa 20 Hz hörst Du keinen Wechsel mehr, sondern eine Amplitudenmodulation: Um jeden Teilton entstehen Seitenbänder im Abstand der LFO-Frequenz. Weil die nicht zu 110 oder 112 Hz passen, klingt das unharmonisch, metallisch, glockig: spacig. Der Folder vervielfacht diese Seitenbänder, und Kabel 14 lässt die Faltung im selben Takt atmen.</p>
+<p class="mh" id="stp01-phase">Spielweise · Phasenspiel</p>
+<p>Fader 2 ist in dieser Variante der eigentliche Spielregler; die Idee stammt aus der Session am 15. Dezember 2026. Bei 180° greifen die Kanäle ineinander: Sinus und Rechteck schlagen <b>abwechselnd</b> durch, die Schwebung ist weitgehend weg. Schiebst Du Fader 2 Richtung 0°, laufen beide LFOs auf derselben Phase: Beide Kanäle öffnen <b>gleichzeitig</b>, die 2-Hz-Schwebung kommt zurück, und weil jetzt beide Oszillatoren zugleich in den Folder laufen, faltet er stärker. Jeder Hub schlägt gemeinsam und härter durch. Dazwischen überlappen sich die Halbwellen teilweise, ein Stück gemeinsam, ein Stück im Wechsel.</p>
+<ul>
+<li><b>Als Spannungsbogen:</b> abwechselnd ist Entspannung, gleichzeitig ist Druck. Fader 2 im Lauf zwischen beiden Stellungen hin und her schieben, ohne Filter oder Pegel anzufassen.</li>
+<li><b>Mit langsamem Fader 1</b> hörst Du den Unterschied als Rhythmus (Wechselschlag gegen Doppelschlag), mit schnellem als Klangfarbe.</li>
+<li><b>Pegel im Blick:</b> In Phase bekommt der Folder fast doppelt so viel Signal. Wird es dort zu wild, FOLD ein Stück zurück.</li>
+</ul>
+<p><b>Learning.</b> Dasselbe Prinzip wie die Schwebung aus Learning 1, eine Ebene höher: Die Phase entscheidet, ob sich zwei Dinge addieren oder abwechseln. Bei den Oszillatoren erledigt das die Verstimmung von selbst, beim FOUR LFO stellst Du es von Hand.</p>
 <p class="check"><b>Kontrollpunkt Variante 3</b> Fader 1 langsam: Du hörst Sinus und Rechteck im Wechsel, die LEDs von LFO 1 und 2 blinken abwechselnd. Fader 1 hochziehen: Der Wechsel wird zum Flattern, dann zu einem neuen, schillernden Ton über dem Bass. Fader 2 Richtung 0°: Beide Kanäle gehen gleichzeitig auf und zu, das Umschalten verschwindet, übrig bleibt Tremolo.</p>
+</div>
+
+<div class="stp-var v4">
+<h4 id="stp01-v4">Variante 4 · Lyra statt Big-O</h4>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Testplan aus der Session am 15. Dezember 2026: statt Folder und Drive den Lyra8-FX direkt hinter die beiden Oszillatoren setzen und dort Delayzeit und Feedback modulieren oder die Selbstmodulation nutzen.</p>
+<p><b>Lyra vor den SEM.</b> Ausgangspunkt ist Variante 2, nur ersetzt der Lyra8-FX den Big-O. Kabel 6, 7 und 8 abziehen (aus dem Grundpatch: Kabel 3), dafür:</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Lyra DELAY MIX und DISTORTION MIX zu · beide Delayzeiten kurz · FEEDBACK niedrig · Modulationstiefe beider Stufen zu · IN-Regler zu</div><div class="why">Der Lyra8-FX hat zwei Delays mit je eigenem Zeitregler und eigener Zeitmodulation, ein gemeinsames Feedback und dahinter eine Distortion; MAIN OUT führt beides, DELAY OUT nur das Delay vor der Distortion <span class="tag tag-h">Hersteller</span>. Mit beiden Mix-Reglern zu klingt es wie der Grundpatch: ein guter Ausgangspunkt zum Vergleichen.</div></div></li>
+<li><span class="n audio">21</span><div class="r"><div class="route">Mixer <b>OUT</b> → Lyra8-FX <b>AUDIO IN</b></div><div class="why">Beide Oszillatoren wie im Grundpatch: Sinus und Rechteck, je halb auf. Der IN-Regler bestimmt, wie viel Signal verarbeitet wird <span class="tag tag-h">Hersteller</span>, und treibt schnell in die Sättigung.</div></div></li>
+<li><span class="n audio">22</span><div class="r"><div class="route">Lyra8-FX <b>MAIN OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Der SEM sitzt dahinter und bändigt, was der Lyra anrichtet. Ob SEM LEVEL gegen den Pegel aus MAIN OUT zurück muss <span class="tag tag-p" id="pr-359">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route"><i>Vorschlag.</i> FOUR LFO <b>SINE 1</b> → Lyra8-FX <b>DELAY TIME CV</b></div><div class="why">Die Zeit-CV wirkt auf beide Stufen, dosiert über den Modulationsregler der jeweiligen Stufe <span class="tag tag-h">Hersteller</span>. Langsam, damit die Delayzeit wandert. Jede freie, langsame Quelle geht, etwa ein zweiter Kanal des 281t im Loop.</div></div></li>
+<li><span class="n cv">24</span><div class="r"><div class="route"><i>Vorschlag.</i> FOUR LFO <b>SINE 2</b> → Lyra8-FX <b>FEEDBACK CV</b></div><div class="why">Feedback hat einen eigenen CV-Eingang mit Abschwächer <span class="tag tag-h">Hersteller</span>. Wie stark beide CV-Eingänge auf die Pegel des FOUR LFO reagieren <span class="tag tag-p" id="pr-360">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<ul>
+<li><b>Selbstmodulation:</b> Den Schalter einer Stufe von CV auf SELF stellen. Dann moduliert der eigene Delay-Ausgang die Zeit bzw. Abtastrate dieser Stufe, ohne Kabel <span class="tag tag-h">Hersteller</span>; der Modulationsregler der Stufe dosiert. Erst eine Stufe, dann beide.</li>
+<li><b>Reihenfolge beim Testen:</b> DELAY MIX auf, kurze Zeiten · Zeiten langsam auseinander · FEEDBACK hoch · Zeit-CV oder SELF zuschalten · ganz zum Schluss DISTORTION MIX als Ersatz für den Drive.</li>
+</ul>
+<p><b>Was zu erwarten ist.</b> Kurze Delayzeiten legen eine leicht verzögerte Kopie über den Bass; das wirkt wie ein Kammfilter, bewegt wie ein Chorus <span class="tag tag-h">Hersteller</span>. Weil der Bass schon mit 2 Hz schwebt, überlagern sich dann zwei Bewegungen: die Schwebung der Oszillatoren und das Wandern der Kopie, sobald die Zeit-CV oder SELF die Delayzeit verschiebt. Dabei ändert sich kurz die Tonhöhe der Kopie, gegen den stehenden Ton entsteht eine weitere, unruhige Schwebung. Die Selbstmodulation bringt dazu ein sprödes Aufbrechen ins Signal, bevor die Distortion zugreift <span class="tag tag-h">Hersteller</span>. Anders als beim Big-O bleibt der Sinus als Fundament länger erhalten, denn das Delay ist stark gefiltert und faltet nichts. Ob das als Bass trägt oder eher als Fläche, ist die Frage für den Test.</p>
+<p class="check"><b>Kontrollpunkt Variante 4</b> Beide Mix-Regler zu: Der Grundpatch ist wieder da. DELAY MIX auf: Der Bass wird hohler und breiter. Mit SELF beginnt er zu flattern und zu brechen. Mit DISTORTION MIX wird er dichter. Wird es nur noch Brei, FEEDBACK zuerst zurück.</p>
 </div>
 
 <div class="stp-var gr">
@@ -205,6 +233,9 @@
 <tr><td>Groove: immer dasselbe</td><td>großer Regler am Rechtsanschlag</td><td>ein Stück Richtung Mitte</td></tr>
 <tr><td>Groove: zerfällt</td><td>großer Regler zu nah an der Mitte</td><td>Richtung Rechtsanschlag</td></tr>
 <tr><td>Groove: viel zu langsam</td><td>281t-Zyklus lang, dazu ÷ 2</td><td>A-160-2 weglassen oder DECAY 1 und ATTACK 1 kürzer</td></tr>
+<tr><td>Variante 3: Phasenspiel bringt keinen Druck</td><td>Fader 2 nicht nah genug an 0° oder Folder schon am Anschlag</td><td>Fader 2 weiter Richtung 0°, FOLD etwas zurück, damit Platz nach oben bleibt</td></tr>
+<tr><td>Variante 4: kein Unterschied zum Grundpatch</td><td>DELAY MIX und DISTORTION MIX zu oder IN-Regler zu</td><td>IN auf, dann DELAY MIX</td></tr>
+<tr><td>Variante 4: kippt in Dauerrauschen</td><td>FEEDBACK zu hoch, dazu SELF</td><td>FEEDBACK zurück, SELF-Stufe auf CV</td></tr>
 <tr><td>Variante 2 nur noch Krach</td><td>FOLD und DRIVE beide hoch, SEM-Eingang übersteuert</td><td>FOLD zurück, LEVEL zurück, Resonanz erst danach</td></tr>
 </tbody></table></div>
 <p class="bst" id="stp01-ref">Querverweise</p>
@@ -212,7 +243,7 @@
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span></div>
 </div>
 {{BACK}}
 </article>

@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.13, 15. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Standard-Patches ab STP-01 „Der 258-Bass“, Teil VI „Am Pult prüfen“ mit 357 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
+Stand: Fassung 2.14, 15. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Standard-Patches ab STP-01 „Der 258-Bass“, Teil VI „Am Pult prüfen“ mit 359 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
