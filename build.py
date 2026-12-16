@@ -17,7 +17,7 @@ F = {"signals": figs.fig_signals, "arch": figs.fig_arch, "levels": figs.fig_leve
      "motiv": figs6.fig_motiv, "ctrl10": figs6.fig_ctrl10, "pegel": figs6.fig_pegel, "weg": figs6.fig_weg,
      "suche": figs6.fig_suche, "pp_ch10": figs6.pp_ch10,
      "a01": figs7.fig_a01, "a02clip": figs7.fig_a02clip, "a02route": figs7.fig_a02route,
-     "pp_stp01": figs8.pp_stp01, "pp_stp01_groove": figs8.pp_stp01_groove, "stp01_spek": figs8.fig_stp01_spek, "pp_stp02": figs8.pp_stp02}
+     "pp_stp01": figs8.pp_stp01, "pp_stp01_groove": figs8.pp_stp01_groove, "stp01_spek": figs8.fig_stp01_spek, "pp_stp02": figs8.pp_stp02, "pp_stp03": figs8.pp_stp03}
 html = re.sub(r"\{\{FIG:(\w+)\}\}", lambda m: F[m.group(1)](), html)
 def kn(m):
     return figs.knob(float(m.group(1)), m.group(2), m.group(3), bip=bool(m.group(4)))

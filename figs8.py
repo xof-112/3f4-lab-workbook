@@ -206,3 +206,45 @@ def pp_stp02():
                      "Patchplan STP-02 Sanfter Sidechain: Der Kick-Trigger geht über einen Mult an die Kick und an Kanal 4 des 281t. "
                      "Dessen Hüllkurve wird im Attenuverter umgedreht und mit OFFSET auf Ruhepegel gehoben, über den 1×8 Mult an die CV-Eingänge "
                      "des A-130-8 verteilt und senkt dort Stimmen und Effekte bei jedem Kickschlag kurz ab. Die Kick selbst läuft ungeduckt auf den L6.")
+
+
+def pp_stp03():
+    M = {}
+
+    def mod(i, x, y, w, h, t, s, st, jacks):
+        M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
+    ALL = "G M P V"
+    mod("bn", 20, 20, 150, 120, "Blck_Noir", "Drums · oder Samples II", ALL,
+        {"o": ("MONO OUT", 155, 95, "o", "l")})
+    mod("mult", 220, 20, 150, 130, "2×4 Mult", "Teil A · aktiv", ALL,
+        {"i": ("IN", 235, 70, "i", "r"), "a": ("OUT", 355, 95, "o", "l"), "b": ("OUT", 355, 130, "o", "l")})
+    mod("rob", 640, 20, 190, 210, "Roboto", "Buchsen vorläufig", ALL,
+        {"i": ("IN", 655, 70, "i", "r"), "p": ("PITCH CV", 655, 110, "i", "r"),
+         "r": ("ROBOT", 655, 150, "i", "r"), "v": ("VIBRATO", 655, 190, "i", "r"),
+         "o": ("OUT", 815, 70, "o", "l")})
+    mod("l6", 880, 250, 130, 120, "Fader·L6", "", ALL,
+        {"k5": ("KANAL 5", 895, 290, "i", "r"), "k6": ("KANAL 6", 895, 330, "i", "r")})
+    mod("div", 20, 220, 150, 90, "A-160-2", "1 Puls pro Takt", "M P V",
+        {"o": ("÷ n", 155, 280, "o", "l")})
+    mod("att", 220, 200, 150, 200, "Attenuverter", "Reihe 4", "M P V",
+        {"ob": ("OUT B", 355, 290, "o", "l"), "ia": ("IN A", 235, 370, "i", "r"), "oa": ("OUT A", 355, 370, "o", "l")})
+    mod("a151", 440, 270, 160, 145, "A-151", "4 Schritte", "M P V",
+        {"t": ("TRIG IN", 455, 335, "i", "r"), "c": ("O/I", 455, 380, "i", "r"), "o": ("I/O 4", 585, 358, "o", "l")})
+    mod("prog", 20, 330, 150, 90, "Programm", "", "P V",
+        {"p": ("SEQ.2 PITCH", 155, 370, "o", "l"), "d": ("DRUM 8", 155, 405, "o", "l")})
+    C = [
+        (1, "audio", ("bn", "o"), ("mult", "i"), ALL),
+        (2, "audio", ("mult", "b"), ("l6", "k5"), ALL),
+        (3, "audio", ("mult", "a"), ("rob", "i"), ALL),
+        (4, "audio", ("rob", "o"), ("l6", "k6"), ALL),
+        (5, "cv", ("att", "ob"), ("a151", "c"), "M P V"),
+        (6, "trig", ("div", "o"), ("a151", "t"), "M P V"),
+        (7, "gate", ("a151", "o"), ("rob", "r"), "M P V"),
+        (8, "cv", ("prog", "p"), ("att", "ia"), "P V"),
+        (9, "cv", ("att", "oa"), ("rob", "p"), "P V"),
+        (10, "gate", ("prog", "d"), ("rob", "v"), "V"),
+    ]
+    return patchplan(1030, 430, M, C, "G",
+                     "Patchplan STP-03 Roboter-Drums: Die Drums gehen über einen Mult trocken auf den L6 und in den Roboto, dessen "
+                     "Ausgang auf einen zweiten L6-Kanal. Der A-151 gibt mit einer festen Spannung aus dem Attenuverter im vierten Takt "
+                     "ein Gate an ROBOT. Das Programm schiebt über den Attenuverter die Tonhöhe und schaltet mit einem Drum-Gate das Vibrato.")

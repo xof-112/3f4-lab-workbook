@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.15, 15. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05 und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs Bastl 1983, Standard-Patches STP-01 „Der 258-Bass“ und STP-02 „Sanfter Sidechain“ (Baustein), Teil VI „Am Pult prüfen“ mit 363 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
+Stand: Fassung 2.16, 16. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05, B2-E-05 „Synthrotek Roboto“ und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs „Polyphonie mit dem disting NT“ (ersetzt seit 2.16 den Bastl 1983), Standard-Patches STP-01 „Der 258-Bass“, STP-02 „Sanfter Sidechain“ (Baustein) und STP-03 „Roboter-Drums“, Teil VI „Am Pult prüfen“ mit 379 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
@@ -26,15 +26,15 @@ Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite
 | body1.html | Seitenleiste, Titel, Inhaltsverzeichnis, Teil I Bauplan, „Was sich geändert hat“ (`#aenderungen`, je Fassung ein `<h4 id="aend-NN">`) |
 | body2.html | Teil II Kopf + Band 1 Kapitel 01 |
 | ch02.html … ch10.html | Band 1 Kapitel 02–10 |
-| band2.html | Teil III Band 2 (A-01 … F-04, D-05 „Programm und OTF“, Modulübersicht, Verweisregister, Modulporträts `mp-…`) |
+| band2.html | Teil III Band 2 (A-01 … F-04, D-05 „Programm und OTF“, E-05 „Synthrotek Roboto“ (seit 2.16), Modulübersicht, Verweisregister, Modulporträts `mp-…`) |
 | band3.html | Teil IV Band 3 (B3-00 … B3-05) |
-| kwp.html | Teil V Patch-Bibliothek „Klangwege im Pult“ (KWP-01 … KWP-26, Exkurs Bastl 1983 `#kwp-1983`, Stimmen `#kwp-1983-tune`) |
-| stp.html | Teil V, zweiter Abschnitt „Standard-Patches · Learnings aus dem Pult“ (`#stp`, Karten `stp-NN`, seit 2.9): Übersicht, STP-01 Der 258-Bass mit Patchplan-Stufen G/W/F (`#ppstp01`), Learnings, Varianten als Steigerung |
+| kwp.html | Teil V Patch-Bibliothek „Klangwege im Pult“ (KWP-01 … KWP-26, Exkurs disting NT `#kwp-nt`, Ausgänge `#kwp-nt-ausg`, Kalibrieren `#kwp-nt-tune`; bis 2.15 Exkurs Bastl 1983) |
+| stp.html | Teil V, zweiter Abschnitt „Standard-Patches · Learnings aus dem Pult“ (`#stp`, Karten `stp-NN`, seit 2.9): Übersicht, STP-01 Der 258-Bass mit Patchplan-Stufen G/W/F (`#ppstp01`), Learnings, Varianten als Steigerung; STP-03 Roboter-Drums (`#ppstp03`, Stufen G/M/P/V) |
 | pruefen.html | Teil VI „Am Pult prüfen“: alle offenen Marken |
 | anhang.html | Quellen, Fußzeile (mit Fassungsnummer) |
 | script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Duo-Spielplatz Programm/OTF mit Ton (Kap. 10, B2-D-05); Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
 | figs.py … figs7.py | Grafik-Generatoren (siehe „Herkunft“), Regler `knob()`, Patchplan-Generator `patchplan()` in figs2.py |
-| figs8.py | Standard-Patches: `pp_stp01` (Patchplan, Stufen G satt · W wobbelig · F fies · S spacig), `fig_stp01_spek` (Spektrum und Schwebung), `pp_stp01_groove` (Groove-Zusatz mit µTuring + Pulses, eine Stufe T); Marker-Präfix `s01`; `pp_stp02` (Sidechain-Baustein, Stufen G sanft · S 909 · P pumpend · N nur nass) |
+| figs8.py | Standard-Patches: `pp_stp01` (Patchplan, Stufen G satt · W wobbelig · F fies · S spacig), `fig_stp01_spek` (Spektrum und Schwebung), `pp_stp01_groove` (Groove-Zusatz mit µTuring + Pulses, eine Stufe T); Marker-Präfix `s01`; `pp_stp02` (Sidechain-Baustein, Stufen G sanft · S 909 · P pumpend · N nur nass); `pp_stp03` (Roboter-Drums, Stufen G glitch · M Bruch · P Pitch-Folge · V Vibrato) |
 | build.py | setzt alles zusammen → 3f4-lab-workbook.html (für das Artifact) und docs/index.html (GitHub Pages, mit DOCTYPE, charset, viewport; dazu docs/.nojekyll) |
 | shot.js | Playwright-Prüfung (Bildschirmfotos, Konsolenfehler) |
 

@@ -14,6 +14,8 @@
 <tr><td class="mono"><a href="#stp-01">STP-01</a></td><td>Der 258-Bass</td><td>Zwei Hertz Verstimmung ersetzen den LFO: Die Schwebung lässt den Bass vibrieren. Varianten bis zum spacigen Umschalten per VCA, mit Phasenspiel; Lyra-Variante als Testplan.</td><td class="mono"><a class="xref" href="#b3-00">B3-00</a>, <a class="xref" href="#k1">B1-01</a></td></tr>
 <tr class="grp"><td colspan="4">Bausteine</td></tr>
 <tr><td class="mono"><a href="#stp-02">STP-02</a></td><td>Sanfter Sidechain</td><td>Platz in der Zeit statt im Spektrum: Eine umgedrehte Hüllkurve duckt den A-130-8-Bus bei jeder Kick um ein paar dB. Fest vorgepatcht, mit Varianten 909, pumpend und nur nass.</td><td class="mono"><a class="xref" href="#b2-a04">B2-A-04</a>, <a class="xref" href="#b2-c02">B2-C-02</a></td></tr>
+<tr class="grp"><td colspan="4">Effekte und Texturen</td></tr>
+<tr><td class="mono"><a href="#stp-03">STP-03</a></td><td>Roboter-Drums</td><td>Ein Modus sperrt den anderen: Im Robot-Takt pausiert die Pitch-Folge, und aus Gate und Folge wird Form. Trocken und nass getrennt auf den L6, Varianten Sub-Stimme und 909.</td><td class="mono"><a class="xref" href="#b2-e05">B2-E-05</a>, <a class="xref" href="#k9">B1-09</a></td></tr>
 </tbody></table></div>
 {{BACK}}
 
@@ -368,6 +370,137 @@
 <div><b>Band 1 · 2</b><span class="id"><a href="#k3">B1-03</a></span> Hüllkurven und VCA<br><span class="id"><a href="#b2-a04">B2-A-04</a></span> Attenuverter und Offset<br><span class="id"><a href="#b2-c02">B2-C-02</a></span> VCA-Typen</div>
 <div><b>Standard-Patches</b><span class="id"><a href="#stp-01">STP-01</a></span> Der 258-Bass, mit Groove<br><span class="id"><a href="#stp01-v4">STP-01 V4</a></span> Lyra statt Big-O</div>
 <div><b>Module</b><span class="id"><a href="#mp-281t">MOD-281t</a></span> · <span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-mult">MOD-Mult</a></span> · <span class="id"><a href="#mp-mult-1x8">MOD-1×8 Mult</a></span><br><span class="id"><a href="#mp-samples-ii">MOD-Samples-II</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
+</div>
+{{BACK}}
+</article>
+
+<!-- ======================= STP-03 ======================= -->
+<article class="sample" id="stp-03">
+<span class="sid">STP-03 · Standard-Patch · Effekte und Texturen</span>
+<h3>Roboter-Drums</h3>
+{{READER}}
+<p class="kwp-sub">Der Groove bleibt trocken, daneben zerbricht er im Roboto, und jeder vierte Takt kippt in den Robot-Modus</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Festgelegt am 16. Dezember 2026 aus dem Synthrotek-Video „Roboto · Overview &amp; Patch Examples“, Idee 1, gegen das Pult geprüft. Die Werte sind Startwerte des Buchs <i>(Vorschlag)</i>, bis sie am Pult gespielt sind. Technik und Kennwerte: <a class="xref" href="#b2-e05">B2-E-05</a>.</p>
+<div class="facts">
+<div><b>10 Kabel</b><span>4 Audio, 3 CV, 2 Gate, 1 Trigger</span></div>
+<div><b><a class="xref" href="#b2-e05">B2-E-05</a></b><span>Roboto im Pult</span></div>
+<div><b>≈ 15 min</b><span>Aufbau mit Einpegeln</span></div>
+<div><b>neu · 2.16</b><span>Standard-Patches</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Die Drums laufen über einen Mult zweimal auf den L6: einmal trocken, einmal durch den Roboto. Der trockene Weg hält den Groove, der nasse ist eine Schicht, die Du mit einem Fader dazu nimmst. Der A-151 macht aus dem Takt ein Gate, das nur auf jedem vierten Schritt oben ist; es schaltet den Roboto in den Robot-Modus. Eine Pitch-Folge aus dem Programm wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft. So bekommt ein einfacher Loop ohne weiteres Zutun eine Form.</dd>
+<dt>Module</dt><dd>Endorphin.es Blck_Noir (oder SoundForce Samples II) · CatSynth 2×4 Mult · Synthrotek Roboto · Doepfer A-151 · Doepfer A-160-2 · CatSynth Attenuverter (Reihe 4) · Cre8audio Programm · Passivfader · L6</dd>
+<dt>Prüfstatus</dt><dd>Roboto nach Herstellerbeschreibung <span class="tag tag-h">Hersteller</span>; Buchsennamen, Ausgangspegel und ob die ROBOT-Buchse umschaltet oder hält, stehen in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Attenuverter-OFFSET ohne Eingang als Spannungsquelle <span class="tag tag-ok">verifiziert</span>. Neu offen: A-151 auf vier Schritte und I/O 4 als Gate für einen ganzen Takt <span class="tag tag-p" id="pr-377">am Gerät prüfen</span>; welcher A-160-2-Ausgang einen Puls pro Takt liefert <span class="tag tag-p" id="pr-378">am Gerät prüfen</span>.</dd>
+</dl></div>
+
+<div class="stp-steig" role="navigation" aria-label="Stufen von STP-03">
+<a class="s1" href="#stp03-grund"><b>glitch</b><span>Grundpatch · trocken und nass getrennt</span></a>
+<a class="s2" href="#stp03-bruch"><b>Bruch</b><span>Stufe 2 · jeder vierte Takt im Robot-Modus</span></a>
+<a class="s3" href="#stp03-pitch"><b>Pitch-Folge</b><span>Stufe 3 · Programm schiebt die Tonhöhe</span></a>
+<a class="s4" href="#stp03-vib"><b>Vibrato</b><span>Stufe 4 · ein Drum-Gate schaltet es</span></a>
+</div>
+
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp03">
+  <button type="button" data-stage="G" aria-pressed="true">Grundpatch · glitch</button>
+  <button type="button" data-stage="M" aria-pressed="false">Stufe 2 · Bruch</button>
+  <button type="button" data-stage="P" aria-pressed="false">Stufe 3 · Pitch-Folge</button>
+  <button type="button" data-stage="V" aria-pressed="false">Stufe 4 · Vibrato</button>
+</div>
+<figure>
+<div class="sv" id="ppstp03">{{FIG:pp_stp03}}</div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
+<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, glitch.&lt;/b&gt; Drums über den Mult (1) trocken auf K5 (2) und in den Roboto (3), dessen Ausgang auf K6 (4)." data-cap-M="&lt;b&gt;Stufe 2, Bruch.&lt;/b&gt; OFFSET B als feste Spannung in den A-151 (5), der Takt schaltet ihn weiter (6), I/O 4 gibt im vierten Takt ein Gate an ROBOT (7)." data-cap-P="&lt;b&gt;Stufe 3, Pitch-Folge.&lt;/b&gt; Programm SEQ.2 über den Attenuverter an PITCH CV (8, 9). Im Robot-Takt pausiert die Folge." data-cap-V="&lt;b&gt;Stufe 4, Vibrato.&lt;/b&gt; Ein Drum-Gate des Programm schaltet das Vibrato an und wieder aus (10)."><b>Grundpatch, glitch.</b> Drums über den Mult (1) trocken auf K5 (2) und in den Roboto (3), dessen Ausgang auf K6 (4).</figcaption>
+</figure>
+
+<h4 id="stp03-grund">STP-03 · Grundpatch: glitch</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Roboto im Pitch-Modus (LED), VIBRATO aus · Blck_Noir spielt ein Muster mit Kick, Snare und Hi-Hat · L6 K5 und K6 zu</div><div class="why">Pitch-Modus zuerst: Mit PITCH auf 12 Uhr klingt der nasse Weg wie die Drums, nur gröber. So hörst Du, was die Clock allein macht.</div></div></li>
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → 2×4 Mult Teil A <b>IN</b></div><div class="why">Aktiver Mult: ein Ausgang, zwei Wege, ohne dass sich die Wege gegenseitig belasten.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Mult A → Passivfader → L6 <b>K5</b></div><div class="why">Der trockene Groove, unverändert.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Mult A → Roboto <span class="jack">IN</span></div><div class="why">Buchsenname vorläufig, siehe <a class="xref" href="#b2-e05">B2-E-05</a>.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Roboto <span class="jack">OUT</span> → Passivfader → L6 <b>K6</b></div><div class="why">MIX ganz rechts: Auf K6 liegt nur das Bearbeitete. Gemischt wird am L6, nicht im Roboto; so gibt es keine Kammfilter aus der Laufzeit.</div></div></li>
+</ol>
+<p class="mh">Startwerte STP-03 · Grundpatch (Vorschlag)</p>
+<div class="knobs">
+{{KNOB:9|ROBOTO IN LVL|wenig · Modulpegel}}
+{{KNOB:12|ROBOTO PITCH|Originaltonhöhe|b}}
+{{KNOB:12|ROBOTO RATE|Mitte}}
+{{KNOB:17|ROBOTO MIX|nur bearbeitet}}
+</div>
+<ul>
+<li><b>IN LVL.</b> Ziel: Die Snare zerbricht hörbar, die Kick bleibt erkennbar. Richtwert 9 Uhr, dann in kleinen Schritten; der Sweetspot ist in <a class="xref" href="#b2-e05">B2-E-05</a> als offen geführt.</li>
+<li><b>RATE.</b> Ziel: deutliche Körnung, ohne dass die Hi-Hat zu Pfeifen wird. Von 12 Uhr aus nach links: Der Chip läuft langsamer, die Drums klingen nach 8 Bit.</li>
+<li><b>Fader.</b> K5 auf den gewohnten Pegel, K6 von unten dazu, bis die Schicht trägt, aber nicht führt.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt STP-03</b> K5 allein: der Groove wie immer. K6 dazu: dieselben Schläge, körnig und blechern, im selben Takt. RATE nach links: Die Körnung wird gröber. PITCH eine Stufe hinauf und zurück: Die nasse Schicht springt mit, die trockene bleibt.</div>
+
+<h4 id="stp03-bruch">Stufe 2 · Bruch: jeder vierte Takt im Robot-Modus</h4>
+<ol class="cables">
+<li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang gibt der Attenuverter nur OFFSET B aus <span class="tag tag-ok">verifiziert</span>: eine feste Spannung. Ziel: sicher über der Schwelle von etwa 2,3 V <span class="tag tag-h">Hersteller</span>; Richtwert OFFSET B auf etwa 5 V, am ZeroScope.</div></div></li>
+<li><span class="n trig">6</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → A-151 <b>TRIG IN</b></div><div class="why">Den Ausgang wählen, der einen Puls pro Takt gibt; bei Sechzehnteln am Eingang ist das ÷ 16. A-151 auf vier Schritte.</div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">A-151 <b>I/O 4</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Die feste Spannung liegt nur im vierten Schritt an I/O 4: ein Gate, einen Takt lang.</div></div></li>
+</ol>
+<ul>
+<li><b>Hält das Gate den Modus</b>, ist jeder vierte Takt ein Robot-Takt: ein Fill, der sich selbst spielt.</li>
+<li><b>Schaltet jede Flanke um</b> (wie der Taster), wechselt der Roboto bei jedem vierten Takt den Modus: vier Takte Pitch, vier Takte Robot. Welches Verhalten er hat, steht in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Beides ist brauchbar; die Karte nennt die erste Lesart.</li>
+<li>Steht der Roboto nach dem Start falsch herum, einmal den Taster drücken.</li>
+</ul>
+
+<h4 id="stp03-pitch">Stufe 3 · Pitch-Folge</h4>
+<ol class="cables">
+<li><span class="n cv">8</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Der Stecker schaltet den PITCH-Regler ab <span class="tag tag-h">Hersteller</span>; OFFSET A übernimmt den Ruhepunkt.</div></div></li>
+</ol>
+<div class="knobs">
+{{KNOB:15|ATTENUVERTER A|fast voll · Oktaven|b}}
+{{KNOB:10|OFFSET A|Grundton = neutrale Stufe}}
+</div>
+<ul>
+<li><b>Ruhepunkt.</b> Ziel: Der Grundton der Folge landet auf der neutralen Stufe, etwa 2,5 V am Eingang. Folge anhalten, auf dem Grundton stehen lassen, OFFSET A drehen, bis die nasse Schicht wieder in Originaltonhöhe klingt.</li>
+<li><b>Hub.</b> Ziel: zwei bis drei Stufen über dem Grundton. Bei etwa 0,7 V pro Stufe reicht eine Folge über zwei Oktaven.</li>
+</ul>
+
+<h4 id="stp03-vib">Stufe 4 · Vibrato</h4>
+<ol class="cables">
+<li><span class="n gate">10</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Ein Hit auf Step 13 des Taktes, Gate-Länge kurz: Ein Puls schaltet das Vibrato an, der nächste wieder aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
+</ol>
+<p>Weil jeder Puls umschaltet, zählt die Anzahl der Hits: Ein Hit pro Takt gibt einen Takt mit, einen ohne Vibrato. Zwei Hits im selben Takt geben ein kurzes Vibrato-Fenster.</p>
+
+<div class="stp-learn">
+<h4 id="stp03-learn">Learning · Ein Modus sperrt den anderen, und das ist Form</h4>
+<p>Im Robot-Modus ist die Tonhöhenverschiebung aus. Was an PITCH CV hängt, hört dann auf zu wirken und setzt im nächsten Pitch-Takt genau dort wieder ein, wo die Folge gerade steht. Aus zwei unabhängigen Spuren, Gate und Folge, wird so eine dritte: der Wechsel zwischen „singt“ und „spricht“. Das ist dasselbe Prinzip wie in Kapitel <a class="xref" href="#k9">09</a>: Form entsteht, wenn ein Ereignis andere Ereignisse ein- und ausschaltet.</p>
+<p>Der Lo-Fi-Charakter kommt nicht vom Modus, sondern von der Clock des Chips. RATE langsamer heißt: Das Signal wird seltener abgetastet, hohe Anteile falten sich als Fremdtöne herunter. Darum leidet die Hi-Hat zuerst und die Kick zuletzt.</p>
+<p>Getrennte Wege für trocken und nass sind die zweite Regel. Der Chip braucht Zeit; wird sein Ausgang mit dem Original gemischt, löschen sich Frequenzen aus. Zwei L6-Kanäle vermeiden das und machen die Schicht zum Spielregler.</p>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp03-v1">Variante 1 · Sub-Stimme</h4>
+<p><b>Statt der Drums eine Stimme.</b> Kabel 1 kommt vom SEM <b>MIX-OUT</b> (etwa aus <a class="xref" href="#stp-01">STP-01</a>) statt vom Blck_Noir, Stufe 2 bis 4 bleiben weg. Roboto im Pitch-Modus, PITCH drei Stufen hinab (etwa 8 Uhr), K6 leise unter K5.</p>
+<p><b>Learning.</b> Das ist Idee 2 aus dem Video: ein aggressiver, körniger Unterbau. Ein sauberer Suboszillator ist es nicht; ob drei Stufen eine Oktave sind, steht in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Für eine saubere Suboktave bleibt der A-115 (<a class="xref" href="#kwp-03">KWP-03</a>).</p>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp03-v2">Variante 2 · 909</h4>
+<p><b>Samples II statt Blck_Noir.</b> Kabel 1 vom Ausgang des Samples II. Eine trockene 909 zerbricht im Roboto anders als der Blck_Noir mit seinen Effekten: Die kurzen Anschläge werden zu Klicks, die Snare zu einem knisternden Wort.</p>
+</div>
+
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>K6 bleibt leer</td><td>MIX links oder IN LVL zu</td><td>MIX ganz rechts, IN LVL auf</td></tr>
+<tr><td>Nasse Schicht nur Rauschen</td><td>IN LVL zu hoch</td><td>IN LVL zurück, Sweetspot suchen</td></tr>
+<tr><td>Kein Wechsel im vierten Takt</td><td>A-151 nicht auf vier Schritte, OFFSET B zu niedrig, kein Takt am TRIG IN</td><td>Schrittzahl, OFFSET B am ZeroScope über 2,3 V, LED am A-160-2</td></tr>
+<tr><td>Modus wechselt nur jedes zweite Mal</td><td>ROBOT-Buchse schaltet um statt zu halten</td><td>so lassen (vier Takte je Modus) oder Taster einmal drücken</td></tr>
+<tr><td>Pitch-Folge tut nichts</td><td>Robot-Modus an oder Halbtonschritte statt Oktaven</td><td>Pitch-Modus; Folge in Oktaven, ATTEN A weiter auf</td></tr>
+<tr><td>Nasse Schicht dauerhaft ganz tief</td><td>PITCH CV gesteckt, OFFSET A zu</td><td>OFFSET A auf den Ruhepunkt</td></tr>
+<tr><td>Vibrato bleibt hängen</td><td>ungerade Zahl von Hits pro Durchlauf</td><td>Hits zählen, eine Spur mit gerader Zahl</td></tr>
+</tbody></table></div>
+<p class="bst" id="stp03-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1 · 2</b><span class="id"><a href="#k8">B1-08</a></span> Effekte als Rhythmus<br><span class="id"><a href="#k9">B1-09</a></span> Arrangement<br><span class="id"><a href="#b2-e05">B2-E-05</a></span> Roboto im Pult<br><span class="id"><a href="#b2-a04">B2-A-04</a></span> Attenuverter und Offset</div>
+<div><b>Band 3</b><span class="id"><a href="#b3-03">B3-03</a></span> Experimental<br><span class="id"><a href="#b3-05">B3-05</a></span> Hypnotische Sequenzen</div>
+<div><b>Standard-Patches</b><span class="id"><a href="#stp-02">STP-02</a></span> Sanfter Sidechain (Drums als Kick-Quelle)<br><span class="id"><a href="#stp-01">STP-01</a></span> Der 258-Bass (Variante 1)</div>
+<div><b>Module</b><span class="id"><a href="#mod-roboto">MOD-Roboto</a></span> · <span class="id"><a href="#mp-a-151">MOD-A-151</a></span><br><span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span> · <span class="id"><a href="#mp-programm">MOD-Programm</a></span><br><span class="id"><a href="#mp-samples-ii">MOD-Samples-II</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
 </div>
 {{BACK}}
 </article>
