@@ -1782,7 +1782,7 @@ while True:
 <h3>Polyphonie mit dem disting NT</h3>
 {{READER}}
 <p class="kwp-sub">Vier analoge Tonhöhen im Pult, ein Modul, das sie spielt, quantisiert und in Echtzeit nachstimmt</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Der Expert Sleepers disting NT steckt in Reihe 2, MIDI kommt über das Tiny MIDI Breakout (TMB) daneben. Die Karten <a class="xref" href="#kwp-21">KWP-21</a> bis <a class="xref" href="#kwp-26">26</a> sind für ihn geschrieben; bis Fassung 2.15 standen sie für den Bastl 1983, der damit nicht mehr nötig ist. <span class="st st-a">heute mit µYarns</span> Jede Karte behält eine Variante ohne NT.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Der Expert Sleepers disting NT steckt in Reihe 2, MIDI und die Ausgänge 7 und 8 kommen über das Tiny MIDI Breakout (TMB) daneben. Die Karten <a class="xref" href="#kwp-21">KWP-21</a> bis <a class="xref" href="#kwp-26">26</a> sind für ihn geschrieben; bis Fassung 2.15 standen sie für den Bastl 1983. Der ist damit vorerst nicht nötig; später kommt er vielleicht als Ersatz für den µYarns. <span class="st st-a">heute mit µYarns</span> Jede Karte behält eine Variante ohne NT.</p>
 <p>Im Pult gibt es genau vier analoge Tonhöhen-Eingänge: Cali, 258t OSC 1, 258t OSC 2 und Big-O. Der µYarns spielt sie vierstimmig, aber jeder Oszillator muss von Hand gestimmt werden und driftet für sich. Der disting NT erledigt dasselbe mit drei Algorithmen, die hintereinander in seinen Slots laufen: <b>Poly CV</b> macht aus MIDI Stimmen mit Gate und Tonhöhe, der <b>Quantizer</b> rundet beliebige Spannungen auf eine Skala, der <b>Auto-calibrator</b> hört jeden VCO ab und biegt dessen Tonhöhen-CV zurecht <span class="tag tag-h">Hersteller</span>. Im Modus Continuous hört er dauernd mit und gleicht Drift aus, während Du spielst: Das ist das Stimmen in Echtzeit, das der 1983 nur auf Knopfdruck konnte.</p>
 <div class="tbl w"><table>
 <thead><tr><th>Aufgabe</th><th>disting NT</th><th>µYarns heute</th></tr></thead><tbody>
@@ -1790,20 +1790,20 @@ while True:
 <tr><td>Quantisieren</td><td>Quantizer: 1–12 Kanäle; Key, Scale, Mode, Quantize mode Nearest, Mapped oder Warped, Masken je Ton, Scala-Dateien. Ohne Gate folgt der Ausgang der Spannung sofort, sobald sie einen neuen Ton erreicht; mit Gate tastet er bei steigender Flanke ab. „Change output“ gibt einen Trigger, wenn sich der Ton ändert <span class="tag tag-h">Hersteller</span></td><td>keiner; A-156 und Penrose getrennt</td></tr>
 <tr><td>VCOs stimmen</td><td>Auto-calibrator: 1–8 Kanäle; misst den VCO über einen NT-Eingang zwischen −4 und +6 V und korrigiert die CV. Continuous mit „Max error“ (ab Werk 50 mV) und „Time“ (0,1–10 s) gleicht laufend nach; mit „Default calibration“ auch für unsaubere Wellen <span class="tag tag-h">Hersteller</span></td><td>Ausgänge einmal kalibriert; die VCOs selbst von Hand</td></tr>
 <tr><td>Stimmungen</td><td>Microtuning der Polysynth-Parameter und Scala-Dateien; „Fine tune“ ±100 Cent, „Transpose“ ±60 Halbtöne <span class="tag tag-h">Hersteller</span></td><td>Stimmungssysteme wie beim Yarns-Vorbild <span class="tag tag-p" id="pr-344">am Gerät prüfen</span></td></tr>
-<tr><td>Ein- und Ausgänge</td><td>12 Eingänge (±12 V), 8 Ausgänge bis ±11 V: sechs vorn, zwei auf der Stiftleiste J5 hinten (Pins 7–8). Busse 1–12 sind die Eingänge, 13–20 die Ausgänge 1–8 <span class="tag tag-h">Hersteller</span></td><td>4 × CV, 4 × GATE</td></tr>
+<tr><td>Ein- und Ausgänge</td><td>12 Eingänge (±12 V), 8 Ausgänge bis ±11 V: sechs vorn, zwei auf der Stiftleiste J5 hinten (Pins 7–8); im Pult führt sie der TMB als Buchsen heraus. Busse 1–12 sind die Eingänge, 13–20 die Ausgänge 1–8 <span class="tag tag-h">Hersteller</span></td><td>4 × CV, 4 × GATE</td></tr>
 <tr><td>MIDI</td><td>über das TMB an den Breakout des NT; ob Poly CV dort ab Werk mithört und welcher Kanal gilt <span class="tag tag-p" id="pr-379">am Gerät prüfen</span></td><td>MIDI IN und OUT, Clock-Ausgang</td></tr>
 </tbody></table></div>
 <div class="box-c">
-<h4 id="kwp-nt-ausg">Die Ausgänge reichen für drei Stimmen, mit J5 oder NTX-8CV für vier</h4>
-<p>Vier Stimmen mit Gate und Tonhöhe brauchen acht Ausgänge. Vorn hat der NT sechs. Die Karten belegen deshalb die Ausgänge so, dass die vierte Stimme auf 7 und 8 liegt; mit „First output“ = 13 legt Poly CV je Stimme erst das Gate, dann die Tonhöhe ab <span class="tag tag-h">Hersteller</span>:</p>
+<h4 id="kwp-nt-ausg">Acht Ausgänge für vier Stimmen: sechs vorn, zwei am TMB</h4>
+<p>Vier Stimmen mit Gate und Tonhöhe brauchen acht Ausgänge. Vorn hat der NT sechs, die Ausgänge 7 und 8 von der Stiftleiste J5 liegen am TMB. Die vierte Stimme sitzt auf 7 und 8; mit „First output“ = 13 legt Poly CV je Stimme erst das Gate, dann die Tonhöhe ab <span class="tag tag-h">Hersteller</span>:</p>
 <div class="tbl w"><table>
 <thead><tr><th>Ausgang</th><th>Bus</th><th>Belegung in KWP-21</th></tr></thead><tbody>
 <tr><td>1 · 2</td><td>13 · 14</td><td>Stimme 1: Gate → 281t TRIG 1 · Tonhöhe → Cali</td></tr>
 <tr><td>3 · 4</td><td>15 · 16</td><td>Stimme 2: Gate → TRIG 2 · Tonhöhe → 258t OSC 1</td></tr>
 <tr><td>5 · 6</td><td>17 · 18</td><td>Stimme 3: Gate → TRIG 3 · Tonhöhe → 258t OSC 2</td></tr>
-<tr><td>7 · 8 (J5)</td><td>19 · 20</td><td>Stimme 4: Gate → TRIG 4 · Tonhöhe → Big-O</td></tr>
+<tr><td>7 · 8 (TMB)</td><td>19 · 20</td><td>Stimme 4: Gate → TRIG 4 · Tonhöhe → Big-O</td></tr>
 </tbody></table></div>
-<p>Für 7 und 8 gibt es zwei Wege: ein kleiner Adapter von der Stiftleiste J5 auf zwei Buchsen <i>(Vorschlag)</i>, Pinbelegung und Bezugsmasse <span class="tag tag-p" id="pr-380">am Gerät prüfen</span>; oder der geplante NTX-8CV mit acht weiteren CV-Ausgängen. Bis dahin spielen die Karten dreistimmig, oder vierstimmig paraphon (<a href="#kwp21-var">KWP-21, Varianten</a>).</p>
+<p>Welche Buchse am TMB Ausgang 7 und welche Ausgang 8 ist <span class="tag tag-p" id="pr-380">am Gerät prüfen</span>. Der geplante NTX-8CV bringt acht weitere CV-Ausgänge, etwa für Velocity oder eine zweite Schicht; für die vier Stimmen ist er nicht mehr nötig.</p>
 </div>
 <div class="box-c">
 <h4 id="kwp-nt-tune">Kalibrieren mit dem Auto-calibrator · der Ablauf</h4>
@@ -1833,7 +1833,7 @@ while True:
 <h3>Vier Analoge, ein Akkord</h3>
 {{READER}}
 <p class="kwp-sub">Vier VCOs, vier Hüllkurven, vier VCAs, ein Filter: der Analog-Poly aus dem Pult</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Poly CV und Auto-calibrator; dreistimmig sofort, die vierte Stimme über J5 oder NTX-8CV (<a href="#kwp-nt-ausg">Exkurs</a>). <span class="st st-a">heute mit µYarns</span> Layout 4P, ohne Kalibrierung (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">KWP-22</a> bis <a class="xref" href="#kwp-26">26</a>.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Poly CV und Auto-calibrator, vierstimmig; Ausgänge 7 und 8 am TMB (<a href="#kwp-nt-ausg">Exkurs</a>). <span class="st st-a">heute mit µYarns</span> Layout 4P, ohne Kalibrierung (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">KWP-22</a> bis <a class="xref" href="#kwp-26">26</a>.</p>
 <div class="facts">
 <div><b>31 Kabel</b><span>18 Audio, 8 CV, 4 Gate, 1 MIDI</span></div>
 <div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
@@ -1852,7 +1852,7 @@ while True:
 <li><span class="n cv">2</span><div class="r"><div class="route">NT <b>OUT 2</b> → Cali <b>V/OCT</b></div><div class="why">Bus 14: Tonhöhe von Stimme 1, schon korrigiert.</div></div></li>
 <li><span class="n cv">3</span><div class="r"><div class="route">NT <b>OUT 4</b> → 258t OSC 1 <b>1 V/Oct</b></div></div></li>
 <li><span class="n cv">4</span><div class="r"><div class="route">NT <b>OUT 6</b> → 258t OSC 2 <b>1 V/Oct</b></div></div></li>
-<li><span class="n cv">5</span><div class="r"><div class="route">NT <b>OUT 8</b> (J5 oder NTX-8CV) → Big-O Tonhöheneingang</div><div class="why">Buchsenname siehe Prüfstatus. Ohne J5 und NTX entfallen die Kabel 5, 13–15 und 19: dann dreistimmig.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">NT <b>OUT 8</b> (am TMB) → Big-O Tonhöheneingang</div><div class="why">Buchsenname am Big-O siehe Prüfstatus.</div></div></li>
 <li><span class="n audio">6</span><div class="r"><div class="route">Cali Ausgang → 2×4 Mult Teil A <b>IN</b></div><div class="why">Ein Ausgang, zwei Ziele: Messung und Klang.</div></div></li>
 <li><span class="n audio">7</span><div class="r"><div class="route">Mult A → NT <b>IN 1</b></div></div></li>
 <li><span class="n audio">8</span><div class="r"><div class="route">Mult A → A-130-8 <b>IN 1</b></div></div></li>
@@ -1866,7 +1866,7 @@ while True:
 <li><span class="n gate">16</span><div class="r"><div class="route">NT <b>OUT 1</b> → 281t <b>TRIG 1</b></div><div class="why">Bus 13: Gate von Stimme 1. Gate und Tonhöhe einer Stimme liegen immer nebeneinander.</div></div></li>
 <li><span class="n gate">17</span><div class="r"><div class="route">NT <b>OUT 3</b> → 281t <b>TRIG 2</b></div></div></li>
 <li><span class="n gate">18</span><div class="r"><div class="route">NT <b>OUT 5</b> → 281t <b>TRIG 3</b></div></div></li>
-<li><span class="n gate">19</span><div class="r"><div class="route">NT <b>OUT 7</b> (J5 oder NTX-8CV) → 281t <b>TRIG 4</b></div></div></li>
+<li><span class="n gate">19</span><div class="r"><div class="route">NT <b>OUT 7</b> (am TMB) → 281t <b>TRIG 4</b></div></div></li>
 <li><span class="n cv">20</span><div class="r"><div class="route">281t <b>OUT 1</b> → A-130-8 <b>CV 1</b></div><div class="why">Der A-130-8 hat keine Regler; ohne CV bleibt der Kanal zu <span class="tag tag-h">Hersteller</span>. Die Hüllkurve ist der Lautstärkeregler.</div></div></li>
 <li><span class="n cv">21</span><div class="r"><div class="route">281t <b>OUT 2</b> → A-130-8 <b>CV 2</b></div></div></li>
 <li><span class="n cv">22</span><div class="r"><div class="route">281t <b>OUT 3</b> → A-130-8 <b>CV 3</b></div></div></li>
@@ -1903,7 +1903,7 @@ while True:
 <tr><td>Kalibrierkurve krumm oder abgebrochen</td><td>Welle am Messeingang zu komplex, VCO zu tief</td><td>Sinus oder Dreieck, tiefe Audiofrequenz, neu Start</td></tr>
 <tr><td>Stimme „sucht“ oder zittert</td><td>Continuous zu schnell, Welle unsauber</td><td>„Time“ größer; Messung vor dem Folder abgreifen</td></tr>
 <tr><td>Stimme springt nach dem Drehen weg</td><td>Abweichung größer als „Max error“</td><td>neu kalibrieren oder „Max error“ etwas größer</td></tr>
-<tr><td>Eine Stimme bleibt stumm</td><td>281t-Kanal auf Transient oder keine CV am A-130-8; vierte Stimme ohne J5</td><td>Modus prüfen, ZeroScope an 281t OUT; dreistimmig spielen</td></tr>
+<tr><td>Eine Stimme bleibt stumm</td><td>281t-Kanal auf Transient oder keine CV am A-130-8; vierte Stimme: Buchsen am TMB vertauscht</td><td>Modus prüfen, ZeroScope an 281t OUT; OUT 7 und 8 am TMB tauschen</td></tr>
 <tr><td>Kein Ton auf irgendeiner Taste</td><td>Poly CV hört nicht auf den TMB oder anderer Kanal</td><td>MIDI-Einstellung im NT, Kanal am Keyboard</td></tr>
 <tr><td>Akkord verzerrt im SEM</td><td>vier Stimmen addiert</td><td>Mixer-Regler zurück, ZeroScope am Mixer-Ausgang</td></tr>
 </tbody></table></div>
@@ -1923,7 +1923,7 @@ while True:
 <h3>Fläche und Bass</h3>
 {{READER}}
 <p class="kwp-sub">Drei Stimmen tragen die Fläche, der Big-O gleitet als Bass auf eigenem Kanal</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Zwei Poly-CV-Instanzen, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>; der Bass liegt auf OUT 7 und 8 (J5 oder NTX-8CV). <span class="st st-a">heute angepasst</span> Wie <a class="xref" href="#kwp-02">KWP-02</a>: Fläche aus dem NT oder dem µYarns, Bass aus dem Programm.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Zwei Poly-CV-Instanzen, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>; der Bass liegt auf OUT 7 und 8 am TMB. <span class="st st-a">heute angepasst</span> Wie <a class="xref" href="#kwp-02">KWP-02</a>: Fläche aus dem NT oder dem µYarns, Bass aus dem Programm.</p>
 <div class="facts">
 <div><b>5 Kabel</b><span>auf KWP-21: 2 Audio, 2 CV, 1 MIDI</span></div>
 <div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>
@@ -1953,7 +1953,7 @@ while True:
 <div class="check"><b>Kontrollpunkt KWP-22</b> Drei Tasten auf dem Masterkeyboard: drei Hüllkurven, die Fläche steht. Eine Taste auf dem Exquis: Der Bass spielt, ohne der Fläche eine Stimme zu stehlen. Zwei Basstöne legato: Der zweite gleitet hinüber, die Fläche gleitet nicht mit.</div>
 <p class="bst" id="kwp22-var">Varianten</p>
 <ul class="kwp-var">
-<li><span class="st st-a">heute angepasst</span> <b>Fläche aus dem NT, Bass aus dem Programm.</b> Ohne J5 und NTX: NT dreistimmig auf Cali und 258t, Programm SEQ.2 mit CV und Gate über den Slew an den Big-O, wie in <a class="xref" href="#kwp-02">KWP-02</a>. Ohne NT dasselbe mit dem µYarns im Layout 2P für die Fläche.</li>
+<li><span class="st st-a">heute angepasst</span> <b>Fläche aus dem NT, Bass aus dem Programm.</b> Wenn der NT anderweitig belegt ist: NT dreistimmig auf Cali und 258t, Programm SEQ.2 mit CV und Gate über den Slew an den Big-O, wie in <a class="xref" href="#kwp-02">KWP-02</a>. Ohne NT dasselbe mit dem µYarns im Layout 2P für die Fläche.</li>
 <li><span class="st st-d">mit disting NT</span> <b>Sequencer-Bass.</b> Statt des Exquis spielt ein Sequencer auf Kanal 2 über die MIDI-Zentrale. Du hast beide Hände für die Fläche und die Regler.</li>
 <li><span class="st st-d">mit disting NT</span> <b>Bass mit Anschlag.</b> Im zweiten Poly CV „Velocity outputs“ an: Die Velocity kommt dann auf den Bus nach der Tonhöhe <span class="tag tag-h">Hersteller</span>, also auf einen dritten Ausgang; der braucht den NTX-8CV. Über einen Attenuverter an den Surges: Fester gespielt wird heller.</li>
 </ul>
@@ -2015,6 +2015,7 @@ while True:
 <li><span class="st st-a">heute mit µYarns</span> <b>Gehaltenes Arpeggio.</b> Akkord greifen, START/STOP etwa eine Sekunde halten: Das Arpeggio rastet ein und läuft ohne Tasten weiter, wie in <a class="xref" href="#k4">B1-04</a> Patch <a class="xref" href="#p-4d">4D</a>. Das gibt Bewegung im Takt, aber kein langsames Umschichten per CV.</li>
 <li><span class="st st-d">mit disting NT</span> <b>In Echtzeit.</b> Kabel 6 weglassen und den Gate input auf 0: Der Quantizer folgt jeder Spannung sofort <span class="tag tag-h">Hersteller</span>. Mit sehr langsamen LFOs wird daraus ein gleitender Drone, mit schnelleren ein Arpeggio, das nie gleich läuft.</li>
 <li><span class="st st-d">mit disting NT</span> <b>Töne aus dem Akkord nehmen.</b> Mitten im Stück die Maske eines Tons auf Off: Der Quantizer wählt ihn nicht mehr <span class="tag tag-h">Hersteller</span>. Erst F♯ weg, dann H: Aus dem lydischen Schimmer wird ein offener Quintklang.</li>
+<li><span class="st st-o">Merker</span> <b>WINDOW und UPDATE nachbauen.</b> Der Bastl 1983 hatte einen Notenpuffer: Mehr gehaltene Töne als Stimmen, WINDOW wählt per Spannung den Ausschnitt, UPDATE lässt nur bei einer Flanke wechseln. Poly CV hat das nicht. Diese Karte kommt mit Quantizer und Gate nahe heran; ganz gleich wäre ein eigener NT-Algorithmus, der MIDI-Töne puffert und per CV-Fenster auf die Stimmen verteilt.</li>
 <li><span class="st st-d">mit disting NT</span> <b>Die Matrix gibt den Takt.</b> Leo Leo <b>GATE OUT</b> an NT IN 9 statt des Teilers: Die Wechsel folgen dem Weg des Balls durch die Matrix (<a class="xref" href="#k6">B1-06</a>).</li>
 </ul>
 <p class="bst">Wenn es nicht klingt</p>
@@ -2042,7 +2043,7 @@ while True:
 <h3>Vier Stimmen ohne Tastatur</h3>
 {{READER}}
 <p class="kwp-sub">Leo Leo, Turing Machine, Programm und Chaos spielen vier Stimmen, tonrein und gestimmt</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Quantizer in Echtzeit, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>; die vierte Stimme über J5 oder NTX-8CV. <span class="st st-a">heute angepasst</span> Drei Stimmen über A-156 und Penrose, ohne Korrektur pro VCO.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Quantizer in Echtzeit, aufgebaut auf <a class="xref" href="#kwp-21">KWP-21</a>; die vierte Stimme auf OUT 7 und 8 am TMB. <span class="st st-a">heute angepasst</span> Drei Stimmen über A-156 und Penrose, ohne Korrektur pro VCO.</p>
 <div class="facts">
 <div><b>7 Kabel</b><span>auf KWP-21: 6 CV, 1 Trigger</span></div>
 <div><b><a class="xref" href="#k6">B1-06</a></b><span>Hauptkapitel</span></div>
