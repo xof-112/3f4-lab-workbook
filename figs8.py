@@ -263,3 +263,46 @@ def pp_stp03():
                      "Patchplan STP-03 Roboter-Drums: Die Drums gehen über einen Mult trocken auf den L6 und in den Roboto, dessen "
                      "Ausgang auf einen zweiten L6-Kanal. Der A-151 gibt mit einer festen Spannung aus dem Attenuverter im vierten Takt "
                      "ein Gate an ROBOT. Das Programm schiebt über den Attenuverter die Tonhöhe und schaltet mit einem Drum-Gate das Vibrato.")
+
+
+def pp_stp01_drywet():
+    M = {}
+
+    def mod(i, x, y, w, h, t, s, st, jacks):
+        M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
+    A = "L H"
+    mod("vco", 20, 20, 150, 140, "258t", "110 Hz · 112 Hz", A,
+        {"o1": ("OSC 1 OUT", 160, 75, "o", "l"), "o2": ("OSC 2 OUT", 160, 125, "o", "l")})
+    mod("mix", 220, 20, 120, 140, "Mixer", "CatSynth 4×", A,
+        {"i1": ("IN 1", 235, 75, "i", "r"), "i2": ("IN 2", 235, 125, "i", "r"), "out": ("OUT", 325, 100, "o", "l")})
+    mod("mult", 390, 20, 110, 140, "2×4 Mult", "Teil A", A,
+        {"in": ("IN", 405, 100, "i", "r"), "a": ("OUT", 485, 75, "o", "l"), "b": ("OUT", 485, 125, "o", "l")})
+    mod("lyra", 550, 170, 150, 110, "Lyra8-FX", "nur nass", A,
+        {"in": ("AUDIO IN", 565, 228, "i", "r"), "dout": ("DELAY OUT", 685, 260, "o", "l")})
+    mod("four", 550, 320, 150, 130, "FOUR LFO", "PHASE · 180°", "L",
+        {"o1": ("SINE 1", 685, 365, "o", "l"), "o2": ("SINE 2", 685, 410, "o", "l")})
+    mod("vca", 750, 20, 150, 200, "A-130-8", "trocken ↔ nass", "L",
+        {"in2": ("IN 2", 765, 75, "i", "r"), "in3": ("IN 3", 765, 110, "i", "r"),
+         "cv2": ("CV 2", 765, 150, "i", "r"), "cv3": ("CV 3", 765, 190, "i", "r"),
+         "sum": ("Σ 1-4", 885, 75, "o", "l")})
+    mod("xf", 750, 260, 150, 130, "A-138f", "von Hand", "H",
+        {"ia": ("IN A", 765, 300, "i", "r"), "ic": ("IN C", 765, 345, "i", "r"), "out": ("OUT", 885, 320, "o", "l")})
+    mod("sem", 960, 20, 160, 160, "A-106-5", "SEM · danach", A,
+        {"aud": ("AUDIO IN", 975, 75, "i", "r")})
+    C = [
+        (1, "audio", ("vco", "o1"), ("mix", "i1"), A),
+        (2, "audio", ("vco", "o2"), ("mix", "i2"), A),
+        (41, "audio", ("mix", "out"), ("mult", "in"), A),
+        (43, "audio", ("mult", "b"), ("lyra", "in"), A),
+        (42, "audio", ("mult", "a"), ("vca", "in2"), "L"),
+        (44, "audio", ("lyra", "dout"), ("vca", "in3"), "L"),
+        (45, "audio", ("vca", "sum"), ("sem", "aud"), "L"),
+        (46, "cv", ("four", "o1"), ("vca", "cv2"), "L"),
+        (47, "cv", ("four", "o2"), ("vca", "cv3"), "L"),
+        (48, "audio", ("mult", "a"), ("xf", "ia"), "H"),
+        (49, "audio", ("lyra", "dout"), ("xf", "ic"), "H"),
+        (50, "audio", ("xf", "out"), ("sem", "aud"), "H"),
+    ]
+    return patchplan(1140, 470, M, C, "L",
+                     "Patchplan Dry/Wet vor dem Filter: Die Oszillator-Mischung teilt sich im Mult. Ein Weg geht trocken, der andere durch den Lyra8-FX; "
+                     "beide treffen sich im A-130-8, dessen Kanäle der FOUR LFO gegenphasig öffnet, oder im Crossfader A-138f von Hand, und laufen erst dann in den SEM.")

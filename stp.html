@@ -44,7 +44,7 @@
 <a class="s3" href="#stp01-v2"><b>fies</b><span>Variante 2 · Big-O Fold und Drive vor dem SEM</span></a>
 <a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
-<p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt und mit Volts eine perkussive Melodie auf Elements, live transponiert vom Stylophone OTF.</p>
+<p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt und mit Volts eine perkussive Melodie auf Elements, live transponiert vom Stylophone OTF. Dazu die <a href="#stp01-jam">Jam-Verfeinerung</a> mit Pentatonik, OTF als Grundton-Wechsler und Dry/Wet vor dem Filter.</p>
 <p class="kwp-st">Noch nicht gespielt ist <a href="#stp01-v4">Variante 4 „Lyra statt Big-O“</a>: der Lyra8-FX direkt hinter den Oszillatoren, mit modulierter Delayzeit, Feedback und Selbstmodulation. Sie steht als Testplan auf der Karte.</p>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
@@ -246,6 +246,79 @@
 
 </div>
 
+<div class="stp-var gr">
+<h4 id="stp01-jam">Jam-Verfeinerung · zum Ausprobieren</h4>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Ideen aus der Session, aufbauend auf Groove und Melodie. Jede Zeile ist einzeln steckbar; die drei OTF-Rollen schließen sich gegenseitig aus, weil der OTF nur einen CV-Ausgang hat. Startwerte sind Vorschläge.</p>
+
+<p class="mh">A · Melodie verfeinern</p>
+<ul>
+<li><b>Takt</b> bleibt der 281t-Loop wie im Groove (Kabel 15, 16).</li>
+<li><b>Turing:</b> LENGTH 8 oder 16 · großer Regler fast am Rechtsanschlag, zum „Atmen“ kurz Richtung Mitte und zurück · Tonumfang klein, etwa eine Oktave. Den Umfang setzt SCALE am Hauptausgang oder, wie oben, Volts als eigener Tonvorrat.</li>
+<li><b>Quantizer, Weg 1 · A-156</b> wie oben: Dur auf c ergibt a-Moll über dem A, mit TRANSPOSE für den OTF.</li>
+<li><b>Quantizer, Weg 2 · Penrose:</b> fünf Tasten A, C, D, E, G ergeben die A-Moll-Pentatonik, in der über dem Drone kein Ton falsch klingt. Die Penrose hat zwölf Tasten für die erlaubten Töne; ist ihr Trigger-Eingang gesteckt, ändert sich der Ausgang nur bei einem Trigger <span class="tag tag-h">Hersteller</span>. Ob die Tasten auf C bei 0 V bezogen sind <span class="tag tag-p" id="pr-388">am Gerät prüfen</span>.</li>
+</ul>
+<ol class="cables">
+<li><span class="n cv">26</span><div class="r"><div class="route">µTuring <b>Volts OUT</b> → Penrose <b>IN</b> (statt Kabel 22)</div><div class="why">Ein- und Ausgang 0 bis 10 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n cv">27</span><div class="r"><div class="route">Penrose <b>OUT</b> → Elements <b>V/OCT</b> (statt Kabel 23)</div><div class="why">Elements auf dem A stimmen: entweder nach Gehör gegen den Bass, bis die Schwebung zum Stillstand kommt, oder mit einem Stimmgerät.</div></div></li>
+<li><span class="n trig">28</span><div class="r"><div class="route"><i>Variante:</i> Penrose <b>GATE OUT</b> → Elements <b>GATE</b> (statt Kabel 21)</div><div class="why">Der Gate-Ausgang gibt 5 V bei jeder Änderung <span class="tag tag-h">Hersteller</span>. Dann schlägt Elements nur an, wenn sich der Ton wirklich ändert; Tonwiederholungen fallen weg, die Melodie wird von selbst sparsamer.</div></div></li>
+</ol>
+<p><b>Gate gekoppelt oder entkoppelt.</b> Gekoppelt ist der Weg von oben: Pulses Bit 2, die Melodie antwortet der Bassdrum. Entkoppelt nimmt das Gate ein Euklid-Kanal, und die Turing liefert nur noch Tonhöhen:</p>
+<ol class="cables">
+<li><span class="n trig">29</span><div class="r"><div class="route">A-160-2 <b>÷ 2</b> über einen Mult → Arythmatik <b>CLK</b></div><div class="why">Derselbe Takt wie die Turing. Das Arythmatik schaltet auf die steigende Flanke und gibt 5-V-Trigger aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">30</span><div class="r"><div class="route">Arythmatik <b>OUT 1</b> → Elements <b>GATE</b> (statt Kabel 21)</div><div class="why">Sparsam: E(3,8) oder E(5,16). Jetzt laufen Rhythmus und Tonfolge unabhängig, die Melodie verschiebt sich gegen die Drums.</div></div></li>
+</ol>
+
+<p class="mh">B · Klangerzeuger</p>
+<p>Elements bleibt erste Wahl: angeschlagen hebt er sich vom stehenden Bass ab. Von Hand spielen DAMPING (Nachklang), POSITION (Anschlagstelle, Klangfarbe) und BRIGHTNESS. <b>Alternative Cali:</b> Volts bzw. Penrose an Cali V/OCT, Cali OUT → DPLPG IN 1, das Melodie-Gate an DPLPG TRIG 1. Cali mindestens eine Oktave über den Bass stimmen, sonst matscht er im selben Register. Der Big-O bleibt frei für die Variante „fies“.</p>
+
+<p class="mh">C · Stylophone OTF, drei Rollen</p>
+<p>Die Buchsen CV OUT und GATE OUT stehen nach Herstellerbeschreibung (<a class="xref" href="#b2-d05">B2-D-05</a>); ob der OTF direkt CV und Gate ausgibt oder ob es nur über MIDI und den disting NT geht <span class="tag tag-p" id="pr-387">am Gerät prüfen</span>.</p>
+<p><b>a) Grundton-Wechsler (Favorit).</b> Der OTF spielt wenige lange Töne, etwa A–F–G–A, langsam getaktet über einen großen Teiler am A-160-2. Bass und Melodie wechseln gemeinsam.</p>
+<ol class="cables">
+<li><span class="n cv">31</span><div class="r"><div class="route">OTF <b>CV OUT</b> → 1×8 Mult <b>IN</b></div><div class="why">Der Andockpunkt D1 aus <a class="xref" href="#b3-00">B3-00</a>.</div></div></li>
+<li><span class="n cv">32</span><div class="r"><div class="route">1×8 Mult → 258t <b>1V/OCT</b> von OSC 1 und OSC 2</div><div class="why">Beide Oszillatoren bekommen dieselbe Spannung und bleiben im Abstand. Wie sauber beide über die Quinte tracken, ist im Porträt schon offen.</div></div></li>
+<li><span class="n cv">33</span><div class="r"><div class="route">1×8 Mult → A-156 <b>TRANSPOSE</b> (Weg 1) oder → A-185-2 <b>IN 2</b>, Volts → A-185-2 <b>IN 1</b>, A-185-2 <b>OUT</b> → Penrose <b>IN</b> (Weg 2)</div><div class="why">Alles auf dem A-Step stimmen, Bass auf 110 und 112 Hz. Der tiefste OTF-Ton ist der Bezug; ob er bei 0 V liegt, ist schon in Teil VI.</div></div></li>
+</ol>
+<p><b>Learning zu a.</b> Wo die Transposition sitzt, entscheidet über die Harmonie. Hinter dem Quantizer (A-156 TRANSPOSE) wandert die ganze Tonleiter mit: a-Moll wird f-Moll, g-Moll. Vor dem Quantizer (A-185-2, dann Penrose) bleibt die Melodie in den Tönen der A-Pentatonik und klingt über dem neuen Grundton anders gefärbt, über F etwa hell und schwebend (<a class="xref" href="#b2-a03">B2-A-03</a>). Und der Bass verändert mit dem Grundton sein Tempo: Die Schwebung hängt am Abstand in Hertz, der mit der Tonhöhe wächst.</p>
+<div class="tbl"><table><thead><tr><th>Grundton</th><th>OSC 1</th><th>OSC 2</th><th>Schwebung</th></tr></thead><tbody>
+<tr><td>D</td><td>73,4 Hz</td><td>74,8 Hz</td><td>1,3 Hz</td></tr>
+<tr><td>E</td><td>82,4 Hz</td><td>83,9 Hz</td><td>1,5 Hz</td></tr>
+<tr><td>F</td><td>87,3 Hz</td><td>88,9 Hz</td><td>1,6 Hz</td></tr>
+<tr><td>G</td><td>98,0 Hz</td><td>99,8 Hz</td><td>1,8 Hz</td></tr>
+<tr><td><b>A</b></td><td><b>110 Hz</b></td><td><b>112 Hz</b></td><td><b>2,0 Hz</b></td></tr>
+</tbody></table></div>
+<p><b>b) Gegenstimme.</b> OTF CV OUT → Cali V/OCT, OTF GATE OUT → DPLPG TRIG 1, Cali OUT → DPLPG IN 1 → Passivfader → L6 K7. Der OTF antwortet auf die Turing-Melodie; Gates nur auf wenigen Steps, damit Platz für die Antwort bleibt. Dann bleibt der Bass auf A.</p>
+<p><b>c) Bonus · der Bass spricht.</b> 281t Kanal 1 vom Loop auf Attack/Hold/Decay, OTF GATE OUT → 281t TRIG 1: Der Bass atmet bei jedem Grundtonwechsel einmal auf, die Duty des OTF bestimmt, wie lange. Zusammen mit a) ergibt das eine sprechende Basslinie. Weil PULSE OUT 1 dann nur noch pro OTF-Ton kommt, braucht der Groove einen anderen Takt: Programm CLOCK OUT (24 PPQN) → A-160-2 CLOCK statt Kabel 15, dazu ÷ 6 (Sechzehntel) oder ÷ 12 (Achtel) an die µTuring statt Kabel 16.</p>
+
+<p class="mh">D · Drums</p>
+<p>Der Groove läuft schon über den Samples II mit 909-Kit (Kabel 17–20); für Kick und Sidechain gilt <a class="xref" href="#stp-02">STP-02</a> Variante 1. Andere Kits (606 bis 909) liegen auf demselben Stick.</p>
+
+<p class="mh" id="stp01-drywet">E · Dry/Wet zwischen Oszillator und Filter</p>
+<p><b>Ein Effekt an ungewöhnlicher Stelle.</b> Meist sitzt ein Delay hinter dem Filter, vor dem Ausgang. Hier sitzt der Lyra8-FX wie in Variante 4 zwischen den Oszillatoren und dem SEM, und das Mischverhältnis wandert. Der Lyra hat für seinen Mix keine CV; darum werden trocken und nass getrennt und erst im A-130-8 wieder gemischt, mit gegenphasigen LFOs wie in Variante 3. Ein Kandidat für einen zweiten Videoteil: dieselben Module, nur anders verschaltet.</p>
+<div class="stages" role="group" aria-label="Weg anzeigen" data-for="ppstp01dw">
+  <button type="button" data-stage="L" aria-pressed="true">LFO · A-130-8</button>
+  <button type="button" data-stage="H" aria-pressed="false">Von Hand · A-138f</button>
+</div>
+<figure>
+<div class="sv" id="ppstp01dw">{{FIG:pp_stp01_drywet}}</div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span>Zahl = Kabel</span></div>
+<figcaption class="ppcap" data-cap-L="&lt;b&gt;Mit LFO.&lt;/b&gt; Die Mischung teilt sich im Mult (41), ein Weg trocken in Kanal 2 (42), der andere durch den Lyra (43) und über DELAY OUT in Kanal 3 (44). Der FOUR LFO öffnet beide gegenphasig (46, 47), die Summe geht in den SEM (45)." data-cap-H="&lt;b&gt;Von Hand.&lt;/b&gt; Trocken an IN A (48), nass an IN C (49) des A-138f, der Crossfader-Ausgang in den SEM (50)."><b>Mit LFO.</b> Die Mischung teilt sich im Mult (41), ein Weg trocken in Kanal 2 (42), der andere durch den Lyra (43) und über DELAY OUT in Kanal 3 (44). Der FOUR LFO öffnet beide gegenphasig (46, 47), die Summe geht in den SEM (45).</figcaption>
+</figure>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Ausgangspunkt Variante 4, Kabel 21 und 22 abziehen · Lyra wie dort, DELAY MIX egal · FOUR LFO auf PHASE, Fader 2 auf 180°, Fader 1 langsam</div><div class="why">DELAY OUT gibt nur das Delay aus, vor der Distortion <span class="tag tag-h">Hersteller</span>: ein sauberer nasser Anteil. Wer die Distortion mitnehmen will, nimmt MAIN OUT mit DELAY MIX ganz nass.</div></div></li>
+<li><span class="n audio">41</span><div class="r"><div class="route">Mixer <b>OUT</b> → 2×4 Mult <b>IN</b></div><div class="why">Die Oszillator-Mischung wird geteilt.</div></div></li>
+<li><span class="n audio">42</span><div class="r"><div class="route">2×4 Mult → A-130-8 <b>IN 2</b></div><div class="why">Der trockene Weg.</div></div></li>
+<li><span class="n audio">43</span><div class="r"><div class="route">2×4 Mult → Lyra8-FX <b>AUDIO IN</b></div><div class="why">Der IN-Regler treibt schnell in die Sättigung <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">44</span><div class="r"><div class="route">Lyra8-FX <b>DELAY OUT</b> → A-130-8 <b>IN 3</b></div><div class="why">Ob trocken und nass etwa gleich laut ankommen <span class="tag tag-p" id="pr-389">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">45</span><div class="r"><div class="route">A-130-8 <b>Summenbuchse 1-4</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">Die Summe ist bewusst leiser <span class="tag tag-h">Hersteller</span>; SEM LEVEL darf weiter auf als im Grundpatch.</div></div></li>
+<li><span class="n cv">46</span><div class="r"><div class="route">FOUR LFO <b>SINE 1</b> → A-130-8 <b>CV 2</b></div><div class="why">Wie in <a href="#stp01-v3">Variante 3</a>, nur sehr langsam: kein Umschalten, sondern Überblenden über viele Sekunden.</div></div></li>
+<li><span class="n cv">47</span><div class="r"><div class="route">FOUR LFO <b>SINE 2</b> → A-130-8 <b>CV 3</b></div><div class="why">180° versetzt: Ist trocken offen, ist nass zu.</div></div></li>
+</ol>
+<p><b>Von Hand:</b> statt 42 und 44 bis 47 trocken an A-138f Kanal 1 <b>IN A</b> (48), DELAY OUT an <b>IN C</b> (49), A-138f Kanal 1 <b>OUT</b> → A-106-5 AUDIO IN (50). Der Regler fährt dann von trocken über die Mitte nach nass. Kanäle 2 und 3 des A-130-8 sind dieselben wie in Variante 3, beides zugleich geht nicht.</p>
+<p><b>Learning.</b> Vor dem Filter wird der Effekt Teil des Instruments. Der SEM bekommt die Echos und Kammfilter-Kopien mit und formt sie mit Resonanz und 281t-Hub genauso wie den Bass: Der nasse Anteil bleibt tief und rund, statt hell über dem Bass zu liegen. Hinter dem Filter wäre er eine Schicht obendrauf. Mit dem wandernden Mischverhältnis verändert sich damit die Farbe des Basses selbst, langsam und ohne dass sich die Lautstärke ändert.</p>
+<p class="check"><b>Kontrollpunkt Dry/Wet</b> Fader 1 am FOUR LFO sehr langsam: Der Bass wird über viele Sekunden körniger und räumlicher und kehrt dann zurück, die LEDs von LFO 1 und 2 leuchten abwechselnd. Fader 2 Richtung 0°: Trocken und nass gehen gleichzeitig auf und zu, das Wandern weicht einem Pumpen.</p>
+</div>
+
 <p class="bst">Wenn es nicht klingt</p>
 <div class="tbl w"><table>
 <thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
@@ -261,6 +334,8 @@
 <tr><td>Melodie: Elements stumm</td><td>STRIKE zu oder Pulses 2 feuert selten</td><td>STRIKE auf, anderen Pulses-Ausgang probieren, Kabel 21 prüfen</td></tr>
 <tr><td>Melodie: falsche Tonart zum Bass</td><td>Elements nicht auf den Bezugston gestimmt</td><td>OTF auf den tiefsten Ton, Elements nachstimmen, bis a-Moll über dem A sitzt</td></tr>
 <tr><td>Transposition springt mitten im Ton</td><td>A-156 TRIG IN leer</td><td>Abzweig von Pulses 2 an TRIG IN</td></tr>
+<tr><td>Grundton-Wechsel: Bass und Melodie auseinander</td><td>nicht auf dem A-Step gestimmt oder 258t trackt ungleich</td><td>OTF auf den A-Step, Bass und Elements dort stimmen</td></tr>
+<tr><td>Dry/Wet: nass zu laut oder zu leise</td><td>DELAY OUT und trockener Weg ungleich</td><td>IN-Regler am Lyra anpassen</td></tr>
 <tr><td>Groove: immer dasselbe</td><td>großer Regler am Rechtsanschlag</td><td>ein Stück Richtung Mitte</td></tr>
 <tr><td>Groove: zerfällt</td><td>großer Regler zu nah an der Mitte</td><td>Richtung Rechtsanschlag</td></tr>
 <tr><td>Groove: viel zu langsam</td><td>281t-Zyklus lang, dazu ÷ 2</td><td>A-160-2 weglassen oder DECAY 1 und ATTACK 1 kürzer</td></tr>
@@ -274,7 +349,7 @@
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
 <div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">KWP-07</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span> · <span class="id"><a href="#mp-elements">MOD-Elements</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span> · <span class="id"><a href="#mod-otf">MOD-OTF</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span> · <span class="id"><a href="#mp-elements">MOD-Elements</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span> · <span class="id"><a href="#mod-otf">MOD-OTF</a></span> · <span class="id"><a href="#mod-penrose">MOD-Penrose</a></span> · <span class="id"><a href="#mod-arythmatik">MOD-Arythmatik</a></span> · <span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span> · <span class="id"><a href="#mod-a-138f">MOD-A-138f</a></span></div>
 </div>
 {{BACK}}
 </article>
