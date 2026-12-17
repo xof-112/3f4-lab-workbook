@@ -128,19 +128,28 @@ def pp_stp01_groove():
 
     def mod(i, x, y, w, h, t, s, st, jacks):
         M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
-    A = "T"
+    A = "T M"
     mod("env", 20, 20, 150, 110, "281t", "Kanal 1 · Loop", A,
         {"p1": ("PULSE OUT 1", 160, 95, "o", "l")})
     mod("div", 220, 20, 130, 110, "A-160-2", "optional", A,
         {"clk": ("CLOCK", 235, 85, "i", "r"), "d2": ("÷ 2", 335, 110, "o", "l")})
-    mod("tur", 400, 20, 190, 240, "µTuring", "+ Pulses", A,
+    mod("tur", 400, 20, 190, 300, "µTuring", "+ Pulses · Volts", A,
         {"clk": ("CLOCK", 415, 85, "i", "r"), "pa": ("PULSES 1", 575, 100, "o", "l"),
-         "pb": ("PULSES 1+2", 575, 150, "o", "l"), "pc": ("PULSES 4", 575, 200, "o", "l")})
-    mod("bn", 650, 20, 160, 240, "Blck_Noir", "Drums", A,
-        {"bd": ("BD TRIG", 665, 100, "i", "r"), "hh": ("CH TRIG", 665, 150, "i", "r"),
-         "sd": ("SD TRIG", 665, 200, "i", "r"), "out": ("MONO OUT", 795, 240, "o", "l")})
-    mod("l6", 860, 20, 130, 240, "Fader·L6", "", A,
-        {"k5": ("KANAL 5", 875, 240, "i", "r")})
+         "pb": ("PULSES 1+2", 575, 145, "o", "l"), "pc": ("PULSES 4", 575, 190, "o", "l"),
+         "p2": ("PULSES 2", 575, 245, "o", "l"), "volts": ("VOLTS", 575, 290, "o", "l")})
+    mod("bn", 650, 20, 160, 215, "Samples II", "909-Kit", A,
+        {"bd": ("TRIG 1 · BD", 665, 100, "i", "r"), "sd": ("TRIG 2 · SD", 665, 145, "i", "r"),
+         "hh": ("TRIG 3 · HH", 665, 190, "i", "r"), "out": ("OUT 5", 795, 215, "o", "l")})
+    mod("otf", 20, 360, 150, 120, "Stylophone OTF", "Transpose live", "M",
+        {"cv": ("CV OUT", 160, 425, "o", "l")})
+    mod("q", 650, 340, 150, 140, "A-156", "Q1 · Dur", "M",
+        {"in": ("Q1 CV IN", 665, 395, "i", "r"), "tr": ("TRANSPOSE", 665, 445, "i", "r"),
+         "out": ("Q1 OUT", 785, 395, "o", "l")})
+    mod("el", 850, 270, 170, 210, "Elements", "STRIKE · perkussiv", "M",
+        {"gate": ("GATE", 865, 325, "i", "r"), "voct": ("V/OCT", 865, 395, "i", "r"),
+         "out": ("OUT L", 1005, 455, "o", "l")})
+    mod("l6", 1070, 20, 120, 460, "Fader·L6", "", A,
+        {"k5": ("KANAL 5", 1085, 215, "i", "r"), "k6": ("KANAL 6", 1085, 455, "i", "r")})
     C = [
         (15, "trig", ("env", "p1"), ("div", "clk"), A),
         (16, "trig", ("div", "d2"), ("tur", "clk"), A),
@@ -148,10 +157,16 @@ def pp_stp01_groove():
         (18, "trig", ("tur", "pb"), ("bn", "hh"), A),
         (19, "trig", ("tur", "pc"), ("bn", "sd"), A),
         (20, "audio", ("bn", "out"), ("l6", "k5"), A),
+        (21, "trig", ("tur", "p2"), ("el", "gate"), "M"),
+        (22, "cv", ("tur", "volts"), ("q", "in"), "M"),
+        (23, "cv", ("q", "out"), ("el", "voct"), "M"),
+        (24, "cv", ("otf", "cv"), ("q", "tr"), "M"),
+        (25, "audio", ("el", "out"), ("l6", "k6"), "M"),
     ]
-    return patchplan(1010, 280, M, C, "T",
+    return patchplan(1200, 500, M, C, "T",
                      "Patchplan Groove zu STP-01: PULSE OUT 1 des 281t, wahlweise über den Teiler A-160-2, taktet die µTuring Machine; "
-                     "drei Pulses-Ausgänge spielen Bassdrum, Hi-Hat und Snare des Blck_Noir, dessen Summe läuft über einen Passivfader in den L6.")
+                     "drei Pulses-Ausgänge spielen 909-Bassdrum, -Snare und -Hi-Hat am Samples II. In der Stufe Melodie spielt Volts über den Quantizer A-156 "
+                     "eine Melodie auf Elements, angeschlagen von Pulses 2; der Stylophone OTF transponiert sie über TRANSPOSE.")
 
 
 # STP-02 „Sanfter Sidechain“ · Stufen G (Grundbaustein) · S (Samples-II-Kick) · P (Pumpen) · N (nur das Nasse)

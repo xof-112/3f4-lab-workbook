@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.17, 16. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05, B2-E-05 „Synthrotek Roboto“ und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs „Polyphonie mit dem disting NT“ (ersetzt seit 2.16 den Bastl 1983), Standard-Patches STP-01 „Der 258-Bass“, STP-02 „Sanfter Sidechain“ (Baustein) und STP-03 „Roboter-Drums“, Teil VI „Am Pult prüfen“ mit 379 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
+Stand: Fassung 2.18, 17. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05, B2-E-05 „Synthrotek Roboto“ und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs „Polyphonie mit dem disting NT“ (ersetzt seit 2.16 den Bastl 1983), Standard-Patches STP-01 „Der 258-Bass“, STP-02 „Sanfter Sidechain“ (Baustein) und STP-03 „Roboter-Drums“, Teil VI „Am Pult prüfen“ mit 380 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
