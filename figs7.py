@@ -207,7 +207,7 @@ CAT = {  # Kategorie wie im Rack-Schema
     "mix": ("Routing, Strom", "var(--panel)", "var(--muted)"),
 }
 MODCAT = {"MOD-µYarns": "seq", "MOD-LeoLeo": "seq", "MOD-Swarm": "src", "MOD-µTuring": "seq", "MOD-Volts": "seq", "MOD-Voltages": "seq",
-          "MOD-Bode": "fx", "MOD-Skies": "fx", "MOD-Mult": "mix", "MOD-A-160-2": "seq", "MOD-A-118-2": "mod", "MOD-Mult-1x8": "mix",
+          "MOD-Bode": "fx", "MOD-Beads": "fx", "MOD-Mult": "mix", "MOD-A-160-2": "seq", "MOD-A-118-2": "mod", "MOD-Mult-1x8": "mix",
           "MOD-Attenuverter": "mod", "MOD-281t": "mod", "MOD-Volcan": "mod", "MOD-SERRA": "mod", "MOD-ADSR": "mod", "MOD-FOUR LFO": "mod",
           "MOD-EuroPi": "mod", "MOD-Mixer": "mix", "MOD-XDR": "fx", "MOD-Arythmatik": "seq", "MOD-mGrids": "seq", "MOD-A-166": "seq",
           "MOD-Mitch": "mix", "MOD-CHAOS": "mod", "MOD-ZeroScope": "mix", "MOD-A-151": "seq", "MOD-A-156": "seq", "MOD-Penrose": "seq",
@@ -219,7 +219,7 @@ MODCAT = {"MOD-µYarns": "seq", "MOD-LeoLeo": "seq", "MOD-Swarm": "src", "MOD-µ
 # Reihenfolge links → rechts laut Rack-Schema v12; Mehrfachmodule einzeln
 LAYOUT = {
     1: [("MOD-µYarns", 6), ("MOD-LeoLeo", 42), ("MOD-Swarm", 41), ("MOD-µTuring", 4), ("MOD-µTuring", 6), ("MOD-Volts", 4), ("MOD-Volts", 4),
-        ("MOD-Voltages", 8), ("MOD-Bode", 14), ("MOD-Skies", 18)],
+        ("MOD-Voltages", 8), ("MOD-Bode", 14), ("MOD-Beads", 14)],
     2: [("MOD-Mult", 2), ("MOD-A-160-2", 4), ("MOD-A-118-2", 4), ("MOD-Mult-1x8", 2), ("MOD-Attenuverter", 2), ("MOD-281t", 28), ("MOD-Volcan", 10),
         ("MOD-SERRA", 10), ("MOD-ADSR", 2), ("MOD-FOUR LFO", 14), ("MOD-EuroPi", 8), ("MOD-Mixer", 2), ("MOD-XDR", 4), ("MOD-Arythmatik", 6),
         ("MOD-mGrids", 8), ("MOD-Mixer", 2), ("MOD-A-166", 8), ("MOD-Mitch", 6), ("MOD-CHAOS", 18), ("MOD-ZeroScope", 6)],

@@ -1,0 +1,364 @@
+<section class="part" id="lab">
+<div class="part-h"><span class="pn">Teil V</span><h2>Beads-Labor · Granular, Delay, Wavetable</h2></div>
+{{READER}}
+<p>Mit Fassung 3.0 ersetzt der Beads den Skies. Der Beads ist der Nachfolger des Clouds, auf dem der Skies beruhte: dieselbe Idee, aber jede Funktion mit eigenem Regler, ein Hall hinter der Granular-Stufe, ein Delay-Modus und ein Wavetable-Oszillator, wenn nichts im Eingang steckt. Kurz nach ihm kommt der <a class="xref" href="#mp-ochd">Instruo øchd</a> in Reihe 4, und der EuroPi läuft wieder mit <a class="xref" href="#mp-europi">Egressus Melodiam</a> als zweiter, freierer LFO-Fächer neben dem FOUR LFO. Dieses Labor bündelt, was man mit den dreien anfangen kann.</p>
+<div class="box-c"><dl class="goal">
+<dt>Herkunft</dt><dd>Die Labore 01 bis 07 verdichten die Playlist <a href="https://youtube.com/playlist?list=PLaoqw_TYxlp12XRT20pSiLxQs3kWzzgdO" target="_blank" rel="noopener">„Beads Videos!“</a> von <a href="https://www.youtube.com/@TheUnperson" target="_blank" rel="noopener">The Unperson</a> (YouTube). Jedes Labor nennt das Video, aus dem es stammt. Die Übertragung auf das Pult, die Labore 08 und 09 mit øchd und Egressus sowie alle Startwerte sind Vorschläge des Buchs.</dd>
+<dt>Status</dt><dd><span class="st st-o">noch nicht gespielt</span> Der Beads ist bestellt, aber noch nicht im Pult. Angaben aus dem Handbuch des Originals sind als <span class="tag tag-h">Hersteller</span> markiert. Was nur aus den Videos stammt oder für den Klon gilt, steht als <span class="tag tag-p">am Gerät prüfen</span> und ist in <a href="#teil6">Teil VI</a> gesammelt.</dd>
+<dt>Funktion statt Modul</dt><dd>Jedes Labor beginnt mit einer Tabelle <b>Funktion · bei mir · geht auch mit</b>. Die Funktion ist das, was der Patch braucht (Slew, Gate-Verzögerung, Quantizer). „Bei mir“ ist das Modul im Pult, „geht auch mit“ sind andere Wege zur selben Funktion, im Pult oder anderswo. So lässt sich jedes Labor auch an einem anderen Rack nachstecken.</dd>
+</dl></div>
+
+<h3 id="lab-uebersicht">Die Labore</h3>
+<div class="tbl w"><table class="reg"><thead><tr><th>Lab</th><th>Titel</th><th>Kern</th><th>Video</th></tr></thead><tbody>
+<tr class="grp"><td colspan="4">Beads als Klangquelle</td></tr>
+<tr><td class="mono"><a href="#lab-01">LAB-01</a></td><td>Pseudo-polyphoner Wavetable-Oszillator</td><td>Ohne Eingang spielt der Beads Wavetables; die Körner überlagern sich zu Akkorden.</td><td>BEADS IS AN OSCILLATOR!!</td></tr>
+<tr><td class="mono"><a href="#lab-03">LAB-03</a></td><td>Eigene Stimme aus dem eingefrorenen Puffer</td><td>Etwas Bewegtes aufnehmen, einfrieren, mit 1 V/Okt. und TIME spielen.</td><td>Design Custom Oscillators · FREEZE Explained</td></tr>
+<tr><td class="mono"><a href="#lab-04">LAB-04</a></td><td>Delay-Fahnen einfrieren</td><td>Nur die Nachklänge einfrieren und als Pad spielen.</td><td>Making custom pads</td></tr>
+<tr class="grp"><td colspan="4">Beads als Effekt</td></tr>
+<tr><td class="mono"><a href="#lab-02">LAB-02</a></td><td>Quantisierte Modulation in PITCH</td><td>Aus einem Ton werden schwellende Akkorde.</td><td>BEADS + Quantizers</td></tr>
+<tr><td class="mono"><a href="#lab-05">LAB-05</a></td><td>Delay-Labor</td><td>SIZE auf ∞: Clocked, Reverse, Flanger, Karplus-Strong.</td><td>BEADS AS A DELAY</td></tr>
+<tr><td class="mono"><a href="#lab-06">LAB-06</a></td><td>Beat-Slicer und Shimmer</td><td>Zwei schnelle Griffe für die Performance.</td><td>fun patches!</td></tr>
+<tr><td class="mono"><a href="#lab-07">LAB-07</a></td><td>Zwei Granular-Welten</td><td>Wann Beads, wann Clouds-Charakter, und beide in Reihe.</td><td>CLOUDS VS BEADS</td></tr>
+<tr class="grp"><td colspan="4">Organisches Leben · Vorschläge des Buchs</td></tr>
+<tr><td class="mono"><a href="#lab-08">LAB-08</a></td><td>Acht langsame Hände: øchd auf dem Beads</td><td>Acht freilaufende LFOs halten eine eingefrorene Wolke in Bewegung.</td><td>–</td></tr>
+<tr><td class="mono"><a href="#lab-09">LAB-09</a></td><td>Egressus spielt den Wavetable</td><td>Stufenmelodie mit Slew in PITCH, zweiter Fächer neben dem FOUR LFO.</td><td>–</td></tr>
+</tbody></table></div>
+<p class="muted" style="font-size:15px">Ausgelassen ist „Mutable Instruments Beads – Wavetable Oscillator“: Es deckt sich fast ganz mit „BEADS IS AN OSCILLATOR!!“ (LAB-01).</p>
+
+<h3 id="lab-beads">Der Beads in einer Minute</h3>
+<div class="tbl w"><table><thead><tr><th>Regler · Buchse</th><th>Was er tut</th></tr></thead><tbody>
+<tr><td>TIME</td><td>Wo im Puffer die Körner lesen: links das Jüngste, rechts das Älteste. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>SIZE</td><td>Kornlänge: etwa 30 ms bei 11 Uhr, nach rechts bis 4 s, nach links rückwärts laufende Körner bis 4 s. Ganz rechts (∞) endet das Korn nie: Delay-Modus. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>SHAPE</td><td>Hüllkurve des Korns: links klickend und eckig, rechts langsam einschwingend. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>PITCH</td><td>−24 bis +24 Halbtöne, mit spürbaren Rastpunkten. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>DENSITY</td><td>In der Mitte keine Körner; rechts zufällige, links gleichmäßige Abstände, am Ende bis zur Periode eines C3. Mit Clock an SEED: rechts Wahrscheinlichkeit 0 bis 100 %, links Teiler 1/16 bis 1. Der CV-Eingang ist 1 V/Okt. (exponentiell, auch im Audiobereich). <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Attenurandomizer</td><td>Die kleinen Regler unter TIME, SIZE, SHAPE und PITCH. Mit Kabel: rechts von 12 Uhr Modulationstiefe, links CV-gesteuerter Zufall. <b>Ohne Kabel</b> erzeugen sie selbst Zufall: links spitz verteilt, rechts gleich verteilt. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>FEEDBACK · DRY/WET · REVERB</td><td>Je ein eigener Regler; der zuweisbare CV-Eingang steuert einen davon (Taster wählt, bei gehaltenem Taster setzt der Regler die Menge). Im Wavetable-Modus wählt FEEDBACK eine von 8 Bänken. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>FREEZE</td><td>Taster rastet, Buchse nimmt ein Gate: Der Puffer nimmt nichts mehr auf. Länger als 10 s gehalten, sichert er den Puffer bis zum nächsten Einschalten. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>SEED</td><td>Gate oder Trigger löst Körner aus; im eingerasteten Modus (Standard) läuft die Erzeugung von selbst, eine Clock an SEED schaltet auf getaktet. <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td>Qualität</td><td>Vier Stufen von „Cold digital“ bis „Scorched cassette“; je gröber, desto länger der Puffer. Laut Video liefert die 12-Bit-Stufe bis 10 s stereo oder 20 s mono <span class="tag tag-p" id="pr-390">am Gerät prüfen</span>.</td></tr>
+<tr><td>Eingangspegel</td><td>Nach dem Stecken misst der Beads fünf Sekunden und stellt 0 bis +32 dB ein. <span class="tag tag-h">Hersteller</span></td></tr>
+</tbody></table></div>
+<p><b>Vier Griffe, die man vorher wissen sollte.</b></p>
+<ul>
+<li><b>Gate-Tracking an SEED.</b> Kommen Tonhöhe und Gate gleichzeitig, liest der Beads manchmal noch die alte Tonhöhe, weil das vorige Gate noch offen ist. Abhilfe aus dem Video: Das Gate erst durch eine Hüllkurve mit etwas Attack schicken und deren Ausgang an SEED. Funktional ist das eine <b>Gate-Verzögerung</b> um wenige Millisekunden; jede andere Gate-Verzögerung tut es auch.</li>
+<li><b>Zufall ohne Kabel.</b> Ein leerer Attenurandomizer an TIME lässt die Körner organisch durch den Puffer springen, an SIZE ändert er die Kornlängen. Das ist der schnellste Weg zu Leben im Klang.</li>
+<li><b>Der Hall läuft immer.</b> Er sitzt hinter der Granular-Stufe und klingt auch, wenn DENSITY in der Mitte steht und keine Körner entstehen. <span class="tag tag-h">Hersteller</span> Damit ist der Beads auch ein einfacher Stereo-Hall.</li>
+<li><b>Takt im Pult.</b> Die Clocks im Pult laufen mit 24 PPQN. Für SEED zuerst mit dem A-160-2 auf Viertel oder Sechzehntel teilen; sonst arbeitet der Beads mit einem viel zu schnellen Takt. Welche Teilung am besten passt, <span class="tag tag-p" id="pr-391">am Gerät prüfen</span>.</li>
+</ul>
+
+<h3 id="lab-mod">Drei Modulationsquellen, drei Charaktere</h3>
+<p>Mit øchd und Egressus hat das Pult jetzt drei LFO-Familien. Sie ergänzen sich, weil sie Bewegung verschieden denken.</p>
+<div class="tbl w"><table><thead><tr><th>Quelle</th><th>Charakter</th><th>Takt</th><th>Pegel</th><th>Stärke im Patch</th></tr></thead><tbody>
+<tr><td>Behringer FOUR LFO</td><td>vier LFOs mit Formen und Phasen, Fader zum Spielen</td><td>frei oder SYNC je Kanal</td><td>bipolar, genauer Pegel <span class="tag tag-p">prüfen</span></td><td>verwandte Bewegungen (Phase, Quad), Hand am Fader</td></tr>
+<tr><td>EuroPi · Egressus Melodiam</td><td>sechs Ausgänge, je LFO oder Zufallsmuster mit 1 bis 32 Schritten, acht Slew-Formen</td><td>folgt der Clock an DIN, Teiler je Ausgang; auch freilaufend</td><td>0 bis +10 V (unipolar) <span class="tag tag-h">Hersteller</span></td><td>wiederholbare Zufallsmuster, Melodien über einen Quantizer, Formen wie Haifischzahn</td></tr>
+<tr><td>Instruo øchd</td><td>acht analoge Dreiecke, von oben schnell nach unten langsam, nicht synchron</td><td>frei, ein globaler RATE; negative CV hält an</td><td>10 Vss bipolar <span class="tag tag-h">Hersteller</span></td><td>Drift, die sich nie wiederholt; „Leben“ auf vielen Zielen zugleich</td></tr>
+<tr><td>Tiptop 281t</td><td>Funktionsgenerator, zyklisch als LFO</td><td>Trigger, Loop</td><td>bis 10 V</td><td>Bögen mit Form, Hüllkurven</td></tr>
+</tbody></table></div>
+<p class="muted" style="font-size:15px">Faustregel: <b>FOUR LFO</b>, wenn die Bewegung zum Takt gehören und spielbar sein soll; <b>Egressus</b>, wenn sie sich wiederholen und eine Melodie ergeben soll; <b>øchd</b>, wenn sie nie gleich wiederkommen soll. Die Fehlerquelle beim Egressus ist der Pegel: 0 bis 10 V in PITCH sind zehn Oktaven, darum fast immer über einen Attenuverter oder Quantizer.</p>
+{{BACK}}
+
+<!-- ======================= LAB-01 ======================= -->
+<article class="sample" id="lab-01">
+<span class="sid">LAB-01 · Beads-Labor · Klangquelle</span>
+<h3>Pseudo-polyphoner Wavetable-Oszillator</h3>
+{{READER}}
+<p class="kwp-sub">Beads ohne Eingang, Körner als Akkord</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=Nzg7r947m8U" target="_blank" rel="noopener">BEADS IS AN OSCILLATOR!!</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Steckt nichts in den Audio-Eingängen, schaltet der Beads nach zehn Sekunden auf seine internen Wavetables. <span class="tag tag-h">Hersteller</span> TIME tastet die Wellenformen ab, FEEDBACK wählt die Bank. DRY ist der einfache Oszillator, WET legt überlappende Körner dazu, die verschieden weit durch die Tabelle gewandert sind: Es klingt wie mehrere Stimmen.</dd>
+<dt>Lernziel</dt><dd>Den versteckten Oszillator kennen und den Gate-Verzögerungs-Griff an SEED.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Tonhöhe + Gate</td><td>Stylophone OTF oder Programm</td><td>µYarns mit Exquis oder Keyboard, Leo Leo, jede 1-V/Okt.-Quelle</td></tr>
+<tr><td>Gate-Verzögerung für SEED</td><td>281t-Kanal mit kurzem Attack</td><td>Volcan, CatSynth 2HP ADSR, CatSynth Slew (nur steigend), EOC/EOR eines Funktionsgenerators, dediziertes Gate-Delay</td></tr>
+<tr><td>Filter + VCA</td><td>A-106-5 SEM → A-130-8</td><td>DPLPG (beides in einem), A-124 Wasp, FOUR PLAY als VCA</td></tr>
+<tr><td>Hüllkurve für den VCA</td><td>Volcan</td><td>281t, 2HP ADSR</td></tr>
+<tr><td>Zufalls-Gate (optional)</td><td>Chaos t1</td><td>µTuring Pulses, Arythmatik</td></tr>
+<tr><td>Hall</td><td>MESA</td><td>Milky Way, der eigene REVERB des Beads</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route">Beads <b>IN L</b>, <b>IN R</b> leer</div><div class="why">Zehn Sekunden warten, dann läuft der Wavetable-Modus. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">OTF <b>CV</b> → Beads <b>PITCH CV</b></div><div class="why">Im Wavetable-Modus wirkt die PITCH-Buchse immer als 1 V/Okt., unabhängig vom Attenurandomizer. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">OTF <b>GATE</b> → aktiver Mult → 281t <b>TRIG</b> (Kanal mit kurzem Attack) und Volcan <b>GATE</b></div><div class="why">Ein Zweig verzögert das Gate für SEED, der andere öffnet den VCA.</div></div></li>
+<li><span class="n gate">3</span><div class="r"><div class="route">281t <b>OUT</b> → Beads <b>SEED</b></div><div class="why">Die Flanke kommt ein paar Millisekunden nach der Tonhöhe. Ab welcher Spannung SEED auslöst, <span class="tag tag-p" id="pr-392">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Beads <b>OUT L</b> → A-106-5 <b>IN</b> → A-130-8 <b>IN</b> → MESA</div><div class="why">Mono reicht zum Lernen; stereo mit zweitem Filterweg oder direkt in den MESA.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Volcan <b>OUT</b> → A-130-8 <b>CV</b> (und über Attenuverter → SEM <b>CV</b>)</div><div class="why">Klassische Stimme hinter dem Oszillator.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ul>
+<li>FEEDBACK nach Gehör (Bank), TIME 12 Uhr, SIZE 1 Uhr, SHAPE 2 Uhr, DENSITY 1 Uhr.</li>
+<li>DRY/WET bei 0 % beginnen (nur der Oszillator), dann langsam aufziehen.</li>
+<li>TIME-Attenurandomizer leicht links (ohne Kabel): Oberton- und Oktavsprünge.</li>
+</ul>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab01a"><label for="lab01a">SHAPE auf invertierte Sägezahn-Hüllkurve (ganz rechts, langsames Einschwingen) und dann FREEZE: Wie klingt der Rückwärts-Drone?</label></li>
+<li><input type="checkbox" id="lab01b"><label for="lab01b">Gate direkt an SEED gegen Gate über den 281t: Hörst Du falsche Töne bei schnellen Läufen?</label></li>
+<li><input type="checkbox" id="lab01c"><label for="lab01c">Chaos t1 über einen Attenuverter an den zuweisbaren CV-Eingang (auf FEEDBACK): Springt die Bank im Takt des Zufalls?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-02 ======================= -->
+<article class="sample" id="lab-02">
+<span class="sid">LAB-02 · Beads-Labor · Effekt</span>
+<h3>Quantisierte Modulation in PITCH</h3>
+{{READER}}
+<p class="kwp-sub">Ein Ton rein, schwellende Akkorde raus</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=9XswcxunJ68" target="_blank" rel="noopener">Mutable Instruments BEADS + Quantizers is AMAZING!</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Jedes Korn liest beim Entstehen die PITCH-Spannung und behält sie. Kommt dort eine quantisierte, wandernde Spannung an, liegen viele Körner auf verschiedenen Tönen derselben Skala übereinander: Aus einem Sinus wird ein Akkord, der sich langsam umbaut.</dd>
+<dt>Lernziel</dt><dd>Stetige gegen gestufte Modulation hören; den Sweet Spot von DENSITY finden.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Einfache Klangquelle</td><td>258t OSC 1 als Sinus</td><td>Cali, Big-O, jeder VCO, ein gehaltener Elements-Ton</td></tr>
+<tr><td>Stetige Modulation</td><td>FOUR LFO Dreieck</td><td>øchd (unterer Ausgang), Egressus mit Länge 1, 281t im Loop</td></tr>
+<tr><td>Gestufte Modulation (S&amp;H)</td><td>Egressus mit Länge 8 und Form Square</td><td>A-118-2 S&amp;H, Chaos X, µTuring über Volts</td></tr>
+<tr><td>Quantizer</td><td>A-156</td><td>Penrose, disting NT, Chaos X mit eigener Skala</td></tr>
+<tr><td>Langsame Bewegung für DENSITY</td><td>281t im Loop</td><td>Volcan im Loop, øchd, FOUR LFO</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">258t <b>OSC 1</b> (Sinus) → Beads <b>IN L</b></div><div class="why">DRY/WET 100 % nass.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">FOUR LFO <b>TRI</b> oder Egressus <b>cv1</b> → A-156 <b>IN</b></div><div class="why">Egressus gibt 0 bis 10 V; mit einem Attenuverter davor auf ein bis zwei Oktaven begrenzen. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-156 <b>OUT</b> → Beads <b>PITCH CV</b></div><div class="why">Attenurandomizer an PITCH ganz rechts (volle Tiefe). Ob der Klon dann 1 V/Okt. folgt, <span class="tag tag-p" id="pr-393">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <b>OUT</b> (Loop, langsam) → Beads <b>DENSITY CV</b></div><div class="why">Variante B: Die Körner atmen zwischen kurz und dicht.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ul>
+<li>A-156 auf Moll-Pentatonik oder nur Oktaven und Quinten.</li>
+<li>SIZE groß (2 Uhr), SHAPE weich (Dreieck, um 1 Uhr), DENSITY 1 Uhr, REVERB nach Geschmack.</li>
+<li>Variante B: ein quantisierter Sägezahn gleichzeitig in PITCH und über einen Mult in SEED; DENSITY vom 281t moduliert.</li>
+</ul>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab02a"><label for="lab02a">Stetiger LFO gegen gestuftes Egressus-Muster: Welches klingt eher nach Akkord, welches nach Arpeggio?</label></li>
+<li><input type="checkbox" id="lab02b"><label for="lab02b">Wo reißt der Klang bei DENSITY ab, wo verschwimmt er? Stellung notieren.</label></li>
+<li><input type="checkbox" id="lab02c"><label for="lab02c">Egressus mit Form Sine statt Square: Gleiten die Körner jetzt zwischen den Tönen, oder rastet der A-156 sie ein?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-03 ======================= -->
+<article class="sample" id="lab-03">
+<span class="sid">LAB-03 · Beads-Labor · Klangquelle</span>
+<h3>Eigene Stimme aus dem eingefrorenen Puffer</h3>
+{{READER}}
+<p class="kwp-sub">Etwas Bewegtes aufnehmen, einfrieren, spielen</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Videos: <a href="https://www.youtube.com/watch?v=Ge0PaaGgBRw" target="_blank" rel="noopener">Design Custom Oscillators with Mutable Instruments BEADS!</a> · <a href="https://www.youtube.com/watch?v=Dazk-D79k5U" target="_blank" rel="noopener">Mutable Instruments Beads FREEZE Explained</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Eine Quelle, die sich beim Aufnehmen ständig verändert, wird zum Unikat-Instrument: Nach FREEZE liegt die ganze Fahrt im Puffer, TIME wählt die Stelle, 1 V/Okt. an PITCH die Tonhöhe, ein Gate an SEED den Anschlag. Die gröbste Qualitätsstufe gibt den längsten Puffer.</dd>
+<dt>Lernziel</dt><dd>Aufnehmen mit Absicht: was in den Puffer soll, damit TIME später etwas zu finden hat.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Bewegte Klangquelle</td><td>258t mit Big-O-Fold, von Hand gefahren</td><td>Elements, Rings, disting NT (Oszillator-Algorithmus mit Modellwechsel)</td></tr>
+<tr><td>Zufallsstufen für die Quelle</td><td>A-118-2 S&amp;H</td><td>Chaos X, Egressus, µTuring</td></tr>
+<tr><td>Tonhöhe + Gate</td><td>Stylophone OTF</td><td>Programm, µYarns</td></tr>
+<tr><td>Gate für FREEZE</td><td>Chaos t2 oder µTuring Pulses</td><td>FOUR LFO SQUARE, Egressus mit Form Square</td></tr>
+<tr><td>Chorus/Delay danach</td><td>Morphor Echo</td><td>Milky Way, Lyra8-FX</td></tr>
+</tbody></table></div>
+<h4>Ablauf</h4>
+<ol>
+<li>Qualitätsstufe auf die gröbste (12 Bit) stellen. Länge und Mono/Stereo <span class="tag tag-p" id="pr-394">am Gerät prüfen</span>.</li>
+<li>Quelle in <b>IN L</b>, aufnehmen, während sie sich bewegt. Drei Varianten:
+<ul><li><b>A</b> · Oktavsprünge einer einfachen Welle mit etwas Rauschen (A-118-2 NOISE leise dazumischen).</li>
+<li><b>B</b> · eine kurze Sequenz plus ein perkussiver Impuls (Samples II Snare).</li>
+<li><b>C</b> · eine Quelle mit mehreren Modellen; S&amp;H schaltet das Modell durch, dann einfrieren.</li></ul></li>
+<li>FREEZE drücken, DRY/WET ganz nass.</li>
+<li>OTF <b>GATE</b> (über die Gate-Verzögerung aus <a class="xref" href="#lab-01">LAB-01</a>) → <b>SEED</b>, OTF <b>CV</b> → <b>PITCH CV</b>. Mit TIME durch die eingefrorene Landschaft fahren, von Hand oder per leerem Attenurandomizer.</li>
+<li>Ein Gate an der FREEZE-Buchse: Jeder neue Puls hält einen neuen Moment fest.</li>
+</ol>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab03a"><label for="lab03a">Welche Quelle hat im 12-Bit-Puffer den spannendsten Charakter, Nebengeräusche eingeschlossen?</label></li>
+<li><input type="checkbox" id="lab03b"><label for="lab03b">Hohe gegen tiefe Noten: Ändert sich mit der Tonhöhe auch das Tempo der aufgenommenen Ereignisse?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-04 ======================= -->
+<article class="sample" id="lab-04">
+<span class="sid">LAB-04 · Beads-Labor · Klangquelle</span>
+<h3>Delay-Fahnen einfrieren</h3>
+{{READER}}
+<p class="kwp-sub">Nur die Nachklänge werden zum Pad</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=FhxNbASljvE" target="_blank" rel="noopener">Making custom pads with Mutable Instruments BEADS.</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Nicht den Anschlag einfrieren, sondern das, was danach übrig bleibt: die weiche, sich auflösende Fahne eines Delays. Sie hat keinen Einschwingvorgang und wird darum sofort zur Fläche.</dd>
+<dt>Lernziel</dt><dd>Den richtigen Moment für FREEZE hören; den 50/50-Split zwischen gespielter und eingefrorener Stimme.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Kurzer Akkord oder Impuls</td><td>disting NT (Poly-Karten <a class="xref" href="#kwp-21">KWP-21</a>)</td><td>Elements STRIKE, Rings, 258t mit kurzer Hüllkurve</td></tr>
+<tr><td>Stereo-Delay vor dem Beads</td><td>Morphor Echo</td><td>Milky Way, Lyra8-FX, der Beads selbst im Delay-Modus</td></tr>
+<tr><td>Tonhöhe + Gate</td><td>Programm oder OTF</td><td>µYarns</td></tr>
+<tr><td>Hall dahinter</td><td>MESA</td><td>Milky Way</td></tr>
+</tbody></table></div>
+<h4>Ablauf</h4>
+<ol>
+<li>Quelle → Morphor Echo → Beads <b>IN L/R</b>.</li>
+<li>Einen Akkord anspielen, warten, bis nur noch die Fahne klingt, dann FREEZE.</li>
+<li>SIZE weit offen, SHAPE weich, DRY/WET 100 %: das Pad prüfen.</li>
+<li><b>Performance-Split:</b> DRY/WET auf 50 %. Die eingefrorene Stimme spielt über SEED und PITCH, durch den trockenen Pfad spielst Du live eine zweite Stimme.</li>
+</ol>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab04a"><label for="lab04a">Welche Kette vor dem Beads ergibt die musikalischsten Reste: Delay-Fahnen, Rings-Ausklänge, Feedback-Reste der Lyra?</label></li>
+<li><input type="checkbox" id="lab04b"><label for="lab04b">Ist der 50/50-Split pegelgleich, oder braucht der trockene Weg vorher einen eigenen Pegel? <span class="tag tag-p" id="pr-395">am Gerät prüfen</span></label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-05 ======================= -->
+<article class="sample" id="lab-05">
+<span class="sid">LAB-05 · Beads-Labor · Effekt</span>
+<h3>Delay-Labor: Clocked, Reverse, Flanger, Karplus-Strong</h3>
+{{READER}}
+<p class="kwp-sub">SIZE auf ∞, vier Gebiete jenseits der Wolke</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=6cvBiu1h2HU" target="_blank" rel="noopener">MUTABLE INSTRUMENTS BEADS AS A DELAY GETS INSANE!!</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Mit SIZE ganz rechts endet das Korn nie, der Beads ist ein Delay. Die Grundzeit setzt DENSITY (12 Uhr = ganzer Puffer, weiter in Audio-Raten für Flanger) oder eine Clock bzw. Tap an SEED; TIME wählt ein Vielfaches davon, SHAPE legt eine taktsynchrone Hüllkurve auf die Wiederholungen, PITCH einen Rotationskopf-Pitch-Effekt (in der Mitte aus). <span class="tag tag-h">Hersteller</span></dd>
+<dt>Lernziel</dt><dd>Alle vier Gebiete einmal abstecken und eine Lieblingsstellung je Gebiet notieren.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Audioquelle</td><td>Blck_Noir oder Samples II</td><td>jeder Loop, ein kurzer Synth-Pluck</td></tr>
+<tr><td>Clock (geteilt)</td><td>Takt über A-160-2</td><td>Programm-Clock, µYarns CLOCK, EuroPi als Teiler</td></tr>
+<tr><td>Langsamer LFO für Flanger</td><td>øchd (unterer Ausgang)</td><td>FOUR LFO, 281t, Egressus</td></tr>
+<tr><td>1 V/Okt. für Karplus-Strong</td><td>Stylophone OTF</td><td>Programm, µYarns</td></tr>
+<tr><td>Kurzer Impuls</td><td>A-118-2 NOISE über VCA mit kurzer Hüllkurve</td><td>Samples II Rimshot, ein Klick vom Blck_Noir</td></tr>
+</tbody></table></div>
+<h4>Vier Stellungen</h4>
+<div class="tbl w"><table><thead><tr><th>Gebiet</th><th>Patch</th><th>Regler</th></tr></thead><tbody>
+<tr><td>Clocked und Multi-Tap</td><td>Clock → SEED</td><td>TIME und DENSITY teilen und vervielfachen die Wiederholungen; laut Video ergibt DENSITY rechts von 12 Uhr Multi-Tap <span class="tag tag-p" id="pr-396">am Gerät prüfen</span>. FEEDBACK hoch für überlappende Harmonien, PITCH für spiralförmige Pitch-Delays.</td></tr>
+<tr><td>Reverse-Harmonie</td><td>wie oben</td><td>Rückwärts laufende Körner (SIZE links), PITCH −12: eine rückwärts laufende Bass-Harmonie unter dem Original. Wie der Klon in diesen Modus wechselt, <span class="tag tag-p" id="pr-397">am Gerät prüfen</span>.</td></tr>
+<tr><td>Flanger</td><td>øchd → DENSITY CV</td><td>Sehr kurze Zeit (DENSITY weit aus der Mitte), FEEDBACK hoch. Optional ein Gate an FREEZE für rhythmisches Stottern.</td></tr>
+<tr><td>Karplus-Strong</td><td>OTF CV → <b>DENSITY CV</b>, Impuls → IN</td><td>Delayzeit im Audiobereich; DENSITY ist 1 V/Okt. <span class="tag tag-h">Hersteller</span>, das OTF spielt also die Resonanz. Kurze Impulse zupfen sie an.</td></tr>
+</tbody></table></div>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab05a"><label for="lab05a">Wie genau trackt Karplus-Strong über DENSITY? Welcher Impuls klingt am organischsten: Rauschen, Klick, Drum, Pluck? <span class="tag tag-p" id="pr-398">am Gerät prüfen</span></label></li>
+<li><input type="checkbox" id="lab05b"><label for="lab05b">Die vier Qualitätsstufen im Delay: clean digital gegen schmutzig, wo liegt Dein Techno-Delay, wo Dein Dub-Delay?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-06 ======================= -->
+<article class="sample" id="lab-06">
+<span class="sid">LAB-06 · Beads-Labor · Effekt</span>
+<h3>Beat-Slicer und Shimmer</h3>
+{{READER}}
+<p class="kwp-sub">Zwei Griffe für die Performance</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=sFHANQisLQc" target="_blank" rel="noopener">MUTABLE INSTRUMENTS BEADS - fun patches!</a> (The Unperson)</p>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Rhythmus-Loop</td><td>Blck_Noir</td><td>Samples II, Programm-Drumspur</td></tr>
+<tr><td>Master-Clock (geteilt)</td><td>A-160-2</td><td>Programm, µYarns</td></tr>
+<tr><td>Stufen für TIME</td><td>Egressus (Square, Länge 4 bis 8)</td><td>Leo Leo, Muxlicer, OTF-CV über Attenuverter</td></tr>
+<tr><td>Melodie für die Slices</td><td>OTF</td><td>Programm</td></tr>
+</tbody></table></div>
+<h4>Shimmer-Freeze</h4>
+<p>PITCH ganz auf (+2 Oktaven), SIZE mittel, DRY/WET gemischt. Entsteht eine schöne hohe Wolke, FREEZE drücken und mit TIME andere Ausschnitte suchen.</p>
+<h4>Beat-Slicer</h4>
+<p>Einen Drum-Loop in den Beads, FREEZE, SIZE auf ∞. Clock an SEED: Jetzt schleift eine Scheibe des Puffers, TIME wählt welche <span class="tag tag-h">Hersteller</span>, DENSITY den Teiler, das OTF an PITCH spielt die Scheiben melodisch.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab06a"><label for="lab06a">Welche Rhythmusquelle im Pult profitiert am meisten vom Slicer?</label></li>
+<li><input type="checkbox" id="lab06b"><label for="lab06b">TIME mit einem gestuften Egressus-Muster statt Zufall: Gibt das wiederholbare Breakbeat-Varianten? Ein neues Muster per langem Druck auf B1.</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-07 ======================= -->
+<article class="sample" id="lab-07">
+<span class="sid">LAB-07 · Beads-Labor · Effekt</span>
+<h3>Zwei Granular-Welten</h3>
+{{READER}}
+<p class="kwp-sub">Wann Beads, wann Clouds-Charakter</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=TDDMe1XebDA" target="_blank" rel="noopener">Mutable Instruments CLOUDS VS BEADS! Granular Shoot-out!</a> (The Unperson)</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Der Clouds klingt texturierter und spektraler, der Beads sauberer, mit unabhängigem Hall. Statt eines Siegers eine Rollenverteilung: Der Beads als präziser Pitch-Shifter oder Wavetable vorne, ein Clouds-artiger Prozessor dahinter als verschwommene Wolke oder Dub-Delay.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Zweiter Granular-Prozessor</td><td>Skies (ausgebaut, zum Vergleich kurz zurückstecken)</td><td>disting NT mit einem Granular-Algorithmus <span class="tag tag-p" id="pr-399">am Gerät prüfen</span>, Clouds-Klone</td></tr>
+<tr><td>Routing</td><td>A-138m</td><td>8×8 Matrix, Mixer</td></tr>
+</tbody></table></div>
+<h4>Ablauf</h4>
+<ol>
+<li>Dieselbe Quelle nacheinander durch beide: als Wolke, als Dub-Delay mit Feedback, nur mit Hall.</li>
+<li>Dann in Reihe: Beads (+2 Oktaven, sauber) → zweiter Prozessor (Wolke, spektral).</li>
+</ol>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab07a"><label for="lab07a">Wo liegt für Dein Ohr der größte Unterschied: präzise gegen diffus?</label></li>
+<li><input type="checkbox" id="lab07b"><label for="lab07b">Welche feste Kette ergibt für das Live-Setup Sinn, und lohnt sie die HP?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-08 ======================= -->
+<article class="sample" id="lab-08">
+<span class="sid">LAB-08 · Beads-Labor · Organisches Leben</span>
+<h3>Acht langsame Hände: øchd auf dem Beads</h3>
+{{READER}}
+<p class="kwp-sub">Eine Wolke, die sich nie wiederholt</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Vorschlag des Buchs; der øchd kommt nach dem Beads.</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Der øchd hat acht analoge Dreieck-LFOs, oben schnell, unten langsam, bewusst nicht synchron; ein RATE-Regler bewegt alle zugleich, in der Mitte läuft der oberste mit 3 bis 7 Hz, der unterste reicht bis zu Zyklen von 25 Minuten. Negative CV am RATE-Eingang hält alle an, wie ein Track &amp; Hold. <span class="tag tag-h">Hersteller</span> Auf vier Beads-Parameter verteilt, entsteht Bewegung, die nie gleich wiederkommt.</dd>
+<dt>Lernziel</dt><dd>Viele kleine Modulationen statt einer großen; Anhalten als Spielgeste.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Viele unabhängige, langsame LFOs</td><td>øchd</td><td>FOUR LFO (frei, verschiedene Raten), Egressus (sechs Ausgänge, freilaufend), 281t + Volcan im Loop</td></tr>
+<tr><td>Anhalten per Gate</td><td>negative CV an øchd RATE: Attenuverter mit negativem OFFSET, über einen VCA geschaltet</td><td>A-118-2 S&amp;H, Polykit Quantize &amp; Hold, Track &amp; Hold eines anderen Moduls</td></tr>
+<tr><td>Pegel anpassen</td><td>CatSynth Attenuverter</td><td>A-138m-Spalten, die Attenurandomizer am Beads selbst</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">Pad oder eingefrorene Fahne aus <a class="xref" href="#lab-04">LAB-04</a> im Beads</div><div class="why">FREEZE an, DRY/WET nass.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">øchd Ausgang 7 → Beads <b>TIME CV</b></div><div class="why">Sehr langsam durch den Puffer; Attenurandomizer rechts, klein.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">øchd Ausgang 5 → Beads <b>SIZE CV</b></div><div class="why">Kornlängen atmen.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">øchd Ausgang 8 → Attenuverter → Beads <b>PITCH CV</b></div><div class="why">Nur wenige Cent bis ein Halbton: Drift statt Melodie.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">øchd Ausgang 3 → A-130-8 <b>CV</b> eines Kanals hinter dem Beads</div><div class="why">Lautstärke schwankt leicht, wie Luft.</div></div></li>
+</ol>
+<p>Ob ±5 V vom øchd die Beads-Eingänge übersteuern, <span class="tag tag-p" id="pr-400">am Gerät prüfen</span>; im Zweifel jeden Weg über einen Attenuverter.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab08a"><label for="lab08a">RATE von ganz langsam bis Audio-Rate: Ab wann wird aus Leben Vibrato, ab wann Geräusch?</label></li>
+<li><input type="checkbox" id="lab08b"><label for="lab08b">Einen øchd-Ausgang zurück in den eigenen RATE-Eingang (Feedback-Formung laut Handbuch): Wie verändern sich die anderen sieben?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= LAB-09 ======================= -->
+<article class="sample" id="lab-09">
+<span class="sid">LAB-09 · Beads-Labor · Organisches Leben</span>
+<h3>Egressus spielt den Wavetable</h3>
+{{READER}}
+<p class="kwp-sub">Stufenmelodie mit Slew, neben dem FOUR LFO</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Vorschlag des Buchs.</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Egressus Melodiam erzeugt für jeden seiner sechs Ausgänge ein Zufallsmuster mit bis zu 32 Schritten; K1 setzt die Länge (1 = LFO), K2 den Teiler des gewählten Ausgangs, B1 die Form. Die acht Formen bestimmen bei Mustern den Übergang zwischen den Stufen: Stufe, Gerade, Sinus, exponentiell, Haifischzahn vorwärts und rückwärts und zwei gemischte. <span class="tag tag-h">Hersteller</span> Über einen Quantizer in den Beads-Wavetable wird daraus eine wiederkehrende Melodie, die zwischen den Tönen gleitet oder springt; ein zweiter Ausgang scannt TIME, ein dritter FEEDBACK.</dd>
+<dt>Lernziel</dt><dd>Wiederholbaren Zufall gegen den freien øchd hören; Rollen zwischen FOUR LFO und EuroPi verteilen.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Zufallsmuster mit Slew</td><td>EuroPi · Egressus</td><td>µTuring + Volts + Slew, Chaos X + Slew, Leo Leo + Slew</td></tr>
+<tr><td>Quantizer</td><td>A-156</td><td>Penrose, disting NT</td></tr>
+<tr><td>Clock</td><td>A-160-2 (Viertel)</td><td>µYarns, Programm</td></tr>
+<tr><td>Hüllkurve + VCA</td><td>Volcan → A-130-8</td><td>DPLPG mit 281t</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n gate">1</span><div class="r"><div class="route">A-160-2 Viertel → EuroPi <b>DIN</b></div><div class="why">Egressus braucht Pulse von mindestens 16 ms, am besten ein Rechteck mit 50 %. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">EuroPi <b>cv1</b> (Länge 8, Form Sine, Teiler 1) → Attenuverter → A-156 → Beads <b>PITCH CV</b></div><div class="why">Beads im Wavetable-Modus (Eingänge leer).</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">EuroPi <b>cv2</b> (Form Sharktooth, Teiler 4) → Beads <b>TIME CV</b></div><div class="why">Langsamer Scan durch die Tabelle.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">EuroPi <b>cv3</b> (Form Square, Teiler 8) → zuweisbarer CV-Eingang (auf FEEDBACK)</div><div class="why">Bankwechsel alle zwei Takte.</div></div></li>
+<li><span class="n gate">5</span><div class="r"><div class="route">A-160-2 Achtel → Volcan <b>GATE</b>, Volcan → A-130-8 <b>CV</b></div><div class="why">Hinter dem Beads, wie in <a class="xref" href="#lab-01">LAB-01</a>.</div></div></li>
+</ol>
+<p class="muted" style="font-size:15px">Der FOUR LFO bleibt frei für das, was die Hand spielen soll (Filter, Panorama). Egressus übernimmt, was sich wiederholen soll. Neues Muster für einen Ausgang: B1 zwei Sekunden halten. Freilaufend statt getaktet: B2 zwei Sekunden halten. <span class="tag tag-h">Hersteller</span> Laut Skript ist der größte Teiler 8 <span class="tag tag-p" id="pr-401">am Gerät prüfen</span>.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lab09a"><label for="lab09a">Länge 3, 5 und 7 gegen einen 4/4-Takt: Wann wird aus Wiederholung Phasenverschiebung?</label></li>
+<li><input type="checkbox" id="lab09b"><label for="lab09b">Dasselbe Muster einmal über Egressus, einmal über øchd-moduliertes TIME: Was klingt mehr nach Komposition, was mehr nach Landschaft?</label></li>
+</ul>
+{{BACK}}
+</article>
+</section>
