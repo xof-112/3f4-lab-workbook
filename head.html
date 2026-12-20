@@ -2,22 +2,21 @@
 <meta name="claude:search" content="Ein dunkles, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
 <meta name="color-scheme" content="dark">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
 <style>
 /* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
-   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+   Gestaltung nach 3F4 (Farben, Schrift, Muster); Signalfarben gedämpft: Audio blau, CV ocker, Gate grün, Trigger malve. */
 :root{
-  /* Farben: Aurora-Theme „Kante“ (dunkel, in beiden Farbschemata) */
-  --bg:#1B1C1E; --surface:#232427; --surface2:#2A2B2E; --panel:#2E2F33;
-  --ink:#C9CBD0; --muted:#8B8E95; --line:#303135;
-  --audio:#4F9DB5; --cv:#D39B57; --gate:#6FB08A; --trig:#C77DA6;
-  --audio-soft:#1C2D33; --cv-soft:#33291C; --gate-soft:#1D2B22; --trig-soft:#31202A;
-  --warn:#D8C24A; --warn-soft:#2E2A16; color-scheme:dark;
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026, Vorlage 3rdfloor4.de/rocks), dunkle Ansicht.
+     Die vier Signalfarben bleiben, gedämpft auf die 3F4-Palette abgestimmt; Audio liegt nahe am Akzent. */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#2A2B31;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#CBE2FE; --marine:#000041; --slate:#4D4E57;
+  --audio:#9DBAD9; --cv:#C9A06E; --gate:#8FB59C; --trig:#BE97B6;
+  --audio-soft:#252B33; --cv-soft:#2D2821; --gate-soft:#232A26; --trig-soft:#2B242A;
+  --warn:#C98E8A; --warn-soft:#2D2324; color-scheme:dark;
   --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 
 *{box-sizing:border-box}
@@ -417,10 +416,55 @@ code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:v
 .stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
 @media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 @media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+/* ---------- 3F4-Gestaltung (seit Fassung 2.20) ----------
+   Schlicht, ein Muster von oben nach unten: Abschnitt = kleine graue Mono-Überschrift + Zeilen mit feinen Linien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine gefüllten Hinweiskästen. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.part-h .pn,.bst{color:var(--muted)}
+.cover{border-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin-top:30px}
+.bands div{border-top:1px solid var(--line)}
+.box-c{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:14px 0}
+.facts{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0}
+.facts div{border-right:0}
+.check{border-top:0;border-left:1px solid var(--accent);padding:2px 0 2px 14px;margin-top:16px}
+.warn{background:none;border:0;border-left:1px solid var(--warn);border-radius:0;padding:2px 0 2px 14px}
+.ochd-note{border-left:1px solid var(--slate);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.tag,.st{background:none!important;border:0!important;border-radius:0;padding:0;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.tag-h,.tag-d,.st-o{color:var(--muted)}
+.tag-p,.st-a{color:var(--cv)}
+.tag-ok,.st-d{color:var(--gate)}
+.tbl th{background:none}
+table.reg tr:target td{background:none;color:var(--accent)}
+.stp-learn,.stp-var{background:none;border:0;border-left:1px solid var(--line);border-radius:0;padding:4px 0 4px 16px}
+.stp-learn{border-left-color:var(--accent)}
+.stp-var.v2,.stp-var.v3,.stp-var.v4,.stp-var.gr{border-left-color:var(--line);border-left-style:solid}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:none;border-radius:0;padding:10px 0}
+.tpl li.new b::after{border:0;padding:0}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover,.rd-opt[open] summary{border-color:var(--accent);color:var(--accent)}
+.chap.here{border-color:var(--accent)}
+.tg{color:var(--muted)}
+.chap .cn,.chap>summary::after,.tpl li::before,.refs .id{color:var(--muted)}
+table.reg tr.grp td{color:var(--muted);background:none}
+.ctrls input[type=range],.rd-optbox input,.leo-grid .cell input{accent-color:var(--accent)}
+.stp-var h4{color:var(--ink)!important}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+.knob .k-lab{font-family:var(--f-body);font-size:11.5px;font-weight:600}
+.pp .mod text.mt{font-family:var(--f-body);font-size:14px;font-weight:600;letter-spacing:0}
+.sample{border:0;border-top:1px solid var(--line);border-radius:0;background:none;padding:28px 0 8px;margin:40px 0 0}
+.sample .sid{color:var(--muted);text-transform:uppercase;font-size:11.5px}
+:target.tag-p{outline:1px solid var(--accent)}
+.tl .ti{color:var(--muted)}
 </style>
 <!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
 <style id="xof-ebook-theme">
-html:root[data-xof-theme="ebook"]{--bg:#FFFFFF;--surface:#FFFFFF;--surface2:#F1F1F1;--ink:#000000;--muted:#3A3A3A;--line:#6E6E6E;--audio:#0B4F8A;--cv:#8C4300;--audio-soft:#E3EDF6;--cv-soft:#F6EBDF;--panel:#E9E9E9;--gate:#1B6633;--trig:#8E1C5E;--gate-soft:#E2F0E6;--trig-soft:#F4E3EC;--warn:#6A5600;--warn-soft:#F6F0D2;}
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#E9EAEE;--ink:#141418;--muted:#55565F;--line:#D6D8DE;--accent:#18138C;--marine:#000041;--slate:#4D4E57;--audio:#1F4E86;--cv:#8A5A1E;--gate:#2E6B45;--trig:#7A3A6A;--audio-soft:#E4EAF3;--cv-soft:#F3EADF;--gate-soft:#E2EEE6;--trig-soft:#F1E4EE;--warn:#9A3B34;--warn-soft:#F6E4E2;}
 
 /* ---- Gemeinsam: E-Ink-tauglich ---- */
 html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
@@ -429,9 +473,9 @@ html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-f
 html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
 html:root[data-xof-theme="ebook"] img{filter:none}
 .xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
-  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
-  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
-html:root[data-xof-theme="ebook"] .xof-theme-btn{border:2px solid #000;background:#fff;color:#000}
+  font:500 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(28,29,33,.92);color:#D0D1D6;cursor:pointer}
+html:root[data-xof-theme="ebook"] .xof-theme-btn{border:1px solid #D6D8DE;background:#FFFFFF;color:#141418}
 @media print{.xof-theme-btn{display:none!important}}
 
 /* ---- Workbook: einspaltig, keine klebende Leiste ---- */
@@ -457,8 +501,8 @@ if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");}
 function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
 function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
  if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
-function label(b){b.textContent=isE()?"\u25D1 Bildschirm":"\u25D0 E-Book";b.setAttribute("aria-pressed",isE()?"true":"false");
- b.title=isE()?"Zur\u00fcck zur Bildschirmansicht (Taste E)":"E-Book-Ansicht: wei\u00df, kontrastreich, ruhig (Taste E)";}
+function label(b){b.textContent=isE()?"\u25D1 Dunkel":"\u25D0 Hell";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle Ansicht, E-Book-freundlich (Taste E)";}
 function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
  try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
  try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}

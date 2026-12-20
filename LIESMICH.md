@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 2.19, 17. Dezember 2026 (Bauplan, Band 1–3 mit B2-D-05, B2-E-05 „Synthrotek Roboto“ und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs „Polyphonie mit dem disting NT“ (ersetzt seit 2.16 den Bastl 1983), Standard-Patches STP-01 „Der 258-Bass“, STP-02 „Sanfter Sidechain“ (Baustein) und STP-03 „Roboter-Drums“, Teil VI „Am Pult prüfen“ mit 383 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
+Stand: Fassung 2.20, 20. Dezember 2026 (Beads statt Skies, Beads-Labor BL-01–07 nach The Unperson, Modulporträts Beads und Ochd, EuroPi fest mit Egressus, 3F4-Gestaltung; davor 2.19: Bauplan, Band 1–3 mit B2-D-05, B2-E-05 „Synthrotek Roboto“ und Kapitel 10 „Das Duo“, Modulporträts, Patch-Bibliothek KWP-01–26 mit Exkurs „Polyphonie mit dem disting NT“ (ersetzt seit 2.16 den Bastl 1983), Standard-Patches STP-01 „Der 258-Bass“, STP-02 „Sanfter Sidechain“ (Baustein) und STP-03 „Roboter-Drums“, Teil VI „Am Pult prüfen“ mit 383 Marken; Farbsystem „Kante“, umschaltbare E-Book-Ansicht)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
@@ -30,6 +30,7 @@ Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite
 | band3.html | Teil IV Band 3 (B3-00 … B3-05) |
 | kwp.html | Teil V Patch-Bibliothek „Klangwege im Pult“ (KWP-01 … KWP-26, Exkurs disting NT `#kwp-nt`, Ausgänge `#kwp-nt-ausg`, Kalibrieren `#kwp-nt-tune`; bis 2.15 Exkurs Bastl 1983) |
 | stp.html | Teil V, zweiter Abschnitt „Standard-Patches · Learnings aus dem Pult“ (`#stp`, Karten `stp-NN`, seit 2.9): Übersicht, STP-01 Der 258-Bass mit Patchplan-Stufen G/W/F (`#ppstp01`), Learnings, Varianten als Steigerung; STP-03 Roboter-Drums (`#ppstp03`, Stufen G/M/P/V) |
+| beads.html | Teil V, dritter Abschnitt „Beads-Labor · nach The Unperson“ (`#bl`, Karten `bl-01` … `bl-07`, seit 2.20). Erzeugt mit dem Generator aus dem Bauauftrag 2.20; Änderungen direkt im HTML. Ochd-Hinweise in Patches: Klasse `ochd-note` |
 | pruefen.html | Teil VI „Am Pult prüfen“: alle offenen Marken |
 | anhang.html | Quellen, Fußzeile (mit Fassungsnummer) |
 | script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Duo-Spielplatz Programm/OTF mit Ton (Kap. 10, B2-D-05); Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
@@ -46,21 +47,23 @@ Neue Kapitel oder Teile: als eigene .html anlegen und in `build.py` in ORDER ein
 - `{{READER}}` (Vorlese-Leiste), `{{BACK}}` (Rücksprung zum Inhaltsverzeichnis)
 - `{{INC:datei.html}}` → Inhalt der Datei (zuerst ersetzt)
 
-## Farbsystem „Kante“ (seit 2.5)
-Die Seite ist immer dunkel, Aurora-Theme „Kante“. Es gibt keinen Hell/Dunkel-Schalter mehr, kein `data-theme`, kein localStorage „wb-theme“. Werte (in head.html, `:root`):
+## Gestaltung 3F4 (seit 2.20)
+Vorgabe: „3F4 – Gestaltung (Farben, Schrift, Muster)“, Stand 18.12.2026, Vorlage 3rdfloor4.de/rocks. Schlicht, ein Muster von oben nach unten; keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine externen Schriften (Google Fonts entfernt). Abschnitt = kleine graue Mono-Überschrift + Zeilen mit feinen Linien. Hinweise mit dünner Linie links. Marken (`tag-*`, `st-*`) als Mono-Versalien ohne Hintergrund. Marine-Balken (20 px) unter dem Titel.
 
+Schrift: Fließtext `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` 17 px/1.6; große Überschriften `"Barlow Condensed", "Arial Narrow", Impact` in Versalien (nur wenn lokal installiert); Labels `ui-monospace, SFMono-Regular, Menlo, Consolas`. SVG-Beschriftungen (Regler, Modulnamen im Patchplan) in der Fließtext-Schrift, damit sie ohne Barlow nicht überlaufen.
+
+Farben dunkel (`:root` in head.html):
 ```
---bg:#1B1C1E; --surface:#232427; --surface2:#2A2B2E; --panel:#2E2F33;
---ink:#C9CBD0; --muted:#8B8E95; --line:#303135;
---audio:#4F9DB5; --cv:#D39B57; --gate:#6FB08A; --trig:#C77DA6;
---audio-soft:#1C2D33; --cv-soft:#33291C; --gate-soft:#1D2B22; --trig-soft:#31202A;
---warn:#D8C24A; --warn-soft:#2E2A16; color-scheme:dark;
+--bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#2A2B31;
+--ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+--accent:#CBE2FE; --marine:#000041; --slate:#4D4E57;
+--audio:#9DBAD9; --cv:#C9A06E; --gate:#8FB59C; --trig:#BE97B6;   (vier Signalfarben, gedämpft, auf xofs Wunsch beibehalten)
+--audio-soft:#252B33; --cv-soft:#2D2821; --gate-soft:#232A26; --trig-soft:#2B242A;
+--warn:#C98E8A; --warn-soft:#2D2324;
 ```
+Helle Ansicht (früher E-Book-Ansicht, gleicher Mechanismus `data-xof-theme="ebook"`, localStorage „xof-theme“, Taste E, Knopf „Hell/Dunkel“): `--bg:#F3F3F5; --surface:#FFFFFF; --ink:#141418; --muted:#55565F; --line:#D6D8DE; --accent:#18138C`, Signalfarben dunkel gedämpft. Neue Farben immer für beide Ansichten setzen. Links im Akzent. Die 3F4-Regeln stehen als Block „3F4-Gestaltung“ am Ende des Haupt-CSS und überschreiben ältere Regeln; Farben weiter nur über Variablen.
 
-Regeln: Farben nur über diese Variablen, keine festen Hex-Werte in SVG, Inline-Styles oder Script. Einzige Ausnahme ist der Block `xof-ebook-theme` am Ende von head.html.
-
-### E-Book-Ansicht
-Umschaltbar per Knopf oben rechts, Taste E oder `#ebook`: setzt `data-xof-theme="ebook"` auf `<html>` und belegt dieselben Variablen hell und kontraststark (Weiß/Schwarz, gedämpfte Signalfarben), einspaltig, ohne Animationen, E-Ink-tauglich. Neue Farben immer für beide Ansichten setzen. SVG-Text erbt `fill:var(--ink)`. Auf kräftigen Signalfarben-Flächen dunkle Schrift `var(--bg)` (Kabelnummern, Formleisten-Teile ab Energie 4). Prüfung 2.5: alle 3.792 SVG-Texte gegen ihren Untergrund ≥ 3:1, HTML-Text ≥ 3,5:1 (ohne die absichtlich ausgeblendeten späteren Stufen der Patchpläne).
+Aurora behält in der App das Theme „Kante“; das Workbook folgt 3F4.
 
 ## Konventionen
 - Kapitel: `<section class="part chapter" id="kN">`; B2-Seiten: `<article class="sample" id="b2-x0n">`; Modulporträts `mp-…`; B3 `b3-0n`; KWP `kwp-NN`; Standard-Patches `stp-NN`
@@ -69,7 +72,8 @@ Umschaltbar per Knopf oben rechts, Taste E oder `#ebook`: setzt `data-xof-theme=
 - Signalfarben im Fließtext: `<span class="a|c|g|t">`
 - Prüfmarken: `tag-h` Hersteller · `tag-ok` verifiziert · `tag-p` am Gerät prüfen · `tag-d` offen
 - Signalfarben: Audio blau, CV orange, Gate grün, Trigger magenta, MIDI grau gestrichelt (Kabeltyp `midi`)
-- Collagé und andere disting-NT-Algorithmen erst ins Workbook, wenn der disting NT im Pult ist
+- disting NT ist im Pult; seine Algorithmen (Handbuch v1.20) dürfen genutzt werden, wo sie helfen
+- Beads-Labor (BL): Karten mit Ziel, Video-Quelle, Modulen und zusätzlich „Funktionen“ (generische Bausteine), Kabelliste, Startwerte, Kontrollpunkt, Aufgaben, Varianten
 - Neue Fassung: Titelzeile und Lede in body1.html, Inhaltsverzeichnis-Eintrag „Was sich geändert hat · Fassung …“, Eintrag `aend-NN`, Fußzeile in anhang.html
 
 ## Offene Punkte
