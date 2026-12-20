@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 3.0, 20. Dezember 2026 (3F4-Gestaltung; Beads ersetzt Skies; Porträts MOD-Beads und MOD-øchd; EuroPi mit Egressus als zweiter LFO-Fächer; neuer Abschnitt Beads-Labor LAB-01–09 nach The Unperson; Teil VI mit 395 Marken. Bis 2.19 Farbsystem „Kante“)
+Stand: Fassung 3.1, 20. Dezember 2026 (Hinweise „Mit dem øchd“ in 4A, 4C, B3-04B, KWP-19, STP-01, Klasse `ochd-note`; 3F4-Gestaltung; Beads ersetzt Skies; Porträts MOD-Beads und MOD-øchd; EuroPi mit Egressus als zweiter LFO-Fächer; neuer Abschnitt Beads-Labor LAB-01–09 nach The Unperson; Teil VI mit 395 Marken. Bis 2.19 Farbsystem „Kante“)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
