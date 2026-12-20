@@ -874,6 +874,7 @@
 <p class="bst" id="k5-aufbau">05 · Aufbau · 06 · Startwerte · 07 · Kontrollpunkt</p>
 <h4 id="p-5a">Stufe 1 · Patch 5A: Formen und Tempi</h4>
 <p>Erst der Klang, dann eine Bewegung nach der anderen. Steck die Kabel 8 bis 12 einzeln und hör nach jedem.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd · <b>Milky Way</b> (<a href="#fsm-milky">Hall</a>): MESA, REVERB des Beads · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · L6 und Passivfader zu · FOUR PLAY: LEVEL 1 zu, CURVE linear, BOOST aus · FOUR LFO auf <b>FREE</b> · Milky Way: AIRWAYS, Algorithmus 1 Hall</div><div class="why">Den Modus wechselst Du am FOUR LFO mit dem Taster, bis die LED FREE leuchtet. <span class="tag tag-h">Hersteller</span></div></div></li>
 <li><span class="n audio">1</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → Mixer <b>IN 1</b></div><div class="why">Wie in Patch <a class="xref" href="#p-1c">1C</a>.</div></div></li>
@@ -938,6 +939,7 @@
 <div class="box-c" id="k5-sync">
 <h4 id="p-5s">Exkurs 5S · Im Takt: Sync, Reset und Auslösen</h4>
 <p>Zehn Minuten, um die drei Arten aus Abschnitt 2 am Pult zu hören. Grundlage ist Patch <a class="xref" href="#p-5b">5B</a>. Die Clock kommt vom µYarns: GATE 3 gibt im Layout 1M Sechzehntel aus, GATE 4 einen Impuls pro Takt. <span class="tag tag-h">Hersteller</span> Tempo am µYarns auf 90.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): NANO SERRA, øchd · <b>Volcan</b> (<a href="#fsm-volcan">Function Generator, Slew</a>): NANO SERRA, nur Glätten: CatSynth Slew <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">S1</span><div class="r"><div class="route">µYarns <b>GATE 4</b> (Takt) → FOUR LFO <b>RESET/SYNC 1</b>, MODE auf <b>RESET</b></div><div class="why">Der Filter-Sinus beginnt an jeder Eins von vorn. Stell Fader 1 auf etwa einen Zyklus pro Takt: Das Atmen liegt jetzt im Takt, ohne synchronisiert zu sein. Weil der Sinus bei null beginnt, springt das Filter an der Eins kaum.</div></div></li>
 <li><span class="n gate">S2</span><div class="r"><div class="route">MODE auf <b>SYNC</b>, S1 bleibt</div><div class="why">Jetzt folgt LFO 1 dem Takt. Dreh an Fader 1 und hör, ob das Tempo in Stufen springt (Teiler und Vielfache) oder sich gar nicht mehr verändert. <span class="tag tag-p" id="pr-53">am Gerät prüfen</span></div></div></li>
@@ -1043,6 +1045,7 @@
 <div class="box-c" id="k5-kwp12">
 <h4>Patchkarte im Kapitel · <a class="xref" href="#kwp-12">KWP-12</a> „Morph 4 aus Bordmitteln“</h4>
 <p>Joranalogues Morph 4 ist ein Modulations-Hub aus vier linearen VCAs, deren Pegel an einer einzigen Morph-Achse hängen: Jeder Kanal öffnet sich in einem Fenster dieser Achse. Der Kern lässt sich im Pult nachbauen: <b>vier Fenster, die über eine Achse wandern</b>. Die VCAs liefert der FOUR PLAY, die Fenster der FOUR LFO in QUAD. Als eigener Patch statt 5A–5D: Der FOUR PLAY ist der einzige im Pult und trägt in 5A die Fläche, darum vorher alle Kabel an ihm ziehen. Soll 5A stehen bleiben, nimm Fassung D der Patchkarte mit A-130-8 Kanal 5–8 und der Summe 5-8.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>FOUR PLAY</b> (<a href="#fsm-fourplay">VCA</a>): A-130-8, DPLPG · <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd, 281t im Loop <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n audio">M1</span><div class="r"><div class="route">vier Quellen → FOUR PLAY <b>IN 1–4</b></div><div class="why">Zum Beispiel 258t OSC 1, 258t OSC 2, Cali und Big-O, oder vier Modulationen. Eine Quelle auf alle vier: über den aktiven Mult (die Patchkarte nennt noch den Buffered Multiple).</div></div></li>
 <li><span class="n cv">M2</span><div class="r"><div class="route">FOUR LFO <b>1–4 ASSIGN</b> → FOUR PLAY <b>CV 1–4</b></div><div class="why">FOUR LFO auf <b>QUAD</b>, ASSIGN auf <b>Dreieck</b>. Vier Fenster mit 90° Abstand. Mit eigenem CV-Kabel pro Kanal wirkt die Normalisierung von CV IN 1 nicht. <span class="tag tag-h">Hersteller</span></div></div></li>
@@ -1056,6 +1059,7 @@
 <div class="box-c" id="k5-kwp14">
 <h4>Patchkarte im Kapitel · <a class="xref" href="#kwp-14">KWP-14</a> „Organische Modulation im Test“</h4>
 <p>Die Patchkarte vergleicht fünf EuroPi-Skripte unter gleichen Bedingungen: Ocean Surge (Welle), Lutra (Drift), Bezier (weicher Zufall), Egressus Melodiam (getaktet) und Pam's Workout (Raster). Patch <a class="xref" href="#p-5a">5A</a> ist dafür der ideale Prüfstand, denn er hat schon drei feste Ziele mit festen Abschwächern. So wird aus der Karte ein Test an diesem Patch:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>EuroPi/Egressus</b> (<a href="#fsm-europi">LFO-Fächer, Muster mit Länge</a>): FOUR LFO, øchd, Muxlicer als CV-Sequenz · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">T1</span><div class="r"><div class="route">EuroPi <b>CV 1</b> → A-106-5 <b>CV2 IN</b> (statt Kabel 8)</div><div class="why">Hier hörst Du Form und Glätte.</div></div></li>
 <li><span class="n cv">T2</span><div class="r"><div class="route">EuroPi <b>CV 2</b> → Attenuverter R2 <b>IN B</b> (statt Kabel 9)</div><div class="why">Die Wellenform. Hier hörst Du, wie die Kanäle zusammenhängen.</div></div></li>

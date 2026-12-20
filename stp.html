@@ -60,6 +60,7 @@
 </figure>
 
 <h4 id="stp01-grund">STP-01 · Grundpatch: Sinus, Rechteck, SEM</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · L6-Kanal und Passivfader zu · Mixer IN 1 und IN 2 zu · SEM LEVEL zu · 281t Kanal 1: Modusschalter auf Loop (Cyclic) · OSC 1 mit dem Stimmgerät auf 110 Hz (A2) · OSC 2 zunächst gleich, dann mit FINE 2 nach oben, bis Du zwei Pulse pro Sekunde zählst</div><div class="why">Ohne Kabel an CYCLE schaltet nur der Modusschalter den Loop <span class="tag tag-h">Hersteller</span>; er sitzt links unter der CYCLE-Buchse <span class="tag tag-ok">verifiziert</span>. Die 112 Hz stellst Du am schnellsten nach Gehör: Zwei Schwebungen pro Sekunde sind genau 2 Hz Abstand.</div></div></li>
 <li><span class="n audio">1</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → Mixer <b>IN 1</b></div><div class="why">SHAPE 1 ganz links: Sinus. OSC 1 morpht von Sinus zu Säge <span class="tag tag-h">Hersteller</span>.</div></div></li>
@@ -132,6 +133,7 @@
 <div class="stp-var v2">
 <h4 id="stp01-v2">Variante 2 · fies</h4>
 <p><b>Big-O vor den SEM.</b> Beide Oszillatoren zu gleichen Anteilen mischen, die Summe durch den Wavefolder und den Drive des Capt’n Big-O schicken und erst dann ins Filter. Kabel 3 abziehen, dafür:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Big-O</b> (<a href="#fsm-bigo">Oszillator mit Wavefolder</a>): Cali, 258t, Macro Oscillator 2 · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n audio">6</span><div class="r"><div class="route">Mixer <b>OUT</b> → Big-O <b>F.IN</b></div><div class="why">Mixer IN 1 und IN 2 gleich weit auf. F.IN ist der Folder-Eingang; ohne Stecker faltet er den eigenen Sinus des Big-O <span class="tag tag-ok">verifiziert</span>.</div></div></li>
 <li><span class="n audio">7</span><div class="r"><div class="route">Big-O <b>FOLD</b> → Big-O <b>Drive-Eingang</b></div><div class="why">Der Drive ist im Kern ein 75-fach übersteuerter VCA mit einem eigenen Eingang für fremde Signale <span class="tag tag-h">Hersteller</span>. Wie die Drive-Buchsen auf dem Panel heißen und worauf der Eingang ohne Stecker normalisiert ist <span class="tag tag-p" id="pr-352">am Gerät prüfen</span>.</div></div></li>
@@ -150,6 +152,7 @@
 <div class="stp-var v3">
 <h4 id="stp01-v3">Variante 3 · spacig</h4>
 <p><b>Umschalten statt Mischen.</b> Ausgangspunkt ist Variante 2. Die beiden Oszillatoren gehen nicht mehr in den Mixer, sondern in zwei Kanäle des A-130-8. Der FOUR LFO öffnet sie im PHASE-Modus gegenphasig, um 180° versetzt, und das so schnell wie möglich. Die Summe der beiden Kanäle läuft in den Folder, von dort weiter wie gehabt über den Drive in den SEM. Kabel 1, 2 und 6 abziehen, dafür:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd, 281t im Loop · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, disting NT Macro Oscillator 2 · <b>Big-O</b> (<a href="#fsm-bigo">Oszillator mit Wavefolder</a>): Cali, Macro Oscillator 2 <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · FOUR LFO mit TOGGLE auf PHASE · Fader 2 auf 180° · Fader 1 erst langsam, zum Hören · A-130-8 Kanal 2 und 3 frei, Kanal 1 und 4 ohne Signal</div><div class="why">Im PHASE-Modus setzt Fader 1 das Tempo für alle vier LFOs, die Fader 2 bis 4 setzen ihre Phase gegen LFO 1 <span class="tag tag-h">Hersteller</span>. Wo Fader 2 genau 180° erreicht <span class="tag tag-p" id="pr-354">am Gerät prüfen</span>. Ohne Suchen geht es im QUAD-Modus: Dort läuft LFO 3 fest 180° hinter LFO 1 <span class="tag tag-h">Hersteller</span>; dann SINE 3 statt SINE 2 nehmen.</div></div></li>
 <li><span class="n audio">9</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → A-130-8 <b>IN 2</b></div><div class="why">SHAPE 1 bleibt auf Sinus. Genau so nutzt <a class="xref" href="#k1">B1-01</a> den A-130-8 als Mischer.</div></div></li>
@@ -181,6 +184,7 @@
 <h4 id="stp01-v4">Variante 4 · Lyra statt Big-O</h4>
 <p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Testplan aus der Session am 15. Dezember 2026: statt Folder und Drive den Lyra8-FX direkt hinter die beiden Oszillatoren setzen und dort Delayzeit und Feedback modulieren oder die Selbstmodulation nutzen.</p>
 <p><b>Lyra vor den SEM.</b> Ausgangspunkt ist Variante 2, nur ersetzt der Lyra8-FX den Big-O. Kabel 6, 7 und 8 abziehen (aus dem Grundpatch: Kabel 3), dafür:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Lyra8-FX</b> (<a href="#fsm-lyra">Delay mit Verzerrung</a>): Morphor Echo, Milky Way · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES · <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd, 281t im Loop <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Lyra DELAY MIX und DISTORTION MIX zu · beide Delayzeiten kurz · FEEDBACK niedrig · Modulationstiefe beider Stufen zu · IN-Regler zu</div><div class="why">Der Lyra8-FX hat zwei Delays mit je eigenem Zeitregler und eigener Zeitmodulation, ein gemeinsames Feedback und dahinter eine Distortion; MAIN OUT führt beides, DELAY OUT nur das Delay vor der Distortion <span class="tag tag-h">Hersteller</span>. Mit beiden Mix-Reglern zu klingt es wie der Grundpatch: ein guter Ausgangspunkt zum Vergleichen.</div></div></li>
 <li><span class="n audio">21</span><div class="r"><div class="route">Mixer <b>OUT</b> → Lyra8-FX <b>AUDIO IN</b></div><div class="why">Beide Oszillatoren wie im Grundpatch: Sinus und Rechteck, je halb auf. Der IN-Regler bestimmt, wie viel Signal verarbeitet wird <span class="tag tag-h">Hersteller</span>, und treibt schnell in die Sättigung.</div></div></li>
@@ -208,6 +212,7 @@
 <div class="legend"><span><i style="background:var(--trig)"></i>Trigger</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--audio)"></i>Audio</span><span>Zahl = Kabel</span></div>
 <figcaption class="ppcap" data-cap-T="&lt;b&gt;Groove.&lt;/b&gt; 281t PULSE OUT 1 in den A-160-2 (15), ÷ 2 an CLOCK der µTuring (16), drei Pulses-Ausgänge auf 909-Bassdrum, -Hi-Hat und -Snare am Samples II (17–19), OUT 5 über einen Passivfader in den L6 (20). Ohne Teiler ersetzt ein Kabel von PULSE OUT 1 an CLOCK die Kabel 15 und 16." data-cap-M="&lt;b&gt;Groove + Melodie.&lt;/b&gt; Pulses 2 schlägt Elements an (21), Volts gibt über den A-156 die Tonhöhe (22, 23), der OTF transponiert live über TRANSPOSE (24), Elements über einen Passivfader in den L6 (25)."><b>Groove.</b> 281t PULSE OUT 1 in den A-160-2 (15), ÷ 2 an CLOCK der µTuring (16), drei Pulses-Ausgänge auf 909-Bassdrum, -Hi-Hat und -Snare am Samples II (17–19), OUT 5 über einen Passivfader in den L6 (20). Ohne Teiler ersetzt ein Kabel von PULSE OUT 1 an CLOCK die Kabel 15 und 16.</figcaption>
 </figure>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu), A-118-2 + A-156 · <b>Samples II</b> (<a href="#fsm-samples">Drum-Samples</a>): Blck_Noir, Roboto, Elements als Perkussion · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · µTuring: großer Regler knapp links vom Rechtsanschlag · LENGTH 8 · Samples II: 909-Kick auf Kanal 1, 909-Snare auf Kanal 2, geschlossene 909-Hi-Hat auf Kanal 3 · L6 K5 zu</div><div class="why">Bei der Music-Thing-Vorlage ist der Rechtsanschlag eine feste Schleife, die Mitte völlig zufällig, dazwischen verändert sich die Folge langsam; LENGTH wählt 2 bis 16 Schritte <span class="tag tag-h">Hersteller</span>. Knapp neben dem Anschlag wiederholt sich das Muster und kippt ab und zu ein Bit.</div></div></li>
 <li><span class="n trig">15</span><div class="r"><div class="route">281t <b>PULSE OUT 1</b> → A-160-2 <b>CLOCK</b></div><div class="why">PULSE OUT gibt am Ende des Decays einen Impuls <span class="tag tag-h">Hersteller</span>, im Loop also einmal pro Zyklus. Ob er im Loop zuverlässig feuert <span class="tag tag-p" id="pr-357">am Gerät prüfen</span>.</div></div></li>
@@ -228,6 +233,7 @@
 
 <h4 id="stp01-melodie">Melodie über Volts, Elements perkussiv, Transpose vom OTF</h4>
 <p><b>Dieselbe Turing spielt auch die Melodie.</b> Der Volts-Expander mischt die Bits zu einer Spannung, der A-156 macht daraus Töne einer Tonleiter, und Elements schlägt sie perkussiv an, ausgelöst von einem weiteren Pulses-Ausgang. Der Stylophone OTF hängt am TRANSPOSE-Eingang des Quantizers: Mit ihm verschiebst Du die Melodie live, während Groove und Bass weiterlaufen.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Elements</b> (<a href="#fsm-elements">Modalsynthese</a>): Rings mit Anregung, Macro Oscillator 2 (Modal-Modell) · <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu) <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Elements: STRIKE auf, BOW und BLOW zu · CONTOUR links der Mitte · DAMPING Mitte · GEOMETRY nach Geschmack · A-156 Q1 auf Dur, TRIG IN leer · Volts-Regler klein · OTF auf seinen tiefsten Ton · L6 K6 zu</div><div class="why">Elements hat die Erreger BOW, BLOW und STRIKE <span class="tag tag-h">Hersteller</span>; mit STRIKE allein klingt jeder Ton wie angeschlagen. Links der Mitte ist die Hüllkurve kurz, rechts davon hält der Ton, solange das Gate steht (beim Mutable-Vorbild) <span class="tag tag-h">Hersteller</span>; dass sich der Nachbau ebenso verhält, ist im Porträt schon als offen vermerkt.</div></div></li>
 <li><span class="n trig">21</span><div class="r"><div class="route">µTuring <b>Pulses-Ausgang für Bit 2</b> → Elements <b>GATE</b></div><div class="why">Bit 2 ist die Folge der Bassdrum (Bit 1), einen Schritt später: Die Melodie antwortet auf die Bassdrum, statt mit ihr zusammenzufallen.</div></div></li>
@@ -257,12 +263,14 @@
 <li><b>Quantizer, Weg 1 · A-156</b> wie oben: Dur auf c ergibt a-Moll über dem A, mit TRANSPOSE für den OTF.</li>
 <li><b>Quantizer, Weg 2 · Penrose:</b> fünf Tasten A, C, D, E, G ergeben die A-Moll-Pentatonik, in der über dem Drone kein Ton falsch klingt. Die Penrose hat zwölf Tasten für die erlaubten Töne; ist ihr Trigger-Eingang gesteckt, ändert sich der Ausgang nur bei einem Trigger <span class="tag tag-h">Hersteller</span>. Ob die Tasten auf C bei 0 V bezogen sind <span class="tag tag-p" id="pr-388">am Gerät prüfen</span>.</li>
 </ul>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu), A-118-2 + A-156 · <b>Elements</b> (<a href="#fsm-elements">Modalsynthese</a>): Rings mit Anregung, Macro Oscillator 2 (Modal-Modell) <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">26</span><div class="r"><div class="route">µTuring <b>Volts OUT</b> → Penrose <b>IN</b> (statt Kabel 22)</div><div class="why">Ein- und Ausgang 0 bis 10 V <span class="tag tag-h">Hersteller</span>.</div></div></li>
 <li><span class="n cv">27</span><div class="r"><div class="route">Penrose <b>OUT</b> → Elements <b>V/OCT</b> (statt Kabel 23)</div><div class="why">Elements auf dem A stimmen: entweder nach Gehör gegen den Bass, bis die Schwebung zum Stillstand kommt, oder mit einem Stimmgerät.</div></div></li>
 <li><span class="n trig">28</span><div class="r"><div class="route"><i>Variante:</i> Penrose <b>GATE OUT</b> → Elements <b>GATE</b> (statt Kabel 21)</div><div class="why">Der Gate-Ausgang gibt 5 V bei jeder Änderung <span class="tag tag-h">Hersteller</span>. Dann schlägt Elements nur an, wenn sich der Ton wirklich ändert; Tonwiederholungen fallen weg, die Melodie wird von selbst sparsamer.</div></div></li>
 </ol>
 <p><b>Gate gekoppelt oder entkoppelt.</b> Gekoppelt ist der Weg von oben: Pulses Bit 2, die Melodie antwortet der Bassdrum. Entkoppelt nimmt das Gate ein Euklid-Kanal, und die Turing liefert nur noch Tonhöhen:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Arythmatik</b> (<a href="#fsm-aryth">euklidische Gates</a>): mGrids, Muxlicer, Programm · <b>Elements</b> (<a href="#fsm-elements">Modalsynthese</a>): Rings mit Anregung, Macro Oscillator 2 (Modal-Modell) <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n trig">29</span><div class="r"><div class="route">A-160-2 <b>÷ 2</b> über einen Mult → Arythmatik <b>CLK</b></div><div class="why">Derselbe Takt wie die Turing. Das Arythmatik schaltet auf die steigende Flanke und gibt 5-V-Trigger aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
 <li><span class="n trig">30</span><div class="r"><div class="route">Arythmatik <b>OUT 1</b> → Elements <b>GATE</b> (statt Kabel 21)</div><div class="why">Sparsam: E(3,8) oder E(5,16). Jetzt laufen Rhythmus und Tonfolge unabhängig, die Melodie verschiebt sich gegen die Drums.</div></div></li>
@@ -274,6 +282,7 @@
 <p class="mh">C · Stylophone OTF, drei Rollen</p>
 <p>Die Buchsen CV OUT und GATE OUT stehen nach Herstellerbeschreibung (<a class="xref" href="#b2-d05">B2-D-05</a>); ob der OTF direkt CV und Gate ausgibt oder ob es nur über MIDI und den disting NT geht <span class="tag tag-p" id="pr-387">am Gerät prüfen</span>.</p>
 <p><b>a) Grundton-Wechsler (Favorit).</b> Der OTF spielt wenige lange Töne, etwa A–F–G–A, langsam getaktet über einen großen Teiler am A-160-2. Bass und Melodie wechseln gemeinsam.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 · <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>A-185-2</b> (<a href="#fsm-a1852">Addieren, Transponieren</a>): Attenuverter mit OFFSET, A-138m <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">31</span><div class="r"><div class="route">OTF <b>CV OUT</b> → 1×8 Mult <b>IN</b></div><div class="why">Der Andockpunkt D1 aus <a class="xref" href="#b3-00">B3-00</a>.</div></div></li>
 <li><span class="n cv">32</span><div class="r"><div class="route">1×8 Mult → 258t <b>1V/OCT</b> von OSC 1 und OSC 2</div><div class="why">Beide Oszillatoren bekommen dieselbe Spannung und bleiben im Abstand. Wie sauber beide über die Quinte tracken, ist im Porträt schon offen.</div></div></li>
@@ -304,6 +313,7 @@
 <div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span>Zahl = Kabel</span></div>
 <figcaption class="ppcap" data-cap-L="&lt;b&gt;Mit LFO.&lt;/b&gt; Die Mischung teilt sich im Mult (41), ein Weg trocken in Kanal 2 (42), der andere durch den Lyra (43) und über DELAY OUT in Kanal 3 (44). Der FOUR LFO öffnet beide gegenphasig (46, 47), die Summe geht in den SEM (45)." data-cap-H="&lt;b&gt;Von Hand.&lt;/b&gt; Trocken an IN A (48), nass an IN C (49) des A-138f, der Crossfader-Ausgang in den SEM (50)."><b>Mit LFO.</b> Die Mischung teilt sich im Mult (41), ein Weg trocken in Kanal 2 (42), der andere durch den Lyra (43) und über DELAY OUT in Kanal 3 (44). Der FOUR LFO öffnet beide gegenphasig (46, 47), die Summe geht in den SEM (45).</figcaption>
 </figure>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>FOUR LFO</b> (<a href="#fsm-fourlfo">LFO im Takt, mit Phase</a>): EuroPi mit Egressus, frei laufend øchd, 281t im Loop · <b>Lyra8-FX</b> (<a href="#fsm-lyra">Delay mit Verzerrung</a>): Morphor Echo, Milky Way · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Ausgangspunkt Variante 4, Kabel 21 und 22 abziehen · Lyra wie dort, DELAY MIX egal · FOUR LFO auf PHASE, Fader 2 auf 180°, Fader 1 langsam</div><div class="why">DELAY OUT gibt nur das Delay aus, vor der Distortion <span class="tag tag-h">Hersteller</span>: ein sauberer nasser Anteil. Wer die Distortion mitnehmen will, nimmt MAIN OUT mit DELAY MIX ganz nass.</div></div></li>
 <li><span class="n audio">41</span><div class="r"><div class="route">Mixer <b>OUT</b> → 2×4 Mult <b>IN</b></div><div class="why">Die Oszillator-Mischung wird geteilt.</div></div></li>
@@ -395,6 +405,7 @@
 </figure>
 
 <h4 id="stp02-grund">STP-02 · Grundbaustein: sanft</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd · <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu), A-118-2 + A-156 · <b>Blck_Noir</b> (<a href="#fsm-blck">Drums mit Effekt</a>): Samples II, Roboto · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · 281t Kanal 4: Modusschalter auf Attack/Decay · Attenuverter A auf 12 Uhr, OFFSET A zu · L6 K3 und K5 zu · Kick-Quelle wählen: der Trigger, der sonst direkt die Kick spielt (µTuring Bit 1, Drum-Kanal des Programm, Grids)</div><div class="why">Kanal 4 ist ein Vorschlag, weil STP-01 Kanal 1 belegt; jeder freie AD-Generator geht, zum Beispiel der Volcan. Der Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>.</div></div></li>
 <li><span class="n trig">1</span><div class="r"><div class="route">Kick-Trigger → aktiver Mult <b>IN</b></div><div class="why">Ein Trigger, zwei Ziele: Kick und Hüllkurve starten im selben Moment. Wer mehrere Kick-Quellen nutzt, steckt nur dieses eine Kabel um.</div></div></li>
@@ -448,6 +459,7 @@
 <div class="stp-var v3">
 <h4 id="stp02-v3">Variante 3 · nur nass</h4>
 <p><b>Trocken bleibt, Effekt duckt.</b> Die Stimme geht direkt auf den L6, nur der Effektweg läuft durch den Bus. Beispiel mit dem Lyra aus <a class="xref" href="#stp01-v4">STP-01 Variante 4</a>: Kabel 6 und 7 ziehen, dafür:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>A-130-8</b> (<a href="#fsm-a1308">lineare VCAs, Summen</a>): FOUR PLAY, DPLPG · <b>Lyra8-FX</b> (<a href="#fsm-lyra">Delay mit Verzerrung</a>): Morphor Echo, Milky Way <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">10</span><div class="r"><div class="route">1×8 Mult <b>OUT</b> → A-130-8 <b>CV 6</b></div><div class="why">Derselbe umgedrehte Puls wie im Grundbaustein.</div></div></li>
 <li><span class="n audio">11</span><div class="r"><div class="route">Lyra8-FX <b>DELAY OUT</b> → A-130-8 <b>IN 6</b></div><div class="why">DELAY OUT gibt nur das Delay aus, vor der Distortion <span class="tag tag-h">Hersteller</span>, also den nassen Anteil.</div></div></li>
@@ -515,6 +527,7 @@
 </figure>
 
 <h4 id="stp03-grund">STP-03 · Grundpatch: glitch</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Blck_Noir</b> (<a href="#fsm-blck">Drums mit Effekt</a>): Samples II, Roboto <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Roboto im Pitch-Modus (LED), VIBRATO aus · Blck_Noir spielt ein Muster mit Kick, Snare und Hi-Hat · L6 K5 und K6 zu</div><div class="why">Pitch-Modus zuerst: Mit PITCH auf 12 Uhr klingt der nasse Weg wie die Drums, nur gröber. So hörst Du, was die Clock allein macht.</div></div></li>
 <li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → 2×4 Mult Teil A <b>IN</b></div><div class="why">Aktiver Mult: ein Ausgang, zwei Wege, ohne dass sich die Wege gegenseitig belasten.</div></div></li>
@@ -537,6 +550,7 @@
 <div class="check"><b>Kontrollpunkt STP-03</b> K5 allein: der Groove wie immer. K6 dazu: dieselben Schläge, körnig und blechern, im selben Takt. RATE nach links: Die Körnung wird gröber. PITCH eine Stufe hinauf und zurück: Die nasse Schicht springt mit, die trockene bleibt.</div>
 
 <h4 id="stp03-bruch">Stufe 2 · Bruch: jeder vierte Takt im Robot-Modus</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m · <b>A-151</b> (<a href="#fsm-a151">Sequential Switch</a>): Muxlicer · <b>A-160-2</b> (<a href="#fsm-a1602">Taktteiler</a>): Programm, Arythmatik, EuroPi <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang gibt der Attenuverter nur OFFSET B aus <span class="tag tag-ok">verifiziert</span>: eine feste Spannung. Ziel: sicher über der Schwelle von etwa 2,3 V <span class="tag tag-h">Hersteller</span>; Richtwert OFFSET B auf etwa 5 V, am ZeroScope.</div></div></li>
 <li><span class="n trig">6</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → A-151 <b>TRIG IN</b></div><div class="why">Den Ausgang wählen, der einen Puls pro Takt gibt; bei Sechzehnteln am Eingang ist das ÷ 16. A-151 auf vier Schritte.</div></div></li>
@@ -549,6 +563,7 @@
 </ul>
 
 <h4 id="stp03-pitch">Stufe 3 · Pitch-Folge</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer · <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">8</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
 <li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Der Stecker schaltet den PITCH-Regler ab <span class="tag tag-h">Hersteller</span>; OFFSET A übernimmt den Ruhepunkt.</div></div></li>
@@ -563,6 +578,7 @@
 </ul>
 
 <h4 id="stp03-vib">Stufe 4 · Vibrato</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">10</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Ein Hit auf Step 13 des Taktes, Gate-Länge kurz: Ein Puls schaltet das Vibrato an, der nächste wieder aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
 </ol>

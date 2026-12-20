@@ -104,6 +104,7 @@
 <!-- 6.1 -->
 <h4 id="k6-1">6.1 · Klassischer Step-Sequencer</h4>
 <p><b>Ziel:</b> Vier Töne, dann sechzehn, dann zwei Melodien zu acht. Die Stimme aus 2A spielt, was die Matrix sagt.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF · <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">L1</span><div class="r"><div class="route">µYarns <b>GATE 3</b> (Clock) → Leo Leo <b>RIGHT</b></div><div class="why">Jeder Sechzehntel-Impuls wirft den Ball eine Stufe nach rechts.</div></div></li>
 <li><span class="n cv">L2</span><div class="r"><div class="route">Leo Leo <b>ROW CV OUT A</b> → A-156 Q1 <b>CV IN</b></div><div class="why">Die Regler reichen über rund zehn Oktaven. Ohne Quantizer triffst Du keinen Ton.</div></div></li>
@@ -115,6 +116,7 @@
 <p class="muted" style="font-size:15px">Bei 0–10 V über den ganzen Regelweg ist eine Oktave nur etwa 30° breit. Dreh die Regler langsam und hör, wo der Quantizer umspringt. Wenn Dir das zu fein ist: Nimm Quantizer 2 auf Dur oder Moll, dann liegen weniger Stufen auf demselben Weg.</p>
 <div class="check"><b>Kontrollpunkt 6.1a</b> Eine Figur aus vier Tönen läuft in Schleife. MUTE 3 an: An Stelle 3 entsteht eine Pause, der Rhythmus bekommt ein Loch.</div>
 <p><b>Sechzehn Schritte.</b> Zwei Kabel mehr:</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF · <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">L5</span><div class="r"><div class="route">Leo Leo <b>GATE OUT 1</b> → Leo Leo <b>DOWN</b></div><div class="why">Jedes Mal, wenn Stufe 1 aktiv wird, rutscht die Zeile eine weiter.</div></div></li>
 <li><span class="n cv">L6</span><div class="r"><div class="route">Leo Leo <b>ABCD</b> → A-156 Q1 <b>CV IN</b></div><div class="why">Statt ROW CV A. ABCD folgt der aktiven Zeile.</div></div></li>
@@ -125,6 +127,7 @@
 <!-- 6.2 -->
 <h4 id="k6-2">6.2 · Achtkanaliger CV-Modulator</h4>
 <p><b>Ziel:</b> Jede Zeile steuert einen anderen Parameter. Jeder Schritt bekommt seine eigene Tonhöhe, Helligkeit, Länge und Klangfarbe. Das entspricht den Parameter-Locks moderner Sequencer, nur mit Reglern.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 · <b>SEM</b> (<a href="#fsm-sem">Multimode-Filter</a>): A-124 Wasp, SURGES · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">M1</span><div class="r"><div class="route">ROW CV <b>A</b> → A-156 → 258t 1V/OCT</div><div class="why">Wie in 6.1 (L1–L4 bleiben, L5 und L6 werden gezogen).</div></div></li>
 <li><span class="n cv">M2</span><div class="r"><div class="route">ROW CV <b>B</b> → A-106-5 <b>CV2 IN</b></div><div class="why">Statt Kabel 9 aus 2A. Polarizer bestimmt, wie stark die Zeile B den Cutoff verstellt.</div></div></li>
@@ -137,6 +140,7 @@
 <!-- 6.3 -->
 <h4 id="k6-3">6.3 · Melodien, die sich verändern</h4>
 <p><b>Ziel:</b> Zwei Takteingänge gegeneinander. RIGHT läuft gleichmäßig, LEFT kommt selten und unregelmäßig. Die Melodie läuft meist vorwärts, macht aber hin und wieder einen Schritt zurück.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu), A-118-2 + A-156 · <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">V1</span><div class="r"><div class="route">µTuring Machine <b>Pulses</b>, ein Gate-Ausgang → Leo Leo <b>LEFT</b></div><div class="why">Turing auf dieselbe Clock wie den Leo Leo. Ein Pulses-Ausgang feuert nur, wenn sein Bit gesetzt ist, also unregelmäßig. Alternativ ein t-Ausgang des Chaos.</div></div></li>
 <li><span class="n gate">V2</span><div class="r"><div class="route">µYarns <b>GATE 4</b> (Takt) → Leo Leo <b>DOWN</b></div><div class="why">Statt GATE 1 → DOWN: Die Zeile wechselt jetzt einmal pro Takt, unabhängig davon, wo der Ball gerade ist.</div></div></li>
@@ -150,6 +154,7 @@
 <!-- 6.4 -->
 <h4 id="k6-4">6.4 · Rhythmus aus den Gates</h4>
 <p><b>Ziel:</b> Die vier Stufen-Gates spielen Drums. Die Laufrichtung bestimmt das Muster.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Blck_Noir</b> (<a href="#fsm-blck">Drums mit Effekt</a>): Roboto · <b>Samples II</b> (<a href="#fsm-samples">Drum-Samples</a>): Roboto, Elements als Perkussion · <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF · <b>Arythmatik</b> (<a href="#fsm-aryth">euklidische Gates</a>): mGrids, Muxlicer, Programm <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">R1</span><div class="r"><div class="route">GATE OUT <b>1</b> → Blck_Noir, Bassdrum-Trigger</div><div class="why">Die genauen Eingänge am Blck_Noir trägst Du beim Durcharbeiten ein. <span class="tag tag-p" id="pr-73">am Gerät prüfen</span></div></div></li>
 <li><span class="n gate">R2</span><div class="r"><div class="route">GATE OUT <b>3</b> → Blck_Noir, Snare- oder Clap-Trigger</div><div class="why"></div></div></li>
@@ -166,6 +171,7 @@
 <!-- 6.5 -->
 <h4 id="k6-5">6.5 · Pads und Drones</h4>
 <p><b>Ziel:</b> Der Leo Leo als sehr langsamer Wechsler für mehrere Parameter einer Fläche. Ausgangspunkt ist Patch <a class="xref" href="#p-1c">1C</a> aus Kapitel <a class="xref" href="#k1">01</a>.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): NANO SERRA, als LFO FOUR LFO, øchd · <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF · <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>Volcan</b> (<a href="#fsm-volcan">Function Generator, Slew</a>): NANO SERRA, nur Glätten: CatSynth Slew · <b>258t</b> (<a href="#fsm-258t">Oszillator</a>): Cali, Big-O, disting NT Macro Oscillator 2 <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">P1</span><div class="r"><div class="route">281t Kanal 2 auf Loop, Zyklus ≈ 8 s, <b>PULSE OUT</b> → Leo Leo <b>RIGHT</b></div><div class="why">Ein Schritt alle acht Sekunden.</div></div></li>
 <li><span class="n cv">P2</span><div class="r"><div class="route">ROW CV <b>A</b> → A-156 Q2 (Dur) → Volcan <b>SLEW IN</b> → Volcan OUT → 258t OSC 2 <b>1V/OCT</b></div><div class="why">Der Volcan glättet den Sprung; mit SHAPE wählst Du, ob der Ton gleitet oder sich anschleicht. Nur OSC 2 bewegt sich, OSC 1 bleibt der Grundton: wechselnde Intervalle über einem Bordun.</div></div></li>
@@ -177,6 +183,7 @@
 <!-- 6.6 -->
 <h4 id="k6-6">6.6 · Mit µTuring Machine, Volts und Voltages</h4>
 <p><b>Ziel:</b> Der Leo Leo liefert die Melodie, die Turing Machine verändert sie: per Transposition und per Sprung.</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>A-156</b> (<a href="#fsm-a156">Quantizer</a>): disting NT (Quantizer), Penrose · <b>µTuring</b> (<a href="#fsm-uturing">Zufallsschleife, Pulse</a>): Chaos (Déjà-vu) · <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n cv">T1</span><div class="r"><div class="route">Turing <b>Voltages</b>-Ausgang → A-156 <b>TRANSPOSE</b></div><div class="why">Der gemeinsame Transpose-Eingang des A-156 rastet in Halbtönen. <span class="tag tag-h">Hersteller</span> Voltages auf kleinen Bereich drehen: Sprünge um wenige Halbtöne.</div></div></li>
 <li><span class="n gate">T2</span><div class="r"><div class="route">Turing taktet mit µYarns <b>GATE 4</b> (Takt)</div><div class="why">Ein neuer Transpositionswert pro Takt.</div></div></li>
@@ -203,6 +210,7 @@
 <!-- 6.8 -->
 <h4 id="k6-8">6.8 · Mit dem 281t: Schritte mit eigener Länge</h4>
 <p><b>Ziel:</b> Der 281t wird zur Clock, und jede Stufe bestimmt, wie lange es bis zum nächsten Schritt dauert. Das ist die Arbeitsweise von Buchlas Sequential Voltage Source, und sie verbindet dieses Kapitel mit dem Krell-Patch (<a class="xref" href="#kwp-09">KWP-09</a>).</p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd · <b>Leo Leo</b> (<a href="#fsm-leoleo">Matrix-Sequencer</a>): Programm, Muxlicer, OTF <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n gate">F1</span><div class="r"><div class="route">281t Kanal 2 <b>PULSE OUT</b> → Mult → 281t <b>TRIG 2</b> und Leo Leo <b>RIGHT</b></div><div class="why">Kanal 2 auf Attack/Decay. Am Ende jedes Decays startet er sich selbst und schiebt den Ball weiter.</div></div></li>
 <li><span class="n cv">F2</span><div class="r"><div class="route">ROW CV <b>D</b> → Attenuverter <b>IN A</b> → 281t Kanal 2 <b>DECAY CV</b></div><div class="why">Zeile D bestimmt pro Stufe die Dauer bis zum nächsten Schritt. ATTEN A klein beginnen.</div></div></li>
