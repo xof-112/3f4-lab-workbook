@@ -9,7 +9,7 @@
   /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
   --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
   --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
-  --accent:#CBE2FE; --marine:#000041; --slate:#4D4E57;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
   /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
   --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
   --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
@@ -500,6 +500,11 @@ table.reg tr:target td{background:var(--audio-soft)}
 <!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
 <style id="xof-ebook-theme">
 html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.6: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
 
 /* ---- Gemeinsam: E-Ink-tauglich ---- */
 html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
