@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 3.3, 20. Dezember 2026 (disting NT als Joker: Kasten `#kwp-nt-joker` im NT-Exkurs, Phaser in B1-08/KWP-17, S&H in KWP-06, Chorus in B1-04; „Geht auch mit“: Seite `#fsm` mit Zeilen `#fsm-<modul>` in band2.html, Zeile `p.gam` vor jeder Kabelliste, Eintrag im Porträt; Daten und Erzeugung siehe Commit 3.2; Hinweise „Mit dem øchd“ in 4A, 4C, B3-04B, KWP-19, STP-01, Klasse `ochd-note`; 3F4-Gestaltung; Beads ersetzt Skies; Porträts MOD-Beads und MOD-øchd; EuroPi mit Egressus als zweiter LFO-Fächer; neuer Abschnitt Beads-Labor LAB-01–09 nach The Unperson; Teil VI mit 395 Marken. Bis 2.19 Farbsystem „Kante“)
+Stand: Fassung 3.4, 20. Dezember 2026 (øchd in KWP-14 als Variante im Pult; disting NT als Joker: Kasten `#kwp-nt-joker` im NT-Exkurs, Phaser in B1-08/KWP-17, S&H in KWP-06, Chorus in B1-04; „Geht auch mit“: Seite `#fsm` mit Zeilen `#fsm-<modul>` in band2.html, Zeile `p.gam` vor jeder Kabelliste, Eintrag im Porträt; Daten und Erzeugung siehe Commit 3.2; Hinweise „Mit dem øchd“ in 4A, 4C, B3-04B, KWP-19, STP-01, Klasse `ochd-note`; 3F4-Gestaltung; Beads ersetzt Skies; Porträts MOD-Beads und MOD-øchd; EuroPi mit Egressus als zweiter LFO-Fächer; neuer Abschnitt Beads-Labor LAB-01–09 nach The Unperson; Teil VI mit 395 Marken. Bis 2.19 Farbsystem „Kante“)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
