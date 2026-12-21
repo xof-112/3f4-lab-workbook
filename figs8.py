@@ -306,3 +306,42 @@ def pp_stp01_drywet():
     return patchplan(1140, 470, M, C, "L",
                      "Patchplan Dry/Wet vor dem Filter: Die Oszillator-Mischung teilt sich im Mult. Ein Weg geht trocken, der andere durch den Lyra8-FX; "
                      "beide treffen sich im A-130-8, dessen Kanäle der FOUR LFO gegenphasig öffnet, oder im Crossfader A-138f von Hand, und laufen erst dann in den SEM.")
+
+
+def pp_stp01_lpg():
+    M = {}
+
+    def mod(i, x, y, w, h, t, s, st, jacks):
+        M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
+    ALL = "A R"
+    mod("tur", 20, 20, 150, 130, "µTuring", "+ Pulses", ALL,
+        {"p2": ("PULSES 2", 155, 90, "o", "l")})
+    mod("mult", 230, 20, 130, 170, "2×4 Mult", "Teil B", "A",
+        {"in": ("IN", 245, 90, "i", "r"), "a": ("OUT", 345, 75, "o", "l"), "b": ("OUT", 345, 160, "o", "l")})
+    mod("div", 20, 230, 150, 130, "A-160-2", "Takt der Turing", "R",
+        {"d2": ("÷ 2", 155, 300, "o", "l")})
+    mod("ary", 230, 230, 130, 130, "Arythmatik", "E(5,8)", "R",
+        {"clk": ("CLK", 245, 300, "i", "r"), "o2": ("OUT 2", 345, 325, "o", "l")})
+    mod("el", 640, 20, 160, 130, "Elements", "DAMPING lang", ALL,
+        {"gate": ("GATE", 655, 75, "i", "r"), "out": ("OUT L", 785, 115, "o", "l")})
+    mod("env", 430, 230, 160, 130, "281t", "Kanal 2 · AD", ALL,
+        {"t": ("TRIG 2", 445, 285, "i", "r"), "o": ("OUT 2", 575, 325, "o", "l")})
+    mod("lpg", 860, 190, 150, 170, "DPLPG", "Kanal 1", ALL,
+        {"in": ("IN 1", 875, 245, "i", "r"), "t": ("TRIG 1", 875, 325, "i", "r"), "o": ("OUT 1", 995, 285, "o", "l")})
+    mod("l6", 1070, 190, 110, 170, "Fader·L6", "", ALL,
+        {"k6": ("KANAL 6", 1085, 285, "i", "r")})
+    C = [
+        (51, "trig", ("tur", "p2"), ("mult", "in"), "A"),
+        (52, "trig", ("mult", "a"), ("el", "gate"), "A"),
+        (53, "trig", ("mult", "b"), ("env", "t"), "A"),
+        (21, "trig", ("tur", "p2"), ("el", "gate"), "R"),
+        (29, "trig", ("div", "d2"), ("ary", "clk"), "R"),
+        (57, "trig", ("ary", "o2"), ("env", "t"), "R"),
+        (54, "cv", ("env", "o"), ("lpg", "t"), ALL),
+        (55, "audio", ("el", "out"), ("lpg", "in"), ALL),
+        (56, "audio", ("lpg", "o"), ("l6", "k6"), ALL),
+    ]
+    return patchplan(1200, 380, M, C, "A",
+                     "Patchplan Elements durch das DPLPG: Pulses 2 schlägt über einen Mult Elements an und startet Kanal 2 des 281t, dessen Hüllkurve "
+                     "das DPLPG öffnet; Elements läuft durch das DPLPG über einen Passivfader in den L6. Im zweiten Rhythmus schlägt Pulses 2 nur Elements an, "
+                     "und das Arythmatik startet den 281t.")

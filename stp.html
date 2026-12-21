@@ -35,7 +35,7 @@
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Zwei Oszillatoren knapp nebeneinander, 110 und 112 Hz. Ihre Grundtöne schweben mit 2 Hz gegeneinander: Der Bass pulsiert zweimal pro Sekunde, ohne dass ein Modulator beteiligt ist. OSC 1 liefert als Sinus das ruhige Fundament, OSC 2 als Rechteck die Obertöne, an denen der SEM-Tiefpass arbeiten kann. Der 281t schiebt im Loop den Cutoff langsam hin und her und legt eine zweite, langsamere Bewegung über das Pulsieren.</dd>
-<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für Variante 4 (noch zu testen) SOMA Lyra8-FX statt Big-O; für den Groove µTuring Machine mit Pulses, Samples II mit 909-Samples und optional A-160-2; für die Melodie Elements, A-156 und Stylophone OTF</dd>
+<dt>Module</dt><dd>Tiptop 258t · CatSynth 4× Mixer · Doepfer A-106-5 SEM · Tiptop 281t · Passivfader · L6; für Variante 2 zusätzlich Capt’n Big-O, für Variante 3 dazu Doepfer A-130-8 und Behringer FOUR LFO; für Variante 4 (noch zu testen) SOMA Lyra8-FX statt Big-O; für den Groove µTuring Machine mit Pulses, Samples II mit 909-Samples und optional A-160-2; für die Melodie Elements, A-156 und Stylophone OTF; für den <a href="#stp01-lpg">LPG-Zusatz</a> (noch zu testen) DPLPG, 2×4 Mult und für den zweiten Rhythmus Arythmatik</dd>
 <dt>Prüfstatus</dt><dd>Buchsen nach Handbuch <span class="tag tag-h">Hersteller</span>. SEM-Mix am Linksanschlag ist Tiefpass und der 281t-Modusschalter sitzt links unter CYCLE <span class="tag tag-ok">verifiziert</span>. Big-O F.IN, FOLD und Fold-CV <span class="tag tag-ok">verifiziert</span>. Offen sind die Lage der Polarizer-Null, die Periode des 281t-Zyklus, die Beschriftung der Drive-Buchsen am Big-O und für Variante 3 die Fader-Stellung für 180° und der Ausgangspegel des FOUR LFO.</dd>
 </dl></div>
 
@@ -45,7 +45,7 @@
 <a class="s3" href="#stp01-v2"><b>fies</b><span>Variante 2 · Big-O Fold und Drive vor dem SEM</span></a>
 <a class="s4" href="#stp01-v3"><b>spacig</b><span>Variante 3 · A-130-8 schaltet um, FOUR LFO treibt</span></a>
 </div>
-<p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt und mit Volts eine perkussive Melodie auf Elements, live transponiert vom Stylophone OTF. Dazu die <a href="#stp01-jam">Jam-Verfeinerung</a> mit Pentatonik, OTF als Grundton-Wechsler und Dry/Wet vor dem Filter.</p>
+<p class="kwp-st">Dazu passt zu jeder Stufe der <a href="#stp01-groove">Zusatz „Groove aus dem Loop“</a>: Der 281t taktet die µTuring Machine, die mit Pulses Bassdrum, Hi-Hat und Snare spielt und mit Volts eine perkussive Melodie auf Elements, live transponiert vom Stylophone OTF. Neu und noch nicht gespielt ist <a href="#stp01-lpg">Elements durch das DPLPG</a>, kurz abgeschnitten oder in einem zweiten Rhythmus. Dazu die <a href="#stp01-jam">Jam-Verfeinerung</a> mit Pentatonik, OTF als Grundton-Wechsler und Dry/Wet vor dem Filter.</p>
 <p class="kwp-st">Noch nicht gespielt ist <a href="#stp01-v4">Variante 4 „Lyra statt Big-O“</a>: der Lyra8-FX direkt hinter den Oszillatoren, mit modulierter Delayzeit, Feedback und Selbstmodulation. Sie steht als Testplan auf der Karte.</p>
 
 <div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppstp01">
@@ -254,6 +254,53 @@
 </div>
 
 <div class="stp-var gr">
+<h4 id="stp01-lpg">Zusatz · Elements durch das DPLPG</h4>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Aus dem Buch und der Funktionsweise der Module hergeleitet. Baut auf der <a href="#stp01-melodie">Melodie</a> auf, Startwerte sind Vorschläge.</p>
+<p><b>Ein zweiter Ausklang hinter Elements.</b> Mit STRIKE klingt Elements von selbst aus und wird dabei dunkler. Ein Low Pass Gate, das nur denselben Anschlag bekommt, bringt darum wenig. Es lohnt sich, wenn es etwas anderes tut als Elements: den Ton kürzer abschneiden oder in einem eigenen Rhythmus öffnen.</p>
+<div class="stages" role="group" aria-label="Weg anzeigen" data-for="ppstp01lpg">
+  <button type="button" data-stage="A" aria-pressed="true">Kurz und trocken</button>
+  <button type="button" data-stage="R" aria-pressed="false">Zweiter Rhythmus</button>
+</div>
+<figure>
+<div class="sv" id="ppstp01lpg">{{FIG:pp_stp01_lpg}}</div>
+<div class="legend"><span><i style="background:var(--trig)"></i>Trigger</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--audio)"></i>Audio</span><span>Zahl = Kabel</span></div>
+<figcaption class="ppcap" data-cap-A="&lt;b&gt;Kurz und trocken.&lt;/b&gt; Pulses 2 geht in den Mult (51), von dort an Elements GATE (52) und 281t TRIG 2 (53). Die Hüllkurve OUT 2 öffnet das DPLPG (54), Elements läuft hindurch (55) und über den Passivfader in den L6 (56)." data-cap-R="&lt;b&gt;Zweiter Rhythmus.&lt;/b&gt; Pulses 2 schlägt weiter nur Elements an (21). Den 281t stößt das Arythmatik an (57), getaktet vom selben ÷ 2 (29). Das DPLPG schneidet aus dem langen Ton eine eigene Figur (54 bis 56)."><b>Kurz und trocken.</b> Pulses 2 geht in den Mult (51), von dort an Elements GATE (52) und 281t TRIG 2 (53). Die Hüllkurve OUT 2 öffnet das DPLPG (54), Elements läuft hindurch (55) und über den Passivfader in den L6 (56).</figcaption>
+</figure>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>DPLPG</b> (<a href="#fsm-dplpg">Lowpass-Gate</a>): SEM + FOUR PLAY, Volcan an VCA und Cutoff · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA · <b>Arythmatik</b> (<a href="#fsm-aryth">euklidische Gates</a>): mGrids, Muxlicer, Programm <a class="xref" href="#fsm">Funktion statt Modul</a></p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Kabel 21 und 25 ziehen · 281t Kanal 2: Modusschalter auf Attack/Decay (Transient) · L6 K6 zu</div><div class="why">Kanal 1 bleibt im Loop und bewegt weiter Filter und Groove. Kanal 2 ist auf dieser Karte sonst frei; Kanal 4 gehört dem Sidechain aus <a class="xref" href="#stp-02">PW-BB-02</a>.</div></div></li>
+<li><span class="n trig">51</span><div class="r"><div class="route">µTuring <b>Pulses-Ausgang für Bit 2</b> → 2×4 Mult Teil B <b>IN</b> (statt Kabel 21)</div><div class="why">Teil A bleibt frei für <a href="#stp01-drywet">Dry/Wet</a>.</div></div></li>
+<li><span class="n trig">52</span><div class="r"><div class="route">2×4 Mult Teil B → Elements <b>GATE</b></div><div class="why">Der Anschlag wie bisher.</div></div></li>
+<li><span class="n trig">53</span><div class="r"><div class="route">2×4 Mult Teil B → 281t <b>TRIG 2</b></div><div class="why">Derselbe Anstoß startet die Hüllkurve für das LPG.</div></div></li>
+<li><span class="n cv">54</span><div class="r"><div class="route">281t <b>OUT 2</b> → DPLPG <b>TRIG 1</b></div><div class="why">Direkt, ohne Abschwächer: Das DPLPG ist passiv und braucht kräftige Spannung, der 281t gibt bis 10 V <span class="tag tag-h">Hersteller</span>. Ob ein Pulses-Ausgang allein reicht, ist offen; außerdem stellst Du nur über den 281t mit DECAY 2 die Länge ein.</div></div></li>
+<li><span class="n audio">55</span><div class="r"><div class="route">Elements <b>OUT L</b> → DPLPG <b>IN 1</b> (statt Kabel 25)</div><div class="why">Elements bleibt der Klang, das DPLPG formt Lautstärke und Helligkeit zusammen.</div></div></li>
+<li><span class="n audio">56</span><div class="r"><div class="route">DPLPG <b>OUT 1</b> → Passivfader → L6 <b>K6</b></div><div class="why">Passiv, also leiser: Fader weiter auf als vorher. Ob der Pegel gegen Bass und Drums reicht <span class="tag tag-p" id="pr-420">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<p class="mh">Startwerte PW-BB-01 · Elements durch das DPLPG</p>
+<div class="knobs">
+{{KNOB:14|ELEM. DAMPING|14 Uhr · lang}}
+{{KNOB:8|ELEM. SPACE|klein, später auf}}
+{{KNOB:7|281t ATTACK 2|ganz kurz}}
+{{KNOB:9|281t DECAY 2|9 Uhr · kurz}}
+</div>
+<ul>
+<li><b>Kurz und trocken.</b> DAMPING lang, DECAY 2 kurz: Das LPG schneidet den Nachklang weich und dunkel ab. Das klingt gezupft und lässt Bass und Drums mehr Platz.</li>
+<li><b>Gegateter Hall.</b> SPACE aufdrehen, sonst nichts ändern. Der Hall sitzt in Elements, also vor dem LPG: Er blüht kurz auf und verschwindet mit ihm.</li>
+<li><b>Der Vaktrol ist träge.</b> Er rundet den harten Anschlag von STRIKE etwas ab und klingt länger nach, als DECAY 2 es vorgibt. Wie kurz DECAY 2 werden darf, bevor das LPG nicht mehr ganz öffnet <span class="tag tag-p" id="pr-421">am Gerät prüfen</span>.</li>
+</ul>
+<p class="mh">Zweiter Rhythmus</p>
+<p>Hier spielen Elements und LPG verschiedene Figuren. Kabel 51 bis 53 entfallen, Kabel 21 (Pulses Bit 2 → Elements GATE) steckt wieder; 54 bis 56 bleiben. DAMPING noch länger oder etwas BOW dazu, damit zwischen den Anschlägen etwas klingt.</p>
+<ol class="cables">
+<li><span class="n trig">29</span><div class="r"><div class="route">A-160-2 <b>÷ 2</b> über einen Mult → Arythmatik <b>CLK</b></div><div class="why">Dasselbe Kabel wie in der <a href="#stp01-jam">Jam-Verfeinerung</a>: der Takt der Turing.</div></div></li>
+<li><span class="n trig">57</span><div class="r"><div class="route">Arythmatik <b>OUT 2</b> → 281t <b>TRIG 2</b></div><div class="why">Zum Beispiel E(5,8). Ohne Arythmatik nimmst Du einen freien Pulses-Ausgang, also ein anderes Bit als 2.</div></div></li>
+</ol>
+<p>BOW klingt nur, solange das Gate steht, und nur mit CONTOUR rechts der Mitte; mit kurzen Pulses trägt vor allem DAMPING den Ton. Springt die Tonhöhe hörbar mitten im langen Ton, hilft der Abzweig von Pulses 2 an TRIG IN des A-156 aus dem Tipp oben.</p>
+<p><b>Learning.</b> Elements entscheidet, was klingt, das LPG entscheidet, wann Du es hörst. Ist das LPG beim Anschlag zu, fehlt der harte Anfang, und Du hörst nur ein Stück aus dem Nachklang; fallen beide zusammen, kommt der volle Schlag. Aus einem langen Ton werden so mehrere kurze mit wechselnder Farbe, ohne dass Elements öfter angeschlagen wird.</p>
+<p>Kanal 1 des DPLPG nutzen auch die Alternative Cali und die Gegenstimme vom OTF in der Jam-Verfeinerung. Spielst Du eine davon dazu, nimm für sie Kanal 2.</p>
+<p class="check"><b>Kontrollpunkt DPLPG</b> DECAY 2 von kurz nach lang: Der Ton wird vom trockenen Zupfer zur ausklingenden Glocke. Vergleich dann ohne LPG, Elements OUT L wieder direkt auf den Fader und die Lautstärke angeglichen: Der Anschlag ist härter, der Nachklang steht länger im Raum. Im zweiten Rhythmus klingt es auch auf Schritten, auf denen Elements gar nicht angeschlagen wird.</p>
+</div>
+
+<div class="stp-var gr">
 <h4 id="stp01-jam">Jam-Verfeinerung · zum Ausprobieren</h4>
 <p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Ideen aus der Session, aufbauend auf Groove und Melodie. Jede Zeile ist einzeln steckbar; die drei OTF-Rollen schließen sich gegenseitig aus, weil der OTF nur einen CV-Ausgang hat. Startwerte sind Vorschläge.</p>
 
@@ -344,6 +391,8 @@
 <tr><td>Variante 3: kein Umschalten, nur Pumpen</td><td>nicht im PHASE-Modus oder Fader 2 nahe 0°</td><td>TOGGLE bis PHASE leuchtet, Fader 2 auf 180°</td></tr>
 <tr><td>Groove: keine Drums</td><td>PULSE OUT feuert nicht oder die Turing bekommt keinen Takt</td><td>LEDs der Turing beobachten, Kabel 15 und 16 prüfen</td></tr>
 <tr><td>Melodie: Elements stumm</td><td>STRIKE zu oder Pulses 2 feuert selten</td><td>STRIKE auf, anderen Pulses-Ausgang probieren, Kabel 21 prüfen</td></tr>
+<tr><td>DPLPG: Elements kaum zu hören</td><td>LPG öffnet zu wenig oder der Fader steht noch wie ohne LPG</td><td>281t OUT 2 ohne Abschwächer an TRIG 1, ATTACK 2 und DECAY 2 etwas länger, Fader weiter auf</td></tr>
+<tr><td>DPLPG, zweiter Rhythmus: Lücken</td><td>Elements ist ausgeklungen, wenn das LPG öffnet</td><td>DAMPING länger</td></tr>
 <tr><td>Melodie: falsche Tonart zum Bass</td><td>Elements nicht auf den Bezugston gestimmt</td><td>OTF auf den tiefsten Ton, Elements nachstimmen, bis a-Moll über dem A sitzt</td></tr>
 <tr><td>Transposition springt mitten im Ton</td><td>A-156 TRIG IN leer</td><td>Abzweig von Pulses 2 an TRIG IN</td></tr>
 <tr><td>Grundton-Wechsel: Bass und Melodie auseinander</td><td>nicht auf dem A-Step gestimmt oder 258t trackt ungleich</td><td>OTF auf den A-Step, Bass und Elements dort stimmen</td></tr>
@@ -359,9 +408,9 @@
 <p class="bst" id="stp01-ref">Querverweise</p>
 <div class="refs">
 <div><b>Band 1</b><span class="id"><a href="#k1">B1-01</a></span> Schwebung, Spielfeld <a href="#beat">Schwebung</a><br><span class="id"><a href="#k2">B1-02</a></span> Filter und Wellenformen</div>
-<div><b>Band 2</b><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-b02">B2-B-02</a></span> West Coast und Low Pass Gate<br><span class="id"><a href="#b2-b03">B2-B-03</a></span> Filterprinzipien<br><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken, Kennwerte</div>
 <div><b>Band 3 · KWP</b><span class="id"><a href="#b3-00">B3-00</a></span> Grundpatch, gleicher Kern<br><span class="id"><a href="#kwp-07">PW-KL-03</a></span> Der komplexe Oszillator (Big-O)</div>
-<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span> · <span class="id"><a href="#mp-elements">MOD-Elements</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span> · <span class="id"><a href="#mod-otf">MOD-OTF</a></span> · <span class="id"><a href="#mod-penrose">MOD-Penrose</a></span> · <span class="id"><a href="#mod-arythmatik">MOD-Arythmatik</a></span> · <span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span> · <span class="id"><a href="#mod-a-138f">MOD-A-138f</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mp-258t">MOD-258t</a></span> · <span class="id"><a href="#mp-mixer">MOD-Mixer</a></span><br><span class="id"><a href="#mp-a-106-5">MOD-A-106-5</a></span> · <span class="id"><a href="#mp-281t">MOD-281t</a></span><br><span class="id"><a href="#mp-big-o">MOD-Big-O</a></span> · <span class="id"><a href="#mp-passivfader">MOD-Passivfader</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span><br><span class="id"><a href="#mp-a-130-8">MOD-A-130-8</a></span> · <span class="id"><a href="#mp-four-lfo">MOD-FOUR LFO</a></span><br><span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span><br><span class="id"><a href="#mp-uturing">MOD-µTuring</a></span> · <span class="id"><a href="#mp-elements">MOD-Elements</a></span> · <span class="id"><a href="#mp-a-156">MOD-A-156</a></span> · <span class="id"><a href="#mod-otf">MOD-OTF</a></span> · <span class="id"><a href="#mod-penrose">MOD-Penrose</a></span> · <span class="id"><a href="#mod-arythmatik">MOD-Arythmatik</a></span> · <span class="id"><a href="#mod-lyra8-fx">MOD-Lyra8-FX</a></span> · <span class="id"><a href="#mod-a-138f">MOD-A-138f</a></span> · <span class="id"><a href="#mp-dplpg">MOD-DPLPG</a></span></div>
 </div>
 {{BACK}}
 </article>
