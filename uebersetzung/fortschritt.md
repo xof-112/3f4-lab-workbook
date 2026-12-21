@@ -77,7 +77,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 ## Etappe 5: Hinweise
 
 - Neue Stilregel „nicht zu wörtlich“ (xof, 21.12.2026) steht im Glossar unter Grundsätze und im Grundprompt in `plan.md`.
-- Stilpass über Etappen 1–4 (body1, body2, ch02–ch07): Germanismen gesucht und gezielt geglättet, kein kompletter Neuübersatz. Vor allem „dose/dosing“ (17 Zeilen) → set/scale, dazu einzelne Sätze wie „How time comes about in the rack“ → „Where time comes from in the rack“, „Goal before guide value“ → „What you hear comes first“, „thrift rule“, „So that you can still steer …“.
+- Stilpass über Etappen 1–4 (body1, body2, ch02–ch07): Germanismen gesucht und gezielt geglättet, kein kompletter Neuübersatz. Vor allem „dose/dosing“ (17 Zeilen) → set/scale, dazu einzelne Sätze wie „How time comes about in the rack“ → „Where the clock comes from in the rack“, „Goal before guide value“ → „What you hear comes first“, „thrift rule“, „So that you can still steer …“.
 - „Geht auch mit“: „als LFO FOUR LFO“ heißt jetzt überall „FOUR LFO as an LFO“ (ch02–ch09), in ch05 „cycling, as an LFO“.
 - In ch08/ch09 bleiben nur Grafiktexte aus `figs*.py` deutsch (Etappe 17), z. B. „Throw: Hüllkurve, Gate“, „4 Allpässe“, „nur Abhören“ und die aria-labels der Figuren.
 - Die Spielplatz-Texte der Formleiste kommen aus `script` (Etappe 1); die Knopfbeschriftungen in ch09 folgen ihnen („hard cut allowed“, „Sound on“).
