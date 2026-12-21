@@ -6,7 +6,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 
 | Nr. | Inhalt | Wörter (gezählt 21.12.) | Stand |
 |---|---|---|---|
-| 0 | Werkzeug, `build.py --lang en`, `i18n/`, `docs/en/`, Glossar-Entwurf, diese Datei | – | ✅ 21.12.2026, Fassung 3.24 (Commit siehe `git log -- uebersetzung/fortschritt.md`) |
+| 0 | Werkzeug, `build.py --lang en`, `i18n/`, `docs/en/`, Glossar-Entwurf, diese Datei | – | ✅ 21.12.2026, Fassung 3.24, Commit b333606 |
 | 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ☐ |
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ☐ |
 | 3 | `ch04`, `ch05` | 18.300 | ☐ |
