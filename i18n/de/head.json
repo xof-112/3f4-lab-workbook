@@ -1,0 +1,10 @@
+[
+{"h": "28b0a1dc52", "k": "html", "c": " > title", "de": "3F4-Lab Workbook"},
+{"h": "99f117cd5d", "k": "attr", "c": " >  @content", "de": "Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch."},
+{"h": "dffcc68b6a", "k": "js", "c": " > script", "de": "meta[name=\"color-scheme\"]"},
+{"h": "9c59351569", "k": "js", "c": " > script", "de": "Dunkle Ansicht"},
+{"h": "fbdae9824f", "k": "js", "c": " > script", "de": "Helle Ansicht"},
+{"h": "d9b7af1ddb", "k": "js", "c": " > script", "de": "Zur\\u00fcck zur dunklen Ansicht (Taste E)"},
+{"h": "0081d8a352", "k": "js", "c": " > script", "de": "Helle, E-Book-freundliche Ansicht (Taste E)"},
+{"h": "300467240c", "k": "js", "c": " > script", "de": "DOMContentLoaded"}
+]

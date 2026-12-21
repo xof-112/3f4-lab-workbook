@@ -1,0 +1,235 @@
+# Glossar Deutsch → Englisch (3F4-Lab Workbook)
+
+Entwurf aus Etappe 0, 21.12.2026. Jede Etappe hält sich strikt daran und hängt neue Fachbegriffe unten an (Abschnitt „Nachträge“, mit Etappe). Wer einen Eintrag ändern will, ändert ihn hier und zieht ihn in allen schon übersetzten Dateien nach.
+
+## 1 Grundsätze
+
+- **Schreibweise: amerikanisches Englisch** (color, center, analog, behavior, program, meter). Grund: Die meisten Eurorack-Handbücher und Foren schreiben amerikanisch; `_code.json` stellt Zahlen und Vorlesestimme deshalb auf `en-US`. *Offen für xof: Wenn britisch gewünscht ist, jetzt sagen, bevor Etappe 1 beginnt.*
+- **Ton:** klar, freundlich, kurze Sätze. Du → „you“. Imperativ bleibt Imperativ („Patch OUT 1 to …“). Keine Füllwörter, keine Marketing-Sprache.
+- **Bleibt unverändert:** Modulnamen (Tiptop 281t, Eowave Volcan, Endorphin.es Milky Way, Befaco Muxlicer, Doepfer A-118-2 …), Buchsen-, Regler- und Schalternamen in Versalien (CUTOFF, OUT 1, MIX, PLAY STEP), Produktnamen (disting NT, NTX-8CV, L6, µYarns, Beads), alle IDs, Anker und Kürzel (B1-04, B2-F-03, B3-00, KWP-12, STP-01, PW-BB-04, MOD-øchd, pr-390, #1–38). Das Werkzeug lässt Zeilen ohne Kleinbuchstaben automatisch stehen.
+- **Zahlen:** Dezimalpunkt statt Komma (6,5 V → 6.5 V), Einheit mit Leerzeichen wie im Deutschen (5 V, 110 Hz, −24 dB). Das Minuszeichen − bleibt. Tausender ohne Trennzeichen bis 9999, darüber mit Komma (12,000).
+- **Reglerstellungen:** „12 Uhr“ → „12 o’clock“, „ganz links“ → „fully CCW“, „ganz rechts“ → „fully CW“, „Mitte“ → „center“.
+- **Satzzeichen:** „…“ → “…”, ‚…‘ → ‘…’. Apostroph immer typografisch ’ (wichtig in JS-Strings, dort kein gerades '). Gedankenstrich: wie im Deutschen das Halbgeviert mit Leerzeichen „ – “; Trenner „·“ bleibt.
+- **Abkürzungen:** z. B. → e.g., d. h. → i.e., ca. → approx., bzw. → or (ausschreiben), usw. → etc.
+- **Titelschreibung:** Überschriften in Satzschreibung (Sentence case: „Where it appears“), nur Eigennamen groß. Kartentitel ebenso.
+
+## 2 Kürzel (bleiben, einmal erklärt)
+
+| Kürzel | Erklärung auf Englisch |
+|---|---|
+| B1, B2, B3 | Volume 1, 2, 3 (B1-04 = Volume 1, chapter 04) |
+| B2-A … B2-F | Volume 2, technique groups A–F |
+| PW | Patch Workshop, the card library (Volume 4) |
+| PW-BB | Bread and Butter (Brot und Butter) |
+| PW-NB | + rebuilt (nachgebaut) |
+| PW-KL | Classics (Klassiker) |
+| PW-NE | Recreated (Nachempfunden) |
+| PW-LBE, PW-LMO, PW-LNT | Module Labs: Beads, modulation, disting NT |
+| KWP | Klangwege im Pult, the former card series (“sound paths through the rack”) |
+| STP | Standard patch |
+| MOD- | Module portrait |
+| pr-NNN | Checklist item |
+
+Unter der Kartenüberschrift: „Karte #12 · seit November 2026 · ehemals KWP-12“ → „Card #12 · since November 2026 · formerly KWP-12“.
+
+## 3 Teile, Bände, Reihen
+
+| Deutsch | Englisch |
+|---|---|
+| Lab-Workbook, Workbook | Lab Workbook, workbook |
+| Band 1 · Lernpfad | Volume 1 · Learning path |
+| Band 2 · Nachschlagewerk | Volume 2 · Reference |
+| Band 3 · Stil / Vom Patch zum Stil | Volume 3 · Style / From patch to style |
+| Band 4 · Patch-Werkstatt | Volume 4 · Patch Workshop |
+| Teil I · Bauplan | Part I · Blueprint |
+| Teil (II, III …) | Part |
+| Kapitel | Chapter |
+| Anhang | Appendix |
+| Inhalt, Inhaltsverzeichnis | Contents |
+| Was sich geändert hat | What changed |
+| Fassung 3.24 | Version 3.24 |
+| Brot und Butter | Bread and Butter |
+| + nachgebaut | + rebuilt |
+| Klassiker | Classics |
+| Nachempfunden | Recreated |
+| Modul-Labore, Labor | Module Labs, lab |
+| Beads-Labor | Beads Lab |
+| Standard-Patches · Learnings aus dem Pult | Standard patches · Lessons from the rack |
+| KWP-Register | KWP register |
+| Prüfliste | Checklist |
+| Modulporträt | Module portrait |
+| Modulübersicht | Module overview |
+| Verweisregister | Cross-reference index |
+| Rezeptverzeichnis | Recipe index |
+| Karte, Patchkarte | Card, patch card |
+| Spielplatz | Playground |
+| Exkurs | Side note |
+
+## 4 Das Pult
+
+| Deutsch | Englisch |
+|---|---|
+| das Pult | the rack *(offen für xof: oder „the desk“?)* |
+| im Pult, bei mir | in my rack |
+| am Pult, am Gerät | on the rack, on the hardware |
+| Modul | module |
+| Buchse | jack |
+| Regler, Poti | knob, pot |
+| Schalter | switch |
+| Taster | button |
+| Fader, Passivfader | fader, passive fader |
+| Kabel, Patchkabel | cable, patch cable |
+| Kabelliste | cable list |
+| Reglerstellungen | knob settings |
+| Patchplan | patch plan |
+| Ausbaustufe, Stufe | stage |
+| Grundpatch | base patch |
+| Signalweg | signal path |
+| Mischer | mixer |
+| Summe | mix bus / sum (Audio: “mix bus”) |
+
+## 5 Signalarten und Grundbegriffe
+
+| Deutsch | Englisch |
+|---|---|
+| Audio | audio |
+| CV, Steuerspannung | CV, control voltage |
+| Gate | gate |
+| Trigger | trigger |
+| Clock, Takt (Signal) | clock |
+| Takt (Musik) | bar |
+| V/Oct | V/Oct |
+| Tonhöhe | pitch |
+| Pegel | level |
+| Modulpegel / Line-Pegel | modular level / line level |
+| Hüllkurve | envelope |
+| Hüllkurvenfolger | envelope follower |
+| LFO | LFO |
+| Oszillator | oscillator |
+| Sägezahn, Dreieck, Rechteck, Puls, Sinus | saw, triangle, square, pulse, sine |
+| Rauschen | noise |
+| Zufall | random |
+| Abschwächer | attenuator |
+| Attenuverter | attenuverter |
+| Mult | mult |
+| Hall | reverb |
+| Echo, Delay | delay (Bandecho: tape echo) |
+| Tiefpass, Hochpass, Bandpass | low-pass, high-pass, band-pass |
+| Resonanz | resonance |
+| Obertöne | harmonics |
+| Teiltöne | partials |
+| Grundton (Spektrum) | fundamental |
+| Grundton (Harmonie) | root |
+| Schwebung | beating |
+| Verstimmung | detune |
+| Quantisierung, Quantizer | quantization, quantizer |
+| Wavefolder, Falten | wavefolder, folding |
+| Rückkopplung, Feedback | feedback |
+| trocken / nass | dry / wet |
+
+## 6 Kartenbausteine und Überschriften
+
+| Deutsch | Englisch |
+|---|---|
+| Kern-Idee | Core idea |
+| Lernziel | Learning goal |
+| Kurzdefinition | Short definition |
+| Funktionsprinzip | How it works |
+| Steckbrief | Profile |
+| Modulbedarf | Modules needed |
+| Kennwerte | Key figures |
+| Kennwerte im Pult | Key figures in my rack |
+| Fundstellen | Where it appears |
+| Querverweise, Verweise | Cross-references |
+| Fehlerbilder | Troubleshooting |
+| Symptom / häufige Ursache | Symptom / common cause |
+| Fehlercheck | Error check |
+| Varianten | Variations |
+| Praxis | In practice |
+| Rezepte | Recipes |
+| Griff | Move |
+| Rolle | Role |
+| Hersteller | Maker |
+| Funktion | Function |
+| Geht auch mit | Also works with |
+| Funktion statt Modul | Function, not module |
+| Abgleich | Cross-check |
+| Prüfstatus | Check status |
+| Workbook-Aufgaben | Workbook tasks |
+| Stilmerkmale | Style traits |
+| Spielraum | Range |
+| was passiert | what happens |
+| Aufgabe | Task |
+| worum es geht | what it’s about |
+| Quelle, Quellen | Source, sources |
+| ↗ Stelle | ↗ see |
+
+## 7 Statusmarken (Badges)
+
+| Deutsch | Englisch |
+|---|---|
+| verifiziert | verified |
+| am Gerät prüfen | check on hardware |
+| Am Pult bestätigt | Confirmed on the rack |
+| am Pult bewährt | proven on the rack |
+| Noch zu prüfen | Still to check |
+| noch nicht gespielt | not played yet |
+| direkt umsetzbar | ready to patch |
+| angepasst | adapted |
+| heute angepasst / angenähert | adapted today / approximated today |
+| heute mit µYarns / ohne NT | today with µYarns / without NT |
+| mit disting NT | with disting NT |
+| offen | open |
+| noch nirgends zitiert | not cited anywhere yet |
+| optional · ausgelagerte Module | optional · modules moved out |
+| Merker | Note |
+
+## 8 Bedienknöpfe und Oberfläche
+
+| Deutsch | Englisch |
+|---|---|
+| ▶ Vorlesen | ▶ Read aloud |
+| ■ Stopp | ■ Stop |
+| Tempo (Vorlesen) | Speed |
+| langsam · normal · schneller | slow · normal · faster |
+| Optionen | Options |
+| Mitlesen | Follow along |
+| Verhalten | Behavior |
+| Seite scrollt mit | Page scrolls along |
+| ▶ Ab hier vorlesen | ▶ Read from here |
+| Lesemarke | Bookmark |
+| Alle Lesemarken löschen | Clear all bookmarks |
+| Start bei … | Start at … |
+| Helle Ansicht / Dunkle Ansicht | Light view / Dark view |
+| ↑ zum Inhaltsverzeichnis | ↑ Back to contents |
+| Ausbaustufe anzeigen | Show stage |
+| Anhören | Listen |
+| Ton an / Ton aus | Sound on / Sound off |
+| Kein Audio / Audio nicht verfügbar | No audio / Audio not available |
+| Durchlauf mit Ton | Play through with sound |
+| Takt stoppen | Stop the beat |
+| Kopieren | Copy |
+| Zurücksetzen | Reset |
+| abhaken | tick off |
+
+## 9 Patchplan-Stufen
+
+Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-G`): Sie bleiben, nur das Wort dahinter wird übersetzt, auch wenn der Anfangsbuchstabe dann nicht mehr passt.
+
+| Deutsch | Englisch |
+|---|---|
+| G satt · W wobbelig · F fies · S spacig | G rich · W wobbly · F nasty · S spacey |
+| T Groove · M Groove + Melodie | T groove · M groove + melody |
+| L LFO · H von Hand | L LFO · H by hand |
+| G sanft · S 909 · P pumpend · N nur nass | G gentle · S 909 · P pumping · N wet only |
+| G glitch · M Bruch · P Pitch-Folge · V Vibrato | G glitch · M break · P pitch follow · V vibrato |
+
+## 10 Hinweise zum Werkzeug
+
+- Arten der Zeilen: `html` (Absatz mit Inline-Tags), `svg` (Grafiktext), `attr` (title, aria-label …), `knob` (Regler-Untertitel), `js` (String im Script), `jsfrag` (String mit angeschnittenem Tag). Tags, `{{…}}` und `${…}` müssen genau so in der Übersetzung stehen; `apply` lehnt sonst ab.
+- In `js`/`jsfrag`/`attr`/`knob` zählt jedes Leerzeichen am Anfang und Ende. Kein gerades `"` in Attributen (`&quot;`), kein gerades `'` in JS (typografisch ’).
+- Einzelwörter im Script („Peak“, „Break“, „Line“) sind Anzeigetexte; vor dem Übersetzen kurz prüfen, ob sie im Code verglichen werden (Etappe 0 fand keine Vergleiche).
+
+## Nachträge
+
+(Neue Begriffe hier anhängen: Deutsch | Englisch | Etappe.)

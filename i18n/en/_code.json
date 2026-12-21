@@ -1,0 +1,5 @@
+[
+{"file": "script.html", "de": "\"de-DE\"", "en": "\"en-US\"", "count": 5, "why": "Zahlen, Datum und Vorlesesprache englisch (Dezimalpunkt)"},
+{"file": "script.html", "de": "/^de(-|_)DE/i", "en": "/^en(-|_)US/i", "count": 1, "why": "Vorlesestimme: zuerst US-Englisch"},
+{"file": "script.html", "de": "/^de/i", "en": "/^en/i", "count": 1, "why": "Vorlesestimme: sonst irgendein Englisch"}
+]

@@ -1,0 +1,59 @@
+# Fortschritt der englischen Fassung
+
+Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `tools/i18n.py` (Hilfe: `python3 tools/i18n.py`)
+
+## Etappen
+
+| Nr. | Inhalt | Wörter (gezählt 21.12.) | Stand |
+|---|---|---|---|
+| 0 | Werkzeug, `build.py --lang en`, `i18n/`, `docs/en/`, Glossar-Entwurf, diese Datei | – | ✅ 21.12.2026, Fassung 3.24 (Commit siehe `git log -- uebersetzung/fortschritt.md`) |
+| 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ☐ |
+| 2 | `body2`, `ch02`, `ch03` | 14.300 | ☐ |
+| 3 | `ch04`, `ch05` | 18.300 | ☐ |
+| 4 | `ch06`, `ch07` | 10.900 | ☐ |
+| 5 | `ch08`, `ch09` | 17.600 | ☐ |
+| 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
+| 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
+| 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
+| 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ☐ |
+| 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ☐ |
+| 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ☐ |
+| 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ☐ |
+| 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ☐ |
+| 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ☐ |
+| 15 | `beads`, `stp` | 14.100 | ☐ |
+| 16 | `pruefen` | 11.600 | ☐ |
+| 17 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung | – | ☐ |
+
+Die Wörter sind mit `python3 tools/i18n.py stats` bzw. `words` gezählt, ohne Doppelungen innerhalb eines Teils, aber mit dem Text in Inline-SVGs, Attributen und Scripts (gesamt rund 207.700). Gleiche Zeilen in mehreren Teilen werden nur einmal übersetzt: Nach jedem `apply` übernimmt `extract` sie in alle anderen Teile, die offene Zahl sinkt dort mit.
+
+## So arbeitet eine Etappe
+
+```
+git pull --rebase origin main
+python3 tools/i18n.py extract                     # de-JSON auffrischen, en-JSON abgleichen
+python3 tools/i18n.py todo ch02 --limit 150 > /tmp/todo.json        # offene Zeilen {h: deutsch}
+#   … übersetzen, als {h: englisch} nach /tmp/done.json schreiben …
+python3 tools/i18n.py apply ch02 /tmp/done.json   # prüft Tags, Platzhalter, Leerzeichen, Quotes
+python3 tools/i18n.py extract                     # Übersetzungen in andere Teile übernehmen
+python3 tools/i18n.py check                       # alle en-Zeilen prüfen
+python3 build.py --lang en                        # → docs/en/index.html
+python3 tools/i18n.py links docs/en/index.html    # tote #-Links, doppelte IDs
+python3 tools/i18n.py german docs/en/index.html   # deutsche Reste (bis Etappe 17 auch aus figs*.py)
+```
+
+Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Bedarf committen. Eine halbe Datei ist kein Problem: Offene Zeilen bleiben im Build deutsch.
+
+## Etappe 0: was gebaut ist
+
+- `tools/i18n.py`: zerlegt jeden Teil (ORDER aus `build.py`, dazu die `{{INC}}`-Dateien `stp.html` und `beads.html`, dazu die Bausteine `SNIPPETS` in `build.py` als Teil `build`) in Zeilen der Arten `html`, `svg`, `attr`, `knob`, `js`, `jsfrag`. Hash je Zeile (sha1 des deutschen Textes, 10 Zeichen). `selftest` beweist: ohne Übersetzung byte-gleich, mit Pseudo-Übersetzung bleiben alle IDs und Links gleich, und im sichtbaren Text der Teile bleibt kein deutsches Stoppwort übrig.
+- `build.py --lang en`: setzt die Seite aus den Übersetzungen zusammen, schreibt nur `docs/en/index.html` (`<html lang="en">`), die deutsche Seite bleibt byte-gleich (geprüft, sha256 vor/nach gleich).
+- `i18n/en/_code.json`: feste Code-Ersetzungen im Script (Zahlen- und Datumsformat `en-US`, englische Vorlesestimme).
+- `docs/en/index.html` ist bis Etappe 1 noch deutsch (nur das Gerüst).
+
+## Offene Punkte
+
+- Amerikanisches oder britisches Englisch? Entwurf: amerikanisch (siehe Glossar). Vor Etappe 1 von xof bestätigen lassen.
+- „das Pult“: Entwurf „the rack“. Alternative „the desk“.
+- Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) erfasst das Werkzeug nicht; sie kommen in Etappe 17. Inline-SVGs im HTML und Regler-Texte (`{{KNOB}}`) dagegen werden mit ihrer Datei übersetzt.
+- Drei JS-Strings mit angeschnittenem Tag sind als `jsfrag` erfasst (z. B. „ halten (PLAY STEP)">“): beim Übersetzen nur die Wörter ändern.
