@@ -6,7 +6,7 @@
 {"h": "bba3e750ca", "k": "html", "de": "<b>8 × 30 min</b><span>acht Lektionen</span>", "en": ""},
 {"h": "36fab30115", "k": "html", "de": "<b>4–10</b><span>Kabel je Lektion</span>", "en": ""},
 {"h": "b83b21ceeb", "k": "html", "de": "<b>Leo Leo</b><span>+ Stimme aus <a class=\"xref\" href=\"#k2\">B1-02</a></span>", "en": ""},
-{"h": "a9b4d18252", "k": "html", "de": "<b><a class=\"xref\" href=\"#k1\">B1-01</a>, <a class=\"xref\" href=\"#k2\">02</a></b><span>Voraussetzung</span>", "en": ""},
+{"h": "a9b4d18252", "k": "html", "de": "<b><a class=\"xref\" href=\"#k1\">B1-01</a>, <a class=\"xref\" href=\"#k2\">02</a></b><span>Voraussetzung</span>", "en": "<b><a class=\"xref\" href=\"#k1\">B1-01</a>, <a class=\"xref\" href=\"#k2\">02</a></b><span>prerequisite</span>"},
 {"h": "7be315567e", "k": "html", "de": "Lernziel", "en": "Learning goal"},
 {"h": "10a159b7e2", "k": "html", "de": "Du verstehst den Leo Leo als Matrix aus Spuren und Schritten, spielst ihn als 4-, 8- und 16-Schritt-Sequencer, als achtkanaligen Modulator und als Rhythmusgeber, und Du baust aus drei Takteingängen, Stufenregeln und Zufall Sequenzen, die sich kontrolliert verändern.", "en": ""},
 {"h": "048847035e", "k": "html", "de": "Theorie", "en": "Theory"},

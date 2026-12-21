@@ -263,3 +263,21 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Vorlesen: Pause / Weiter / Von vorn | Pause / Resume / From the top | 1 |
 | Leiste ausblenden | Hide bar | 1 |
 | Modul · Hersteller · Kategorie (Inhaltsverzeichnis) | module · maker · category, Kategorie klein (oscillator, filter, random, effect, voice …) | 1 |
+| Normalisierung | normalling | 2 |
+| Lötbrücke | solder jumper | 2 |
+| Summenbuchse, Summenausgang | sum jack, sum output | 2 |
+| Klinke (L6, Kombibuchse) | TRS jack (combo jack) | 2 |
+| Übersteuerung, übersteuern | clipping, overdrive | 2 |
+| einpegeln | set the level | 2 |
+| Grundton (Patch 1A, der einfache Dauerton) | plain tone | 2 |
+| Stimme / Fläche | voice / pad | 2 |
+| Klangfarbe / Klangformung | timbre / sound shaping | 2 |
+| Ostküste / Westküste | East Coast / West Coast | 2 |
+| Einfache Variante / Vertiefte Variante | Simple variation / Deeper variation | 2 |
+| Vaktrol | vactrol | 2 |
+| Anschlag / Anschlagstärke | strike / velocity | 2 |
+| Einsatz / Ausklang (Hüllkurve) | onset / decay (ring out) | 2 |
+| Kennlinie (VCA) | response, curve | 2 |
+| Wechselkabel | swap cable | 2 |
+| Prüftabelle | test table | 2 |
+| Uhrzeit-Reglerstellung „2:30 Uhr“ | “2:30” / “2:30 o’clock” | 2 |
