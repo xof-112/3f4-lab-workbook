@@ -307,3 +307,30 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Stationen (Weg einer Modulation) | stations | 3 |
 | Exkurs 5S, Exkurs 1D | side note 5S, side note 1D | 3 |
 | Kartentitel (PW-BB-04 usw.) | wie im Inhaltsverzeichnis (body1), z. B. „The Frahm pad“, „Drawing Rings out of the pad“ | 3 |
+| Ball, aktive Stufe (Leo Leo) | ball, active stage | 4 |
+| Takteingang (RIGHT, LEFT, DOWN) | clock input | 4 |
+| Lauf nach rechts / links | running right / left | 4 |
+| Handtaster | manual button | 4 |
+| Stufen-Trigger | stage trigger | 4 |
+| Regelschalter (PLAY/SKIP/STOP) | rule switch | 4 |
+| Spur (Zeile im Leo Leo) | track | 4 |
+| Bordun | drone | 4 |
+| Gegenstimme / Gegenbewegung | countermelody / contrary motion | 4 |
+| Pult-Clock | rack clock | 4 |
+| Clock-Baum | clock tree | 4 |
+| Reset-Bus | reset bus | 4 |
+| Quelle / Verteiler / Teiler / Multiplikator (Clock-Rollen) | source / distributor / divider / multiplier | 4 |
+| Teilersatz (A-160-2): Zweierpotenzen, Primzahlen, Integer | division set: powers of two, primes, Integer | 4 |
+| Flanke (steigend / fallend), Pegel-Reset | edge (rising / falling), level reset | 4 |
+| Notenwerte: Sechzehntel, Achteltriole, Zweiunddreißigstel | sixteenths, eighth-note triplet, thirty-seconds (Grafik: 16ths, 8th triplets, 32nds) | 4 |
+| Polyrhythmik / Polymetrik | polyrhythm / polymeter | 4 |
+| Euklid, euklidisch | Euclid, Euclidean | 4 |
+| Drehen, Rotation (Euklid) | rotate, rotation | 4 |
+| UND / ODER / XOR / NICHT | AND / OR / XOR / NOT | 4 |
+| Fenster (Gate in einer UND-Verknüpfung) | window | 4 |
+| Akzent, Fill, Ratchet | accent, fill, ratchet | 4 |
+| Salve / Wirbel | burst / roll | 4 |
+| Geisternoten | ghost notes | 4 |
+| Auftakt | pickup | 4 |
+| Zuspitzung (Formteil) | build-up | 4 |
+| Funktionsnamen in „Geht auch mit“: Matrix-Sequencer, Zufallsschleife, Pulse, Drums mit Effekt, Drum-Samples, euklidische Gates | matrix sequencer, random loop, pulses, drums with effect, drum samples, Euclidean gates | 4 |

@@ -10,7 +10,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ✅ 21.12.2026, Commits 81a2ed9 + a0fbc67 |
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ✅ 21.12.2026, Commits 2207360, d679e20 und der Abschluss-Commit danach |
 | 3 | `ch04`, `ch05` | 18.300 | ✅ 21.12.2026, Commits dbd8265 und der Abschluss-Commit danach |
-| 4 | `ch06`, `ch07` | 10.900 | ☐ |
+| 4 | `ch06`, `ch07` | 10.900 | ✅ 21.12.2026, Commits ce7f637 und der Abschluss-Commit danach |
 | 5 | `ch08`, `ch09` | 17.600 | ☐ |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
@@ -67,6 +67,12 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Kartentitel in Verweisen (z. B. „Drei Stimmen, eine löst sich“) folgen den schon übersetzten Titeln im Inhaltsverzeichnis von `body1`. Spätere Etappen (13, 14) sollten dieselben Titel nehmen.
 - Der Titel „Klangwege im Pult“ bleibt im Fließtext deutsch in “…” (wie im Glossar). Die `german`-Prüfung meldet deshalb in ch04/ch05 zwei Treffer „im“; das ist gewollt.
 - Tabellenkopf „Takt bei 90 BPM“ (Notenwerte) → „Length at 90 BPM“.
+
+## Etappe 4: Hinweise
+
+- Die Beschriftungen der Leo-Leo-Panelkarte in ch06 („Regeln für Lauf“, „ABCD und DCBA“, „Zahlen = Reihenfolge der Schritte …“) kommen aus `figs*.py` und bleiben bis Etappe 17 deutsch. Sonst meldet `german` für Kapitel 06/07 nichts.
+- „Geht auch mit“: Für „als LFO FOUR LFO“ gibt es in ch05 zwei Fassungen („as an LFO“ / „as LFO“); ch06 nimmt durchgehend „as an LFO FOUR LFO“.
+- Neue Funktionsnamen in „Geht auch mit“: Matrix-Sequencer → matrix sequencer, Zufallsschleife, Pulse → random loop, pulses, Drums mit Effekt → drums with effect, Drum-Samples → drum samples, euklidische Gates → Euclidean gates (stehen auch im Glossar).
 
 ## Offene Punkte
 
