@@ -54,7 +54,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 ## Etappe 1: Hinweise
 
 - Vier neue Code-Ersetzungen in `i18n/en/_code.json` (Einzahl/Mehrzahl „beat/beats“, öffnendes “ in der Formleiste, „2. und 3. Teilton“ → „partials 2 and 3“, Vorlesen überspringt auch „↗ see“). Die zugehörigen Zeilen in `script.json` bleiben bewusst deutsch (en = de), sonst greift die Ersetzung nicht.
-- Im Script bleiben CSS-Selektoren, Klassen und Ereignisnamen unverändert (en = de). Die Vorlese-Regel `(\\d),(\\d)` bekommt `$1,$2` (Tausender werden im Englischen nicht als „Komma“ gelesen).
+- Im Script bleiben CSS-Selektoren, Klassen und Ereignisnamen unverändert (en = de). Die Vorlese-Regel `(\d),(\d)` bekommt `$1,$2` (Tausender werden im Englischen nicht als „Komma“ gelesen).
 - Die alten Schreibweisen in der Tabelle „Vereinheitlicht in 2.0“ (`<code class="old">`) bleiben deutsch: Sie zitieren den früheren deutschen Text.
 
 ## Offene Punkte
