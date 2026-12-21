@@ -1,10 +1,10 @@
 [
-{"h": "28b0a1dc52", "k": "html", "de": "3F4-Lab Workbook", "en": ""},
-{"h": "99f117cd5d", "k": "attr", "de": "Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.", "en": ""},
-{"h": "dffcc68b6a", "k": "js", "de": "meta[name=\"color-scheme\"]", "en": ""},
-{"h": "9c59351569", "k": "js", "de": "Dunkle Ansicht", "en": ""},
-{"h": "fbdae9824f", "k": "js", "de": "Helle Ansicht", "en": ""},
-{"h": "d9b7af1ddb", "k": "js", "de": "Zur\\u00fcck zur dunklen Ansicht (Taste E)", "en": ""},
-{"h": "0081d8a352", "k": "js", "de": "Helle, E-Book-freundliche Ansicht (Taste E)", "en": ""},
-{"h": "300467240c", "k": "js", "de": "DOMContentLoaded", "en": ""}
+{"h": "28b0a1dc52", "k": "html", "de": "3F4-Lab Workbook", "en": "3F4 Lab Workbook"},
+{"h": "99f117cd5d", "k": "attr", "de": "Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.", "en": "A calm, fully linked learning and reference work for a Eurorack modular system: a learning path in ten chapters, technique pages, module portraits, style exercises, patch cards and standard patches with cable lists, knob settings and patch plans. With a switchable e-book view, read-aloud and a checklist you can tick off. Similar to a synthesizer manual or a patch cookbook."},
+{"h": "dffcc68b6a", "k": "js", "de": "meta[name=\"color-scheme\"]", "en": "meta[name=\"color-scheme\"]"},
+{"h": "9c59351569", "k": "js", "de": "Dunkle Ansicht", "en": "Dark view"},
+{"h": "fbdae9824f", "k": "js", "de": "Helle Ansicht", "en": "Light view"},
+{"h": "d9b7af1ddb", "k": "js", "de": "Zur\\u00fcck zur dunklen Ansicht (Taste E)", "en": "Back to the dark view (key E)"},
+{"h": "0081d8a352", "k": "js", "de": "Helle, E-Book-freundliche Ansicht (Taste E)", "en": "Light, e-book-friendly view (key E)"},
+{"h": "300467240c", "k": "js", "de": "DOMContentLoaded", "en": "DOMContentLoaded"}
 ]

@@ -1,5 +1,9 @@
 [
 {"file": "script.html", "de": "\"de-DE\"", "en": "\"en-US\"", "count": 5, "why": "Zahlen, Datum und Vorlesesprache englisch (Dezimalpunkt)"},
 {"file": "script.html", "de": "/^de(-|_)DE/i", "en": "/^en(-|_)US/i", "count": 1, "why": "Vorlesestimme: zuerst US-Englisch"},
-{"file": "script.html", "de": "/^de/i", "en": "/^en/i", "count": 1, "why": "Vorlesestimme: sonst irgendein Englisch"}
+{"file": "script.html", "de": "/^de/i", "en": "/^en/i", "count": 1, "why": "Vorlesestimme: sonst irgendein Englisch"},
+{"file": "script.html", "de": "d===1?'Schwebung':'Schwebungen'", "en": "d===1?'beat':'beats'", "count": 1, "why": "Einzahl/Mehrzahl im Platzhalter (Etappe 1)"},
+{"file": "script.html", "de": "\" „\"+", "en": "\" “\"+", "count": 2, "why": "öffnendes Anführungszeichen englisch (Etappe 1)"},
+{"file": "script.html", "de": "/↗\\s?Stelle/g", "en": "/↗\\s?(Stelle|see)/g", "count": 1, "why": "Vorlesen überspringt auch „↗ see“ (Etappe 1)"},
+{"file": "script.html", "de": "(p+\". und \"+q+\". Teilton\")", "en": "(\"partials \"+p+\" and \"+q)", "count": 1, "why": "Wortstellung „2. und 3. Teilton“ (Etappe 1)"}
 ]
