@@ -9,7 +9,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 0 | Werkzeug, `build.py --lang en`, `i18n/`, `docs/en/`, Glossar-Entwurf, diese Datei | – | ✅ 21.12.2026, Fassung 3.24, Commit b333606 |
 | 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ✅ 21.12.2026, Commits 81a2ed9 + a0fbc67 |
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ✅ 21.12.2026, Commits 2207360, d679e20 und der Abschluss-Commit danach |
-| 3 | `ch04`, `ch05` | 18.300 | ☐ |
+| 3 | `ch04`, `ch05` | 18.300 | ✅ 21.12.2026, Commits dbd8265 und der Abschluss-Commit danach |
 | 4 | `ch06`, `ch07` | 10.900 | ☐ |
 | 5 | `ch08`, `ch09` | 17.600 | ☐ |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
@@ -61,6 +61,12 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 
 - `tools/i18n.py extract` übernahm Übersetzungen bisher nur in neue Zeilen, nicht in schon vorhandene leere (`en = ""`). Behoben: Jetzt füllt `extract` jede leere Zeile aus der Gesamttabelle, wie oben beschrieben. Dadurch sanken beim ersten Lauf auch die offenen Zeilen in späteren Teilen (gleiche Überschriften, Bausteine).
 - Kanäle in Grafikbeschriftungen kurz („ch 1“, „ch A“), im Fließtext ausgeschrieben („channel 1“).
+
+## Etappe 3: Hinweise
+
+- Kartentitel in Verweisen (z. B. „Drei Stimmen, eine löst sich“) folgen den schon übersetzten Titeln im Inhaltsverzeichnis von `body1`. Spätere Etappen (13, 14) sollten dieselben Titel nehmen.
+- Der Titel „Klangwege im Pult“ bleibt im Fließtext deutsch in “…” (wie im Glossar). Die `german`-Prüfung meldet deshalb in ch04/ch05 zwei Treffer „im“; das ist gewollt.
+- Tabellenkopf „Takt bei 90 BPM“ (Notenwerte) → „Length at 90 BPM“.
 
 ## Offene Punkte
 

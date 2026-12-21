@@ -281,3 +281,29 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Wechselkabel | swap cable | 2 |
 | Prüftabelle | test table | 2 |
 | Uhrzeit-Reglerstellung „2:30 Uhr“ | “2:30” / “2:30 o’clock” | 2 |
+| Zeitgestalt (Drone, Pad, Pluck) | shape in time | 3 |
+| Anregung, anregen / Anstoß, anstoßen | excitation, excite / impulse, strike | 3 |
+| Erreger (Elements) | exciter | 3 |
+| Cent (Verstimmung) | cents | 3 |
+| rein / gleichstufig (Stimmung) | just / equal-tempered | 3 |
+| Orgelpunkt | pedal point | 3 |
+| Raum-Bus | space bus | 3 |
+| Nachhall, Hallschweif / Nachklang (Resonator) | reverb tail / ring-out | 3 |
+| Dauer-Gate | constant gate | 3 |
+| Sympathiesaiten | sympathetic strings | 3 |
+| Schicht (Fläche) | layer | 3 |
+| Fundament / Körper / Luft (Schichten) | foundation / body / air | 3 |
+| Loop (281t, Volcan im Zyklus) | loop mode („in loop mode“) | 3 |
+| Quelle / Ziel (Modulation) | source / destination | 3 |
+| Hub / Lage (einer Modulation) | depth / position (center, offset) | 3 |
+| Makro, Makro-Spannung | macro, macro voltage | 3 |
+| Function Generator | function generator | 3 |
+| zyklisch / einmalig, ausgelöst | cycling / one-shot, triggered | 3 |
+| Schieberegister | shift register | 3 |
+| neu würfeln | reroll | 3 |
+| Teilung (EuroPi, FOUR LFO) | division | 3 |
+| die Eins (Taktanfang) | downbeat | 3 |
+| Zeile / Spalte (Matrix) | row / column | 3 |
+| Stationen (Weg einer Modulation) | stations | 3 |
+| Exkurs 5S, Exkurs 1D | side note 5S, side note 1D | 3 |
+| Kartentitel (PW-BB-04 usw.) | wie im Inhaltsverzeichnis (body1), z. B. „The Frahm pad“, „Drawing Rings out of the pad“ | 3 |
