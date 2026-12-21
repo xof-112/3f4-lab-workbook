@@ -414,7 +414,7 @@
 {"h": "71bf1ac181", "k": "html", "de": "<b>Eine Hand hält, eine Hand bewegt.</b> Im Duo heißt das: links das Programm, rechts der OTF. Wechselt eine Hand das Gerät, ruht die andere.", "en": ""},
 {"h": "3532cf7f5c", "k": "html", "de": "Das Programm im Live-Betrieb", "en": ""},
 {"h": "dfa660bfef", "k": "html", "de": "Werkzeug", "en": ""},
-{"h": "3038433fb9", "k": "html", "de": "Wirkung", "en": ""},
+{"h": "3038433fb9", "k": "html", "de": "Wirkung", "en": "Effect"},
 {"h": "50232374fe", "k": "html", "de": "Wann", "en": ""},
 {"h": "861fa87ca0", "k": "html", "de": "Channel Variation", "en": ""},
 {"h": "43ccc3f66d", "k": "html", "de": "<span class=\"jack\">(alt.)</span> + Kanal-Knob, sechs Variation-Regler pro Kanal", "en": ""},
