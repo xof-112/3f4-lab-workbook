@@ -12,7 +12,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 3 | `ch04`, `ch05` | 18.300 | ✅ 21.12.2026, Commits dbd8265 und der Abschluss-Commit danach |
 | 4 | `ch06`, `ch07` | 10.900 | ✅ 21.12.2026, Commits ce7f637 und der Abschluss-Commit danach |
 | 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 9f8ed53, 218cb63, 4a25e67; dazu Stilpass über Etappen 1–4 |
-| 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
+| 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ✅ 21.12.2026, Commits a98b8ce, 2f1611e, 23a3e56, 6b97615 und der Abschluss-Commit danach |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
 | 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ☐ |
@@ -81,6 +81,14 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Geht auch mit“: „als LFO FOUR LFO“ heißt jetzt überall „FOUR LFO as an LFO“ (ch02–ch09), in ch05 „cycling, as an LFO“.
 - In ch08/ch09 bleiben nur Grafiktexte aus `figs*.py` deutsch (Etappe 17), z. B. „Throw: Hüllkurve, Gate“, „4 Allpässe“, „nur Abhören“ und die aria-labels der Figuren.
 - Die Spielplatz-Texte der Formleiste kommen aus `script` (Etappe 1); die Knopfbeschriftungen in ch09 folgen ihnen („hard cut allowed“, „Sound on“).
+
+## Etappe 6: Hinweise
+
+- Patchnamen in ch10: 10A “The playing surface”, 10B “Levels and multitrack”, 10C “The repeatable performance”, 10D “The duo”; in Bildunterschriften klein nach dem Komma („Patch 10A, the playing surface.“).
+- Makronamen „Glanz“, „Raum“, „Ausdruck“ heißen “Shine”, “Space”, “Expression”, auch in den Regler-Beschriftungen (SHINE, SPACE, PRESSURE).
+- Im KWP-Register bleiben die Varianten „Weiche Blende“ (KWP-11) und „Spannungsgesteuerte Zugriegel“ (KWP-03) als “Soft fade” und “Voltage-controlled drawbars” übersetzt; Etappe 13/14 sollte die Variantentitel auf den Karten genauso nennen.
+- Quellenliste (anhang): Linktexte, die Seitentitel zitieren (Videotitel, „Operation Manual“, „User Guide“), bleiben wie im Original; nur die deutschen Beschreibungen sind übersetzt. „740HP Rack-Schema“ bleibt als Titel deutsch.
+- Die `german`-Prüfung meldet in den drei Teilen nur „im“ aus dem Titel “Klangwege im Pult” und „die“ in “die away”.
 
 ## Offene Punkte
 

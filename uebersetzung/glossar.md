@@ -369,3 +369,23 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Rausch-Riser / Ratchet-Wirbel / Lücke / Becken | noise riser / ratchet roll / gap / crash | 5 |
 | Rahmen (generativ) / Tonvorrat / Ausmaß | frame / pitch set / extent | 5 |
 | Ton an (Formleiste) | Sound on | 5 |
+| Motiv / Gegenmotiv | motif / countermotif | 6 |
+| Wiederkehr und Variation | return and variation | 6 |
+| Spannungsbogen / Kontrast / Entspannung | tension arc / contrast / release | 6 |
+| Spielregler / Stellregler | playing knob / setting knob | 6 |
+| Gesten: Fahrt, Sprung, Pendeln, Halten | ride, jump, swing, hold | 6 |
+| Spielfläche (Patch 10A) | playing surface | 6 |
+| Makros „Glanz“, „Raum“, „Ausdruck“ | “Shine”, “Space”, “Expression” | 6 |
+| Einwurf | interjection | 6 |
+| Patch-Zustand / Rückbau-Test / Rückbau, Wiederaufbau | patch state / rebuild test / teardown, rebuild | 6 |
+| Reserve (Pegel) | headroom | 6 |
+| Kanalspur (L6) | channel track | 6 |
+| Spielkonsole (OTF) / Brain (Programm) | playing console / brain | 6 |
+| Abschnitt im Griffplan / Zeichen für den Wechsel | block / cue for the change | 6 |
+| Rettungsnetz | safety net | 6 |
+| Messkabel | test cable | 6 |
+| Mengenregler | amount control | 6 |
+| Programm (Cre8audio) | Programm, meist ohne Artikel („Programm holds the form“) | 6 |
+| Quellen: Handbuch, Produktseite, Kurzanleitung, technische Daten, Vorstellung, Test (SOS) | manual, product page, quick start (guide), specs, announcement, review | 6 |
+| Ergänzt für Fassung 2.9 (15. Dezember 2026) | Added for version 2.9 (December 15, 2026) | 6 |
+| ausgebaut / verbaut / Fundus | removed / installed / in storage | 6 |
