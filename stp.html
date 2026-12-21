@@ -503,7 +503,7 @@
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Die Drums laufen über einen Mult zweimal auf den L6: einmal trocken, einmal durch den Roboto. Der trockene Weg hält den Groove, der nasse ist eine Schicht, die Du mit einem Fader dazu nimmst. Der A-151 macht aus dem Takt ein Gate, das nur auf jedem vierten Schritt oben ist; es schaltet den Roboto in den Robot-Modus. Eine Pitch-Folge aus dem Programm wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft. So bekommt ein einfacher Loop ohne weiteres Zutun eine Form.</dd>
-<dt>Module</dt><dd>Endorphin.es Blck_Noir (oder SoundForce Samples II) · CatSynth 2×4 Mult · Synthrotek Roboto · Doepfer A-151 · Doepfer A-160-2 · CatSynth Attenuverter (Reihe 4) · Cre8audio Programm · Passivfader · L6</dd>
+<dt>Module</dt><dd>Endorphin.es Blck_Noir (oder SoundForce Samples II) · CatSynth 2×4 Mult · Synthrotek Roboto · Doepfer A-151 · Doepfer A-160-2 · CatSynth Attenuverter 2 · Cre8audio Programm · Passivfader · L6</dd>
 <dt>Prüfstatus</dt><dd>Roboto nach Herstellerbeschreibung <span class="tag tag-h">Hersteller</span>; Buchsennamen, Ausgangspegel und ob die ROBOT-Buchse umschaltet oder hält, stehen in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Attenuverter-OFFSET ohne Eingang als Spannungsquelle <span class="tag tag-ok">verifiziert</span>. Neu offen: A-151 auf vier Schritte und I/O 4 als Gate für einen ganzen Takt <span class="tag tag-p" id="pr-377">am Gerät prüfen</span>; welcher A-160-2-Ausgang einen Puls pro Takt liefert <span class="tag tag-p" id="pr-378">am Gerät prüfen</span>.</dd>
 </dl></div>
 
@@ -552,7 +552,7 @@
 <h4 id="stp03-bruch">Stufe 2 · Bruch: jeder vierte Takt im Robot-Modus</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m · <b>A-151</b> (<a href="#fsm-a151">Sequential Switch</a>): Muxlicer · <b>A-160-2</b> (<a href="#fsm-a1602">Taktteiler</a>): Programm, Arythmatik, EuroPi <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang gibt der Attenuverter nur OFFSET B aus <span class="tag tag-ok">verifiziert</span>: eine feste Spannung. Ziel: sicher über der Schwelle von etwa 2,3 V <span class="tag tag-h">Hersteller</span>; Richtwert OFFSET B auf etwa 5 V, am ZeroScope.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang gibt der Attenuverter nur OFFSET B aus <span class="tag tag-ok">verifiziert</span>: eine feste Spannung. Ziel: sicher über der Schwelle von etwa 2,3 V <span class="tag tag-h">Hersteller</span>; Richtwert OFFSET B auf etwa 5 V, am ZeroScope.</div></div></li>
 <li><span class="n trig">6</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → A-151 <b>TRIG IN</b></div><div class="why">Den Ausgang wählen, der einen Puls pro Takt gibt; bei Sechzehnteln am Eingang ist das ÷ 16. A-151 auf vier Schritte.</div></div></li>
 <li><span class="n gate">7</span><div class="r"><div class="route">A-151 <b>I/O 4</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Die feste Spannung liegt nur im vierten Schritt an I/O 4: ein Gate, einen Takt lang.</div></div></li>
 </ol>
@@ -565,7 +565,7 @@
 <h4 id="stp03-pitch">Stufe 3 · Pitch-Folge</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer · <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n cv">8</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
 <li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Der Stecker schaltet den PITCH-Regler ab <span class="tag tag-h">Hersteller</span>; OFFSET A übernimmt den Ruhepunkt.</div></div></li>
 </ol>
 <div class="knobs">

@@ -41,7 +41,7 @@
 <h4 id="k1-signale">1 · Die vier Signalarten</h4>
 <figure>
   <div class="sv">{{FIG:signals}}</div>
-  <figcaption><b>Gleiche Buchse, vier Aufgaben.</b> Audio schwingt schnell und bipolar um 0 V, CV wandert langsam, ein Gate hält eine Spannung so lange wie eine gedrückte Taste, ein Trigger ist nur ein Startschuss. Mit dem ZeroScope in Reihe 2 kannst Du jede dieser Kurven direkt sehen.</figcaption>
+  <figcaption><b>Gleiche Buchse, vier Aufgaben.</b> Audio schwingt schnell und bipolar um 0 V, CV wandert langsam, ein Gate hält eine Spannung so lange wie eine gedrückte Taste, ein Trigger ist nur ein Startschuss. Mit dem ZeroScope kannst Du jede dieser Kurven direkt sehen.</figcaption>
 </figure>
 <ul>
 <li><b class="a">Audio · der hörbare Klang.</b> Schnelle Schwingungen im Hörbereich, etwa 20 Hz bis 20 kHz. Im Eurorack bipolar um 0 V, typisch von −5 V bis +5 V, also 10 Vpp. Der 258t liefert an jedem Ausgang etwa 10 Vpp. <span class="tag tag-h">Hersteller</span></li>
@@ -342,7 +342,7 @@
 <ul>
 <li><b>Einfache Variante · Klangformung ohne Filter.</b> Lass das Filter weg: OSC 1 direkt in A-130-8 IN 1, und Kabel 5 vom 281t in den <span class="jack">WAVESHAPE CV</span>-Eingang von OSC 1 statt ins Filter. Statt Obertöne wegzunehmen, blendet der Oszillator selbst zwischen Sinus und Sägezahn. Der Eingang erwartet typisch 0–5 V; schwäch die 0–10 V des 281t ab, etwa über Attenuverter-Kanal B. Das ist der erste Blick nach West Coast und das Thema von Kapitel <a class="xref" href="#k2">02</a>.</li>
 <li><b>Vertiefte Variante · zwei Zeitebenen.</b> Kanal 2 des 281t ebenfalls auf Loop, aber deutlich schneller oder langsamer als Kanal 1, in den WAVESHAPE-CV von OSC 2. Weil beide Zyklen verschieden lang sind, wiederholt sich die genaue Klangfarbe erst nach vielen Durchläufen.</li>
-<li><b>Vertiefte Variante · VCA als Mischer.</b> Statt des CatSynth-Mixers: OSC 1 in A-130-8 IN 2, OSC 2 in IN 3, die Summenbuchse <span class="jack">1-4</span> in den Filter, MIX-OUT in IN 5 und <span class="jack">OUT 5</span> zum L6. Die Pegel der Oszillatoren sind jetzt Spannungen, die Du später modulieren kannst. Die Summenausgänge sind laut Doepfer bewusst leiser, um Übersteuerung zu vermeiden. <span class="tag tag-h">Hersteller</span> Weil die Lötbrücken offen sind, braucht jeder benutzte Kanal seine eigene Spannung: Attenuverter A und B für IN 2 und IN 3 (die Pegel der Oszillatoren), der zweite Slimline Attenuverter aus Reihe 4 für Kanal 5. <span class="tag tag-ok">verifiziert</span></li>
+<li><b>Vertiefte Variante · VCA als Mischer.</b> Statt des CatSynth-Mixers: OSC 1 in A-130-8 IN 2, OSC 2 in IN 3, die Summenbuchse <span class="jack">1-4</span> in den Filter, MIX-OUT in IN 5 und <span class="jack">OUT 5</span> zum L6. Die Pegel der Oszillatoren sind jetzt Spannungen, die Du später modulieren kannst. Die Summenausgänge sind laut Doepfer bewusst leiser, um Übersteuerung zu vermeiden. <span class="tag tag-h">Hersteller</span> Weil die Lötbrücken offen sind, braucht jeder benutzte Kanal seine eigene Spannung: Attenuverter A und B für IN 2 und IN 3 (die Pegel der Oszillatoren), der zweite Slimline Attenuverter (Attenuverter 2) für Kanal 5. <span class="tag tag-ok">verifiziert</span></li>
 </ul>
 
 <div class="box-c" id="k1-1d">

@@ -90,7 +90,7 @@
 <p class="readout" id="fmR"></p>
 </div>
 
-<p><b>Verwandt: Ringmodulation.</b> Ein Ringmodulator multipliziert zwei Signale. Wie bei der FM entstehen Seitenbänder, aber nur genau zwei pro Teiltonpaar, Summe und Differenz, und die Eingangstöne selbst verschwinden. Das Verhältnis der beiden Tonhöhen entscheidet genauso über harmonisch oder glockig. Im Pult macht das der <b>XDR</b> in Reihe 2 mit einem Dioden- und einem XOR-Zweig. Ausführlich in <a href="#b2-b06">B2-B-06</a>.</p>
+<p><b>Verwandt: Ringmodulation.</b> Ein Ringmodulator multipliziert zwei Signale. Wie bei der FM entstehen Seitenbänder, aber nur genau zwei pro Teiltonpaar, Summe und Differenz, und die Eingangstöne selbst verschwinden. Das Verhältnis der beiden Tonhöhen entscheidet genauso über harmonisch oder glockig. Im Pult macht das der <b>XDR</b> mit einem Dioden- und einem XOR-Zweig. Ausführlich in <a href="#b2-b06">B2-B-06</a>.</p>
 
 <h4 id="k2-lpg">5 · Das Low Pass Gate</h4>
 <p>Ein angeschlagener Gegenstand wird beim Ausklingen nicht nur leiser, sondern auch dunkler: Die hohen Teiltöne verlieren ihre Energie zuerst. Ein VCA allein kann das nicht, die Klangfarbe bleibt beim Ausblenden gleich. Das Low Pass Gate ist Tiefpass und VCA in einem, gesteuert über einen <b>Vaktrol</b>, eine Leuchtdiode mit lichtempfindlichem Widerstand. Je heller die LED, desto offener und lauter. Weil der Widerstand träge auf das Licht reagiert, klingt das Gate nach einem kurzen Impuls von selbst natürlich aus.</p>
@@ -116,10 +116,10 @@
 <tr><td>Spielsteuerung</td><td>µYarns, gespielt vom Masterkeyboard oder Exquis</td><td>2A</td></tr>
 <tr><td>Klangquelle</td><td>Tiptop 258t, OSC 1 (beide Ausgangsbuchsen)</td><td>2A</td></tr>
 <tr><td>Hüllkurven</td><td>Tiptop 281t, Kanal 1 (Hüllkurve) und Kanal 3 (Loop)</td><td>2A / 2C</td></tr>
-<tr><td>CV verteilen</td><td>CatSynth aktiver 1×8 Mult (Reihe 2)</td><td>2A</td></tr>
+<tr><td>CV verteilen</td><td>CatSynth aktiver 1×8 Mult</td><td>2A</td></tr>
 <tr><td>CV skalieren</td><td>CatSynth Slimline Dual Attenuverter, Kanal A und B</td><td>2A / 2C</td></tr>
 <tr><td>Filter</td><td>A-106-5 SEM · A-124 Wasp · Behringer Surges</td><td>2A / 2B</td></tr>
-<tr><td>Audio verteilen und mischen</td><td>aktiver 2×4 Mult (Reihe 4) · CatSynth 4× Mixer</td><td>2B</td></tr>
+<tr><td>Audio verteilen und mischen</td><td>aktiver 2×4 Mult · CatSynth 4× Mixer</td><td>2B</td></tr>
 <tr><td>VCA</td><td>Doepfer A-130-8, Kanal 1</td><td>2A</td></tr>
 <tr><td>West Coast</td><td>Cre8audio Capt’n Big-O (Wavefolder) · Meng Qi DPLPG</td><td>2C</td></tr>
 <tr><td>Abhören</td><td>Passivfader → L6 Kanal 1 und 2</td><td>2A / 2C</td></tr>
@@ -241,7 +241,7 @@
 <li><b>Einfache Variante · der 258t als komplexer Oszillator.</b> OSC 2 in den FM-Eingang von OSC 1, OSC 2 auf Sinus. Den bipolaren FM-Regler an OSC 1 langsam aus der Mitte drehen. Stimm OSC 2 auf dieselbe Note (1:1), dann eine Oktave höher (2:1), dann bewusst daneben. Damit hast Du die drei Charaktere aus dem FM-Spielplatz am Pult.</li>
 <li><b>Vertiefte Variante · FM-Index unter Hüllkurve.</b> OSC 2 statt direkt über einen FOUR PLAY-Kanal in den FM-Eingang, Hüllkurve auf dessen CV. Der Anschlag ist metallisch, der Ausklang ruhig. Das ist die Brücke zu <a class="xref" href="#kwp-06">KWP-06</a> und <a class="xref" href="#kwp-07">KWP-07</a>.</li>
 <li><b>Glocke aus zwei Oszillatoren · XDR.</b> 258t OSC 1 und OSC 2 auf Sinus, beide an den XDR: Kabel 3 von <span class="jack">AUDIO IN</span> des SEM lösen und in <span class="jack">X</span> stecken, OSC 2 in <span class="jack">Y</span>, <span class="jack">DIODE</span> OUT in den frei gewordenen <span class="jack">AUDIO IN</span>. Stimm OSC 2 auf ein krummes Verhältnis: Jede Taste spielt eine Glocke, die der Tonleiter folgt, solange beide Oszillatoren dieselbe Tonhöhen-CV bekommen. Dann den <span class="jack">XOR</span> OUT probieren: Aus der Glocke wird ein sägendes Metall. → <a href="#b2-b06">B2-B-06</a></li>
-<li><b>Eine fertige Stimme daneben · Swarm.</b> Der Swarm in Reihe 1 ist ein ganzer Synthesizer mit acht Oszillatoren, zwei Filtern, VCA und Federhall, alles vorverkabelt. Sein Mono-Modus legt acht Oszillatoren als Cluster auf einen Ton; <span class="jack">spread</span> fächert sie auf. Ein Vergleich lohnt sich: Was baust Du in 2A mit zehn Kabeln, was bringt er ohne eines? → <a href="#b2-b05">B2-B-05</a></li>
+<li><b>Eine fertige Stimme daneben · Swarm.</b> Der Swarm ist ein ganzer Synthesizer mit acht Oszillatoren, zwei Filtern, VCA und Federhall, alles vorverkabelt. Sein Mono-Modus legt acht Oszillatoren als Cluster auf einen Ton; <span class="jack">spread</span> fächert sie auf. Ein Vergleich lohnt sich: Was baust Du in 2A mit zehn Kabeln, was bringt er ohne eines? → <a href="#b2-b05">B2-B-05</a></li>
 <li><b>Physikalische Stimme · Elements.</b> µYarns CV 1 in V/OCT, GATE 1 in GATE. STRIKE ergibt Anschläge, BOW einen gestrichenen Dauerton; GEOMETRY verschiebt die Teiltöne von harmonisch zu glockig. Elements bringt Erreger, Resonator und Hall in einem Modul mit und ist damit eine komplette Stimme. <span class="tag tag-h">Hersteller</span></li>
 <li><b>Physikalische Stimme · Rings.</b> V/OCT vom µYarns, STRUM vom Gate. Ohne Kabel im IN benutzt Rings einen internen Erreger. Mit dem Taster für die Polyphonie wird er zwei- oder vierstimmig, mit dem zweiten Taster wechselst Du zwischen Modal-, Sympathie- und Saitenresonator. <span class="tag tag-h">Hersteller</span></li>
 <li><b>Zwei Stimmen nebeneinander.</b> Cali durch den Wasp mit eigenem VCA-Kanal, der 258t durch den SEM: zwei Charaktere, die sich nicht vermischen. Ausgearbeitet in <a class="xref" href="#kwp-01">KWP-01</a>.</li>

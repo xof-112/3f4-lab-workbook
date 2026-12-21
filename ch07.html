@@ -180,7 +180,7 @@
 <thead><tr><th>Rolle</th><th>Aufgabe</th><th>im Pult</th></tr></thead>
 <tbody>
 <tr><td><b>Quelle</b></td><td>erzeugt den Grundtakt; hier entscheidet sich das Tempo</td><td>µYarns <span class="jack">GATE 3</span> (intern über TE/TAP oder per MIDI-Clock), alternativ Programm, Muxlicer, Grids intern</td></tr>
-<tr><td><b>Verteiler</b></td><td>bringt einen Takt unverändert an viele Eingänge</td><td>1×8 aktiver Mult (Reihe 2), 2×4 Mult</td></tr>
+<tr><td><b>Verteiler</b></td><td>bringt einen Takt unverändert an viele Eingänge</td><td>1×8 aktiver Mult, 2×4 Mult</td></tr>
 <tr><td><b>Teiler</b></td><td>lässt nur jeden n-ten Impuls durch</td><td>A-160-2, CLOCK IN des Programm, Speed Div/Mult des Muxlicer</td></tr>
 <tr><td><b>Multiplikator</b></td><td>erzeugt mehr Impulse, als ankommen</td><td>CLOCK OUT des Programm (×1 bis ×12), Muxlicer, Ratchets in Programm und Muxlicer</td></tr>
 <tr><td><b>Reset</b></td><td>setzt alle Zähler auf die Eins</td><td>µYarns <span class="jack">GATE 4</span> beim Start, RESET OUT des Programm</td></tr>
@@ -439,7 +439,7 @@
 <thead><tr><th>Modul</th><th>Funktionen</th><th>Besonderheiten</th><th>Status</th></tr></thead>
 <tbody>
 <tr><td><b>Doepfer A-166</b> Dual Logic, 8 HP</td><td>zwei Einheiten mit je drei Eingängen; AND, OR und XOR liegen gleichzeitig an, dazu zwei Inverter für NAND, NOR, XNOR</td><td>Eingang 2 ist auf 1 normalisiert, 3 auf 2. Mit zwei Kabeln in 1 und 2 zählt 3 also wie 2. LED je Ausgang · Ausgang „0“ ≈ 0 V (unter +1 V), „1“ ≈ +12 V (mindestens +10 V)</td><td><span class="tag tag-h">Hersteller</span> Schwelle: <span class="tag tag-p" id="pr-81">am Gerät prüfen</span></td></tr>
-<tr><td><b>CatSynth Logic Gate</b>, 2 HP</td><td>Schiebeschalter OR, AND oder XOR; eine Inverter-Stufe, auf den Ausgang der ersten Stufe normalisiert</td><td>LED je Stufe; im Pult in Reihe 3 (<a class="xref" href="#kwp-13">KWP-13</a>: Muxlicer-EOC ODER Programm-Reset)</td><td><span class="tag tag-h">Hersteller</span> Schwelle: <span class="tag tag-p" id="pr-82">am Gerät prüfen</span></td></tr>
+<tr><td><b>CatSynth Logic Gate</b>, 2 HP</td><td>Schiebeschalter OR, AND oder XOR; eine Inverter-Stufe, auf den Ausgang der ersten Stufe normalisiert</td><td>LED je Stufe; im Pult (<a class="xref" href="#kwp-13">KWP-13</a>: Muxlicer-EOC ODER Programm-Reset)</td><td><span class="tag tag-h">Hersteller</span> Schwelle: <span class="tag tag-p" id="pr-82">am Gerät prüfen</span></td></tr>
 <tr><td><b>Doepfer A-151</b> Quad Sequential Switch, 4 HP</td><td>schaltet einen gemeinsamen Anschluss bei jedem Impuls an <span class="jack">TRIG IN</span> auf den nächsten von vier I/Os; <span class="jack">RES IN</span> springt auf 1</td><td>arbeitet in beide Richtungen; Version 2 mit Schalter für 2, 3 oder 4 Schritte und ±12 V Signalbereich</td><td><span class="tag tag-h">Hersteller</span> Version im Pult: <span class="tag tag-p" id="pr-83">am Gerät prüfen</span></td></tr>
 </tbody></table></div>
 <p>Der A-151 ist keine Logik im engen Sinn, gehört aber in diese Familie. Als <b>Demultiplexer</b> verteilt er einen Trigger reihum auf vier Ziele: Eine Hi-Hat-Spur, die nacheinander vier Samples spielt, oder ein Round Robin über vier Stimmen (<a class="xref" href="#kwp-01">KWP-01</a>). Ein Reset nach drei Impulsen, oder bei Version 2 der Schalter auf 3, macht daraus einen Dreier gegen einen Vierer-Takt.</p>
@@ -482,7 +482,7 @@
 <text x="26" y="78" class="t-sub">GATE 3 · GATE 4</text>
 <rect x="196" y="30" width="120" height="90" rx="3" class="box"/>
 <text x="206" y="52" class="t-lab" style="font-size:15px">1×8 Mult</text>
-<text x="206" y="68" class="t-sub">aktiv · Reihe 2</text>
+<text x="206" y="68" class="t-sub">aktiv</text>
 <rect x="196" y="300" width="120" height="70" rx="3" class="box"/>
 <text x="206" y="322" class="t-lab" style="font-size:15px">2×4 Mult</text>
 <text x="206" y="338" class="t-sub">Reset-Bus</text>
@@ -547,7 +547,7 @@
 <tr><td>FOUR LFO</td><td>Takt über SYNC/RESET</td><td>siehe <a class="xref" href="#k5">B1-05</a></td><td>—</td><td><a class="xref" href="#k5">B1-05</a></td></tr>
 </tbody></table></div>
 <ul>
-<li><b>Ein aktiver Mult für die Clock.</b> 24 PPQN in acht Eingänge über einen passiven Mult ist meist kein Problem, aber jeder weitere Eingang belastet die Quelle. Der aktive 1×8 Mult in Reihe 2 puffert, und alle Flanken bleiben gleich steil.</li>
+<li><b>Ein aktiver Mult für die Clock.</b> 24 PPQN in acht Eingänge über einen passiven Mult ist meist kein Problem, aber jeder weitere Eingang belastet die Quelle. Der aktive 1×8 Mult puffert, und alle Flanken bleiben gleich steil.</li>
 <li><b>Ein eigener Mult für den Reset.</b> Clock und Reset nie auf denselben Mult. Der Reset-Bus ist der 2×4 Mult.</li>
 <li><b>Teilen an einer Stelle.</b> Alle, die Sechzehntel brauchen, bekommen dieselben Sechzehntel vom A-160-2. Zwei Teiler mit eigenem Zähler können um einen Impuls versetzt sein.</li>
 <li><b>Nur eine Quelle tempoführend.</b> Wenn das Programm die Clock vorgibt (Abschnitt 10), wird der µYarns stumm geschaltet oder hört auf MIDI vom Programm. Zwei Quellen in einem Pult erkennt man an Mustern, die nach einer Minute auseinander sind.</li>

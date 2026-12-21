@@ -108,9 +108,9 @@
 <tr><td>1</td><td>mGrids FILL BD</td><td>Kick an, aus und wie dicht</td></tr>
 <tr><td>2</td><td>mGrids FILL SD</td><td>Snare</td></tr>
 <tr><td>3</td><td>mGrids FILL HH</td><td>Hi-Hat</td></tr>
-<tr><td>4</td><td>FOUR PLAY (Reihe 3) CV 1</td><td>Stimme 2A rein und raus</td></tr>
-<tr><td>5</td><td>FOUR PLAY (Reihe 3) CV 2</td><td>Rings, das Arpeggio vom Exquis (ab 9C)</td></tr>
-<tr><td>6</td><td>FOUR PLAY (Reihe 3) CV 3</td><td>Hall-Send aus Patch <a class="xref" href="#p-8a">8A</a>: wie viel Raum</td></tr>
+<tr><td>4</td><td>FOUR PLAY CV 1</td><td>Stimme 2A rein und raus</td></tr>
+<tr><td>5</td><td>FOUR PLAY CV 2</td><td>Rings, das Arpeggio vom Exquis (ab 9C)</td></tr>
+<tr><td>6</td><td>FOUR PLAY CV 3</td><td>Hall-Send aus Patch <a class="xref" href="#p-8a">8A</a>: wie viel Raum</td></tr>
 <tr><td>7</td><td>A-106-5 CV1 IN</td><td>Helligkeit der Stimme</td></tr>
 <tr><td>8</td><td>mGrids CHAOS</td><td>wie unruhig die Drums spielen</td></tr>
 <tr><td>Fader</td><td>COM I/O → Programm CHANCE IN</td><td>Energie: Ratchets, Shifts, bedingte Steps</td></tr>
@@ -169,7 +169,7 @@
 <p>Jeder Teil ist ein <b>Zustand</b> des Patches: welche Stimmen klingen, wie hell, wie viel Raum. Ein Übergang ist der Weg zwischen zwei Zuständen. Es gibt drei Grundformen:</p>
 <ul>
 <li><b>Schnitt.</b> Alles wechselt auf der Eins. Hart, klar, für Break und Peak. Im Songpult ist das der Normalfall, weil die Matrix springt.</li>
-<li><b>Blende.</b> Ein Wert gleitet über Sekunden in den neuen. Ein Slew-Limiter in einer Matrix-Spalte macht aus dem Sprung eine Blende: Der Hall wächst langsam, die Stimme kommt herein. Der CatSynth Slimline Slew neben dem Octal VCA ist dafür da.</li>
+<li><b>Blende.</b> Ein Wert gleitet über Sekunden in den neuen. Ein Slew-Limiter in einer Matrix-Spalte macht aus dem Sprung eine Blende: Der Hall wächst langsam, die Stimme kommt herein. Der CatSynth Slimline Slew ist dafür da.</li>
 <li><b>Brücke.</b> Etwas Drittes trägt über die Grenze: ein Echo, das in den neuen Teil hineinklingt (Throw, Kapitel <a class="xref" href="#k8">08</a>), ein Ton, der liegen bleibt, ein Riser.</li>
 </ul>
 <p>Für alle drei gilt die Regel aus Kapitel <a class="xref" href="#k8">08</a>: <b>Die Bewegung beginnt vor dem Wechsel und endet nach ihm.</b> Ein Wechsel, der genau auf der Eins anfängt, kommt zu spät; das Ohr will ihn kommen hören.</p>
@@ -223,7 +223,7 @@
 <div class="tbl w"><table>
 <thead><tr><th>Weg</th><th>Charakter</th><th>im Pult</th></tr></thead>
 <tbody>
-<tr><td>VCA per Matrix</td><td>springt auf der Grenze; mit Slew eine Blende</td><td>FOUR PLAY (Reihe 3) Kanal 1 und 2, Spalten 4 und 5</td></tr>
+<tr><td>VCA per Matrix</td><td>springt auf der Grenze; mit Slew eine Blende</td><td>FOUR PLAY Kanal 1 und 2, Spalten 4 und 5</td></tr>
 <tr><td>Fill auf null</td><td>Drumspur verstummt, ohne Klick, ohne VCA</td><td>Spalten 1–3 an mGrids</td></tr>
 <tr><td>Mute im Programm</td><td>von Hand, eine Taste</td><td>Mute-Screen, Kap. 18 <span class="tag tag-h">Hersteller</span></td></tr>
 <tr><td>Über die Klangfarbe</td><td>eine Stimme tritt zurück, weil sie dunkler wird, bevor sie leiser wird; überzeugender als Pegel</td><td>Spalte 7 an SEM CV1, Wave-CV am 258t</td></tr>
@@ -302,10 +302,10 @@
 <tbody>
 <tr><td>Grundlage</td><td>Clock-Baum und mGrids → Samples II aus Patch <a class="xref" href="#p-7b">7B</a> · Stimme 2A, gespielt von Programm Seq.1 · Hall-Send aus Patch <a class="xref" href="#p-8a">8A</a></td><td>9A</td></tr>
 <tr><td>Zähler</td><td>Cre8audio Programm, Drum-Spuren 3 (PHRASE) und 4 (RISER)</td><td>9A</td></tr>
-<tr><td>Riser</td><td>Tiptop 281t Kanal 3 · CatSynth Attenuverter (Reihe 4) Kanal A · Doepfer A-130-8 Kanal 3 · A-118-2 Rauschen · Elements</td><td>9A</td></tr>
+<tr><td>Riser</td><td>Tiptop 281t Kanal 3 · CatSynth Attenuverter 2 Kanal A · Doepfer A-130-8 Kanal 3 · A-118-2 Rauschen · Elements</td><td>9A</td></tr>
 <tr><td>Becken</td><td>Soundforce Samples II Kanal 5</td><td>9A</td></tr>
-<tr><td>Songpult</td><td>Befaco Muxlicer · CatSynth 8×8 Matrix · CatSynth Logic (Reihe 3) auf OR · 2×4 Mult Teil B</td><td>9B</td></tr>
-<tr><td>Ziele</td><td>mGrids FILL BD, SD, HH, CHAOS · FOUR PLAY (Reihe 3) Kanal 1 und 2, Kanal 3 als Hall-Send · A-106-5 CV1</td><td>9B</td></tr>
+<tr><td>Songpult</td><td>Befaco Muxlicer · CatSynth 8×8 Matrix · CatSynth Logic auf OR · 2×4 Mult Teil B</td><td>9B</td></tr>
+<tr><td>Ziele</td><td>mGrids FILL BD, SD, HH, CHAOS · FOUR PLAY Kanal 1 und 2, Kanal 3 als Hall-Send · A-106-5 CV1</td><td>9B</td></tr>
 <tr><td>Freie Hand</td><td>Intuitive Instruments Exquis · Programm Seq.2 · Rings</td><td>9C</td></tr>
 <tr><td>Abhören</td><td>Passivfader → L6 Kanal 1–6</td><td>9A / 9C</td></tr>
 </tbody></table></div>
@@ -389,7 +389,7 @@
 <g class="mod" data-st="9A 9B 9C">
 <rect class="m" x="395" y="20" width="140" height="110" rx="3"/>
 <text class="mt" x="407" y="44">Attenuverter</text>
-<text class="ms" x="407" y="60">Reihe 4 · A</text>
+<text class="ms" x="407" y="60">Nr. 2 · A</text>
 <circle class="jk" cx="410" cy="72" r="7"/>
 <text class="jl" x="422" y="76">IN A</text>
 <circle class="jk o" cx="520" cy="102" r="7"/>
@@ -560,7 +560,7 @@
 <g class="cg off" data-st="9C"><path class="cab cv" d="M720,426 C760,426 760,567 800,567"/><g class="badge cv"><circle cx="760" cy="496.5" r="11"/><text x="760" y="500.5" text-anchor="middle">30</text></g></g>
 </svg></div>
 <div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span><i style="background:var(--muted)"></i>MIDI</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
-<figcaption class="ppcap" data-cap-9A="&lt;b&gt;Patch 9A, Phrasenzähler und Riser.&lt;/b&gt; Spur 4 startet den 281t einen Takt vor der Grenze (1), seine Rampe öffnet über den Attenuverter den A-130-8 (2, 3), der Rauschen in Elements schickt (4, 5), auf Kanal 5 (6). Spur 3 schlägt das Becken auf der Eins (7)." data-cap-9B="&lt;b&gt;Patch 9B, das Songpult.&lt;/b&gt; Spur 3 taktet über einen Mult Becken und Muxlicer (8–10), Reset und EOC laufen über das ODER (11–13). Die acht Gates gehen in die Matrix (14), ihre Spalten an Grids, Stimme, Hall-Send, SEM und Chaos (15–17, 20–23). Die Stimme läuft jetzt über FOUR PLAY Reihe 3 (18, 19), der Fader in CHANCE IN (24). Kabel 7 ist gezogen." data-cap-9C="&lt;b&gt;Patch 9C, freie Hand.&lt;/b&gt; Der Exquis spielt über MIDI Seq.2 (25), deren Pitch und Gate Rings stimmen und anstoßen (26, 27). Rings läuft über FOUR PLAY Kanal 2 auf L6 Kanal 6 (28, 29), Matrix-Spalte 5 blendet ihn pro Teil (30)."><b>Patch <a class="xref" href="#p-9a">9A</a>, Phrasenzähler und Riser.</b> Spur 4 startet den 281t einen Takt vor der Grenze (1), seine Rampe öffnet über den Attenuverter den A-130-8 (2, 3), der Rauschen in Elements schickt (4, 5), auf Kanal 5 (6). Spur 3 schlägt das Becken auf der Eins (7).</figcaption>
+<figcaption class="ppcap" data-cap-9A="&lt;b&gt;Patch 9A, Phrasenzähler und Riser.&lt;/b&gt; Spur 4 startet den 281t einen Takt vor der Grenze (1), seine Rampe öffnet über den Attenuverter den A-130-8 (2, 3), der Rauschen in Elements schickt (4, 5), auf Kanal 5 (6). Spur 3 schlägt das Becken auf der Eins (7)." data-cap-9B="&lt;b&gt;Patch 9B, das Songpult.&lt;/b&gt; Spur 3 taktet über einen Mult Becken und Muxlicer (8–10), Reset und EOC laufen über das ODER (11–13). Die acht Gates gehen in die Matrix (14), ihre Spalten an Grids, Stimme, Hall-Send, SEM und Chaos (15–17, 20–23). Die Stimme läuft jetzt über FOUR PLAY (18, 19), der Fader in CHANCE IN (24). Kabel 7 ist gezogen." data-cap-9C="&lt;b&gt;Patch 9C, freie Hand.&lt;/b&gt; Der Exquis spielt über MIDI Seq.2 (25), deren Pitch und Gate Rings stimmen und anstoßen (26, 27). Rings läuft über FOUR PLAY Kanal 2 auf L6 Kanal 6 (28, 29), Matrix-Spalte 5 blendet ihn pro Teil (30)."><b>Patch <a class="xref" href="#p-9a">9A</a>, Phrasenzähler und Riser.</b> Spur 4 startet den 281t einen Takt vor der Grenze (1), seine Rampe öffnet über den Attenuverter den A-130-8 (2, 3), der Rauschen in Elements schickt (4, 5), auf Kanal 5 (6). Spur 3 schlägt das Becken auf der Eins (7).</figcaption>
 </figure>
 
 <p class="bst" id="k9-aufbau">05 · Aufbau · 06 · Startwerte · 07 · Kontrollpunkt</p>
@@ -570,7 +570,7 @@
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Clock-Baum und Patch <a class="xref" href="#p-7b">7B</a> laufen, Samples II auf L6 Kanal 4 · Stimme 2A spielt aus Programm Seq.1 (Pitch an 258t 1V/OCT, Gate an 281t TRIG 1, wie im Kasten in Kapitel <a class="xref" href="#k8">08</a>) · Patch <a class="xref" href="#p-8a">8A</a> steckt, Kabel 7 aus 8A gezogen, 8B und 8C abgebaut · Passivfader Kanal 5 und 6 unten · im Programm eine 4-Takt-Sequenz auf Seq.1</div><div class="why">Die Stimme spielt eine kurze Figur mit Pausen, Grids einen Groove, der Hall liegt am Send. Das ist das Material, das gleich eine Form bekommt.</div></div></li>
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Programm</b> · Drum-Spur 3 = PHRASE: Länge 32, Clock Division 4, Hit auf Step 1, Gate 10 ms · Drum-Spur 4 = RISER: Länge 32, Division 4, Hit auf Step 29, Gate 10 ms · bei beiden Spuren Chance In Amount auf 0</div><div class="why">32 Steps in Vierteln sind acht Takte; das Lauflicht der PHRASE-Spur zeigt Dir, wo in der Phrase Du bist (<a class="xref" href="#kwp-13">KWP-13</a>). Chance In Amount 0 sorgt dafür, dass die Energie aus 9B die Zähler nicht verstellt.</div></div></li>
 <li><span class="n trig">1</span><div class="r"><div class="route">Programm <b>DRUM 4</b> → 281t <b>TRIG 3</b></div><div class="why">Kanal 3 auf Attack/Decay (Transient). Ein Takt vor jeder Phrasengrenze startet die Hüllkurve.</div></div></li>
-<li><span class="n cv">2</span><div class="r"><div class="route">281t <b>OUT 3</b> → Attenuverter (Reihe 4) <b>IN A</b></div><div class="why">Der 281t liefert bis 10 V, der A-130-8 ist bei 5 V voll offen. <span class="tag tag-h">Hersteller</span> Ohne Abschwächer wäre der Riser nach dem halben Anstieg schon oben und stünde dann still.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">281t <b>OUT 3</b> → Attenuverter 2 <b>IN A</b></div><div class="why">Der 281t liefert bis 10 V, der A-130-8 ist bei 5 V voll offen. <span class="tag tag-h">Hersteller</span> Ohne Abschwächer wäre der Riser nach dem halben Anstieg schon oben und stünde dann still.</div></div></li>
 <li><span class="n cv">3</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → A-130-8 <b>CV 3</b></div><div class="why">ATTEN A auf halbem Weg nach rechts, OFFSET A auf 12 Uhr: aus 0–10 V werden 0–5 V, wie in Patch <a class="xref" href="#p-2a">2A</a>. Am ZeroScope siehst Du, ob der Gipfel bei 5 V liegt.</div></div></li>
 <li><span class="n audio">4</span><div class="r"><div class="route">A-118-2 <b>C NOISE</b> → A-130-8 <b>IN 3</b></div><div class="why">Farbiges Rauschen, BLUE zurück, RED etwas auf: weicher als weißes. Der VCA ist ohne CV zu, das Rauschen hörst Du nur, solange der Riser läuft.</div></div></li>
 <li><span class="n audio">5</span><div class="r"><div class="route">A-130-8 <b>OUT 3</b> → Elements <b>STRIKE IN</b></div><div class="why">Elements hat zwei Audioeingänge. Der erste läuft durch die Bow/Blow-Hüllkurve und braucht ein Gate, der zweite geht ohne Bearbeitung direkt in den Resonator. <span class="tag tag-h">Hersteller</span> Hier ist der zweite gemeint; wie er am Nachbau beschriftet ist, <span class="tag tag-p" id="pr-116">am Gerät prüfen</span>.</div></div></li>
@@ -596,7 +596,7 @@
 <div class="check"><b>Kontrollpunkt 9A</b> Das Lauflicht der PHRASE-Spur läuft in acht Takten einmal über alle 32 Pads. Im achten Takt schwillt auf Kanal 5 ein tönendes Rauschen an, wird immer schneller lauter und reißt auf der Eins ab, im selben Moment kommt das Becken. Dann ist acht Takte lang Ruhe. Stopp und Start: Der erste Riser kommt wieder vor Takt 9, nicht irgendwo in der Mitte.</div>
 
 <h4 id="p-9b">Stufe 2 · Patch 9B: das Songpult</h4>
-<p>Zieh Kabel 7 und Kabel 1 aus Patch <a class="xref" href="#p-8a">8A</a> (A-130-8 OUT 1 → Mult A). Muxlicer: Gate Mode auf „Gate = Schritt“; laut <a class="xref" href="#kwp-13">KWP-13</a> steht der Regler dafür auf 9 Uhr, genau auf der Linie zur GATE-MODE-Buchse <span class="tag tag-ok">verifiziert</span>, die Buchse bleibt frei. Address-Regler auf Run, nichts in ADDRESS CV, Mux-I/Os und ALL IN frei. Logic (Reihe 3): Schiebeschalter auf OR. FOUR PLAY (Reihe 3): LEVEL 1, 2 und 3 zu, CURVE linear; Kanal 3 bleibt der Send aus 8A. An mGrids alle drei Fill-Regler und den Chaos-Regler ganz nach links. An der 8×8 alle Regler zu.</p>
+<p>Zieh Kabel 7 und Kabel 1 aus Patch <a class="xref" href="#p-8a">8A</a> (A-130-8 OUT 1 → Mult A). Muxlicer: Gate Mode auf „Gate = Schritt“; laut <a class="xref" href="#kwp-13">KWP-13</a> steht der Regler dafür auf 9 Uhr, genau auf der Linie zur GATE-MODE-Buchse <span class="tag tag-ok">verifiziert</span>, die Buchse bleibt frei. Address-Regler auf Run, nichts in ADDRESS CV, Mux-I/Os und ALL IN frei. Logic: Schiebeschalter auf OR. FOUR PLAY: LEVEL 1, 2 und 3 zu, CURVE linear; Kanal 3 bleibt der Send aus 8A. An mGrids alle drei Fill-Regler und den Chaos-Regler ganz nach links. An der 8×8 alle Regler zu.</p>
 <ol class="cables" start="8">
 <li><span class="n trig">8</span><div class="r"><div class="route">Programm <b>DRUM 3</b> → 2×4 Mult <b>Teil B IN</b></div><div class="why">Kabel 7 wandert hierher. Die PHRASE-Spur wird jetzt zweimal gebraucht.</div></div></li>
 <li><span class="n trig">9</span><div class="r"><div class="route">Mult B → Samples II <b>TRIG 5</b></div><div class="why">Das Becken bleibt.</div></div></li>
@@ -608,10 +608,10 @@
 <li><span class="n cv">15</span><div class="r"><div class="route">8×8 <b>OUT 1</b> → mGrids <b>FILL BD</b></div><div class="why">Spalte 1, die Kick. Grids nimmt 0–5 V zusätzlich zum Regler. <span class="tag tag-h">Hersteller</span> Wie hoch die Muxlicer-Gates sind und welcher Matrix-Regler 5 V ergibt, misst Du einmal mit dem ZeroScope. <span class="tag tag-p" id="pr-117">am Gerät prüfen</span></div></div></li>
 <li><span class="n cv">16</span><div class="r"><div class="route">8×8 <b>OUT 2</b> → mGrids <b>FILL SD</b></div><div class="why">Spalte 2, die Snare.</div></div></li>
 <li><span class="n cv">17</span><div class="r"><div class="route">8×8 <b>OUT 3</b> → mGrids <b>FILL HH</b></div><div class="why">Spalte 3, die Hi-Hat. Die Beschriftung der Fill-Buchsen am mGrids <span class="tag tag-p" id="pr-118">am Gerät prüfen</span>.</div></div></li>
-<li><span class="n audio">18</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → FOUR PLAY (Reihe 3) <b>IN 1</b></div><div class="why">Die Stimme bekommt einen zweiten VCA, der nur vom Arrangement gesteuert wird. Der A-130-8 bleibt der VCA für die Hüllkurve.</div></div></li>
-<li><span class="n audio">19</span><div class="r"><div class="route">FOUR PLAY (Reihe 3) <b>OUT 1</b> → 2×4 Mult <b>Teil A IN</b></div><div class="why">Ab hier ist alles wie in Patch <a class="xref" href="#p-8a">8A</a>: trocken auf Kanal 3, Send in den Hall. Schweigt die Stimme, schweigt auch ihr Send, die Hallfahne klingt aus.</div></div></li>
-<li><span class="n cv">20</span><div class="r"><div class="route">8×8 <b>OUT 4</b> → FOUR PLAY (Reihe 3) <b>CV 1</b></div><div class="why">Spalte 4, die Stimme. Beim Veils-Vorbild reichen +5 V bei vollem CV-Regler für Verstärkung 1 <span class="tag tag-h">Hersteller</span>; ob der FOUR PLAY genauso skaliert, <span class="tag tag-p" id="pr-119">am Gerät prüfen</span>. CV 2 bekommt später ein eigenes Kabel, bis dahin wirkt CV 1 auch auf Kanal 2. <span class="tag tag-h">Hersteller</span></div></div></li>
-<li><span class="n cv">21</span><div class="r"><div class="route">8×8 <b>OUT 6</b> → FOUR PLAY (Reihe 3) <b>CV 3</b></div><div class="why">Spalte 6, der Hall-Send. Er ersetzt den Throw aus 8A: Jetzt bestimmt jeder Teil, wie viel Raum er hat. Weil CV 3 ein eigenes Kabel hat, wirkt Spalte 4 an CV 1 nicht auf den Send.</div></div></li>
+<li><span class="n audio">18</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → FOUR PLAY <b>IN 1</b></div><div class="why">Die Stimme bekommt einen zweiten VCA, der nur vom Arrangement gesteuert wird. Der A-130-8 bleibt der VCA für die Hüllkurve.</div></div></li>
+<li><span class="n audio">19</span><div class="r"><div class="route">FOUR PLAY <b>OUT 1</b> → 2×4 Mult <b>Teil A IN</b></div><div class="why">Ab hier ist alles wie in Patch <a class="xref" href="#p-8a">8A</a>: trocken auf Kanal 3, Send in den Hall. Schweigt die Stimme, schweigt auch ihr Send, die Hallfahne klingt aus.</div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">8×8 <b>OUT 4</b> → FOUR PLAY <b>CV 1</b></div><div class="why">Spalte 4, die Stimme. Beim Veils-Vorbild reichen +5 V bei vollem CV-Regler für Verstärkung 1 <span class="tag tag-h">Hersteller</span>; ob der FOUR PLAY genauso skaliert, <span class="tag tag-p" id="pr-119">am Gerät prüfen</span>. CV 2 bekommt später ein eigenes Kabel, bis dahin wirkt CV 1 auch auf Kanal 2. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">8×8 <b>OUT 6</b> → FOUR PLAY <b>CV 3</b></div><div class="why">Spalte 6, der Hall-Send. Er ersetzt den Throw aus 8A: Jetzt bestimmt jeder Teil, wie viel Raum er hat. Weil CV 3 ein eigenes Kabel hat, wirkt Spalte 4 an CV 1 nicht auf den Send.</div></div></li>
 <li><span class="n cv">22</span><div class="r"><div class="route">8×8 <b>OUT 7</b> → A-106-5 <b>CV1 IN</b></div><div class="why">Spalte 7, die Helligkeit. CV1 hat keinen Abschwächer <span class="tag tag-h">Hersteller</span>, den Hub stellst Du an der Matrix ein; CV2 trägt weiter die Filterhüllkurve aus 2A.</div></div></li>
 <li><span class="n cv">23</span><div class="r"><div class="route">8×8 <b>OUT 8</b> → mGrids <b>CHAOS</b></div><div class="why">Spalte 8, die Unruhe. Im Aufbau hoch, im Peak runter: Das Muster rastet ein, wenn alles zusammenkommt (<a class="xref" href="#kwp-13">KWP-13</a>).</div></div></li>
 <li><span class="n cv">24</span><div class="r"><div class="route">Muxlicer <b>COM I/O</b> → Programm <b>CHANCE IN</b></div><div class="why">Der Fader des laufenden Teils. Im Programm bei Seq.1 Chance In Amount auf etwa die Hälfte und eine Ratchet- und eine Condition-Variation einstellen. <span class="tag tag-h">Hersteller</span> Kap. 24 Mehr Energie heißt mehr Ratchets und bedingte Steps in der Stimme.</div></div></li>
@@ -634,9 +634,9 @@
 <li><span class="n midi">25</span><div class="r"><div class="route">Exquis <b>MIDI OUT</b> → (Adapter oder MIDI-Host) → Programm <b>MIDI IN</b></div><div class="why">Noten auf Kanal 2 spielen Seq.2, auch im Arp-Modus. <span class="tag tag-h">Hersteller</span> Kap. 26.03 Kommt nichts an: TRS-Typ des Exquis und Kanal prüfen. <span class="tag tag-p" id="pr-120">am Gerät prüfen</span></div></div></li>
 <li><span class="n cv">26</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Rings <b>V/OCT</b></div><div class="why">Nur Seq.1 und Seq.2 haben analoge Ausgänge; Pitch ist quantisiert, 0–10 V. <span class="tag tag-h">Hersteller</span> Kap. 10.04</div></div></li>
 <li><span class="n gate">27</span><div class="r"><div class="route">Programm <b>SEQ.2 GATE</b> → Rings <b>STRUM</b></div><div class="why">5 V pro Note. <span class="tag tag-h">Hersteller</span> Ohne Kabel in Rings IN regt Rings sich bei jedem Anschlag selbst an. <span class="tag tag-h">Hersteller</span></div></div></li>
-<li><span class="n audio">28</span><div class="r"><div class="route">Rings <b>ODD</b> → FOUR PLAY (Reihe 3) <b>IN 2</b></div><div class="why">Solange EVEN frei ist, liegen beide Anteile an ODD. <span class="tag tag-h">Hersteller</span></div></div></li>
-<li><span class="n audio">29</span><div class="r"><div class="route">FOUR PLAY (Reihe 3) <b>OUT 2</b> → Passivfader → L6 <b>Kanal 6</b></div><div class="why">Mit Stecker in OUT 1 und OUT 2 bleiben die Kanäle getrennt, auch vom Send auf Kanal 3; ein freier Ausgang würde in den Kanal rechts daneben mischen. <span class="tag tag-h">Hersteller</span></div></div></li>
-<li><span class="n cv">30</span><div class="r"><div class="route">8×8 <b>OUT 5</b> → FOUR PLAY (Reihe 3) <b>CV 2</b></div><div class="why">Spalte 5. Jetzt bestimmt das Arrangement, in welchen Teilen Rings klingt; was er spielt, bestimmst Du am Exquis.</div></div></li>
+<li><span class="n audio">28</span><div class="r"><div class="route">Rings <b>ODD</b> → FOUR PLAY <b>IN 2</b></div><div class="why">Solange EVEN frei ist, liegen beide Anteile an ODD. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">29</span><div class="r"><div class="route">FOUR PLAY <b>OUT 2</b> → Passivfader → L6 <b>Kanal 6</b></div><div class="why">Mit Stecker in OUT 1 und OUT 2 bleiben die Kanäle getrennt, auch vom Send auf Kanal 3; ein freier Ausgang würde in den Kanal rechts daneben mischen. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">30</span><div class="r"><div class="route">8×8 <b>OUT 5</b> → FOUR PLAY <b>CV 2</b></div><div class="why">Spalte 5. Jetzt bestimmt das Arrangement, in welchen Teilen Rings klingt; was er spielt, bestimmst Du am Exquis.</div></div></li>
 </ol>
 <p class="mh">Startwerte Patch <a class="xref" href="#p-9c">9C</a></p>
 <div class="knobs">

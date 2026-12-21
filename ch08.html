@@ -204,13 +204,13 @@
 <thead><tr><th>Rolle</th><th>Modul im Pult</th><th>ab Stufe</th></tr></thead>
 <tbody>
 <tr><td>Quelle</td><td>Stimme aus Patch <a class="xref" href="#p-2a">2A</a>: µYarns, 258t, 281t Kanal 1, A-106-5 SEM, A-130-8 Kanal 1</td><td>8A</td></tr>
-<tr><td>Verteilen</td><td>aktiver 2×4 Mult (Reihe 4), Teil A und Teil B</td><td>8A / 8C</td></tr>
-<tr><td>Send und Throw</td><td>Behringer FOUR PLAY (Reihe 3), Kanal 3 · Tiptop 281t, Kanal 4</td><td>8A</td></tr>
+<tr><td>Verteilen</td><td>aktiver 2×4 Mult, Teil A und Teil B</td><td>8A / 8C</td></tr>
+<tr><td>Send und Throw</td><td>Behringer FOUR PLAY, Kanal 3 · Tiptop 281t, Kanal 4</td><td>8A</td></tr>
 <tr><td>Hall</td><td>Endorphin.es Milky Way</td><td>8A</td></tr>
 <tr><td>Delay</td><td>Morphor Echo · Takt aus dem Programm (Clock-Baum aus Patch <a class="xref" href="#p-7a">7A</a>)</td><td>8B</td></tr>
 <tr><td>Filter im Rückweg</td><td>Behringer Surges (Tiefpass) · A-124 Wasp (Hochpass)</td><td>8B / 8C</td></tr>
-<tr><td>Feedback-VCAs</td><td>Doepfer A-130-8, Kanal 2 · FOUR PLAY (Reihe 3), Kanal 1 und 2</td><td>8B / 8C</td></tr>
-<tr><td>CV dosieren</td><td>CatSynth Slimline Dual Attenuverter (Reihe 4), Kanal A und B · FOUR LFO</td><td>8B / 8C</td></tr>
+<tr><td>Feedback-VCAs</td><td>Doepfer A-130-8, Kanal 2 · FOUR PLAY, Kanal 1 und 2</td><td>8B / 8C</td></tr>
+<tr><td>CV dosieren</td><td>CatSynth Slimline Dual Attenuverter 2, Kanal A und B · FOUR LFO</td><td>8B / 8C</td></tr>
 <tr><td>Spirale</td><td>Behringer Bode 1630 · SOMA Lyra8-FX</td><td>8C</td></tr>
 <tr><td>Abhören</td><td>Passivfader → L6 Kanal 1–5</td><td>8A / 8C</td></tr>
 </tbody></table></div>
@@ -271,7 +271,7 @@
 <g class="mod off" data-st="8B 8C">
 <rect class="m" x="215" y="360" width="130" height="150" rx="3"/>
 <text class="mt" x="227" y="384">Attenuverter</text>
-<text class="ms" x="227" y="400">Reihe 4</text>
+<text class="ms" x="227" y="400">Nr. 2</text>
 <circle class="jk" cx="230" cy="410" r="7"/>
 <text class="jl" x="242" y="414">IN A</text>
 <circle class="jk o" cx="330" cy="425" r="7"/>
@@ -445,7 +445,7 @@
 <h4 id="p-8a">Stufe 1 · Patch 8A: ein Raum am Send</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Milky Way</b> (<a href="#fsm-milky">Hall</a>): MESA, REVERB des Beads · <b>281t</b> (<a href="#fsm-281t">Hüllkurve, zyklischer LFO</a>): Volcan, NANO SERRA, als LFO FOUR LFO, øchd <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Patch <a class="xref" href="#p-2a">2A</a> spielbar, Kabel 5 aus Kapitel <a class="xref" href="#k2">02</a> ziehen · alle Passivfader unten, L6-Kanäle 1–5 zu · L6-Pan: Kanal 1 links, 2 rechts, 3 Mitte · FOUR PLAY (Reihe 3): LEVEL 3 zu, CURVE 3 linear, BOOST 3 aus · Milky Way: AIRWAYS (blaue LED), Algorithmus I Hall</div><div class="why">Kabel 5 führte die Stimme bisher direkt zu Kanal 1. Ab jetzt geht sie über einen Mult, und Kanal 1 und 2 werden der Return. Die beiden Kanäle haben an der Klinke die meiste Reserve. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Patch <a class="xref" href="#p-2a">2A</a> spielbar, Kabel 5 aus Kapitel <a class="xref" href="#k2">02</a> ziehen · alle Passivfader unten, L6-Kanäle 1–5 zu · L6-Pan: Kanal 1 links, 2 rechts, 3 Mitte · FOUR PLAY: LEVEL 3 zu, CURVE 3 linear, BOOST 3 aus · Milky Way: AIRWAYS (blaue LED), Algorithmus I Hall</div><div class="why">Kabel 5 führte die Stimme bisher direkt zu Kanal 1. Ab jetzt geht sie über einen Mult, und Kanal 1 und 2 werden der Return. Die beiden Kanäle haben an der Klinke die meiste Reserve. <span class="tag tag-h">Hersteller</span></div></div></li>
 <li><span class="n audio">1</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → 2×4 Mult <b>Teil A IN</b></div><div class="why">Ab hier gibt es die Stimme mehrfach. Ein aktiver Mult belastet die Quelle nicht, alle Abzweige bekommen denselben Pegel.</div></div></li>
 <li><span class="n audio">2</span><div class="r"><div class="route">Mult A → Passivfader → L6 <b>Kanal 3</b></div><div class="why">Der trockene Weg, in der Mitte. Er bleibt in allen Stufen unangetastet.</div></div></li>
 <li><span class="n audio">3</span><div class="r"><div class="route">Mult A → FOUR PLAY <b>IN 3</b></div><div class="why">Der Send. LEVEL 3 ist ab jetzt der Send-Regler. Kanal 1 und 2 bleiben für die Spirale in 8C frei.</div></div></li>
@@ -480,7 +480,7 @@
 <li><span class="n audio">12</span><div class="r"><div class="route">Echo <b>TAP 4</b> → Surges <b>IN 1</b></div><div class="why">Tap 4 ist der Abgriff, den das Echo sonst intern zurückführt. <span class="tag tag-h">Hersteller</span></div></div></li>
 <li><span class="n audio">13</span><div class="r"><div class="route">Surges <b>LP</b> → A-130-8 <b>IN 2</b></div><div class="why">Tiefpass, 2-polig, Resonanz zu. Er macht jede Runde dunkler als die vorige.</div></div></li>
 <li><span class="n audio">14</span><div class="r"><div class="route">A-130-8 <b>OUT 2</b> → Echo <b>FEEDBACK IN</b></div><div class="why">Ein Stecker hier trennt die interne Rückführung ganz; das externe Signal ersetzt sie, es wird nicht addiert. <span class="tag tag-h">Hersteller</span> Ob der FEEDBACK-Regler den externen Weg noch dosiert, <span class="tag tag-p" id="pr-101">am Gerät prüfen</span>: Dreh ihn bei laufender Fahne einmal zwischen 9 und 3 Uhr. Ändert sich nichts, regelt allein der VCA.</div></div></li>
-<li><span class="n cv">15</span><div class="r"><div class="route">Attenuverter (Reihe 4) <b>OUT A</b> → A-130-8 <b>CV 2</b></div><div class="why">OFFSET A ist jetzt der Feedback-Regler. Auf 12 Uhr liefert er 0 V, der VCA ist zu, die Schleife offen. Der A-130-8 ist bei 5 V voll offen. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → A-130-8 <b>CV 2</b></div><div class="why">OFFSET A ist jetzt der Feedback-Regler. Auf 12 Uhr liefert er 0 V, der VCA ist zu, die Schleife offen. Der A-130-8 ist bei 5 V voll offen. <span class="tag tag-h">Hersteller</span></div></div></li>
 <li><span class="n cv">16</span><div class="r"><div class="route">281t <b>OUT 4</b> → Attenuverter <b>IN A</b></div><div class="why">Kabel 7 wandert hierher. ATTEN A bestimmt, wie weit ein Druck auf TRIG 4 das Feedback anhebt; danach fällt es auf den OFFSET-Wert zurück. Ein Kanal, zwei Regler: Grund-Feedback und Throw.</div></div></li>
 </ol>
 <p class="mh">Startwerte Patch <a class="xref" href="#p-8b">8B</a></p>

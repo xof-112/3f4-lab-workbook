@@ -962,7 +962,7 @@
       flow:[F("Teil 1 Intro","Hi-Hat und Raum","Szene A"),F("Teil 3 Thema","Stimme kommt, Motiv","Akkord am Exquis"),F("Teil 5 Break","alles bis auf Raum weg","Szene C, Raum auf"),F("Teil 6 Aufbau","Riser","Glanz fahren"),
             F("Teil 7 Peak","alles da","Rückung +2, Szene B"),F("Teil 8 Outro","Abbau","Mute K5, Raum auf")],
       rec:[{q:"Milky Way OUT 1",pf:"",fd:"TRACK01"},{q:"Milky Way OUT 2",pf:"",fd:"TRACK02"},{q:"Stimme 2A trocken",pf:"",fd:"TRACK03"},{q:"",pf:"",fd:""},{q:"Samples II OUT 5",pf:"",fd:"TRACK04 L"},{q:"Kick, Samples II OUT 1",pf:"",fd:"TRACK04 R"},{q:"Elements, Riser",pf:"",fd:"TRACK05"},{q:"Rings",pf:"",fd:"TRACK06"},{q:"Summe",pf:"MASTER-Regler",fd:"MASTER"}],
-      f:{take:"Take 1: Ordner … · Take 2: Ordner …",pre:"Prüfaufnahme 10B: …",fotos:"gesamt, Reihe 1–5, A-138m, 281t, Passivfader",free:"Griffzeitpunkte, Makrotiefe, Akkorde",open:""}
+      f:{take:"Take 1: Ordner … · Take 2: Ordner …",pre:"Prüfaufnahme 10B: …",fotos:"gesamt, A-138m, 281t, Passivfader",free:"Griffzeitpunkte, Makrotiefe, Akkorde",open:""}
     });
     let S=null; try{S=JSON.parse(localStorage.getItem("wb-card10")||"null");}catch(e){}
     if(!S||!S.h||!S.cab)S=blank(); if(!S.rec)S.rec=REC.map(()=>({}));
@@ -1001,15 +1001,15 @@
       cab:[C(1,"258t OSC 1 OUT","Mixer IN 1","Audio","Quelle 1"),C(2,"258t OSC 2 OUT","Mixer IN 2","Audio","Quelle 2"),C(3,"Mixer OUT","A-106-5 AUDIO IN","Audio","Formung (Variante: A-124)"),
            C(4,"A-106-5 MIX-OUT","A-130-8 IN 1","Audio","Dynamik"),C(5,"A-130-8 OUT 1","2×4 Mult A IN","Audio","Verteilen"),C(6,"Mult A","Passivfader → L6 K3 L","Audio","trocken"),
            C(7,"Mult A","Morphor Echo IN","Audio","Send (Variante: Beads IN L)"),C(8,"Echo ALL TAPS + MIX L","Passivfader → L6 K1","Audio","Raum L"),C(9,"Echo ALL TAPS + MIX R","Passivfader → L6 K2","Audio","Raum R"),
-           C(10,"281t OUT 1","A-106-5 CV2 IN","CV","Filterbewegung"),C(11,"281t OUT 2","Attenuverter R2 IN A","CV","Dynamik-Weiche"),C(12,"Attenuverter OUT A","A-130-8 CV 1","CV","VCA"),
+           C(10,"281t OUT 1","A-106-5 CV2 IN","CV","Filterbewegung"),C(11,"281t OUT 2","Attenuverter 1 IN A","CV","Dynamik-Weiche"),C(12,"Attenuverter OUT A","A-130-8 CV 1","CV","VCA"),
            C(13,"1×8 Mult","258t 1V/OCT 1","CV","D1"),C(14,"1×8 Mult","258t 1V/OCT 2","CV","D1")],
       knob:[K("258t","FREQ 1 · FREQ 2","a 110 Hz · gleich"),K("258t","FINE 2","Schwebung ≈ 0,5 Hz","0,2–2 Hz"),K("258t","SHAPE 1 · SHAPE 2","je 2 Uhr","12–4 Uhr"),K("Mixer","IN 1 · IN 2","je 12 Uhr","9–1 Uhr"),
             K("SEM","AUDIO · FREQ · RESO · LP/HP · CV2","11 · 12 · aus · 7 Uhr · 1 Uhr","FREQ 10–2, RESO bis 11"),K("281t","K1 A/D · Modus","je ≈ 4 s · Loop","Zyklus 6–10 s"),K("281t","K2 A/D · Modus","≈ 1 s / 3 s · Transient"),
-            K("Attenuverter R2","ATTEN A · OFFSET A","12 Uhr · Arbeitspunkt"),K("Morphor Echo","TIME · FEEDBACK · MIX · SPREAD","≈ 350 ms · 10 Uhr · rechts · 12 Uhr","FEEDBACK bis 12"),
+            K("Attenuverter 1","ATTEN A · OFFSET A","12 Uhr · Arbeitspunkt"),K("Morphor Echo","TIME · FEEDBACK · MIX · SPREAD","≈ 350 ms · 10 Uhr · rechts · 12 Uhr","FEEDBACK bis 12"),
             K("Passivfader","K3 · K1 · K2","≈ ⅓ · ≈ ½ · ≈ ½"),K("L6","PAN K1 · K2 · K3, EQ, Komp.","links · rechts · Mitte, flach, aus")],
       flow:[F("Kontrollpunkt 1","trocken, Schwebung, Filterbogen ≈ 8 s","nur K3"),F("Kontrollpunkt 2","Dynamik-Weiche","OFFSET A 12, ATTEN A halb, Taster K2"),F("Kontrollpunkt 3","Raum","K1/K2 auf, K3 kurz zu"),F("Kontrollpunkt 4","Andocken","Kabel 13/14 ein und aus")],
       rec:[{q:"Raum L",pf:"≈ ½",fd:"TRACK01"},{q:"Raum R",pf:"≈ ½",fd:"TRACK02"},{q:"Stimme trocken",pf:"≈ ⅓",fd:"TRACK03"},{},{},{},{},{},{q:"Summe",pf:"",fd:"MASTER"}],
-      f:{take:"Referenz B3-00: Ordner …",pre:"",fotos:"gesamt, Reihe 2–4, 258t, SEM, 281t, Echo",free:"D1–D6",open:"1×8 Mult 0 V? · Echo MIX/SPREAD · Offset-Bereich"}
+      f:{take:"Referenz B3-00: Ordner …",pre:"",fotos:"gesamt, 258t, SEM, 281t, Echo",free:"D1–D6",open:"1×8 Mult 0 V? · Echo MIX/SPREAD · Offset-Bereich"}
     });
     const b3c=$("b300Card"); if(b3c)b3c.addEventListener("click",()=>{S=B300();save();all();const m=$("b300Msg");if(m)m.textContent="in die Patchkarte geladen";root.scrollIntoView({behavior:"smooth",block:"start"});});
     $("pcText").addEventListener("click",()=>{$("pcMd").value=md();$("pcOut").hidden=false;$("pcMsg").textContent="";});
