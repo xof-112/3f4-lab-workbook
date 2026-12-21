@@ -13,7 +13,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 4 | `ch06`, `ch07` | 10.900 | ✅ 21.12.2026, Commits ce7f637 und der Abschluss-Commit danach |
 | 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 9f8ed53, 218cb63, 4a25e67; dazu Stilpass über Etappen 1–4 |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ✅ 21.12.2026, Commits a98b8ce, 2f1611e, 23a3e56, 6b97615 und der Abschluss-Commit danach |
-| 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
+| 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ✅ 21.12.2026, Commits der Etappe 7 (Zwischenstände und Abschluss-Commit) |
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
 | 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ☐ |
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ☐ |
@@ -89,6 +89,13 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Im KWP-Register bleiben die Varianten „Weiche Blende“ (KWP-11) und „Spannungsgesteuerte Zugriegel“ (KWP-03) als “Soft fade” und “Voltage-controlled drawbars” übersetzt; Etappe 13/14 sollte die Variantentitel auf den Karten genauso nennen.
 - Quellenliste (anhang): Linktexte, die Seitentitel zitieren (Videotitel, „Operation Manual“, „User Guide“), bleiben wie im Original; nur die deutschen Beschreibungen sind übersetzt. „740HP Rack-Schema“ bleibt als Titel deutsch.
 - Die `german`-Prüfung meldet in den drei Teilen nur „im“ aus dem Titel “Klangwege im Pult” und „die“ in “die away”.
+
+## Etappe 7: Hinweise
+
+- 588 offene Zeilen in B2-A-01 bis B2-B-06 übersetzt (rund 9.500 Wörter). Seitentitel folgen dem Inhaltsverzeichnis in `body1` („Audio, CV, gate and trigger“, „Classic voice architectures“ …); „Technikseite“ → “Technique page”, „Kennwerte im Pult“ → “Key figures in my rack”.
+- Die `german`-Prüfung meldet im Abschnitt B2-A/B nur Grafiktexte aus `figs7.py` (Schwellen-Grafik in A-01, Clipping-Grafik und Kanalplan in A-02); die kommen in Etappe 17.
+- Tabellenköpfe der Swarm-Buchsen („Ein · Aus“) → “In · Out”; Swarm-Modellnamen (Organ, Strings, Reed …) und Reglernamen in Kleinschrift (spread, character, in, voice vol) bleiben wie auf dem Panel.
+- „dosieren“ auch hier vermieden: „Jedes Ziel bekommt seine Dosis“ → “Each destination gets its own amount”, „über einen Send dosiert“ → “amount set with a send”.
 
 ## Offene Punkte
 

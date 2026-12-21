@@ -704,7 +704,7 @@
 {"h": "e64407c15b", "k": "html", "de": "Gate-Modus und One-Shot", "en": ""},
 {"h": "47f556f9a9", "k": "html", "de": "Stellung des Reglers, Verhalten nach Teil 8", "en": ""},
 {"h": "cebf5746fa", "k": "html", "de": "am Pult ermittelt", "en": ""},
-{"h": "fe5bf38354", "k": "html", "de": "<span class=\"tag tag-ok\">verifiziert</span>", "en": ""},
+{"h": "fe5bf38354", "k": "html", "de": "<span class=\"tag tag-ok\">verifiziert</span>", "en": "<span class=\"tag tag-ok\">verified</span>"},
 {"h": "1de79be57c", "k": "html", "de": "<span class=\"st st-d\">direkt umsetzbar</span> <b>Länger und spielbarer.</b> Muxlicer Speed /2: 16 Takte pro Teil, 128 Takte, bei 125 BPM gut vier Minuten. PHRASE-Spur stummschalten hält den Teil, so lange Du willst; soll die TM dabei weiter würfeln, bekommt der Volcan eine eigene Spur mit demselben Hit.", "en": ""},
 {"h": "1343e2d292", "k": "html", "de": "<span class=\"st st-d\">direkt umsetzbar</span> <b>Weniger als acht Teile.</b> Gate-Ausgang 7 über die Logic (statt des EOC) an RESET / ONE SHOT: Teil 7 springt zurück auf Teil 1. Ob Gate 7 dabei kurz aufblitzt <span class=\"tag tag-p\" id=\"pr-305\">am Gerät prüfen</span>.", "en": ""},
 {"h": "b5cc1e675e", "k": "html", "de": "<span class=\"st st-d\">direkt umsetzbar</span> <b>Weiche Wechsel.</b> Die Pad-Spalte über Volcan B (SLEW IN, langer Rise) statt direkt an den A-130-8; dann blendet das Pad. Der Auftakt-Fill aus <a class=\"xref\" href=\"#kwp-11\">PW-BB-08</a> entfällt dann.", "en": ""},

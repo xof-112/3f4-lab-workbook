@@ -389,3 +389,23 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Quellen: Handbuch, Produktseite, Kurzanleitung, technische Daten, Vorstellung, Test (SOS) | manual, product page, quick start (guide), specs, announcement, review | 6 |
 | Ergänzt für Fassung 2.9 (15. Dezember 2026) | Added for version 2.9 (December 15, 2026) | 6 |
 | ausgebaut / verbaut / Fundus | removed / installed / in storage | 6 |
+| Technikseite | technique page | 7 |
+| Schwelle, Schaltschwelle | threshold, switching threshold | 7 |
+| Wandler (A/D am L6) | converter | 7 |
+| Abschwächung / Verstärkung (Pegel) | attenuation / gain | 7 |
+| Nennpegel | nominal level | 7 |
+| Pegelrechner (Spielplatz) | level calculator | 7 |
+| Masseschleife | ground loop | 7 |
+| Präzisionsaddierer, Präzisionsaddition | precision adder, precision adding | 7 |
+| Handspannung | hand-set voltage | 7 |
+| Zugriegel | drawbars | 7 |
+| Flankensteilheit (Filter), 2-/4-polig | slope, 2-/4-pole | 7 |
+| Eigenheiten (Tabellenkopf) | quirks | 7 |
+| paraphon, Duophonie, Mehrstimmigkeit | paraphonic, duophony, polyphony | 7 |
+| Vorverkabelung, vorverkabelt / vorverbunden | prewiring, prewired / normalled | 7 |
+| Federhall | spring reverb | 7 |
+| Gegenphase | opposite phase | 7 |
+| Ringmodulator, ringmodulieren / vier Quadranten | ring modulator, ring-modulate / four quadrants | 7 |
+| Frequenzverschieber / Seitenband / Träger | frequency shifter / sideband / carrier | 7 |
+| ganzzahliges / krummes Verhältnis | whole-number / odd ratio | 7 |
+| Probe (kurzer Test am Gerät, „Probe in zwei Minuten“) | test („A two-minute test“) | 7 |
