@@ -11,7 +11,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ✅ 21.12.2026, Commits 2207360, d679e20 und der Abschluss-Commit danach |
 | 3 | `ch04`, `ch05` | 18.300 | ✅ 21.12.2026, Commits dbd8265 und der Abschluss-Commit danach |
 | 4 | `ch06`, `ch07` | 10.900 | ✅ 21.12.2026, Commits ce7f637 und der Abschluss-Commit danach |
-| 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 2 × ch08/ch09 und der Abschluss-Commit danach; dazu Stilpass über Etappen 1–4 |
+| 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 9f8ed53, 218cb63, 4a25e67; dazu Stilpass über Etappen 1–4 |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
