@@ -344,7 +344,7 @@ def cmd_extract(lang):
         new = []
         for r in rows:
             o = old.pop(r["h"], None)
-            en = o["en"] if o else table.get(r["h"], "")
+            en = (o["en"] if o else "") or table.get(r["h"], "")
             if not en and keepable(r["de"]):
                 en = r["de"]
             new.append({"h": r["h"], "k": r["k"], "de": r["de"], "en": en})
