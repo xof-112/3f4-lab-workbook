@@ -53,7 +53,6 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 
 ## Offene Punkte
 
-- Amerikanisches oder britisches Englisch? Entwurf: amerikanisch (siehe Glossar). Vor Etappe 1 von xof bestätigen lassen.
-- „das Pult“: Entwurf „the rack“. Alternative „the desk“.
+- Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
 - Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) erfasst das Werkzeug nicht; sie kommen in Etappe 17. Inline-SVGs im HTML und Regler-Texte (`{{KNOB}}`) dagegen werden mit ihrer Datei übersetzt.
 - Drei JS-Strings mit angeschnittenem Tag sind als `jsfrag` erfasst (z. B. „ halten (PLAY STEP)">“): beim Übersetzen nur die Wörter ändern.

@@ -4,7 +4,7 @@ Entwurf aus Etappe 0, 21.12.2026. Jede Etappe hält sich strikt daran und hängt
 
 ## 1 Grundsätze
 
-- **Schreibweise: amerikanisches Englisch** (color, center, analog, behavior, program, meter). Grund: Die meisten Eurorack-Handbücher und Foren schreiben amerikanisch; `_code.json` stellt Zahlen und Vorlesestimme deshalb auf `en-US`. *Offen für xof: Wenn britisch gewünscht ist, jetzt sagen, bevor Etappe 1 beginnt.*
+- **Schreibweise: amerikanisches Englisch** (color, center, analog, behavior, program, meter). Grund: Die meisten Eurorack-Handbücher und Foren schreiben amerikanisch; `_code.json` stellt Zahlen und Vorlesestimme deshalb auf `en-US`. **Entschieden von xof am 21.12.2026:** gängig geht vor charmant.
 - **Ton:** klar, freundlich, kurze Sätze. Du → „you“. Imperativ bleibt Imperativ („Patch OUT 1 to …“). Keine Füllwörter, keine Marketing-Sprache.
 - **Bleibt unverändert:** Modulnamen (Tiptop 281t, Eowave Volcan, Endorphin.es Milky Way, Befaco Muxlicer, Doepfer A-118-2 …), Buchsen-, Regler- und Schalternamen in Versalien (CUTOFF, OUT 1, MIX, PLAY STEP), Produktnamen (disting NT, NTX-8CV, L6, µYarns, Beads), alle IDs, Anker und Kürzel (B1-04, B2-F-03, B3-00, KWP-12, STP-01, PW-BB-04, MOD-øchd, pr-390, #1–38). Das Werkzeug lässt Zeilen ohne Kleinbuchstaben automatisch stehen.
 - **Zahlen:** Dezimalpunkt statt Komma (6,5 V → 6.5 V), Einheit mit Leerzeichen wie im Deutschen (5 V, 110 Hz, −24 dB). Das Minuszeichen − bleibt. Tausender ohne Trennzeichen bis 9999, darüber mit Komma (12,000).
@@ -69,7 +69,7 @@ Unter der Kartenüberschrift: „Karte #12 · seit November 2026 · ehemals KWP-
 
 | Deutsch | Englisch |
 |---|---|
-| das Pult | the rack *(offen für xof: oder „the desk“?)* |
+| das Pult | the rack (entschieden 21.12.2026: Eurorack = rack) |
 | im Pult, bei mir | in my rack |
 | am Pult, am Gerät | on the rack, on the hardware |
 | Modul | module |
