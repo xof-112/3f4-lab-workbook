@@ -7,7 +7,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | Nr. | Inhalt | Wörter (gezählt 21.12.) | Stand |
 |---|---|---|---|
 | 0 | Werkzeug, `build.py --lang en`, `i18n/`, `docs/en/`, Glossar-Entwurf, diese Datei | – | ✅ 21.12.2026, Fassung 3.24, Commit b333606 |
-| 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ☐ |
+| 1 | Oberfläche: `script`, `head`, `build` (Vorlese-Leiste, Rücksprung) und `body1` | 11.100 | ✅ 21.12.2026, Commits 81a2ed9 + a0fbc67 |
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ☐ |
 | 3 | `ch04`, `ch05` | 18.300 | ☐ |
 | 4 | `ch06`, `ch07` | 10.900 | ☐ |
@@ -50,6 +50,12 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - `build.py --lang en`: setzt die Seite aus den Übersetzungen zusammen, schreibt nur `docs/en/index.html` (`<html lang="en">`), die deutsche Seite bleibt byte-gleich (geprüft, sha256 vor/nach gleich).
 - `i18n/en/_code.json`: feste Code-Ersetzungen im Script (Zahlen- und Datumsformat `en-US`, englische Vorlesestimme).
 - `docs/en/index.html` ist bis Etappe 1 noch deutsch (nur das Gerüst).
+
+## Etappe 1: Hinweise
+
+- Vier neue Code-Ersetzungen in `i18n/en/_code.json` (Einzahl/Mehrzahl „beat/beats“, öffnendes “ in der Formleiste, „2. und 3. Teilton“ → „partials 2 and 3“, Vorlesen überspringt auch „↗ see“). Die zugehörigen Zeilen in `script.json` bleiben bewusst deutsch (en = de), sonst greift die Ersetzung nicht.
+- Im Script bleiben CSS-Selektoren, Klassen und Ereignisnamen unverändert (en = de). Die Vorlese-Regel `(\\d),(\\d)` bekommt `$1,$2` (Tausender werden im Englischen nicht als „Komma“ gelesen).
+- Die alten Schreibweisen in der Tabelle „Vereinheitlicht in 2.0“ (`<code class="old">`) bleiben deutsch: Sie zitieren den früheren deutschen Text.
 
 ## Offene Punkte
 
