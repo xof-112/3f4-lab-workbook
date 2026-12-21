@@ -4,7 +4,7 @@
 import re, figs, figs2, figs3, figs4, figs5, figs6, figs7, figs8
 ORDER = ("head.html", "body1.html", "body2.html", "ch02.html", "ch03.html", "ch04.html", "ch05.html",
          "ch06.html", "ch07.html", "ch08.html", "ch09.html", "ch10.html",
-         "band2.html", "band3.html", "kwp.html", "stp.html", "beads.html", "pruefen.html", "anhang.html", "script.html")
+         "band2.html", "band3.html", "werkstatt.html", "kwp-register.html", "pruefen.html", "anhang.html", "script.html")
 html = "\n".join(open(p, encoding="utf-8").read() for p in ORDER)
 html = re.sub(r"\{\{INC:([\w.]+)\}\}", lambda m: open(m.group(1), encoding="utf-8").read(), html)
 F = {"signals": figs.fig_signals, "arch": figs.fig_arch, "levels": figs.fig_levels,
