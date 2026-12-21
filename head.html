@@ -505,6 +505,14 @@ html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFF
 html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
 .part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
 .box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
 
 /* ---- Gemeinsam: E-Ink-tauglich ---- */
 html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
