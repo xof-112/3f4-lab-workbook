@@ -513,6 +513,12 @@ h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
 .tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
 .box-c .tag,.check .tag{background:var(--tag-bg-box)}
 .tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
 
 /* ---- Gemeinsam: E-Ink-tauglich ---- */
 html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}

@@ -1471,4 +1471,27 @@
     else { clearInterval(timer); visQ.length=0; if(lead) lead.g.gain.setTargetAtTime(0.0001,ac.currentTime,0.02); drawDrums(); leds.forEach(c=>c.setAttribute("class","eu-off")); chainCells.forEach(r=>{r.style.stroke="none";}); $("duoR").textContent="Gestoppt."; }
   });
 })();
+
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+(function(){
+  const pps=[...document.querySelectorAll("svg.pp")];
+  const ends=p=>{const n=(p.getAttribute("d").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);return n.length<4?[]:[[n[0],n[1]],[n[n.length-2],n[n.length-1]]];};
+  const off=g=>g.classList.contains("off");
+  pps.forEach(pp=>{
+    const mods=[...pp.querySelectorAll("g.mod")].map(g=>{const r=g.querySelector("rect.m");return r?{g,x:+r.getAttribute("x"),y:+r.getAttribute("y"),w:+r.getAttribute("width"),h:+r.getAttribute("height")}:null;}).filter(Boolean);
+    const cgs=[...pp.querySelectorAll("g.cg")].map(g=>{const p=g.querySelector("path.cab"),t=g.querySelector(".badge text");return {g,e:p?ends(p):[],n:t?t.textContent.trim():null,mods:[]};});
+    cgs.forEach(c=>c.e.forEach(([x,y])=>mods.forEach(m=>{if(x>=m.x-12&&x<=m.x+m.w+12&&y>=m.y-12&&y<=m.y+m.h+12&&!c.mods.includes(m))c.mods.push(m);})));
+    const clear=()=>{pp.classList.remove("hl");pp.querySelectorAll(".hl-on").forEach(e=>e.classList.remove("hl-on"));document.querySelectorAll(".cables li.hl-on").forEach(e=>e.classList.remove("hl-on"));};
+    const show=(cs,ms)=>{clear();if(!cs.length&&!ms.length)return;pp.classList.add("hl");cs.forEach(c=>{c.g.classList.add("hl-on");c.mods.forEach(m=>m.g.classList.add("hl-on"));});ms.forEach(m=>m.g.classList.add("hl-on"));};
+    pp._hl={cgs,show,clear};
+    cgs.forEach(c=>{c.g.addEventListener("mouseenter",()=>{if(!off(c.g))show([c],[]);});c.g.addEventListener("mouseleave",clear);});
+    mods.forEach(m=>{m.g.addEventListener("mouseenter",()=>{if(!off(m.g))show(cgs.filter(c=>c.mods.includes(m)&&!off(c.g)),[m]);});m.g.addEventListener("mouseleave",clear);});
+  });
+  document.querySelectorAll("ol.cables").forEach(ol=>{
+    let pp=null;for(const p of pps){if(p.compareDocumentPosition(ol)&Node.DOCUMENT_POSITION_FOLLOWING)pp=p;else break;}
+    if(!pp||!pp._hl)return;
+    ol.querySelectorAll(":scope > li").forEach(li=>{const n=li.querySelector(".n");if(!n)return;const num=n.textContent.trim();const cs=pp._hl.cgs.filter(c=>c.n===num);if(!cs.length)return;
+      li.addEventListener("mouseenter",()=>{pp._hl.show(cs.filter(c=>!off(c.g)),[]);li.classList.add("hl-on");});li.addEventListener("mouseleave",pp._hl.clear);});
+  });
+})();
 </script>
