@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>3F4-Lab Workbook</title>
+<meta name="claude:search" content="Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
+   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+:root{
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
+  /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
+  --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
+  --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
+  --warn:#D9938F; --warn-soft:#2C2224; color-scheme:dark;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--audio);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--audio);outline-offset:2px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ---------- Inhaltsleiste ---------- */
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side details{border:0}
+.side summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.side summary::-webkit-details-marker{display:none}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.side .grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.side a{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent;line-height:1.25}
+.side a:hover{color:var(--audio)}
+.side a.on{border-left-color:var(--cv);color:var(--cv)}
+.side a.sub{font-size:14.5px;padding-left:22px;color:var(--muted)}
+@media (max-width:980px){
+  .side{position:static;max-height:none;padding:16px 0 0}
+  .side details{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+}
+@media (min-width:981px){.side summary{pointer-events:none}}
+/* ---------- Haupttext ---------- */
+main{min-width:0;max-width:780px;padding-top:36px}
+.cover{padding:28px 0 36px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,8vw,78px);line-height:.92;overflow-wrap:break-word;hyphens:auto;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.cover .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (max-width:640px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands div{border-top:3px solid var(--ink);padding-top:8px}
+.bands b{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em}
+.bands span{font-family:var(--f-display);font-size:17px;line-height:1.15;display:block;margin-top:3px}
+.part{margin-top:64px}
+.part-h{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.part-h .pn{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--cv);text-transform:uppercase;flex:none}
+.part-h h2{min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:44px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;margin:28px 0 8px;letter-spacing:.02em;text-wrap:balance}
+h3,h4,section,[id]{scroll-margin-top:16px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.jack{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);white-space:nowrap}
+.bst{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);margin-bottom:4px}
+.a{color:var(--audio);font-weight:600}.c{color:var(--cv);font-weight:600}.g{color:var(--gate);font-weight:600}.t{color:var(--trig);font-weight:600}
+/* Marken */
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.tag-h{color:var(--audio);border-color:var(--audio)}
+.tag-p{color:var(--warn);border-color:var(--warn);border-style:dashed;background:var(--warn-soft)}
+.tag-d{color:var(--muted);border-color:var(--line)}
+.tag-ok{color:var(--gate);border-color:var(--gate)}
+/* Kästen */
+.box-c{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0}
+.box-c>*:last-child{margin-bottom:0}
+.box-c h4{margin-top:0}
+.goal{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0}
+.goal dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.goal dd{margin:0}
+@media (max-width:560px){.goal{grid-template-columns:minmax(0,1fr);gap:2px}.goal dd{margin-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:none}
+.facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-left-width:4px;border-radius:3px;padding:14px 18px;margin:18px 0}
+.warn>*:last-child{margin-bottom:0}
+.warn strong:first-child{font-family:var(--f-display);font-size:18px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--warn)}
+.check{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:15.5px}
+.check b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gate);margin-right:6px}
+/* Tabellen */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600}
+.tbl.w table{min-width:620px}
+/* Figuren */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 16px 12px}
+figure .sv{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figure.small svg{min-width:0}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+.t-lab{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.t-sub{font-size:11.5px;fill:var(--muted)}
+.t-ax{font-size:11px;fill:var(--muted)}
+.t-zero{stroke:var(--muted);stroke-width:1}
+.t-grid{stroke:var(--line);stroke-width:1}
+.sig{fill:none;stroke-width:2;stroke-linejoin:round}
+.sig-audio{stroke:var(--audio)}.sig-cv{stroke:var(--cv)}.sig-gate{stroke:var(--gate)}.sig-trig{stroke:var(--trig)}
+.sig-step{stroke:var(--audio);stroke-width:2}
+.lab-cv{fill:var(--cv)}.lab-step{fill:var(--audio)}
+.anno{stroke:var(--ink);stroke-width:2}
+.box{fill:var(--surface2);stroke:var(--ink);stroke-width:1.2}
+.box-strong{fill:var(--cv-soft);stroke:var(--cv);stroke-width:2}
+.box-mod{fill:var(--cv-soft);stroke:var(--cv);stroke-width:1.2;stroke-dasharray:4 3}
+.wire-audio{stroke:var(--audio);stroke-width:2.5}.wire-cv{stroke:var(--cv);stroke-width:2;stroke-dasharray:5 4}
+.wire-ink{stroke:var(--ink);stroke-width:1.4}
+.fill-audio{fill:var(--audio)}.fill-cv{fill:var(--cv)}.fill-ink{fill:var(--ink)}
+.bar-mute{fill:var(--line)}.bar-lim{fill:var(--audio-soft);stroke:var(--audio);stroke-width:1}.bar-euro{fill:var(--cv)}
+.mark-euro{stroke:var(--cv);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-a{fill:var(--surface2)}.sec-b{fill:var(--panel);opacity:.55}
+/* Patchplan */
+.pp .mod rect.m{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.pp .mod text.mt{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.03em}
+.pp .mod text.ms{font-size:10.5px;fill:var(--muted)}
+.pp .jk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pp .jk.o{fill:var(--ink)}
+.pp .jl{font-size:10px}
+.pp .cab{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+.pp .cab.audio{stroke:var(--audio)}.pp .cab.cv{stroke:var(--cv)}
+.pp .badge circle{stroke:var(--surface);stroke-width:2}
+.pp .badge.audio circle{fill:var(--audio)}.pp .badge.cv circle{fill:var(--cv)}
+.pp .badge text{fill:var(--surface);font-size:12px;font-weight:500}
+.pp .mod,.pp .cg{transition:opacity .25s}
+.pp .off{opacity:.13}
+@media (prefers-reduced-motion:reduce){.pp .cab,.pp .mod,.pp .cg{transition:none}}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stages button{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+/* Kabelliste */
+.cables{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:none}
+.cables li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0}
+.cables .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;color:var(--surface);margin-top:2px}
+.cables .n.audio{background:var(--audio)}.cables .n.cv{background:var(--cv)}.cables .n.zero{background:var(--muted)}
+.cables .r{min-width:0}
+.cables .route{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cables .route b{font-weight:500}
+.cables .why{font-size:15px;color:var(--muted);margin-top:3px}
+/* Regler */
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 6px;margin:12px 0 4px}
+.knob{width:100%;height:auto}
+.knob .tick{stroke:var(--muted);stroke-width:1.3}
+.knob .tick-c{stroke:var(--ink);stroke-width:2.2}
+.knob .kn{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.knob .kp{stroke:var(--cv);stroke-width:3.2;stroke-linecap:round}
+.knob .k-lab{font-family:var(--f-display);font-weight:600;font-size:14px}
+.knob .k-sub{font-size:10.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+/* Spielplatz */
+.play{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin:22px 0}
+.play h4{margin:0 0 4px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctrls label{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctrls output{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);float:right;text-transform:none;letter-spacing:0}
+.ctrls input[type=range]{width:100%;accent-color:var(--cv)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.btn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--cv);color:var(--cv)}
+.btn[aria-pressed="true"]{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.play svg{display:block;width:100%;height:auto}
+.play .hb{fill:var(--audio)}
+.play .fc{fill:none;stroke:var(--cv);stroke-width:2}
+.play .env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.play .wave{fill:none;stroke:var(--audio);stroke-width:1.2}
+.readout{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Kapitel-Liste Band 1 */
+.chap{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:8px 0}
+.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;color:var(--cv);font-variant-numeric:tabular-nums}
+.chap .ct{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;display:block}
+.chap .cs{font-size:14.5px;color:var(--muted);display:block;font-style:italic}
+.chap .ph{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chap>summary::after{content:"+";font-family:var(--f-mono);color:var(--cv);grid-column:3;grid-row:1}
+.chap[open]>summary::after{content:"−"}
+.chap .cb{padding:0 16px 14px 72px;font-size:15.5px}
+@media (max-width:560px){.chap .cb{padding-left:16px}.chap .ph{display:none}}
+.chap .cb p{margin-bottom:8px}
+.chap.here{border-color:var(--cv);border-width:2px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+/* Schablone */
+.tpl{counter-reset:t -1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:none}
+.tpl li{counter-increment:t;padding:10px 14px 10px 50px;position:relative;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.tpl li:nth-child(odd){border-right:1px solid var(--line)}
+.tpl li::before{content:counter(t,decimal-leading-zero);position:absolute;left:14px;top:9px;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tpl li b{font-family:var(--f-display);font-size:17px;font-weight:600;display:block;line-height:1.2}
+.tpl li.new b::after{content:"neu";font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gate);border:1px solid var(--gate);padding:0 4px;border-radius:2px;margin-left:8px;vertical-align:3px}
+@media (max-width:640px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl li:nth-child(odd){border-right:none}}
+/* Checkliste */
+.todo{list-style:none;padding:0;max-width:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.todo input{margin-top:6px;width:16px;height:16px;accent-color:var(--gate);flex:none}
+.todo label{cursor:pointer}
+/* Fehlercheck */
+.fault{display:grid;gap:10px;margin:14px 0}
+.fault details{background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.fault summary{cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:18px;list-style:none}
+.fault summary::-webkit-details-marker{display:none}
+.fault summary::before{content:"?";font-family:var(--f-mono);font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--trig);color:var(--surface);margin-right:10px;vertical-align:2px}
+.fault ol{padding:0 18px 12px 46px;font-size:15.5px;margin:0}
+/* Musterseiten */
+.sample{border:2px solid var(--ink);border-radius:3px;background:var(--surface);padding:20px 22px;margin:22px 0}
+.sample .sid{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--cv)}
+.sample h3{margin-top:4px}
+.sample h4{font-size:18px;margin-top:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.refs div{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:15px}
+.refs b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.refs .id{font-family:var(--f-mono);font-size:12.5px;color:var(--cv)}
+.src{font-size:14.5px}
+.src li{margin:5px 0}
+.back{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--audio)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+
+/* Gate-Kabel */
+.pp .cab.gate{stroke:var(--gate)}.pp .badge.gate circle{fill:var(--gate)}
+.cables .n.gate{background:var(--gate)}
+/* Inhaltsverzeichnis */
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 20px 18px}
+@media (max-width:700px){.tocgrid{grid-template-columns:minmax(0,1fr)}}
+.tg{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cv);margin:16px 0 6px}
+.tl{list-style:none;padding:0;margin:0;max-width:none}
+.tl li{margin:0;border-bottom:1px solid var(--line);padding:5px 0;font-size:15.5px;line-height:1.35}
+.tl li:last-child{border-bottom:none}
+.tl a{text-decoration:none;color:var(--ink);display:block}
+.tl a:hover{color:var(--audio)}
+.tl .ti{display:inline-block;min-width:3.6em;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tl .todo-i{color:var(--muted)}.tl .todo-i .ti{color:var(--muted)}
+.toc-back{display:inline-flex;gap:6px;align-items:center;margin-top:22px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* Vorlesen */
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:max-content}
+.reader button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.reader button:hover{border-color:var(--cv);color:var(--cv)}
+.reader button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.reader label{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.reader select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:3px 4px}
+.reader .rs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.reading{background:var(--cv-soft);outline:2px solid var(--cv-soft);border-radius:2px}
+.reader .rd-jump{max-width:15em;font-family:var(--f-mono);font-size:11.5px;padding:5px 4px}
+.reader [hidden]{display:none}
+.rd-opt{position:relative}
+.rd-opt summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px}
+.rd-opt summary::-webkit-details-marker{display:none}
+.rd-opt summary::after{content:" ▾"}
+.rd-opt[open] summary{border-color:var(--cv);color:var(--cv)}
+.rd-optbox{position:absolute;z-index:45;top:calc(100% + 4px);left:0;min-width:230px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:5px}
+.reader .rd-optbox label{color:var(--ink);font-size:12px;cursor:pointer}
+.rd-optbox input{accent-color:var(--cv)}
+.rd-oh{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.reader .rd-optbox button{margin-top:6px;font-size:10.5px}
+[data-rd-active] .rd-item{cursor:pointer}
+[data-rd-active] .rd-item:hover:not(.reading){background:var(--surface2);border-radius:2px}
+.rd-dock{position:fixed;z-index:60;left:calc(50% + 144px);transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:var(--f-mono);font-size:11.5px;width:max-content;max-width:calc(100vw - 24px)}
+@media (max-width:980px){.rd-dock{left:max(12px,env(safe-area-inset-left,0px));right:auto;transform:none;max-width:calc(100vw - 88px)}}
+.rd-dock[hidden]{display:none}
+.rd-dock .rd-act{display:none}.rd-dock.active .rd-act{display:flex}.rd-dock.active .rd-idle{display:none}
+.rd-dock .rd-idle,.rd-dock .rd-act{align-items:center;gap:6px;flex-wrap:wrap}
+.rd-dock .rd-idle{display:flex}
+.rd-dock button{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 9px;min-width:34px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.rd-dock button[hidden]{display:none}
+.rd-dock button:hover{border-color:var(--cv);color:var(--cv)}
+.rd-dock button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.rd-dock .rd-x{min-width:0;padding:6px 8px;background:transparent;border-color:transparent;color:var(--muted)}
+.rd-dock .rd-where{color:var(--muted);max-width:19em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-dock select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 4px}
+@media (max-width:560px){.rd-dock .rd-where{flex-basis:100%;max-width:none}}
+@media print{.rd-dock,.reader{display:none!important}}
+
+/* Leo-Leo-Panel und Simulator */
+.panel-bg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.kn2{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}.kp2{stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.sw{fill:var(--ink)}.btn-c{fill:var(--surface2);stroke:var(--ink);stroke-width:1.4}
+.jo{fill:var(--ink)}.ji{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.leo-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:10px 0}
+@media (max-width:700px){.leo-wrap{grid-template-columns:minmax(0,1fr)}}
+.leo-grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:11px;align-items:center;align-content:start}
+.leo-grid .lh{color:var(--muted);text-align:center;align-self:center}
+.leo-grid .cell{border:1px solid var(--line);border-radius:3px;padding:4px;background:var(--surface2);text-align:center}
+.leo-grid .cell.col{background:var(--cv-soft)}
+.leo-grid .cell.cur{outline:2px solid var(--cv);background:var(--cv-soft)}
+.leo-grid .cell input{width:100%;accent-color:var(--cv)}
+.leo-grid .cell span{display:block;color:var(--muted)}
+.leo-grid button{line-height:1.3;font-family:var(--f-mono);font-size:10.5px;padding:4px 2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;width:100%}
+.leo-grid button.r-skip{border-color:var(--warn);color:var(--warn)}
+.leo-grid button.r-stop{background:var(--trig);border-color:var(--trig);color:var(--surface)}
+.leo-grid button.muted{background:var(--ink);color:var(--surface)}
+.leo-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-family:var(--f-mono);font-size:12px;margin-top:10px}
+.leo-out b{font-weight:500;color:var(--muted)}
+.leo-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px;vertical-align:0}
+.leo-led.on{background:var(--gate)}
+/* Trigger-Kabel und zweite Stimme im Spielplatz (Kap. 04) */
+.pp .cab.trig{stroke:var(--trig)}.pp .badge.trig circle{fill:var(--trig)}
+.cables .n.trig{background:var(--trig)}
+.play .hb2{fill:var(--cv)}
+.play .hit{fill:none;stroke:var(--trig);stroke-width:2}
+/* Kapitel 07: Gate- und Trigger-Farben in Abbildungen, Euklid-Spielplatz */
+.fill-gate{fill:var(--gate)}.fill-trig{fill:var(--trig)}
+.wire-gate{stroke:var(--gate);stroke-width:2}.wire-trig{stroke:var(--trig);stroke-width:2}
+.legend i{vertical-align:-1px}
+.eu-off{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.eu-on{fill:var(--trig);opacity:.55}.eu-acc{fill:var(--trig)}
+.eu-on.l1,.eu-acc.l1{fill:var(--audio)}.eu-on.l2,.eu-acc.l2{fill:var(--cv)}
+.eu-ph{fill:none;stroke:var(--ink);stroke-width:2}
+.eu-hit{opacity:1;stroke:var(--ink);stroke-width:1.5}
+/* Kapitel 09: MIDI-Kabel, Formleiste */
+.pp .cab.midi{stroke:var(--muted);stroke-dasharray:7 5}.pp .badge.midi circle{fill:var(--muted)}
+.cables .n.midi{background:var(--muted)}
+#formplay .btn:disabled{opacity:.45;cursor:not-allowed}
+#formplay #flParts .btn{font-size:11px;padding:5px 8px}
+#flSvg{min-width:640px}#flSvg text{user-select:none}
+#flTbl table{min-width:640px;font-size:13.5px}
+#flTbl td,#flTbl th{padding:5px 8px;text-align:center}
+#flTbl td:first-child,#flTbl th:first-child{text-align:left;white-space:nowrap}
+/* Kapitel 10 · Patchkarte und Pegelrechner */
+.pc-head,.pc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.pc-f{display:block}
+.pc-f span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pcard input[type=text],#pcard select{display:block;width:100%;height:auto;margin:2px 0 0;font:inherit;font-size:14px;padding:4px 6px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+#pcard .tbl{margin:6px 0 8px}
+#pcard .tbl table{min-width:560px;font-size:14px}
+#pcard .tbl td{padding:4px 6px}
+#pcard .tbl td:first-child{font-weight:400}
+#pcCab td:first-child{width:58px}
+#pcCab td:nth-child(4){width:104px}
+#pcRec td:first-child{width:72px;font-family:var(--f-mono);font-size:12.5px;vertical-align:middle}
+#pcard td.pc-noprint{width:40px}
+#pcard .mh{margin-top:14px}
+/* ---------- Register (B2-F-03, F-04) ---------- */
+table.reg td a{white-space:nowrap}
+table.reg tr.grp td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);background:var(--surface2);padding-top:10px}
+table.reg tr:target td{background:var(--cv-soft)}
+svg a rect{cursor:pointer}
+svg a:hover rect{stroke-width:2.2}
+
+/* Teil V · Patch-Bibliothek */
+.st{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.st-d{background:var(--gate-soft);color:var(--gate);border:1px solid var(--gate)}
+.st-a{background:var(--cv-soft);color:var(--cv);border:1px solid var(--cv)}
+.st-o{background:var(--surface2);color:var(--muted);border:1px dashed var(--muted)}
+.kwp-sub{font-size:17px;color:var(--muted);margin-top:-4px}
+.kwp-st{font-size:15.5px}
+ul.chg{margin:0;padding-left:18px}ul.chg li{margin:3px 0}
+ul.kwp-var{list-style:none;padding:0;margin:10px 0}ul.kwp-var li{margin:8px 0;font-size:15.5px}
+.kwp-code{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre;max-width:100%}
+
+/* Teil VI · Prüfliste, Modulporträts (2.0) */
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--warn);background:var(--warn-soft);border-radius:2px}
+.pr-bar label{font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.pr-bar .rs{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+h4.pr-h{margin-top:26px}
+h4.pr-h a{font-family:var(--f-mono);margin-right:6px}
+ol.pruef{padding-left:0;list-style:none;margin:6px 0 0}
+ol.pruef li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+ol.pruef li label{display:flex;gap:9px;align-items:flex-start;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ol.pruef li input{margin-top:4px;flex:0 0 auto;accent-color:var(--warn)}
+ol.pruef li.done label span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.pruef .pr-go{flex:0 0 auto;font-family:var(--f-mono);font-size:12px;white-space:nowrap;padding-top:3px}
+:target.tag-p{outline:3px solid var(--warn);outline-offset:3px}
+#prOut{white-space:pre-wrap;max-height:420px;overflow:auto}
+a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
+.modp{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:14px 16px;margin:18px 0}
+.modp h3{margin-top:0}
+.modp .mp-meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.modp .mp-use{font-size:15px;overflow-wrap:anywhere}
+@media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
+code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
+.stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+.ochd-note{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.gam{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:10px 0 12px;font-size:15px;color:var(--muted)}
+.gam a:not(.xref){color:inherit}
+.gam .gam-h{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.gam b{font-weight:600;color:var(--ink)}
+table.fsm tr.grp th{text-align:left;padding-top:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ==================== 3F4-Gestaltung (Fassung 3.0) ====================
+   Schlicht und ruhig: Abschnitt = graue Mono-Versalien + Zeilen mit feinen Trennlinien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine Deko-Symbole. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover,.tl a:hover,.back:hover,.presets button:hover,.btn:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.side .grp,.side summary{font-size:11px}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,table.reg tr.grp td,.mh,.goal dt,.kv dt{color:var(--muted)}
+.part-h .pn,.tg,.sample .sid{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cover{border-bottom:0;padding-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin:32px calc(50% - 50vw) 0}
+@media (min-width:981px){.cover::after{margin-left:0;margin-right:0}}
+.part{margin-top:56px}
+.bands div{border-top:1px solid var(--line)}
+/* Kästen auflösen: Zeilen mit Trennlinien */
+.box-c,.sample,.modp,.play,.tbl,figure,.facts,.tpl,.tocgrid,.refs div,.chap,.fault details,.stp-steig,.reader,.toc-back,.cables li,.pr-bar{background:none;border-radius:0;box-shadow:none}
+.box-c{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.sample{border:0;border-top:1px solid var(--line);padding:28px 0 0;margin:48px 0 0}
+.modp{border:0;border-top:1px solid var(--line);padding:16px 0}
+.play{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+figure{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.tbl{border:0;border-top:1px solid var(--line)}
+.tbl th{background:none;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+.tbl tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:500}
+table.reg tr.grp td{background:none}
+table.reg tr:target td{background:var(--audio-soft)}
+.facts{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{border-right:0}
+.tpl{border:0;border-top:1px solid var(--line)}
+.tpl li:nth-child(odd){border-right:0}
+.tpl li.new b::after{border:0;padding:0;color:var(--muted)}
+.tocgrid{border:0;padding:0}
+.refs div{border:0;border-top:1px solid var(--line);padding:10px 0}
+.chap{border:0;border-bottom:1px solid var(--line);margin:0}
+.chap:first-of-type{border-top:1px solid var(--line)}
+.chap.here{border-width:0 0 1px 0;border-color:var(--line)}.chap.here .ct{color:var(--accent)}
+.chap>summary{padding:12px 0}.chap>summary::after{color:var(--muted)}
+.fault details{border:0;border-bottom:1px solid var(--line)}
+.fault summary{padding:10px 0}.fault summary::before{display:none}
+.fault ol{padding-left:22px}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{border:0;border-bottom:1px solid var(--line);padding:11px 0}
+.kwp-code{border:0;border-radius:0}
+.stp-steig{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stp-steig a{border-right:0}
+.reader{border:0;padding:0}
+.toc-back{border:0;padding:0}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+@media (max-width:980px){.side details{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}}
+/* Hinweise und Warnungen: Absatz mit dünner Linie links */
+.warn{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:2px 0 2px 16px}
+.warn strong:first-child{color:var(--warn);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em}
+.check{border-top:1px solid var(--line)}.check b{color:var(--muted)}
+/* Status-Marker: Mono-Versalien, gedämpft, ohne Hintergrund */
+.tag,.tag-h,.tag-p,.tag-d,.tag-ok,.st,.st-d,.st-a,.st-o{border:0;background:none;padding:0;color:var(--muted);font-size:11px;letter-spacing:.08em;border-radius:0}
+:target.tag-p{outline:1px solid var(--warn);outline-offset:3px}
+/* Bedienelemente flach */
+.stages button,.presets button,.btn,.reader button,.rd-opt summary,.reader select{background:none;border:1px solid var(--line);border-radius:2px}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrls input[type=range],.todo input,.rd-optbox input{accent-color:var(--accent)}
+.jack{background:none;border-color:var(--line)}
+.reading{background:var(--audio-soft);outline-color:var(--audio-soft)}
+/* Diagramme: CV-Wege gestrichelt, Zeiger in Akzent */
+.pp .cab.cv{stroke-dasharray:9 6}
+.knob .kp,.kp2{stroke:var(--accent)}
+.leo-grid .cell.cur{outline-color:var(--accent)}
+/* Umschalter Hell/Dunkel */
+.xof-theme-btn{font:500 11px/1 var(--f-mono)!important;letter-spacing:.12em!important;background:var(--bg)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.xof-theme-btn:hover{color:var(--accent)!important}
+</style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.7: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+
+@media print{.xof-theme-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"Dunkle Ansicht":"Helle Ansicht";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle, E-Book-freundliche Ansicht (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
+<style id="addon-style">
+.addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
+.addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
+.addon-nav a{display:inline-block;margin-right:12px}
+.shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
+.addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
+</style>
+<div class="shell" lang="de">
+<main>
+<p class="addon-bar">Add-on · <a href="en/">English</a> · <a href="https://xof-112.github.io/3f4-lab-workbook/" target="_blank" rel="noopener">zum Workbook</a></p><section class="part" id="addon-pads">
+<div class="part-h"><span class="pn">Add-on A1 · vorläufig</span><h2>Pads nach The Unperson · Prüfbericht und Entwurf</h2></div>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="lede">Fünf Pad-Techniken aus dem Video „How to Make Pads with Modular Synthesizers!“ von The Unperson, gegen Fassung 3.24 und das Pult geprüft. Dieses Add-on steht neben dem Buch, nicht in ihm: Es ändert keine Datei des Hauptbestands und keine Zeile der laufenden Übersetzung. Jeder Einschub nennt sein Ziel, damit er später gesammelt übernommen werden kann.</p>
+<div class="box-c"><dl class="goal">
+<dt>Stand</dt><dd>Add-on A1 vom 21. Dezember 2026, Grundlage Fassung 3.24. Deutsch und Englisch entstehen aus derselben Quelle.</dd>
+<dt>Quelle</dt><dd>Video: <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a> (The Unperson). Grundlage ist die Zusammenfassung von xof samt eigener Beobachtung (Grundton zwei Oktaven tiefer). Was nur aus dem Video stammt, steht als <span class="tag tag-p">am Gerät prüfen</span>.</dd>
+<dt>Beads</dt><dd>Fest im Pult, ohne Vorbehalt. Skies ist ausgebaut; wo das Video ein zweites Granular-Modul nutzt, übernimmt der disting NT mit seinem Granulator.</dd>
+</dl></div>
+
+<!-- ======================= SCHRITT A ======================= -->
+<h3 id="ad-a">Schritt A · Prüfbericht</h3>
+<p>Die fünf Techniken im Überblick: was das Video macht, was das Pult dafür hat und wo es im Buch hingehört. Zwei Techniken gibt es im Kern schon im Beads-Labor; sie werden dort zu Varianten statt zu neuen Karten.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Technik</th><th>im Video</th><th>im Pult</th><th>Urteil</th></tr></thead><tbody>
+<tr><td>1 · Arp und Hall</td><td>Akkord-Arpeggio einer Mono-Stimme, Grundton zwei Oktaven tiefer, Hall weit offen, langsamer LFO am Filter</td><td>µYarns-Arpeggio mit Latch, Cali, SEM, SERRA, Milky Way mit Hochpass, øchd</td><td>neu, wird Karte <a class="xref" href="#pw-bb-14">PW-BB-14</a></td></tr>
+<tr><td>2 · Akkord und Schichten</td><td>Akkord-Oszillator mit langem Attack und wandernder Umkehrung, Beads, Rauschen mit Filter-Sweep, Wobble, Bitcrush</td><td>Arp-Stimme als Akkordquelle, Beads, A-118-2 in SURGES; Umkehrung nur über den disting NT</td><td>Stufe S und Variante der neuen Karte</td></tr>
+<tr><td>3 · Granular Freeze</td><td>Delay mit viel Feedback zum Drone, in Beads einfrieren, zweiter Sequencer spielt ihn</td><td>Lyra8-FX oder Morphor Echo, Beads, OTF oder Programm</td><td>schon da als <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> und <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-03" target="_blank" rel="noopener">PW-LBE-03</a>; neue Variante „Drone statt Fahne“</td></tr>
+<tr><td>4 · Granular-Kette</td><td>Beads als Wavetable, dahinter ein zweites Granular (Arbhar), dann Hall oder Delay</td><td>Beads, disting NT Granulator, Milky Way</td><td>Variante in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a>, ersetzt dort den Skies</td></tr>
+<tr><td>5 · Polyphonie und FX-Stapel</td><td>Poly-Modul, langsamer Stereo-Filter-Swell, Hall mit leichter Sättigung, Delay, Multi-FX</td><td>kein Poly-Modul nötig: Beads-Hall, Morphor Echo, Milky Way, zwei SURGES</td><td>Kasten in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a></td></tr>
+</tbody></table></div>
+
+<h4 id="ad-a1">Technik 1 · Arp und Hall</h4>
+<ul>
+<li><b>Wer spielt das Arpeggio samt Grundton?</b> Der µYarns, wie in Patch <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#p-4d" target="_blank" rel="noopener">4D</a>: Arpeggiator mit Latch, Modus UP. <span class="tag tag-h">Hersteller</span> Der Grundton zwei Oktaven tiefer wird einfach mitgegriffen, etwa A1 zu A3 · C4 · E4. Bei UP steht er am Anfang jeder Runde. Das ist die Lesart, die dem Video am nächsten kommt: Der Bass ist ein Ton des Arpeggios und geht mit in den Hall. Eine Stimme muss dann drei Oktaven sauber spielen; das Tracking des Cali über diesen Bereich <span class="tag tag-p">am Gerät prüfen</span>.</li>
+<li><b>Ersatzwege.</b> Programm SEQ.2 mit Arpeggiator und Hold wie in Patch <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#p-9c" target="_blank" rel="noopener">9C</a>, oder der eigene Arpeggiator des Exquis. Der disting NT hat einen Arpeggiator <span class="tag tag-h">Hersteller</span>, kostet hier aber zwei Ausgänge, die der µYarns nicht braucht.</li>
+<li><b>Welcher Hall?</b> Der Milky Way. Er hat einen zuschaltbaren Hochpass im Hall <span class="tag tag-h">Hersteller</span>: Der Ausklang bleibt klar, während der Bass im trockenen Anteil liegt. Der REVERB des Beads lässt sich nicht filtern und bleibt für Stufe S frei. Skies ist ausgebaut.</li>
+<li><b>Pegel-Sweetspot.</b> Der Milky Way nimmt ±5 V und sättigt ab ±6,5 V. <span class="tag tag-h">Hersteller</span> Eine Stimme mit 10 Vpp vom VCA geht darum über den Mixer hinein, mit dem ZeroScope auf rund ±4 V gestellt.</li>
+<li><b>Bass ohne Matsch.</b> Ganz nass (100 %) verschwindet mit dem Hochpass auch das Fundament. Darum zwei Wege: CABIN PRESSURE knapp unter ganz nass (Arp kaum, Bass trocken noch da), oder der Grundton als eigene, trockene Schicht neben dem Hall. Den zweiten Weg baut Stufe F der Karte.</li>
+<li><b>Langsamer LFO.</b> Ein langsamer øchd-Ausgang über einen Attenuverter an den SEM. Faustregel des Buchs: øchd frei und organisch, Egressus im Takt.</li>
+</ul>
+
+<h4 id="ad-a2">Technik 2 · Akkord und Schichten</h4>
+<ul>
+<li><b>Akkord-Oszillator.</b> Ein Plaits steckt nicht im Pult. Am nächsten kommt der disting NT: Seine Polysynths haben einen Akkordgenerator mit Umkehrung 0 bis 3, etwa Poly Wavetable <span class="tag tag-h">Hersteller</span>. Die Umkehrung lässt sich auf einen CV-Eingang legen; das kostet zwei Ausgänge (stereo) und ist ein Joker im Sinn des Buchs, nicht zusammen mit den Poly-Karten <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-21" target="_blank" rel="noopener">PW-LNT-01</a> bis 06.</li>
+<li><b>Ohne NT.</b> Die Arp-Stimme aus Technik 1 ist die bessere Akkordquelle: Im Hall wird das Arpeggio selbst zum Akkord, und der Grundton liegt schon richtig. Gestimmte feste Intervalle (258t OSC 1 und OSC 2, Big-O) gehen auch, wandern aber nicht mit der Harmonie. Der Quadrantid Swarm kann Akkorde, wie er MIDI-Noten verteilt, ist aber offen (siehe <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-swarm" target="_blank" rel="noopener">MOD-Swarm</a>).</li>
+<li><b>Beads als Schicht.</b> Ein Abzweig der Arp-Stimme in den Beads, PITCH +12 auf dem Rastpunkt, DRY/WET ganz nass, REVERB klein, weil der Milky Way folgt.</li>
+<li><b>Rauschen mit Sweep.</b> A-118-2 Rauschen in den Bandpass eines SURGES, Cutoff vom sehr langsamen øchd-Ausgang. Buchsennamen des Bandpasses <span class="tag tag-p">am Gerät prüfen</span>.</li>
+<li><b>Wobble und Lo-Fi.</b> Wobble: ein mittlerer øchd-Ausgang, stark abgeschwächt, an LOG FM des Cali. Lo-Fi: die gröbste Qualitätsstufe des Beads nur auf der Beads-Schicht, oder der Roboto (<a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a>).</li>
+</ul>
+
+<h4 id="ad-a3">Technik 3 · Granular Freeze</h4>
+<ul>
+<li><b>Schon im Buch.</b> Fahnen einfrieren ist <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a>, den Puffer mit 1 V/Okt. spielen ist <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-03" target="_blank" rel="noopener">PW-LBE-03</a>, die Gate-Verzögerung vor <span class="jack">SEED</span> steht in „Vier Griffe“ im <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-beads" target="_blank" rel="noopener">Beads in einer Minute</a>. Neu ist nur der stehende Drone aus viel Feedback. Er kommt als Variante zu PW-LBE-04, nicht als Karte.</li>
+<li><b>Lyra8-FX als Drone-Delay.</b> Er ist mono; sein Ausgang geht nur in <span class="jack">IN L</span> des Beads. Ob der Klon dann mono arbeitet und den längeren Puffer der 12-Bit-Stufe nutzt, <span class="tag tag-p">am Gerät prüfen</span>; die Länge selbst ist schon als Marke im Buch. Stereo wird es durch den REVERB des Beads und den Milky Way danach.</li>
+<li><b>Pegel.</b> Der Beads stellt nach dem Stecken fünf Sekunden lang seine Eingangsverstärkung ein. <span class="tag tag-h">Hersteller</span> Ein Drone, der durch Feedback erst wächst, ist dann zu heiß. Darum das Kabel erst stecken, wenn der Drone steht, oder einmal neu stecken.</li>
+<li><b>Zweiter Sequencer.</b> Das Arpeggio kommt vom µYarns, den eingefrorenen Drone spielt das OTF oder Programm SEQ.1 über <span class="jack">PITCH CV</span> und die Gate-Verzögerung an <span class="jack">SEED</span>.</li>
+</ul>
+
+<h4 id="ad-a4">Technik 4 · Granular-Kette</h4>
+<ul>
+<li><b>Zweites Granular.</b> Skies ist ausgebaut. Der disting NT hat einen Granulator mit bis zu 32 s Puffer, Aufnahme vom Live-Eingang und drei Drone-Stimmen <span class="tag tag-h">Hersteller</span>; zwei Ausgänge, stereo. Ohne NT: Morphor Echo mit kurzen, langsam bewegten Taps vor dem Milky Way. Das verwischt, ist aber kein Granular.</li>
+<li><b>Reihenfolge.</b> Beads zuerst, weil er präzise ist und als Wavetable mit 1 V/Okt. spielbar bleibt; der Granulator verwischt danach; der Hall kommt zuletzt. Der REVERB des Beads geht dafür fast zu, sonst klingt die Kette doppelt verhallt.</li>
+<li><b>Pegel und Stereo.</b> Beads <span class="jack">OUT L</span> in NT-Eingang 1 genügt; der Granulator verteilt die Körner selbst. Pegel am NT-Eingang und Mono-zu-Stereo am Ausgang <span class="tag tag-p">am Gerät prüfen</span>. Der NT-Ausgang geht über den Mixer in den Milky Way, wieder auf rund ±4 V.</li>
+</ul>
+
+<h4 id="ad-a5">Technik 5 · Polyphonie und FX-Stapel</h4>
+<ul>
+<li><b>Ohne Poly-Modul übernehmbar:</b> der langsame Swell und die Kette Hall → Delay → Multi-FX. Polyphonie selbst liefert das Pult nur über den disting NT oder den Swarm; für Pads reicht oft das Arpeggio im Hall aus Technik 1.</li>
+<li><b>Im Pult.</b> Der REVERB des Beads ist ein Hall, der auch ohne Körner läuft <span class="tag tag-h">Hersteller</span>: DENSITY auf 12 Uhr, nur REVERB. Dann Morphor Echo, warm durch die Eimerkette, dann der Milky Way als Multi-FX. Leichte Sättigung kommt vom Milky Way selbst: VOLUME ab 3 Uhr oder Eingang über ±6,5 V <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>Stereo-Swell.</b> Die zwei SURGES zwischen Echo und Milky Way, links und rechts je einer, jeder mit eigenem øchd-Ausgang. Weil die Ausgänge nicht synchron laufen, atmet das Bild in der Breite.</li>
+</ul>
+
+<h4 id="ad-a6">Offene Praxis-Checks für Anhang B</h4>
+<p>Zwölf neue Marken, fortlaufend ab pr-408. Sie stehen unten als fertige Prüfliste.</p>
+<ol>
+<li>pr-408 · µYarns-Arpeggio mit weiter Lage, Grundton im Latch</li>
+<li>pr-409 · Cali-Tracking über drei Oktaven</li>
+<li>pr-410 · Hochpass im Milky-Way-Hall und wie nass es werden darf</li>
+<li>pr-411 · 258t als trockener Grundton gegen die Hallreste</li>
+<li>pr-412 · SURGES-Bandpass und Cutoff-CV für den Rausch-Sweep</li>
+<li>pr-413 · Gröbste Beads-Stufe auf der Arp-Schicht</li>
+<li>pr-414 · disting NT Poly Wavetable: Umkehrung per CV</li>
+<li>pr-415 · Lyra8-FX als Drone-Delay</li>
+<li>pr-416 · Beads mit nur IN L: mono oder stereo, längerer Puffer</li>
+<li>pr-417 · disting NT Granulator: Pegel und Stereo-Bild</li>
+<li>pr-418 · Kette Beads → Granulator: doppelt verhallt?</li>
+<li>pr-419 · Zwei SURGES als Stereo-Swell: gleicher Pegel</li>
+</ol>
+<p>Schon im Buch und darum nicht neu: Puffer der 12-Bit-Stufe, Teilung der Clock für SEED, Pegel des øchd an den Beads-Eingängen und die Gate-Verzögerung vor SEED.</p>
+
+<h4 id="ad-a7">Verortung</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Ort</th><th>was</th><th>Umfang</th></tr></thead><tbody>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#pw-bub" target="_blank" rel="noopener">Band 4</a> · Brot und Butter</td><td>neue Karte <a class="xref" href="#pw-bb-14">PW-BB-14</a> „Arp im Hall, Grundton zwei Oktaven tiefer“ (Techniken 1, 2 und 5 als Stufen)</td><td>eine Karte, #39</td></tr>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k4" target="_blank" rel="noopener">B1-04</a> · Abschnitt 9</td><td>Absatz „Der Hall als Pad-Erzeuger“ mit Verweis</td><td>ein Absatz</td></tr>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a> · Abschnitt 3</td><td>Kasten „Effekte stapeln statt Polyphonie“ (Technik 5)</td><td>ein Kasten</td></tr>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-f01" target="_blank" rel="noopener">B2-F-01</a></td><td>drei Rezepte, ein Fehlerbild</td><td>vier Listenpunkte</td></tr>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-01" target="_blank" rel="noopener">B3-01</a></td><td>Variante „Arp im Hall statt Orgelpunkt“</td><td>ein Listenpunkt</td></tr>
+<tr><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a></td><td>Variante „Drone statt Fahne“; Granulator statt Skies und die Kette Wavetable → Granulator</td><td>je ein Abschnitt</td></tr>
+<tr><td>Anhang B · Quellen · Änderungen</td><td>Marken pr-408 bis 419, Quellenzeile, Eintrag für die nächste Fassung, Inhaltsverzeichnis und Seitenleiste</td><td>Zeilen</td></tr>
+</tbody></table></div>
+<p>B3-04 (Generative Klanglandschaften) wäre der zweite Kandidat; B3-01 Ambient passt besser, weil dort schon der Orgelpunkt und der Raum-Bus stehen. Band 2 bekommt keine neue Seite: <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-f01" target="_blank" rel="noopener">B2-F-01</a> ist genau die Seite für Pad-Techniken, und das Beads-Porträt verweist ohnehin auf das Labor.</p>
+
+<!-- ======================= SCHRITT B ======================= -->
+<h3 id="ad-b">Schritt B · Entwurf für die nächste Fassung</h3>
+<p>Alles ab hier ist übernahmefertig. Jeder Block nennt oben sein Ziel im Bausatz.</p>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach kwp-18"><p class="addon-label">Ziel: werkstatt.html, Reihe Brot und Butter, nach PW-BB-13</p>
+<article class="sample" id="pw-bb-14">
+<span class="sid">PW-BB-14 · Brot und Butter · Stimmen und Flächen</span>
+<h3>Arp im Hall, Grundton zwei Oktaven tiefer</h3>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="mono muted pw-born">Karte #39 · seit 21.12.2026</p>
+<p class="kwp-sub">Eine Mono-Stimme, ein Arpeggio, ein weit offener Hall: Die überlappenden Noten werden zur Fläche</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a> (The Unperson)</p>
+<div class="facts">
+<div><b>11 Kabel</b><span>Stufe G: 6 Audio, 4 CV, 1 Gate</span></div>
+<div><b>+ 3 · + 8</b><span>Stufe F · Stufe S</span></div>
+<div><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k4" target="_blank" rel="noopener">B1-04</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 45 min</b><span>Aufbau aller drei Stufen</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Ein Pad braucht keine Polyphonie. Eine einzelne Stimme spielt ein Arpeggio, der Hall hält jeden Ton, bis die nächsten darüberliegen, und aus der Folge wird ein Akkord. Wie viel man vom Arpeggio noch hört, bestimmt der Mischregler des Halls: ganz nass nur Fläche, etwas zurück Arpeggio vor der Fläche. Der Grundton zwei Oktaven unter dem Akkord gibt der Fläche Boden und eine weite Lage.</dd>
+<dt>Lernziel</dt><dd>Den Hall als Klangerzeuger hören, nicht als Raum. Das Fundament vom Matsch trennen: Hochpass im Hall, Grundton trocken.</dd>
+<dt>Module</dt><dd>µYarns · Cali · A-106-5 SEM · NANO SERRA · A-130-8 · 4× Mixer · Milky Way · øchd · Attenuverter 1 · L6 · Passivfader; Stufe F: 258t, Attenuverter 2; Stufe S: aktiver Mult, Beads, A-118-2, SURGES</dd>
+<dt>Prüfstatus</dt><dd>µYarns-Arpeggio, Milky Way, Beads und øchd nach Herstellerangaben <span class="tag tag-h">Hersteller</span>. Alles, was nur aus dem Video stammt, ist am Gerät zu prüfen; die Marken stehen in Anhang B.</dd>
+</dl></div>
+
+<div class="tbl w"><table>
+<thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Arpeggio mit Latch</td><td>µYarns</td><td>Programm SEQ.2 mit Hold, Exquis-Arpeggiator, disting NT Arpeggiator</td></tr>
+<tr><td>Arp-Stimme</td><td>Cali</td><td>258t, Big-O, disting NT Macro Oscillator 2</td></tr>
+<tr><td>Langsamer, freier LFO</td><td>øchd</td><td>FOUR LFO, Egressus mit Länge 1, 281t im Loop</td></tr>
+<tr><td>Hall mit Hochpass</td><td>Milky Way</td><td>MESA, REVERB des Beads (ohne Hochpass)</td></tr>
+<tr><td>Trockener Grundton</td><td>258t OSC 1</td><td>Big-O, Elements mit Dauer-Gate</td></tr>
+<tr><td>Granulare Schicht</td><td>Beads</td><td>disting NT Granulator</td></tr>
+<tr><td>Rauschen mit Bandpass</td><td>A-118-2 → SURGES</td><td>Rauschen in Rings, XDR-Rauschen</td></tr>
+</tbody></table></div>
+
+<h4 id="p-pwbb14">PW-BB-14 · Stufe G · das Arpeggio wird Fläche</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>µYarns</b> (<a href="https://xof-112.github.io/3f4-lab-workbook/#fsm-uyarns" target="_blank" rel="noopener">MIDI → CV, Arpeggio</a>): Programm, Exquis · <b>Milky Way</b> (<a href="https://xof-112.github.io/3f4-lab-workbook/#fsm-milky" target="_blank" rel="noopener">Hall</a>): MESA, REVERB des Beads · <b>øchd</b> (<a href="https://xof-112.github.io/3f4-lab-workbook/#fsm-ochd" target="_blank" rel="noopener">freier LFO</a>): FOUR LFO, Egressus <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#fsm" target="_blank" rel="noopener">Funktion statt Modul</a></p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · µYarns Layout 1M, Arpeggio: ARP RANGE (AR) 1, Modus (AD) UP, TEMPO (TE) etwa 100 · Cali Sägezahn · SEM Tiefpass · SERRA: Attack kurz, Release lang · Milky Way Bank AIRWAYS, Algorithmus 1, Hochpass an</div><div class="why">Greif den Akkord mit dem Grundton zwei Oktaven darunter, etwa A1 · A3 · C4 · E4, und raste ein: START/STOP etwa eine Sekunde halten. <span class="tag tag-h">Hersteller</span> Ob der tiefe Ton im Latch mitläuft und bei UP jede Runde anführt, <span class="tag tag-p" id="pr-408">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">µYarns <b>CV 1</b> → Cali <b>V/OCT</b></div><div class="why">Drei Oktaven auf einer Stimme. Ob der Cali über diesen Bereich sauber trackt, <span class="tag tag-p" id="pr-409">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">µYarns <b>GATE 1</b> → SERRA <b>GATE</b></div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Cali <b>OUT</b> → A-106-5 <b>AUDIO IN</b></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → A-130-8 <b>IN 1</b></div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">SERRA <b>OUT</b> → A-130-8 <b>CV 1</b></div><div class="why">Langes Release: Jeder Ton klingt noch, wenn der nächste kommt.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → Mixer <b>IN 1</b></div><div class="why">Hier wird der Pegel für den Hall gesetzt: Spitzen um ±4 V am ZeroScope. Der Milky Way nimmt ±5 V und sättigt ab ±6,5 V. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Mixer <b>OUT</b> → Milky Way <b>IN 1</b></div><div class="why">IN 1 ist auf IN 2 normalisiert <span class="tag tag-h">Hersteller</span>: mono hinein, stereo heraus.</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Milky Way <b>OUT 1</b> → Passivfader → L6 <b>K3</b></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Milky Way <b>OUT 2</b> → Passivfader → L6 <b>K4</b></div><div class="why">K3 und K4 ganz nach außen.</div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">øchd <b>Ausgang 8</b> → Attenuverter 1 <b>IN A</b></div><div class="why">Der langsamste Ausgang. Der øchd gibt ±5 V; der Attenuverter hält den Hub klein.</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → A-106-5 <b>CV1 IN</b></div><div class="why">Das Filter atmet in Minuten, nicht in Takten.</div></div></li>
+</ol>
+<p class="mh">Startwerte Stufe G</p>
+<div class="knobs">
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="CABIN PRESSURE: Arp kaum hörbar · 3:30"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="78.4" y2="44.9" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">CABIN PRESSURE</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">Arp kaum hörbar · 3:30</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="CABIN FEVER: langer Raum · 2 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="76.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">CABIN FEVER</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">langer Raum · 2 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="SEM FREQ: dunkel · 10 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="43.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">SEM FREQ</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">dunkel · 10 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="SERRA RELEASE: Töne überlappen · 2 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="76.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">SERRA RELEASE</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">Töne überlappen · 2 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="ATTEN A #1: ein Hauch · 9 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="41" y2="40" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">ATTEN A #1</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">ein Hauch · 9 Uhr</text></svg>
+</div>
+<p>Ziel vor Richtwert: Erst hörst Du, dann drehst Du. CABIN PRESSURE so weit, bis das Arpeggio als Muster fast verschwindet, der Grundton aber noch als Anschlag erkennbar ist. Ganz nass nimmt der Hochpass den Boden mit; wie weit Du gehen kannst, ist der Sweetspot dieser Karte. Wo der Hochpass des Milky Way einsetzt und wie man ihn schaltet, <span class="tag tag-p" id="pr-410">am Gerät prüfen</span>.</p>
+<div class="check"><b>Kontrollpunkt Stufe G</b> Ein Akkord ist eingerastet. Du hörst eine weiche, stehende Fläche, durch die das Arpeggio nur noch als leises Flimmern läuft. Unten liegt der Grundton, ohne zu dröhnen. Über eine Minute wird die Fläche langsam heller und dunkler, ohne dass ein Takt spürbar ist.</div>
+
+<h4 id="p-pwbb14f">Stufe F · das Fundament trocken</h4>
+<p>Wird die Fläche unten breiig, liegt der Bass zu lange im Hall. Dann übernimmt eine zweite Stimme den Grundton, trocken und mono in der Mitte, und der Hall bekommt nur noch, was über ihm liegt. Das ist der Orgelpunkt aus <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k4" target="_blank" rel="noopener">B1-04</a>, unter das Arpeggio gelegt.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · den tiefen Ton aus dem Griff nehmen; 258t OSC 1 als Sinus von Hand zwei Oktaven unter den Akkord-Grundton stimmen</div><div class="why">Stimmen nach Gehör gegen den Hall, bis nichts mehr schwebt; Schwebung zwischen trockenem Grundton und Hallresten <span class="tag tag-p" id="pr-411">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → A-130-8 <b>IN 2</b></div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-130-8 <b>CV 2</b></div><div class="why">Nur OFFSET B, ohne Eingang: eine feste Spannung, die den VCA offen hält <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n audio">14</span><div class="r"><div class="route">A-130-8 <b>OUT 2</b> → Passivfader → L6 <b>K5</b></div><div class="why">Mono, Mitte, kein Hall-Send.</div></div></li>
+</ol>
+<p>Soll der Grundton mit der Harmonie wandern, kommt er vom Programm: <b>SEQ.1 PITCH</b> an <b>OSC 1 1V/OCT</b>, ein Schritt pro Takt. Den Akkord greifst Du dann auf der Taktgrenze neu, wie „Akkord pro Teil“ in Patch <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#p-9c" target="_blank" rel="noopener">9C</a>.</p>
+<div class="check"><b>Kontrollpunkt Stufe F</b> Fader K5 auf und zu: Mit Grundton steht die Fläche auf dem Boden, ohne ihn schwebt sie. Klingt es mit K5 dumpfer statt tiefer, ist der Sinus zu laut oder eine Oktave zu hoch.</div>
+
+<h4 id="p-pwbb14s">Stufe S · drei Schichten</h4>
+<p>Die zweite Technik aus dem Video: Bewegung, Breite und Schichten. Die Arp-Stimme bleibt die Akkordquelle; dazu kommen eine granulare Schicht und Rauschen mit Filter-Sweep, beide in denselben Hall.</p>
+<ol class="cables">
+<li><span class="n audio">15</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → aktiver Mult (statt direkt in Mixer IN 1)</div><div class="why">Kabel 6 wandert an den Mult; ein Zweig geht wie bisher an Mixer <b>IN 1</b>.</div></div></li>
+<li><span class="n audio">16</span><div class="r"><div class="route">aktiver Mult → Beads <b>IN L</b></div><div class="why">Erst stecken, wenn die Stimme spielt: Der Beads stellt seinen Eingangspegel in den ersten fünf Sekunden ein. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">Beads <b>OUT L</b> → Mixer <b>IN 2</b></div></div></li>
+<li><span class="n audio">18</span><div class="r"><div class="route">A-118-2 <b>C NOISE</b> → SURGES <b>IN 1</b></div></div></li>
+<li><span class="n audio">19</span><div class="r"><div class="route">SURGES Bandpass-Ausgang → Mixer <b>IN 3</b></div><div class="why">Name und Lage des Bandpass-Ausgangs <span class="tag tag-p" id="pr-412">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">øchd <b>Ausgang 7</b> → SURGES Cutoff-CV</div><div class="why">Ein zweiter, ebenso langsamer Ausgang, aber nicht synchron zum Filter der Stimme.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">øchd <b>Ausgang 4</b> → Attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Cali <b>LOG FM</b></div><div class="why">Wobble: ATTEN A fast zu, bis die Tonhöhe kaum merklich eiert, wie ein Band.</div></div></li>
+</ol>
+<p class="mh">Startwerte Stufe S</p>
+<div class="knobs">
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="Beads SIZE: lange Körner · 2 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="76.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">Beads SIZE</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">lange Körner · 2 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="Beads SHAPE: weich · 2 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="76.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">Beads SHAPE</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">weich · 2 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="Beads PITCH: Oktave höher · +12"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick tick-c"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="78.4" y2="35.1" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">Beads PITCH</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">Oktave höher · +12</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="Beads DRY/WET: nur Körner · nass"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="69.5" y2="56.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">Beads DRY/WET</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">nur Körner · nass</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="Beads REVERB: wenig · 9 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="41" y2="40" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">Beads REVERB</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">wenig · 9 Uhr</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="MIXER IN 3: Luft · 10 Uhr"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="43.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">MIXER IN 3</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">Luft · 10 Uhr</text></svg>
+</div>
+<p><b>Lo-Fi.</b> Die gröbste Qualitätsstufe des Beads färbt nur die Beads-Schicht. Ob ihr Grundrauschen im Mix stört oder gerade passt, <span class="tag tag-p" id="pr-413">am Gerät prüfen</span>. Härter wird es mit dem Roboto (<a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a>) in der Schicht.</p>
+<div class="check"><b>Kontrollpunkt Stufe S</b> Über der Fläche liegt ein heller, körniger Schimmer eine Oktave höher, darunter ein Rauschen, das wie Wind auf- und abschwillt. Keine Schicht ist für sich auffällig; nimmst Du eine weg, fehlt etwas.</div>
+
+<p class="bst" id="pwbb14-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">mit disting NT</span> <b>Akkord mit wandernder Umkehrung.</b> Statt Arpeggio ein echter Akkord: NT Poly Wavetable, Akkordgenerator auf Shape, Umkehrung auf einen CV-Eingang gelegt, dort ein sehr langsamer øchd-Ausgang. Attack der NT-Hüllkurve lang. Zwei Ausgänge, stereo in den Milky Way; nicht zusammen mit <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-21" target="_blank" rel="noopener">PW-LNT-01</a> bis 06. Ob die Umkehrung bei langsamer CV sauber umspringt, <span class="tag tag-p" id="pr-414">am Gerät prüfen</span>.</li>
+<li><span class="st st-d">direkt umsetzbar</span> <b>Arpeggio sichtbar.</b> CABIN PRESSURE auf 1 Uhr: Das Muster liegt vor der Fläche. Mit einem Fader am L6 zwischen beiden Zuständen spielen.</li>
+<li><span class="st st-d">direkt umsetzbar</span> <b>Gefrorener Akkord.</b> In Stufe S FREEZE am Beads drücken, dann den nächsten Akkord greifen: Der alte Akkord bleibt als Körnerschicht, der neue läuft darunter. Weiter in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a>.</li>
+</ul>
+<div class="ochd-note"><b>Mit dem øchd.</b> Die Karte nutzt drei Ausgänge: 8 für das Filter, 7 für das Rauschen, 4 für den Wobble. Negative Spannung am RATE-Eingang hält alle an <span class="tag tag-h">Hersteller</span>: Die Fläche friert in ihrer Farbe ein. Im Takt statt frei: Egressus mit Länge 1 an denselben Zielen.</div>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Fläche unten breiig</td><td>Bass im Hall, Hochpass aus</td><td>Hochpass an, oder Stufe F</td></tr>
+<tr><td>Hall verzerrt</td><td>Stimme zu heiß am Milky Way</td><td>Mixer IN 1 zurück, Spitzen unter ±5 V</td></tr>
+<tr><td>Kein Akkord, nur Folge</td><td>Release zu kurz oder CABIN PRESSURE zu trocken</td><td>SERRA RELEASE und CABIN PRESSURE höher</td></tr>
+<tr><td>Grundton fehlt in der Folge</td><td>Latch hat den tiefen Ton nicht übernommen</td><td>alle Tasten zugleich greifen, dann einrasten</td></tr>
+<tr><td>Beads-Schicht zu laut oder verzerrt</td><td>Eingangsautomatik hat einen leisen Moment gemessen</td><td>Kabel 16 neu stecken, während die Stimme spielt</td></tr>
+</tbody></table></div>
+<p class="bst" id="pwbb14-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#k4" target="_blank" rel="noopener">B1-04</a></span> Pads, Drones und Atmosphären<br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a></span> Hall und FX-Stapel</div>
+<div><b>Band 2</b><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#b2-f01" target="_blank" rel="noopener">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#b2-e01" target="_blank" rel="noopener">B2-E-01</a></span> Delay, Reverb</div>
+<div><b>Band 3 · PW</b><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#b3-01" target="_blank" rel="noopener">B3-01</a></span> Ambient<br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#kwp-04" target="_blank" rel="noopener">PW-NE-01</a></span> Die Frahm-Fläche<br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a></span> Delay-Fahnen einfrieren</div>
+<div><b>Module</b><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-uyarns" target="_blank" rel="noopener">MOD-µYarns</a></span> · <span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-cali" target="_blank" rel="noopener">MOD-Cali</a></span><br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-milky-way" target="_blank" rel="noopener">MOD-Milky Way</a></span> · <span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-ochd" target="_blank" rel="noopener">MOD-øchd</a></span><br><span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-beads" target="_blank" rel="noopener">MOD-Beads</a></span> · <span class="id"><a href="https://xof-112.github.io/3f4-lab-workbook/#mp-surges" target="_blank" rel="noopener">MOD-Surges</a></span></div>
+</div>
+
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="ch04.html · Abschnitt 9 #k4-raum, nach dem ersten Absatz"><p class="addon-label">Ziel: B1-04, Abschnitt 9 „Den Raum von Anfang an mitbauen“, nach dem ersten Absatz</p>
+<p><b>Der Hall als Pad-Erzeuger.</b> Der Raum kann die Fläche auch selbst bauen. Spielt eine einzelne Stimme ein Arpeggio in einen weit offenen Hall, liegen die Töne übereinander, bis aus der Folge ein Akkord wird. Ein Grundton zwei Oktaven tiefer gibt ihm Boden, ein Hochpass im Hall hält den Boden sauber. Das ganze Rezept steht in <a class="xref" href="#pw-bb-14">PW-BB-14</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · Abschnitt 3 Hall, am Ende"><p class="addon-label">Ziel: B1-08, Ende von Abschnitt 3 „Hall“</p>
+<div class="box-c"><dl class="goal">
+<dt>Effekte stapeln statt Polyphonie</dt><dd>Für eine breite Fläche braucht es kein Poly-Modul. Eine Kette in dieser Reihenfolge macht aus einer Stimme ein Pad: erst ein Hall, der verwischt, dann ein Echo, das wiederholt, zuletzt ein Raum, der alles verbindet. Im Pult: der REVERB des Beads mit DENSITY auf 12 Uhr, also ohne Körner <span class="tag tag-h">Hersteller</span>, dann das Morphor Echo, warm durch die Eimerkette, dann der Milky Way. Leichte Sättigung macht der Milky Way selbst: VOLUME ab 3 Uhr <span class="tag tag-h">Hersteller</span>. Für Breite stehen die beiden SURGES zwischen Echo und Milky Way, links und rechts je einer, jeder mit einem eigenen langsamen øchd-Ausgang. Gleicher Pegel links und rechts <span class="tag tag-p" id="pr-419">am Gerät prüfen</span>. Rezept: <a class="xref" href="#pw-bb-14">PW-BB-14</a>.</dd>
+</dl></div>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-f01, Rezepte (Ende der Liste) und Fehlerbilder (erster Punkt)"><p class="addon-label">Ziel: B2-F-01, Ende der Rezepte und Anfang der Fehlerbilder</p>
+<ul>
+<li><b>Arp im Hall.</b> Eine Mono-Stimme spielt ein Arpeggio mit Latch, der Hall steht fast ganz nass; die überlappenden Töne werden zum Akkord. Grundton zwei Oktaven tiefer, Hochpass im Hall. → <a class="xref" href="#pw-bb-14">PW-BB-14</a></li>
+<li><b>Drei Schichten.</b> Akkordquelle, eine Beads-Schicht eine Oktave höher, Rauschen im Bandpass mit langsamem Sweep; alle drei in denselben Hall. → <a class="xref" href="#pw-bb-14">PW-BB-14</a> Stufe S</li>
+<li><b>Granular-Kette.</b> Beads als Wavetable, dahinter der Granulator des disting NT, dann Hall: präzise vorn, verwischt hinten. → <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a></li>
+</ul>
+<ul>
+<li><b>Fläche ohne Boden:</b> Hochpass im Hall und 100 % nass nehmen den Grundton mit; Mischregler zurück oder den Grundton als trockene Schicht daneben.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-01, Varianten nach Patch B3-01B"><p class="addon-label">Ziel: B3-01 Ambient, Varianten nach Patch B3-01B</p>
+<ul class="kwp-var">
+<li><span class="st st-d">direkt umsetzbar</span> <b>Arp im Hall statt Orgelpunkt.</b> Statt der zweiten Schicht, die alle 8 bis 16 Sekunden die Note wechselt, ein eingerastetes Arpeggio aus dem µYarns in den Raum-Bus, Milky Way fast ganz nass. Der Orgelpunkt aus B3-01A bleibt trocken darunter. Aufbau in <a class="xref" href="#pw-bb-14">PW-BB-14</a>, Stufen G und F.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="beads.html · #lab-04, vor den Workbook-Aufgaben"><p class="addon-label">Ziel: PW-LBE-04, vor den Workbook-Aufgaben</p>
+<h4>Variante · Drone statt Fahne</h4>
+<p>Statt einer verklingenden Fahne ein stehender Drone: Das Delay bekommt so viel Feedback, dass der Klang nicht mehr verklingt, und erst der fertige Drone wandert in den Puffer.</p>
+<ol>
+<li>Arp-Stimme aus <a class="xref" href="#pw-bb-14">PW-BB-14</a> → Lyra8-FX: Delay lang, Feedback hoch, Drive wenig. Ab welchem Feedback der Drone steht, ohne wegzulaufen, <span class="tag tag-p" id="pr-415">am Gerät prüfen</span>.</li>
+<li>Lyra8-FX <span class="jack">MAIN OUT</span> → Beads <span class="jack">IN L</span>, erst wenn der Drone steht: Die Eingangsautomatik misst die ersten fünf Sekunden. <span class="tag tag-h">Hersteller</span></li>
+<li>Der Lyra8-FX ist mono. Ob der Klon mit nur <span class="jack">IN L</span> mono arbeitet und dann den längeren Puffer hat, <span class="tag tag-p" id="pr-416">am Gerät prüfen</span>. Breite kommt vom REVERB des Beads und vom Milky Way.</li>
+<li>FREEZE. Der zweite Sequencer spielt den Drone: OTF oder Programm SEQ.1 an <span class="jack">PITCH CV</span>, das Gate über die Gate-Verzögerung aus <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-01" target="_blank" rel="noopener">PW-LBE-01</a> an <span class="jack">SEED</span>.</li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="beads.html · #lab-07, Tabelle (Zeile Zweiter Granular-Prozessor) und neuer Abschnitt vor den Workbook-Aufgaben"><p class="addon-label">Ziel: PW-LBE-07, Tabellenzeile und neuer Abschnitt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Zweiter Granular-Prozessor</td><td>disting NT Granulator</td><td>Clouds-Klone, Morphor Echo mit kurzen, bewegten Taps (verwischt, aber nicht granular)</td></tr>
+</tbody></table></div>
+<h4>Kette · Wavetable → Granulator → Raum</h4>
+<p>Der Beads spielt ohne Eingang als Wavetable-Oszillator, wie in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-01" target="_blank" rel="noopener">PW-LBE-01</a>. Der Granulator des disting NT nimmt ihn auf und verwischt ihn zu einer streicherartigen Fläche; der Milky Way kommt zuletzt. Der NT braucht dafür zwei Ausgänge.</p>
+<ol>
+<li>Beads <span class="jack">OUT L</span> → NT-Eingang 1. Granulator: Record an, Drone 1 an, Körner um 200 ms, weiche Hüllkurve. Puffer bis 32 s <span class="tag tag-h">Hersteller</span>.</li>
+<li>Beads: DRY/WET ganz nass, REVERB fast zu, sonst klingt die Kette doppelt verhallt <span class="tag tag-p" id="pr-418">am Gerät prüfen</span>.</li>
+<li>NT-Ausgänge 1 und 2 → Mixer → Milky Way <span class="jack">IN 1</span> und <span class="jack">IN 2</span>, Spitzen um ±4 V. Pegel am NT-Eingang und ob aus dem Mono-Eingang ein Stereo-Bild wird, <span class="tag tag-p" id="pr-417">am Gerät prüfen</span>.</li>
+<li>Gespielt wird weiter der Beads: OTF an <span class="jack">PITCH CV</span>, Gate-Verzögerung an <span class="jack">SEED</span>. Der Granulator folgt, weil er laufend aufnimmt.</li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · je Abschnitt: PW-BB-14 neu nach PW-BB-13; B1-08; PW-LBE-04; PW-LBE-07"><p class="addon-label">Ziel: Anhang B, Prüfliste (Zähler dann 412 Marken)</p>
+<h4 class="pr-h"><a href="#pw-bb-14">PW-BB-14</a> Arp im Hall, Grundton zwei Oktaven tiefer</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="408"><span>µYarns-Arpeggio mit weiter Lage: Läuft der Grundton zwei Oktaven unter dem Akkord im Latch mit, und führt er bei UP jede Runde an?</span></label> <a class="pr-go" href="#pr-408" aria-label="zur Stelle 408">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="409"><span>Cali: sauberes Tracking über drei Oktaven (etwa A1 bis E4) für die Arp-Stimme.</span></label> <a class="pr-go" href="#pr-409" aria-label="zur Stelle 409">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="410"><span>Milky Way: Hochpass im Hall zuschalten, Einsatzfrequenz; wie nass darf CABIN PRESSURE werden, bis der Grundton fehlt?</span></label> <a class="pr-go" href="#pr-410" aria-label="zur Stelle 410">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="411"><span>258t OSC 1 als trockener Grundton: zwei Oktaven unter dem Akkord stimmen, Schwebung gegen die Hallreste.</span></label> <a class="pr-go" href="#pr-411" aria-label="zur Stelle 411">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="412"><span>SURGES: Name und Lage des Bandpass-Ausgangs und des Cutoff-CV-Eingangs für den Rausch-Sweep.</span></label> <a class="pr-go" href="#pr-412" aria-label="zur Stelle 412">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="413"><span>Beads, gröbste Qualitätsstufe auf der Arp-Schicht: Grundrauschen im Mix?</span></label> <a class="pr-go" href="#pr-413" aria-label="zur Stelle 413">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="414"><span>disting NT Poly Wavetable: Umkehrung (0–3) auf einen CV-Eingang gelegt; springt sie bei langsamer CV sauber um?</span></label> <a class="pr-go" href="#pr-414" aria-label="zur Stelle 414">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a> FX, Feedback und räumlicher Klang</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="419"><span>Zwei SURGES als Stereo-Swell zwischen Morphor Echo und Milky Way: gleicher Pegel links und rechts.</span></label> <a class="pr-go" href="#pr-419" aria-label="zur Stelle 419">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> Delay-Fahnen einfrieren</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="415"><span>Lyra8-FX als Drone-Delay: ab welchem Feedback steht der Drone, ohne wegzulaufen?</span></label> <a class="pr-go" href="#pr-415" aria-label="zur Stelle 415">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="416"><span>Beads mit nur IN L: mono oder stereo, und gilt dann der längere Puffer?</span></label> <a class="pr-go" href="#pr-416" aria-label="zur Stelle 416">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a> Zwei Granular-Welten</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="417"><span>disting NT Granulator: Pegel von Beads OUT L am NT-Eingang; wird aus dem Mono-Eingang ein Stereo-Bild?</span></label> <a class="pr-go" href="#pr-417" aria-label="zur Stelle 417">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="418"><span>Kette Beads → Granulator → Milky Way: klingt sie mit wenig Beads-REVERB noch doppelt verhallt?</span></label> <a class="pr-go" href="#pr-418" aria-label="zur Stelle 418">↗&nbsp;Stelle</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="anhang.html · Quellen, nach der Zeile zum Beads-Labor"><p class="addon-label">Ziel: Quellen, nach der Zeile zum Beads-Labor</p>
+<ul>
+<li>Ergänzt für Add-on A1 (21. Dezember 2026), Pads: <b>The Unperson</b> · <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a>, Grundlage von <a class="xref" href="#pw-bb-14">PW-BB-14</a> und den Varianten in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> und <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a>. disting NT Granulator, Arpeggiator und Akkordgenerator nach dem Handbuch v1.20.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Ziel: „Was sich geändert hat“, Eintrag für die Fassung, in die das Add-on einfließt</p>
+<h4 id="aend-pads">Fassung 3.xx · Pads nach The Unperson</h4><ul><li><b>Neue Karte</b> <a class="xref" href="#pw-bb-14">PW-BB-14</a> „Arp im Hall, Grundton zwei Oktaven tiefer“ (Karte #39) mit den Stufen G, F und S.</li><li><b>Varianten</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> (Drone statt Fahne) und <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-07" target="_blank" rel="noopener">PW-LBE-07</a> (Granulator des disting NT statt Skies, Kette Wavetable → Granulator).</li><li><b>Einschübe</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k4" target="_blank" rel="noopener">B1-04</a> (Hall als Pad-Erzeuger), <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a> (Effekte stapeln), <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-f01" target="_blank" rel="noopener">B2-F-01</a> (drei Rezepte, ein Fehlerbild) und <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-01" target="_blank" rel="noopener">B3-01</a> (Variante).</li><li><b>Prüfliste</b> um 12 Marken erweitert (pr-408 bis 419).</li></ul>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Seitenleiste und Inhaltsverzeichnis nach kwp-18; Teil I Tabelle Brot und Butter bis 14; werkstatt.html Übersichtstabelle #pw-bub"><p class="addon-label">Ziel: Seitenleiste, Inhaltsverzeichnis, Teil I und Übersicht Brot und Butter</p>
+<p class="mono">Seitenleiste (nach BB-13):</p>
+<nav class="addon-nav"><a href="#pw-bb-14">BB-14 · Arp im Hall</a></nav>
+<p class="mono">Inhaltsverzeichnis (nach BB-13):</p>
+<ul class="toc-list"><li><a href="#pw-bb-14"><span class="ti">BB-14</span>Arp im Hall, Grundton zwei Oktaven tiefer</a></li></ul>
+<p class="mono">Teil I, Zeile Brot und Butter: „PW-BB-01 bis 13“ wird zu „PW-BB-01 bis 14“.</p>
+<p class="mono">Übersicht Brot und Butter in werkstatt.html (nach PW-BB-13):</p>
+<div class="tbl w"><table><thead><tr><th>Karte</th><th>Titel</th><th>worum es geht</th></tr></thead><tbody>
+<tr><td class="mono"><a class="xref" href="#pw-bb-14">PW-BB-14</a></td><td>Arp im Hall, Grundton zwei Oktaven tiefer</td><td>Eine Mono-Stimme wird im weit offenen Hall zur Fläche, der Grundton bleibt sauber</td></tr>
+</tbody></table></div>
+</div>
+
+<h3 id="ad-mig">Migration</h3>
+<ul>
+<li>Jeder Block mit Zielangabe wandert in die genannte Datei; der Rahmen „Ziel: …“ fällt weg. Die Karte bekommt die ID <code>pw-bb-14</code>, weil die alten Schemata kwp, stp und lab nur für bestehende Karten gelten.</li>
+<li>Die englischen Zeilen liegen in <code>addon/pads/i18n/en.json</code> im Format der Übersetzung (h, k, de, en). Beim Übernehmen kommen sie in die Datei des Zielteils unter <code>i18n/en/</code>; die Hashes passen, solange der deutsche Text gleich bleibt.</li>
+<li>Prüfmarken pr-408 bis 419 sind vergeben; vor der Übernahme prüfen, ob ein anderer Thread inzwischen Nummern ab 408 benutzt hat.</li>
+<li>Fundstellen „PW BB-14“ in der Modulübersicht und den Porträts von µYarns, Cali, A-106-5, NANO SERRA, A-130-8, Mixer, Milky Way, øchd, Attenuverter, L6, Passivfader, 258t, aktiver Mult, Beads, A-118-2 und SURGES ergänzen.</li>
+</ul>
+
+</section>
+
+</main>
+</div>
+</html>

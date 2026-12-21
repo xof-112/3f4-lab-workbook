@@ -1,0 +1,326 @@
+<section class="part" id="addon-pads">
+<div class="part-h"><span class="pn">Add-on A1 · vorläufig</span><h2>Pads nach The Unperson · Prüfbericht und Entwurf</h2></div>
+{{READER}}
+<p class="lede">Fünf Pad-Techniken aus dem Video „How to Make Pads with Modular Synthesizers!“ von The Unperson, gegen Fassung 3.24 und das Pult geprüft. Dieses Add-on steht neben dem Buch, nicht in ihm: Es ändert keine Datei des Hauptbestands und keine Zeile der laufenden Übersetzung. Jeder Einschub nennt sein Ziel, damit er später gesammelt übernommen werden kann.</p>
+<div class="box-c"><dl class="goal">
+<dt>Stand</dt><dd>Add-on A1 vom 21. Dezember 2026, Grundlage Fassung 3.24. Deutsch und Englisch entstehen aus derselben Quelle.</dd>
+<dt>Quelle</dt><dd>Video: <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a> (The Unperson). Grundlage ist die Zusammenfassung von xof samt eigener Beobachtung (Grundton zwei Oktaven tiefer). Was nur aus dem Video stammt, steht als <span class="tag tag-p">am Gerät prüfen</span>.</dd>
+<dt>Beads</dt><dd>Fest im Pult, ohne Vorbehalt. Skies ist ausgebaut; wo das Video ein zweites Granular-Modul nutzt, übernimmt der disting NT mit seinem Granulator.</dd>
+</dl></div>
+
+<!-- ======================= SCHRITT A ======================= -->
+<h3 id="ad-a">Schritt A · Prüfbericht</h3>
+<p>Die fünf Techniken im Überblick: was das Video macht, was das Pult dafür hat und wo es im Buch hingehört. Zwei Techniken gibt es im Kern schon im Beads-Labor; sie werden dort zu Varianten statt zu neuen Karten.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Technik</th><th>im Video</th><th>im Pult</th><th>Urteil</th></tr></thead><tbody>
+<tr><td>1 · Arp und Hall</td><td>Akkord-Arpeggio einer Mono-Stimme, Grundton zwei Oktaven tiefer, Hall weit offen, langsamer LFO am Filter</td><td>µYarns-Arpeggio mit Latch, Cali, SEM, SERRA, Milky Way mit Hochpass, øchd</td><td>neu, wird Karte <a class="xref" href="#pw-bb-14">PW-BB-14</a></td></tr>
+<tr><td>2 · Akkord und Schichten</td><td>Akkord-Oszillator mit langem Attack und wandernder Umkehrung, Beads, Rauschen mit Filter-Sweep, Wobble, Bitcrush</td><td>Arp-Stimme als Akkordquelle, Beads, A-118-2 in SURGES; Umkehrung nur über den disting NT</td><td>Stufe S und Variante der neuen Karte</td></tr>
+<tr><td>3 · Granular Freeze</td><td>Delay mit viel Feedback zum Drone, in Beads einfrieren, zweiter Sequencer spielt ihn</td><td>Lyra8-FX oder Morphor Echo, Beads, OTF oder Programm</td><td>schon da als <a class="xref" href="#lab-04">PW-LBE-04</a> und <a class="xref" href="#lab-03">PW-LBE-03</a>; neue Variante „Drone statt Fahne“</td></tr>
+<tr><td>4 · Granular-Kette</td><td>Beads als Wavetable, dahinter ein zweites Granular (Arbhar), dann Hall oder Delay</td><td>Beads, disting NT Granulator, Milky Way</td><td>Variante in <a class="xref" href="#lab-07">PW-LBE-07</a>, ersetzt dort den Skies</td></tr>
+<tr><td>5 · Polyphonie und FX-Stapel</td><td>Poly-Modul, langsamer Stereo-Filter-Swell, Hall mit leichter Sättigung, Delay, Multi-FX</td><td>kein Poly-Modul nötig: Beads-Hall, Morphor Echo, Milky Way, zwei SURGES</td><td>Kasten in <a class="xref" href="#k8">B1-08</a></td></tr>
+</tbody></table></div>
+
+<h4 id="ad-a1">Technik 1 · Arp und Hall</h4>
+<ul>
+<li><b>Wer spielt das Arpeggio samt Grundton?</b> Der µYarns, wie in Patch <a class="xref" href="#p-4d">4D</a>: Arpeggiator mit Latch, Modus UP. <span class="tag tag-h">Hersteller</span> Der Grundton zwei Oktaven tiefer wird einfach mitgegriffen, etwa A1 zu A3 · C4 · E4. Bei UP steht er am Anfang jeder Runde. Das ist die Lesart, die dem Video am nächsten kommt: Der Bass ist ein Ton des Arpeggios und geht mit in den Hall. Eine Stimme muss dann drei Oktaven sauber spielen; das Tracking des Cali über diesen Bereich <span class="tag tag-p">am Gerät prüfen</span>.</li>
+<li><b>Ersatzwege.</b> Programm SEQ.2 mit Arpeggiator und Hold wie in Patch <a class="xref" href="#p-9c">9C</a>, oder der eigene Arpeggiator des Exquis. Der disting NT hat einen Arpeggiator <span class="tag tag-h">Hersteller</span>, kostet hier aber zwei Ausgänge, die der µYarns nicht braucht.</li>
+<li><b>Welcher Hall?</b> Der Milky Way. Er hat einen zuschaltbaren Hochpass im Hall <span class="tag tag-h">Hersteller</span>: Der Ausklang bleibt klar, während der Bass im trockenen Anteil liegt. Der REVERB des Beads lässt sich nicht filtern und bleibt für Stufe S frei. Skies ist ausgebaut.</li>
+<li><b>Pegel-Sweetspot.</b> Der Milky Way nimmt ±5 V und sättigt ab ±6,5 V. <span class="tag tag-h">Hersteller</span> Eine Stimme mit 10 Vpp vom VCA geht darum über den Mixer hinein, mit dem ZeroScope auf rund ±4 V gestellt.</li>
+<li><b>Bass ohne Matsch.</b> Ganz nass (100 %) verschwindet mit dem Hochpass auch das Fundament. Darum zwei Wege: CABIN PRESSURE knapp unter ganz nass (Arp kaum, Bass trocken noch da), oder der Grundton als eigene, trockene Schicht neben dem Hall. Den zweiten Weg baut Stufe F der Karte.</li>
+<li><b>Langsamer LFO.</b> Ein langsamer øchd-Ausgang über einen Attenuverter an den SEM. Faustregel des Buchs: øchd frei und organisch, Egressus im Takt.</li>
+</ul>
+
+<h4 id="ad-a2">Technik 2 · Akkord und Schichten</h4>
+<ul>
+<li><b>Akkord-Oszillator.</b> Ein Plaits steckt nicht im Pult. Am nächsten kommt der disting NT: Seine Polysynths haben einen Akkordgenerator mit Umkehrung 0 bis 3, etwa Poly Wavetable <span class="tag tag-h">Hersteller</span>. Die Umkehrung lässt sich auf einen CV-Eingang legen; das kostet zwei Ausgänge (stereo) und ist ein Joker im Sinn des Buchs, nicht zusammen mit den Poly-Karten <a class="xref" href="#kwp-21">PW-LNT-01</a> bis 06.</li>
+<li><b>Ohne NT.</b> Die Arp-Stimme aus Technik 1 ist die bessere Akkordquelle: Im Hall wird das Arpeggio selbst zum Akkord, und der Grundton liegt schon richtig. Gestimmte feste Intervalle (258t OSC 1 und OSC 2, Big-O) gehen auch, wandern aber nicht mit der Harmonie. Der Quadrantid Swarm kann Akkorde, wie er MIDI-Noten verteilt, ist aber offen (siehe <a class="xref" href="#mp-swarm">MOD-Swarm</a>).</li>
+<li><b>Beads als Schicht.</b> Ein Abzweig der Arp-Stimme in den Beads, PITCH +12 auf dem Rastpunkt, DRY/WET ganz nass, REVERB klein, weil der Milky Way folgt.</li>
+<li><b>Rauschen mit Sweep.</b> A-118-2 Rauschen in den Bandpass eines SURGES, Cutoff vom sehr langsamen øchd-Ausgang. Buchsennamen des Bandpasses <span class="tag tag-p">am Gerät prüfen</span>.</li>
+<li><b>Wobble und Lo-Fi.</b> Wobble: ein mittlerer øchd-Ausgang, stark abgeschwächt, an LOG FM des Cali. Lo-Fi: die gröbste Qualitätsstufe des Beads nur auf der Beads-Schicht, oder der Roboto (<a class="xref" href="#b2-e05">B2-E-05</a>).</li>
+</ul>
+
+<h4 id="ad-a3">Technik 3 · Granular Freeze</h4>
+<ul>
+<li><b>Schon im Buch.</b> Fahnen einfrieren ist <a class="xref" href="#lab-04">PW-LBE-04</a>, den Puffer mit 1 V/Okt. spielen ist <a class="xref" href="#lab-03">PW-LBE-03</a>, die Gate-Verzögerung vor <span class="jack">SEED</span> steht in „Vier Griffe“ im <a class="xref" href="#lab-beads">Beads in einer Minute</a>. Neu ist nur der stehende Drone aus viel Feedback. Er kommt als Variante zu PW-LBE-04, nicht als Karte.</li>
+<li><b>Lyra8-FX als Drone-Delay.</b> Er ist mono; sein Ausgang geht nur in <span class="jack">IN L</span> des Beads. Ob der Klon dann mono arbeitet und den längeren Puffer der 12-Bit-Stufe nutzt, <span class="tag tag-p">am Gerät prüfen</span>; die Länge selbst ist schon als Marke im Buch. Stereo wird es durch den REVERB des Beads und den Milky Way danach.</li>
+<li><b>Pegel.</b> Der Beads stellt nach dem Stecken fünf Sekunden lang seine Eingangsverstärkung ein. <span class="tag tag-h">Hersteller</span> Ein Drone, der durch Feedback erst wächst, ist dann zu heiß. Darum das Kabel erst stecken, wenn der Drone steht, oder einmal neu stecken.</li>
+<li><b>Zweiter Sequencer.</b> Das Arpeggio kommt vom µYarns, den eingefrorenen Drone spielt das OTF oder Programm SEQ.1 über <span class="jack">PITCH CV</span> und die Gate-Verzögerung an <span class="jack">SEED</span>.</li>
+</ul>
+
+<h4 id="ad-a4">Technik 4 · Granular-Kette</h4>
+<ul>
+<li><b>Zweites Granular.</b> Skies ist ausgebaut. Der disting NT hat einen Granulator mit bis zu 32 s Puffer, Aufnahme vom Live-Eingang und drei Drone-Stimmen <span class="tag tag-h">Hersteller</span>; zwei Ausgänge, stereo. Ohne NT: Morphor Echo mit kurzen, langsam bewegten Taps vor dem Milky Way. Das verwischt, ist aber kein Granular.</li>
+<li><b>Reihenfolge.</b> Beads zuerst, weil er präzise ist und als Wavetable mit 1 V/Okt. spielbar bleibt; der Granulator verwischt danach; der Hall kommt zuletzt. Der REVERB des Beads geht dafür fast zu, sonst klingt die Kette doppelt verhallt.</li>
+<li><b>Pegel und Stereo.</b> Beads <span class="jack">OUT L</span> in NT-Eingang 1 genügt; der Granulator verteilt die Körner selbst. Pegel am NT-Eingang und Mono-zu-Stereo am Ausgang <span class="tag tag-p">am Gerät prüfen</span>. Der NT-Ausgang geht über den Mixer in den Milky Way, wieder auf rund ±4 V.</li>
+</ul>
+
+<h4 id="ad-a5">Technik 5 · Polyphonie und FX-Stapel</h4>
+<ul>
+<li><b>Ohne Poly-Modul übernehmbar:</b> der langsame Swell und die Kette Hall → Delay → Multi-FX. Polyphonie selbst liefert das Pult nur über den disting NT oder den Swarm; für Pads reicht oft das Arpeggio im Hall aus Technik 1.</li>
+<li><b>Im Pult.</b> Der REVERB des Beads ist ein Hall, der auch ohne Körner läuft <span class="tag tag-h">Hersteller</span>: DENSITY auf 12 Uhr, nur REVERB. Dann Morphor Echo, warm durch die Eimerkette, dann der Milky Way als Multi-FX. Leichte Sättigung kommt vom Milky Way selbst: VOLUME ab 3 Uhr oder Eingang über ±6,5 V <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>Stereo-Swell.</b> Die zwei SURGES zwischen Echo und Milky Way, links und rechts je einer, jeder mit eigenem øchd-Ausgang. Weil die Ausgänge nicht synchron laufen, atmet das Bild in der Breite.</li>
+</ul>
+
+<h4 id="ad-a6">Offene Praxis-Checks für Anhang B</h4>
+<p>Zwölf neue Marken, fortlaufend ab pr-408. Sie stehen unten als fertige Prüfliste.</p>
+<ol>
+<li>pr-408 · µYarns-Arpeggio mit weiter Lage, Grundton im Latch</li>
+<li>pr-409 · Cali-Tracking über drei Oktaven</li>
+<li>pr-410 · Hochpass im Milky-Way-Hall und wie nass es werden darf</li>
+<li>pr-411 · 258t als trockener Grundton gegen die Hallreste</li>
+<li>pr-412 · SURGES-Bandpass und Cutoff-CV für den Rausch-Sweep</li>
+<li>pr-413 · Gröbste Beads-Stufe auf der Arp-Schicht</li>
+<li>pr-414 · disting NT Poly Wavetable: Umkehrung per CV</li>
+<li>pr-415 · Lyra8-FX als Drone-Delay</li>
+<li>pr-416 · Beads mit nur IN L: mono oder stereo, längerer Puffer</li>
+<li>pr-417 · disting NT Granulator: Pegel und Stereo-Bild</li>
+<li>pr-418 · Kette Beads → Granulator: doppelt verhallt?</li>
+<li>pr-419 · Zwei SURGES als Stereo-Swell: gleicher Pegel</li>
+</ol>
+<p>Schon im Buch und darum nicht neu: Puffer der 12-Bit-Stufe, Teilung der Clock für SEED, Pegel des øchd an den Beads-Eingängen und die Gate-Verzögerung vor SEED.</p>
+
+<h4 id="ad-a7">Verortung</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Ort</th><th>was</th><th>Umfang</th></tr></thead><tbody>
+<tr><td><a class="xref" href="#pw-bub">Band 4</a> · Brot und Butter</td><td>neue Karte <a class="xref" href="#pw-bb-14">PW-BB-14</a> „Arp im Hall, Grundton zwei Oktaven tiefer“ (Techniken 1, 2 und 5 als Stufen)</td><td>eine Karte, #39</td></tr>
+<tr><td><a class="xref" href="#k4">B1-04</a> · Abschnitt 9</td><td>Absatz „Der Hall als Pad-Erzeuger“ mit Verweis</td><td>ein Absatz</td></tr>
+<tr><td><a class="xref" href="#k8">B1-08</a> · Abschnitt 3</td><td>Kasten „Effekte stapeln statt Polyphonie“ (Technik 5)</td><td>ein Kasten</td></tr>
+<tr><td><a class="xref" href="#b2-f01">B2-F-01</a></td><td>drei Rezepte, ein Fehlerbild</td><td>vier Listenpunkte</td></tr>
+<tr><td><a class="xref" href="#b3-01">B3-01</a></td><td>Variante „Arp im Hall statt Orgelpunkt“</td><td>ein Listenpunkt</td></tr>
+<tr><td><a class="xref" href="#lab-04">PW-LBE-04</a> · <a class="xref" href="#lab-07">PW-LBE-07</a></td><td>Variante „Drone statt Fahne“; Granulator statt Skies und die Kette Wavetable → Granulator</td><td>je ein Abschnitt</td></tr>
+<tr><td>Anhang B · Quellen · Änderungen</td><td>Marken pr-408 bis 419, Quellenzeile, Eintrag für die nächste Fassung, Inhaltsverzeichnis und Seitenleiste</td><td>Zeilen</td></tr>
+</tbody></table></div>
+<p>B3-04 (Generative Klanglandschaften) wäre der zweite Kandidat; B3-01 Ambient passt besser, weil dort schon der Orgelpunkt und der Raum-Bus stehen. Band 2 bekommt keine neue Seite: <a class="xref" href="#b2-f01">B2-F-01</a> ist genau die Seite für Pad-Techniken, und das Beads-Porträt verweist ohnehin auf das Labor.</p>
+
+<!-- ======================= SCHRITT B ======================= -->
+<h3 id="ad-b">Schritt B · Entwurf für die nächste Fassung</h3>
+<p>Alles ab hier ist übernahmefertig. Jeder Block nennt oben sein Ziel im Bausatz.</p>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach kwp-18"><p class="addon-label">Ziel: werkstatt.html, Reihe Brot und Butter, nach PW-BB-13</p>
+<article class="sample" id="pw-bb-14">
+<span class="sid">PW-BB-14 · Brot und Butter · Stimmen und Flächen</span>
+<h3>Arp im Hall, Grundton zwei Oktaven tiefer</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #39 · seit 21.12.2026</p>
+<p class="kwp-sub">Eine Mono-Stimme, ein Arpeggio, ein weit offener Hall: Die überlappenden Noten werden zur Fläche</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Video: <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a> (The Unperson)</p>
+<div class="facts">
+<div><b>11 Kabel</b><span>Stufe G: 6 Audio, 4 CV, 1 Gate</span></div>
+<div><b>+ 3 · + 8</b><span>Stufe F · Stufe S</span></div>
+<div><b><a class="xref" href="#k4">B1-04</a></b><span>Hauptkapitel</span></div>
+<div><b>≈ 45 min</b><span>Aufbau aller drei Stufen</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Ein Pad braucht keine Polyphonie. Eine einzelne Stimme spielt ein Arpeggio, der Hall hält jeden Ton, bis die nächsten darüberliegen, und aus der Folge wird ein Akkord. Wie viel man vom Arpeggio noch hört, bestimmt der Mischregler des Halls: ganz nass nur Fläche, etwas zurück Arpeggio vor der Fläche. Der Grundton zwei Oktaven unter dem Akkord gibt der Fläche Boden und eine weite Lage.</dd>
+<dt>Lernziel</dt><dd>Den Hall als Klangerzeuger hören, nicht als Raum. Das Fundament vom Matsch trennen: Hochpass im Hall, Grundton trocken.</dd>
+<dt>Module</dt><dd>µYarns · Cali · A-106-5 SEM · NANO SERRA · A-130-8 · 4× Mixer · Milky Way · øchd · Attenuverter 1 · L6 · Passivfader; Stufe F: 258t, Attenuverter 2; Stufe S: aktiver Mult, Beads, A-118-2, SURGES</dd>
+<dt>Prüfstatus</dt><dd>µYarns-Arpeggio, Milky Way, Beads und øchd nach Herstellerangaben <span class="tag tag-h">Hersteller</span>. Alles, was nur aus dem Video stammt, ist am Gerät zu prüfen; die Marken stehen in Anhang B.</dd>
+</dl></div>
+
+<div class="tbl w"><table>
+<thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Arpeggio mit Latch</td><td>µYarns</td><td>Programm SEQ.2 mit Hold, Exquis-Arpeggiator, disting NT Arpeggiator</td></tr>
+<tr><td>Arp-Stimme</td><td>Cali</td><td>258t, Big-O, disting NT Macro Oscillator 2</td></tr>
+<tr><td>Langsamer, freier LFO</td><td>øchd</td><td>FOUR LFO, Egressus mit Länge 1, 281t im Loop</td></tr>
+<tr><td>Hall mit Hochpass</td><td>Milky Way</td><td>MESA, REVERB des Beads (ohne Hochpass)</td></tr>
+<tr><td>Trockener Grundton</td><td>258t OSC 1</td><td>Big-O, Elements mit Dauer-Gate</td></tr>
+<tr><td>Granulare Schicht</td><td>Beads</td><td>disting NT Granulator</td></tr>
+<tr><td>Rauschen mit Bandpass</td><td>A-118-2 → SURGES</td><td>Rauschen in Rings, XDR-Rauschen</td></tr>
+</tbody></table></div>
+
+<h4 id="p-pwbb14">PW-BB-14 · Stufe G · das Arpeggio wird Fläche</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>µYarns</b> (<a href="#fsm-uyarns">MIDI → CV, Arpeggio</a>): Programm, Exquis · <b>Milky Way</b> (<a href="#fsm-milky">Hall</a>): MESA, REVERB des Beads · <b>øchd</b> (<a href="#fsm-ochd">freier LFO</a>): FOUR LFO, Egressus <a class="xref" href="#fsm">Funktion statt Modul</a></p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · µYarns Layout 1M, Arpeggio: ARP RANGE (AR) 1, Modus (AD) UP, TEMPO (TE) etwa 100 · Cali Sägezahn · SEM Tiefpass · SERRA: Attack kurz, Release lang · Milky Way Bank AIRWAYS, Algorithmus 1, Hochpass an</div><div class="why">Greif den Akkord mit dem Grundton zwei Oktaven darunter, etwa A1 · A3 · C4 · E4, und raste ein: START/STOP etwa eine Sekunde halten. <span class="tag tag-h">Hersteller</span> Ob der tiefe Ton im Latch mitläuft und bei UP jede Runde anführt, <span class="tag tag-p" id="pr-408">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">µYarns <b>CV 1</b> → Cali <b>V/OCT</b></div><div class="why">Drei Oktaven auf einer Stimme. Ob der Cali über diesen Bereich sauber trackt, <span class="tag tag-p" id="pr-409">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">µYarns <b>GATE 1</b> → SERRA <b>GATE</b></div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Cali <b>OUT</b> → A-106-5 <b>AUDIO IN</b></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → A-130-8 <b>IN 1</b></div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">SERRA <b>OUT</b> → A-130-8 <b>CV 1</b></div><div class="why">Langes Release: Jeder Ton klingt noch, wenn der nächste kommt.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → Mixer <b>IN 1</b></div><div class="why">Hier wird der Pegel für den Hall gesetzt: Spitzen um ±4 V am ZeroScope. Der Milky Way nimmt ±5 V und sättigt ab ±6,5 V. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Mixer <b>OUT</b> → Milky Way <b>IN 1</b></div><div class="why">IN 1 ist auf IN 2 normalisiert <span class="tag tag-h">Hersteller</span>: mono hinein, stereo heraus.</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Milky Way <b>OUT 1</b> → Passivfader → L6 <b>K3</b></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Milky Way <b>OUT 2</b> → Passivfader → L6 <b>K4</b></div><div class="why">K3 und K4 ganz nach außen.</div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">øchd <b>Ausgang 8</b> → Attenuverter 1 <b>IN A</b></div><div class="why">Der langsamste Ausgang. Der øchd gibt ±5 V; der Attenuverter hält den Hub klein.</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → A-106-5 <b>CV1 IN</b></div><div class="why">Das Filter atmet in Minuten, nicht in Takten.</div></div></li>
+</ol>
+<p class="mh">Startwerte Stufe G</p>
+<div class="knobs">
+{{KNOB:15.5|CABIN PRESSURE|Arp kaum hörbar · 3:30}}
+{{KNOB:14|CABIN FEVER|langer Raum · 2 Uhr}}
+{{KNOB:10|SEM FREQ|dunkel · 10 Uhr}}
+{{KNOB:14|SERRA RELEASE|Töne überlappen · 2 Uhr}}
+{{KNOB:9|ATTEN A #1|ein Hauch · 9 Uhr}}
+</div>
+<p>Ziel vor Richtwert: Erst hörst Du, dann drehst Du. CABIN PRESSURE so weit, bis das Arpeggio als Muster fast verschwindet, der Grundton aber noch als Anschlag erkennbar ist. Ganz nass nimmt der Hochpass den Boden mit; wie weit Du gehen kannst, ist der Sweetspot dieser Karte. Wo der Hochpass des Milky Way einsetzt und wie man ihn schaltet, <span class="tag tag-p" id="pr-410">am Gerät prüfen</span>.</p>
+<div class="check"><b>Kontrollpunkt Stufe G</b> Ein Akkord ist eingerastet. Du hörst eine weiche, stehende Fläche, durch die das Arpeggio nur noch als leises Flimmern läuft. Unten liegt der Grundton, ohne zu dröhnen. Über eine Minute wird die Fläche langsam heller und dunkler, ohne dass ein Takt spürbar ist.</div>
+
+<h4 id="p-pwbb14f">Stufe F · das Fundament trocken</h4>
+<p>Wird die Fläche unten breiig, liegt der Bass zu lange im Hall. Dann übernimmt eine zweite Stimme den Grundton, trocken und mono in der Mitte, und der Hall bekommt nur noch, was über ihm liegt. Das ist der Orgelpunkt aus <a class="xref" href="#k4">B1-04</a>, unter das Arpeggio gelegt.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · den tiefen Ton aus dem Griff nehmen; 258t OSC 1 als Sinus von Hand zwei Oktaven unter den Akkord-Grundton stimmen</div><div class="why">Stimmen nach Gehör gegen den Hall, bis nichts mehr schwebt; Schwebung zwischen trockenem Grundton und Hallresten <span class="tag tag-p" id="pr-411">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → A-130-8 <b>IN 2</b></div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-130-8 <b>CV 2</b></div><div class="why">Nur OFFSET B, ohne Eingang: eine feste Spannung, die den VCA offen hält <span class="tag tag-ok">verifiziert</span>.</div></div></li>
+<li><span class="n audio">14</span><div class="r"><div class="route">A-130-8 <b>OUT 2</b> → Passivfader → L6 <b>K5</b></div><div class="why">Mono, Mitte, kein Hall-Send.</div></div></li>
+</ol>
+<p>Soll der Grundton mit der Harmonie wandern, kommt er vom Programm: <b>SEQ.1 PITCH</b> an <b>OSC 1 1V/OCT</b>, ein Schritt pro Takt. Den Akkord greifst Du dann auf der Taktgrenze neu, wie „Akkord pro Teil“ in Patch <a class="xref" href="#p-9c">9C</a>.</p>
+<div class="check"><b>Kontrollpunkt Stufe F</b> Fader K5 auf und zu: Mit Grundton steht die Fläche auf dem Boden, ohne ihn schwebt sie. Klingt es mit K5 dumpfer statt tiefer, ist der Sinus zu laut oder eine Oktave zu hoch.</div>
+
+<h4 id="p-pwbb14s">Stufe S · drei Schichten</h4>
+<p>Die zweite Technik aus dem Video: Bewegung, Breite und Schichten. Die Arp-Stimme bleibt die Akkordquelle; dazu kommen eine granulare Schicht und Rauschen mit Filter-Sweep, beide in denselben Hall.</p>
+<ol class="cables">
+<li><span class="n audio">15</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → aktiver Mult (statt direkt in Mixer IN 1)</div><div class="why">Kabel 6 wandert an den Mult; ein Zweig geht wie bisher an Mixer <b>IN 1</b>.</div></div></li>
+<li><span class="n audio">16</span><div class="r"><div class="route">aktiver Mult → Beads <b>IN L</b></div><div class="why">Erst stecken, wenn die Stimme spielt: Der Beads stellt seinen Eingangspegel in den ersten fünf Sekunden ein. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">Beads <b>OUT L</b> → Mixer <b>IN 2</b></div></div></li>
+<li><span class="n audio">18</span><div class="r"><div class="route">A-118-2 <b>C NOISE</b> → SURGES <b>IN 1</b></div></div></li>
+<li><span class="n audio">19</span><div class="r"><div class="route">SURGES Bandpass-Ausgang → Mixer <b>IN 3</b></div><div class="why">Name und Lage des Bandpass-Ausgangs <span class="tag tag-p" id="pr-412">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">øchd <b>Ausgang 7</b> → SURGES Cutoff-CV</div><div class="why">Ein zweiter, ebenso langsamer Ausgang, aber nicht synchron zum Filter der Stimme.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">øchd <b>Ausgang 4</b> → Attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Cali <b>LOG FM</b></div><div class="why">Wobble: ATTEN A fast zu, bis die Tonhöhe kaum merklich eiert, wie ein Band.</div></div></li>
+</ol>
+<p class="mh">Startwerte Stufe S</p>
+<div class="knobs">
+{{KNOB:14|Beads SIZE|lange Körner · 2 Uhr}}
+{{KNOB:14|Beads SHAPE|weich · 2 Uhr}}
+{{KNOB:14.5|Beads PITCH|Oktave höher · +12|b}}
+{{KNOB:17|Beads DRY/WET|nur Körner · nass}}
+{{KNOB:9|Beads REVERB|wenig · 9 Uhr}}
+{{KNOB:10|MIXER IN 3|Luft · 10 Uhr}}
+</div>
+<p><b>Lo-Fi.</b> Die gröbste Qualitätsstufe des Beads färbt nur die Beads-Schicht. Ob ihr Grundrauschen im Mix stört oder gerade passt, <span class="tag tag-p" id="pr-413">am Gerät prüfen</span>. Härter wird es mit dem Roboto (<a class="xref" href="#b2-e05">B2-E-05</a>) in der Schicht.</p>
+<div class="check"><b>Kontrollpunkt Stufe S</b> Über der Fläche liegt ein heller, körniger Schimmer eine Oktave höher, darunter ein Rauschen, das wie Wind auf- und abschwillt. Keine Schicht ist für sich auffällig; nimmst Du eine weg, fehlt etwas.</div>
+
+<p class="bst" id="pwbb14-var">Varianten</p>
+<ul class="kwp-var">
+<li><span class="st st-d">mit disting NT</span> <b>Akkord mit wandernder Umkehrung.</b> Statt Arpeggio ein echter Akkord: NT Poly Wavetable, Akkordgenerator auf Shape, Umkehrung auf einen CV-Eingang gelegt, dort ein sehr langsamer øchd-Ausgang. Attack der NT-Hüllkurve lang. Zwei Ausgänge, stereo in den Milky Way; nicht zusammen mit <a class="xref" href="#kwp-21">PW-LNT-01</a> bis 06. Ob die Umkehrung bei langsamer CV sauber umspringt, <span class="tag tag-p" id="pr-414">am Gerät prüfen</span>.</li>
+<li><span class="st st-d">direkt umsetzbar</span> <b>Arpeggio sichtbar.</b> CABIN PRESSURE auf 1 Uhr: Das Muster liegt vor der Fläche. Mit einem Fader am L6 zwischen beiden Zuständen spielen.</li>
+<li><span class="st st-d">direkt umsetzbar</span> <b>Gefrorener Akkord.</b> In Stufe S FREEZE am Beads drücken, dann den nächsten Akkord greifen: Der alte Akkord bleibt als Körnerschicht, der neue läuft darunter. Weiter in <a class="xref" href="#lab-04">PW-LBE-04</a>.</li>
+</ul>
+<div class="ochd-note"><b>Mit dem øchd.</b> Die Karte nutzt drei Ausgänge: 8 für das Filter, 7 für das Rauschen, 4 für den Wobble. Negative Spannung am RATE-Eingang hält alle an <span class="tag tag-h">Hersteller</span>: Die Fläche friert in ihrer Farbe ein. Im Takt statt frei: Egressus mit Länge 1 an denselben Zielen.</div>
+<p class="bst">Wenn es nicht klingt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Fläche unten breiig</td><td>Bass im Hall, Hochpass aus</td><td>Hochpass an, oder Stufe F</td></tr>
+<tr><td>Hall verzerrt</td><td>Stimme zu heiß am Milky Way</td><td>Mixer IN 1 zurück, Spitzen unter ±5 V</td></tr>
+<tr><td>Kein Akkord, nur Folge</td><td>Release zu kurz oder CABIN PRESSURE zu trocken</td><td>SERRA RELEASE und CABIN PRESSURE höher</td></tr>
+<tr><td>Grundton fehlt in der Folge</td><td>Latch hat den tiefen Ton nicht übernommen</td><td>alle Tasten zugleich greifen, dann einrasten</td></tr>
+<tr><td>Beads-Schicht zu laut oder verzerrt</td><td>Eingangsautomatik hat einen leisen Moment gemessen</td><td>Kabel 16 neu stecken, während die Stimme spielt</td></tr>
+</tbody></table></div>
+<p class="bst" id="pwbb14-ref">Querverweise</p>
+<div class="refs">
+<div><b>Band 1</b><span class="id"><a href="#k4">B1-04</a></span> Pads, Drones und Atmosphären<br><span class="id"><a href="#k8">B1-08</a></span> Hall und FX-Stapel</div>
+<div><b>Band 2</b><span class="id"><a href="#b2-f01">B2-F-01</a></span> Pad- und Drone-Techniken<br><span class="id"><a href="#b2-e01">B2-E-01</a></span> Delay, Reverb</div>
+<div><b>Band 3 · PW</b><span class="id"><a href="#b3-01">B3-01</a></span> Ambient<br><span class="id"><a href="#kwp-04">PW-NE-01</a></span> Die Frahm-Fläche<br><span class="id"><a href="#lab-04">PW-LBE-04</a></span> Delay-Fahnen einfrieren</div>
+<div><b>Module</b><span class="id"><a href="#mp-uyarns">MOD-µYarns</a></span> · <span class="id"><a href="#mp-cali">MOD-Cali</a></span><br><span class="id"><a href="#mp-milky-way">MOD-Milky Way</a></span> · <span class="id"><a href="#mp-ochd">MOD-øchd</a></span><br><span class="id"><a href="#mp-beads">MOD-Beads</a></span> · <span class="id"><a href="#mp-surges">MOD-Surges</a></span></div>
+</div>
+{{BACK}}
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="ch04.html · Abschnitt 9 #k4-raum, nach dem ersten Absatz"><p class="addon-label">Ziel: B1-04, Abschnitt 9 „Den Raum von Anfang an mitbauen“, nach dem ersten Absatz</p>
+<p><b>Der Hall als Pad-Erzeuger.</b> Der Raum kann die Fläche auch selbst bauen. Spielt eine einzelne Stimme ein Arpeggio in einen weit offenen Hall, liegen die Töne übereinander, bis aus der Folge ein Akkord wird. Ein Grundton zwei Oktaven tiefer gibt ihm Boden, ein Hochpass im Hall hält den Boden sauber. Das ganze Rezept steht in <a class="xref" href="#pw-bb-14">PW-BB-14</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · Abschnitt 3 Hall, am Ende"><p class="addon-label">Ziel: B1-08, Ende von Abschnitt 3 „Hall“</p>
+<div class="box-c"><dl class="goal">
+<dt>Effekte stapeln statt Polyphonie</dt><dd>Für eine breite Fläche braucht es kein Poly-Modul. Eine Kette in dieser Reihenfolge macht aus einer Stimme ein Pad: erst ein Hall, der verwischt, dann ein Echo, das wiederholt, zuletzt ein Raum, der alles verbindet. Im Pult: der REVERB des Beads mit DENSITY auf 12 Uhr, also ohne Körner <span class="tag tag-h">Hersteller</span>, dann das Morphor Echo, warm durch die Eimerkette, dann der Milky Way. Leichte Sättigung macht der Milky Way selbst: VOLUME ab 3 Uhr <span class="tag tag-h">Hersteller</span>. Für Breite stehen die beiden SURGES zwischen Echo und Milky Way, links und rechts je einer, jeder mit einem eigenen langsamen øchd-Ausgang. Gleicher Pegel links und rechts <span class="tag tag-p" id="pr-419">am Gerät prüfen</span>. Rezept: <a class="xref" href="#pw-bb-14">PW-BB-14</a>.</dd>
+</dl></div>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-f01, Rezepte (Ende der Liste) und Fehlerbilder (erster Punkt)"><p class="addon-label">Ziel: B2-F-01, Ende der Rezepte und Anfang der Fehlerbilder</p>
+<ul>
+<li><b>Arp im Hall.</b> Eine Mono-Stimme spielt ein Arpeggio mit Latch, der Hall steht fast ganz nass; die überlappenden Töne werden zum Akkord. Grundton zwei Oktaven tiefer, Hochpass im Hall. → <a class="xref" href="#pw-bb-14">PW-BB-14</a></li>
+<li><b>Drei Schichten.</b> Akkordquelle, eine Beads-Schicht eine Oktave höher, Rauschen im Bandpass mit langsamem Sweep; alle drei in denselben Hall. → <a class="xref" href="#pw-bb-14">PW-BB-14</a> Stufe S</li>
+<li><b>Granular-Kette.</b> Beads als Wavetable, dahinter der Granulator des disting NT, dann Hall: präzise vorn, verwischt hinten. → <a class="xref" href="#lab-07">PW-LBE-07</a></li>
+</ul>
+<ul>
+<li><b>Fläche ohne Boden:</b> Hochpass im Hall und 100 % nass nehmen den Grundton mit; Mischregler zurück oder den Grundton als trockene Schicht daneben.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-01, Varianten nach Patch B3-01B"><p class="addon-label">Ziel: B3-01 Ambient, Varianten nach Patch B3-01B</p>
+<ul class="kwp-var">
+<li><span class="st st-d">direkt umsetzbar</span> <b>Arp im Hall statt Orgelpunkt.</b> Statt der zweiten Schicht, die alle 8 bis 16 Sekunden die Note wechselt, ein eingerastetes Arpeggio aus dem µYarns in den Raum-Bus, Milky Way fast ganz nass. Der Orgelpunkt aus B3-01A bleibt trocken darunter. Aufbau in <a class="xref" href="#pw-bb-14">PW-BB-14</a>, Stufen G und F.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="beads.html · #lab-04, vor den Workbook-Aufgaben"><p class="addon-label">Ziel: PW-LBE-04, vor den Workbook-Aufgaben</p>
+<h4>Variante · Drone statt Fahne</h4>
+<p>Statt einer verklingenden Fahne ein stehender Drone: Das Delay bekommt so viel Feedback, dass der Klang nicht mehr verklingt, und erst der fertige Drone wandert in den Puffer.</p>
+<ol>
+<li>Arp-Stimme aus <a class="xref" href="#pw-bb-14">PW-BB-14</a> → Lyra8-FX: Delay lang, Feedback hoch, Drive wenig. Ab welchem Feedback der Drone steht, ohne wegzulaufen, <span class="tag tag-p" id="pr-415">am Gerät prüfen</span>.</li>
+<li>Lyra8-FX <span class="jack">MAIN OUT</span> → Beads <span class="jack">IN L</span>, erst wenn der Drone steht: Die Eingangsautomatik misst die ersten fünf Sekunden. <span class="tag tag-h">Hersteller</span></li>
+<li>Der Lyra8-FX ist mono. Ob der Klon mit nur <span class="jack">IN L</span> mono arbeitet und dann den längeren Puffer hat, <span class="tag tag-p" id="pr-416">am Gerät prüfen</span>. Breite kommt vom REVERB des Beads und vom Milky Way.</li>
+<li>FREEZE. Der zweite Sequencer spielt den Drone: OTF oder Programm SEQ.1 an <span class="jack">PITCH CV</span>, das Gate über die Gate-Verzögerung aus <a class="xref" href="#lab-01">PW-LBE-01</a> an <span class="jack">SEED</span>.</li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="beads.html · #lab-07, Tabelle (Zeile Zweiter Granular-Prozessor) und neuer Abschnitt vor den Workbook-Aufgaben"><p class="addon-label">Ziel: PW-LBE-07, Tabellenzeile und neuer Abschnitt</p>
+<div class="tbl w"><table>
+<thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Zweiter Granular-Prozessor</td><td>disting NT Granulator</td><td>Clouds-Klone, Morphor Echo mit kurzen, bewegten Taps (verwischt, aber nicht granular)</td></tr>
+</tbody></table></div>
+<h4>Kette · Wavetable → Granulator → Raum</h4>
+<p>Der Beads spielt ohne Eingang als Wavetable-Oszillator, wie in <a class="xref" href="#lab-01">PW-LBE-01</a>. Der Granulator des disting NT nimmt ihn auf und verwischt ihn zu einer streicherartigen Fläche; der Milky Way kommt zuletzt. Der NT braucht dafür zwei Ausgänge.</p>
+<ol>
+<li>Beads <span class="jack">OUT L</span> → NT-Eingang 1. Granulator: Record an, Drone 1 an, Körner um 200 ms, weiche Hüllkurve. Puffer bis 32 s <span class="tag tag-h">Hersteller</span>.</li>
+<li>Beads: DRY/WET ganz nass, REVERB fast zu, sonst klingt die Kette doppelt verhallt <span class="tag tag-p" id="pr-418">am Gerät prüfen</span>.</li>
+<li>NT-Ausgänge 1 und 2 → Mixer → Milky Way <span class="jack">IN 1</span> und <span class="jack">IN 2</span>, Spitzen um ±4 V. Pegel am NT-Eingang und ob aus dem Mono-Eingang ein Stereo-Bild wird, <span class="tag tag-p" id="pr-417">am Gerät prüfen</span>.</li>
+<li>Gespielt wird weiter der Beads: OTF an <span class="jack">PITCH CV</span>, Gate-Verzögerung an <span class="jack">SEED</span>. Der Granulator folgt, weil er laufend aufnimmt.</li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · je Abschnitt: PW-BB-14 neu nach PW-BB-13; B1-08; PW-LBE-04; PW-LBE-07"><p class="addon-label">Ziel: Anhang B, Prüfliste (Zähler dann 412 Marken)</p>
+<h4 class="pr-h"><a href="#pw-bb-14">PW-BB-14</a> Arp im Hall, Grundton zwei Oktaven tiefer</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="408"><span>µYarns-Arpeggio mit weiter Lage: Läuft der Grundton zwei Oktaven unter dem Akkord im Latch mit, und führt er bei UP jede Runde an?</span></label> <a class="pr-go" href="#pr-408" aria-label="zur Stelle 408">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="409"><span>Cali: sauberes Tracking über drei Oktaven (etwa A1 bis E4) für die Arp-Stimme.</span></label> <a class="pr-go" href="#pr-409" aria-label="zur Stelle 409">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="410"><span>Milky Way: Hochpass im Hall zuschalten, Einsatzfrequenz; wie nass darf CABIN PRESSURE werden, bis der Grundton fehlt?</span></label> <a class="pr-go" href="#pr-410" aria-label="zur Stelle 410">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="411"><span>258t OSC 1 als trockener Grundton: zwei Oktaven unter dem Akkord stimmen, Schwebung gegen die Hallreste.</span></label> <a class="pr-go" href="#pr-411" aria-label="zur Stelle 411">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="412"><span>SURGES: Name und Lage des Bandpass-Ausgangs und des Cutoff-CV-Eingangs für den Rausch-Sweep.</span></label> <a class="pr-go" href="#pr-412" aria-label="zur Stelle 412">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="413"><span>Beads, gröbste Qualitätsstufe auf der Arp-Schicht: Grundrauschen im Mix?</span></label> <a class="pr-go" href="#pr-413" aria-label="zur Stelle 413">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="414"><span>disting NT Poly Wavetable: Umkehrung (0–3) auf einen CV-Eingang gelegt; springt sie bei langsamer CV sauber um?</span></label> <a class="pr-go" href="#pr-414" aria-label="zur Stelle 414">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#k8">B1-08</a> FX, Feedback und räumlicher Klang</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="419"><span>Zwei SURGES als Stereo-Swell zwischen Morphor Echo und Milky Way: gleicher Pegel links und rechts.</span></label> <a class="pr-go" href="#pr-419" aria-label="zur Stelle 419">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#lab-04">PW-LBE-04</a> Delay-Fahnen einfrieren</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="415"><span>Lyra8-FX als Drone-Delay: ab welchem Feedback steht der Drone, ohne wegzulaufen?</span></label> <a class="pr-go" href="#pr-415" aria-label="zur Stelle 415">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="416"><span>Beads mit nur IN L: mono oder stereo, und gilt dann der längere Puffer?</span></label> <a class="pr-go" href="#pr-416" aria-label="zur Stelle 416">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#lab-07">PW-LBE-07</a> Zwei Granular-Welten</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="417"><span>disting NT Granulator: Pegel von Beads OUT L am NT-Eingang; wird aus dem Mono-Eingang ein Stereo-Bild?</span></label> <a class="pr-go" href="#pr-417" aria-label="zur Stelle 417">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="418"><span>Kette Beads → Granulator → Milky Way: klingt sie mit wenig Beads-REVERB noch doppelt verhallt?</span></label> <a class="pr-go" href="#pr-418" aria-label="zur Stelle 418">↗&nbsp;Stelle</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="anhang.html · Quellen, nach der Zeile zum Beads-Labor"><p class="addon-label">Ziel: Quellen, nach der Zeile zum Beads-Labor</p>
+<ul>
+<li>Ergänzt für Add-on A1 (21. Dezember 2026), Pads: <b>The Unperson</b> · <a href="https://www.youtube.com/watch?v=SE50fVYNsCE" target="_blank" rel="noopener">How to Make Pads with Modular Synthesizers!</a>, Grundlage von <a class="xref" href="#pw-bb-14">PW-BB-14</a> und den Varianten in <a class="xref" href="#lab-04">PW-LBE-04</a> und <a class="xref" href="#lab-07">PW-LBE-07</a>. disting NT Granulator, Arpeggiator und Akkordgenerator nach dem Handbuch v1.20.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Ziel: „Was sich geändert hat“, Eintrag für die Fassung, in die das Add-on einfließt</p>
+<h4 id="aend-pads">Fassung 3.xx · Pads nach The Unperson</h4><ul><li><b>Neue Karte</b> <a class="xref" href="#pw-bb-14">PW-BB-14</a> „Arp im Hall, Grundton zwei Oktaven tiefer“ (Karte #39) mit den Stufen G, F und S.</li><li><b>Varianten</b> in <a class="xref" href="#lab-04">PW-LBE-04</a> (Drone statt Fahne) und <a class="xref" href="#lab-07">PW-LBE-07</a> (Granulator des disting NT statt Skies, Kette Wavetable → Granulator).</li><li><b>Einschübe</b> in <a class="xref" href="#k4">B1-04</a> (Hall als Pad-Erzeuger), <a class="xref" href="#k8">B1-08</a> (Effekte stapeln), <a class="xref" href="#b2-f01">B2-F-01</a> (drei Rezepte, ein Fehlerbild) und <a class="xref" href="#b3-01">B3-01</a> (Variante).</li><li><b>Prüfliste</b> um 12 Marken erweitert (pr-408 bis 419).</li></ul>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Seitenleiste und Inhaltsverzeichnis nach kwp-18; Teil I Tabelle Brot und Butter bis 14; werkstatt.html Übersichtstabelle #pw-bub"><p class="addon-label">Ziel: Seitenleiste, Inhaltsverzeichnis, Teil I und Übersicht Brot und Butter</p>
+<p class="mono">Seitenleiste (nach BB-13):</p>
+<nav class="addon-nav"><a href="#pw-bb-14">BB-14 · Arp im Hall</a></nav>
+<p class="mono">Inhaltsverzeichnis (nach BB-13):</p>
+<ul class="toc-list"><li><a href="#pw-bb-14"><span class="ti">BB-14</span>Arp im Hall, Grundton zwei Oktaven tiefer</a></li></ul>
+<p class="mono">Teil I, Zeile Brot und Butter: „PW-BB-01 bis 13“ wird zu „PW-BB-01 bis 14“.</p>
+<p class="mono">Übersicht Brot und Butter in werkstatt.html (nach PW-BB-13):</p>
+<div class="tbl w"><table><thead><tr><th>Karte</th><th>Titel</th><th>worum es geht</th></tr></thead><tbody>
+<tr><td class="mono"><a class="xref" href="#pw-bb-14">PW-BB-14</a></td><td>Arp im Hall, Grundton zwei Oktaven tiefer</td><td>Eine Mono-Stimme wird im weit offenen Hall zur Fläche, der Grundton bleibt sauber</td></tr>
+</tbody></table></div>
+</div>
+
+<h3 id="ad-mig">Migration</h3>
+<ul>
+<li>Jeder Block mit Zielangabe wandert in die genannte Datei; der Rahmen „Ziel: …“ fällt weg. Die Karte bekommt die ID <code>pw-bb-14</code>, weil die alten Schemata kwp, stp und lab nur für bestehende Karten gelten.</li>
+<li>Die englischen Zeilen liegen in <code>addon/pads/i18n/en.json</code> im Format der Übersetzung (h, k, de, en). Beim Übernehmen kommen sie in die Datei des Zielteils unter <code>i18n/en/</code>; die Hashes passen, solange der deutsche Text gleich bleibt.</li>
+<li>Prüfmarken pr-408 bis 419 sind vergeben; vor der Übernahme prüfen, ob ein anderer Thread inzwischen Nummern ab 408 benutzt hat.</li>
+<li>Fundstellen „PW BB-14“ in der Modulübersicht und den Porträts von µYarns, Cali, A-106-5, NANO SERRA, A-130-8, Mixer, Milky Way, øchd, Attenuverter, L6, Passivfader, 258t, aktiver Mult, Beads, A-118-2 und SURGES ergänzen.</li>
+</ul>
+{{BACK}}
+</section>

@@ -1,0 +1,19 @@
+# Add-ons zum 3F4-Lab Workbook
+
+Vorläufige Ergänzungen, die neben dem Buch entstehen, damit die laufende Übersetzung ungestört bleibt.
+Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie gesammelt übernommen.
+
+| Add-on | Inhalt | Stand |
+|---|---|---|
+| `pads/` (A1) | Pads nach The Unperson: Prüfbericht, Karte PW-BB-14 (#39), Einschübe B1-04, B1-08, B2-F-01, B3-01, PW-LBE-04, PW-LBE-07, Prüfmarken pr-408–419 | 21.12.2026, Basis Fassung 3.24 |
+
+## Aufbau eines Add-ons
+- `<name>/<name>.html` deutsche Quelle im Markup des Buchs; jeder Einschub steckt in `<div class="addon-ziel" data-ziel="Datei · Stelle">`.
+- `<name>/<name>.en.html` englische Parallelfassung mit identischem Markup (nur zum Schreiben und Abgleichen).
+- `<name>/i18n/en.json` Zeilen im Format der Übersetzung (h, k, de, en), erzeugt mit `python3 addon/build_addon.py <name> --align addon/<name>/<name>.en.html`.
+- Vorschau bauen: `python3 addon/build_addon.py <name>` → `docs/addon/<name>/index.html` und `docs/addon/<name>/en/index.html` (GitHub Pages: https://xof-112.github.io/3f4-lab-workbook/addon/<name>/).
+
+## Übernahme ins Buch
+1. Jeden `addon-ziel`-Block ohne Rahmen und `addon-label` an die genannte Stelle setzen.
+2. Die Zeilen aus `i18n/en.json` in `i18n/en/<zielteil>.json` übernehmen (`python3 tools/i18n.py extract` danach, dann `apply`); die Hashes bleiben gleich, solange der deutsche Text gleich bleibt.
+3. Prüfmarken-Nummern gegen den aktuellen Stand prüfen, Fundstellen in Modulübersicht und Porträts ergänzen, neue Fassung eintragen.
