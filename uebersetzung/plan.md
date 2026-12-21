@@ -10,6 +10,10 @@ Stand: 21.12.2026, auf Basis von Fassung 3.15 (Repo xof-112/3f4-lab-workbook, Co
 - **Spätere Änderungen am Deutschen:** Jede JSON-Zeile trägt einen Hash des deutschen Textes. „Nachziehen“ (unten) übersetzt nur die Zeilen, deren Hash sich geändert hat.
 - **Budget:** Eine Etappe hat etwa 10.000–15.000 Wörter. Das ist ungefähr eine Etappe pro 5-Stunden-Fenster, höchstens zwei. Plane 2–3 Etappen pro Woche, früh in der Woche (Reset Freitag 15 Uhr), und hör bei etwa 60 % Wochenverbrauch auf, damit Platz für Aurora bleibt.
 
+## Kürzel und IDs bleiben deutsch
+
+Alle Kürzel bleiben in der englischen Fassung genau so wie im Deutschen: B1-04, B2-F-03, MOD-øchd und ab Fassung 3.17 auch die neuen Kartenkürzel in Band 4 (PW-BB-04, PW-KL-02, PW-NE-01, PW-NB-01, PW-LBE-03, PW-LMO-01, PW-LNT-02) samt laufender Nummer #1–38. So zeigen Links, Videos und Notizen in beiden Sprachen auf dieselbe Karte. Das Glossar erklärt jedes Kürzel einmal auf Englisch (z. B. „PW = Patch Workshop, the card library“), und in der englischen Einleitung zu Band 4 steht ein Satz dazu. Übersetzt wird nur die Zeile unter der Kartenüberschrift, etwa „Card #12 · since November 2026 · formerly KWP-12“.
+
 ## Ablauf pro Etappe
 
 1. Einen neuen Thread im Projekt öffnen, z. B. „Übersetzung Etappe 3“.
@@ -50,8 +54,8 @@ Etappe:
 | 10 | band2.html, Teil 4: Modulporträts | ca. 13.000 |
 | 11 | band3.html, Teil 1: Grundpatch, B3-01 bis B3-03 | ca. 10.000 |
 | 12 | band3.html, Teil 2: B3-04, B3-05, Stilvergleich | ca. 9.500 |
-| 13 | werkstatt.html, Teil 1 (erste Hälfte der KWP-Karten) | ca. 15.000 |
-| 14 | werkstatt.html, Teil 2 (Rest der KWP-Karten, NT-Exkurs) | ca. 14.800 |
+| 13 | werkstatt.html, Teil 1 (erste Hälfte der Karten in Band 4) | ca. 15.000 |
+| 14 | werkstatt.html, Teil 2 (Rest der Karten in Band 4, NT-Exkurs) | ca. 14.800 |
 | 15 | beads.html, stp.html | 14.000 |
 | 16 | pruefen.html (Teil VI, Prüfliste) | 11.200 |
 | 17 | Grafikbeschriftungen in figs*.py (über eine Wörterliste, nicht im Code übersetzen), Sprachumschalter DE/EN in beiden Fassungen, Endprüfung | – |
