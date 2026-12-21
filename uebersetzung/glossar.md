@@ -233,3 +233,33 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 ## Nachträge
 
 (Neue Begriffe hier anhängen: Deutsch | Englisch | Etappe.)
+
+| Deutsch | Englisch | Etappe |
+|---|---|---|
+| Kontrollpunkt | checkpoint | 1 |
+| Teil (Formteil eines Stücks, Formleiste) | section | 1 |
+| Formleiste | form bar | 1 |
+| Learning (Lehre aus dem Pult) | lesson | 1 |
+| Startwerte | starting values | 1 |
+| Hörübung | listening exercise | 1 |
+| Kompositionsaufgabe | composition task | 1 |
+| Ausgearbeitet in Teil II | Written out in Part II | 1 |
+| Fließtext | body text | 1 |
+| Prüfmarke, Marke | check mark, mark | 1 |
+| Kasten, Erklärkasten | box, explanation box | 1 |
+| Seitenleiste | sidebar | 1 |
+| Fassungsnummer | version number | 1 |
+| Verzeichnisse | indexes | 1 |
+| Nachbau / Vorbild(-Modul) | clone / model (module) | 1 |
+| Joker (disting NT) | joker | 1 |
+| Klangwege-Karte | sound-path card; der Titel „Klangwege im Pult“ bleibt deutsch in “…”, beim ersten Mal mit (sound paths through the rack) | 1 |
+| Fahne (Delay, Hall) | tail | 1 |
+| Griff, Griffplan | move, move plan | 1 |
+| Halbton (HT) | semitone (st) | 1 |
+| K1 … K6 (Kanäle am L6, 281t) | ch 1 … ch 6 | 1 |
+| Mischpult (L6) | mixing desk | 1 |
+| STUMM (Simulator) | MUTED | 1 |
+| Moll, Moll-Pentatonik | minor, minor pentatonic | 1 |
+| Vorlesen: Pause / Weiter / Von vorn | Pause / Resume / From the top | 1 |
+| Leiste ausblenden | Hide bar | 1 |
+| Modul · Hersteller · Kategorie (Inhaltsverzeichnis) | module · maker · category, Kategorie klein (oscillator, filter, random, effect, voice …) | 1 |
