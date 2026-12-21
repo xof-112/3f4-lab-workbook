@@ -31,6 +31,8 @@ Mach genau die Etappe unten, nichts sonst:
 - Glossar strikt einhalten; neue Fachbegriffe ans Glossar anhängen.
 - Modulnamen, Buchsen- und Reglernamen (z. B. CUTOFF, OUT 1) und IDs bleiben wie sie sind.
 - Ton: klar, freundlich, Du → "you", kurze Sätze; britisch oder amerikanisch laut Glossar.
+- Nicht zu direkt aus dem Deutschen übersetzen: Sinn und Ton übertragen, nicht den Satzbau
+  (siehe Glossar, Grundsätze „Nicht zu wörtlich“).
 - Danach python3 build.py --lang en, Link- und ID-Prüfung, fortschritt.md abhaken,
   committen (Autor xof-112) und auf main pushen. Melde kurz: fertig, Wörter, offene Fragen.
 Wenn das Limit knapp wird: lieber eine halbe Datei sauber committen als nichts.

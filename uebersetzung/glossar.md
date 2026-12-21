@@ -6,6 +6,7 @@ Entwurf aus Etappe 0, 21.12.2026. Jede Etappe hält sich strikt daran und hängt
 
 - **Schreibweise: amerikanisches Englisch** (color, center, analog, behavior, program, meter). Grund: Die meisten Eurorack-Handbücher und Foren schreiben amerikanisch; `_code.json` stellt Zahlen und Vorlesestimme deshalb auf `en-US`. **Entschieden von xof am 21.12.2026:** gängig geht vor charmant.
 - **Ton:** klar, freundlich, kurze Sätze. Du → „you“. Imperativ bleibt Imperativ („Patch OUT 1 to …“). Keine Füllwörter, keine Marketing-Sprache.
+- **Nicht zu wörtlich (xof, 21.12.2026):** Sinn und Ton übertragen, nicht Satzbau und Wortwahl. Englisch soll klingen, als wäre es auf Englisch geschrieben; Fügungen wie „Everything here is in development“ oder „dose the depth“ (dosieren) wirken gewollt, nicht gekonnt. Lieber umstellen, zwei Sätze daraus machen oder ein gängiges Verb nehmen (set, scale, bring in). Glossarbegriffe, Kürzel, Buchsen- und Reglernamen bleiben trotzdem fest. Typische Germanismen: dosieren → set/scale (nie „dose“), „So that you …, we …“ → „To …“, „X liegt darunter“ → „runs underneath“, „als LFO FOUR LFO“ → „FOUR LFO as an LFO“.
 - **Bleibt unverändert:** Modulnamen (Tiptop 281t, Eowave Volcan, Endorphin.es Milky Way, Befaco Muxlicer, Doepfer A-118-2 …), Buchsen-, Regler- und Schalternamen in Versalien (CUTOFF, OUT 1, MIX, PLAY STEP), Produktnamen (disting NT, NTX-8CV, L6, µYarns, Beads), alle IDs, Anker und Kürzel (B1-04, B2-F-03, B3-00, KWP-12, STP-01, PW-BB-04, MOD-øchd, pr-390, #1–38). Das Werkzeug lässt Zeilen ohne Kleinbuchstaben automatisch stehen.
 - **Zahlen:** Dezimalpunkt statt Komma (6,5 V → 6.5 V), Einheit mit Leerzeichen wie im Deutschen (5 V, 110 Hz, −24 dB). Das Minuszeichen − bleibt. Tausender ohne Trennzeichen bis 9999, darüber mit Komma (12,000).
 - **Reglerstellungen:** „12 Uhr“ → „12 o’clock“, „ganz links“ → „fully CCW“, „ganz rechts“ → „fully CW“, „Mitte“ → „center“.
@@ -334,3 +335,37 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Auftakt | pickup | 4 |
 | Zuspitzung (Formteil) | build-up | 4 |
 | Funktionsnamen in „Geht auch mit“: Matrix-Sequencer, Zufallsschleife, Pulse, Drums mit Effekt, Drum-Samples, euklidische Gates | matrix sequencer, random loop, pulses, drums with effect, drum samples, Euclidean gates | 4 |
+| Insert / Send/Return / Schleife (Effekt einbinden) | insert / send/return / loop | 5 |
+| Throw (Dub) | throw | 5 |
+| Rückweg (einer Schleife) | return path | 5 |
+| Schleifenverstärkung, Verstärkung pro Runde | loop gain, gain per pass | 5 |
+| Runde (Durchgang durch die Schleife) | pass | 5 |
+| aufschaukeln / ausklingen | run away / die away | 5 |
+| Pegelsicherheit | safe levels | 5 |
+| Notbremse | emergency brake | 5 |
+| Begrenzer | limiter | 5 |
+| Wiederholung (Delay) | repeat | 5 |
+| Tap, Abgriff | tap | 5 |
+| Zählspur | counting track | 5 |
+| Eimerkettendelay | bucket-brigade delay (BBD) | 5 |
+| Vorverzögerung / Nachhallzeit / Dämpfung | predelay / decay / damping | 5 |
+| Kamm(filter) / Kerbe | comb (filter) / notch | 5 |
+| Allpass | all-pass | 5 |
+| Durchsickern des Trägers | carrier bleed | 5 |
+| Mono-Probe | mono test | 5 |
+| Gegenprobe | cross-check (wie Abgleich) | 5 |
+| Spirale (Patch 8C, PW-NB-02) | spiral | 5 |
+| Songpult | song desk | 5 |
+| Phrasenzähler / Riser / Downlifter | phrase counter / riser / downlifter | 5 |
+| Teilgrenze, Grenze | section boundary, boundary | 5 |
+| Dichte / Energie | density / energy | 5 |
+| Besetzung | lineup | 5 |
+| Hebel (im Pult) | control | 5 |
+| Rückung | key change (up) | 5 |
+| Vorhalt | suspension | 5 |
+| Eingriff, freie Hand | intervention, free hand | 5 |
+| Durchlauf (Form, Muxlicer) | run, play-through (Formleiste: „Play through“) | 5 |
+| Bogen / Treppe mit Bruch / zwei Wellen | arc / staircase with a break / two waves | 5 |
+| Rausch-Riser / Ratchet-Wirbel / Lücke / Becken | noise riser / ratchet roll / gap / crash | 5 |
+| Rahmen (generativ) / Tonvorrat / Ausmaß | frame / pitch set / extent | 5 |
+| Ton an (Formleiste) | Sound on | 5 |

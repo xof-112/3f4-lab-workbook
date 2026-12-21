@@ -11,7 +11,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 2 | `body2`, `ch02`, `ch03` | 14.300 | ✅ 21.12.2026, Commits 2207360, d679e20 und der Abschluss-Commit danach |
 | 3 | `ch04`, `ch05` | 18.300 | ✅ 21.12.2026, Commits dbd8265 und der Abschluss-Commit danach |
 | 4 | `ch06`, `ch07` | 10.900 | ✅ 21.12.2026, Commits ce7f637 und der Abschluss-Commit danach |
-| 5 | `ch08`, `ch09` | 17.600 | ☐ |
+| 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 2 × ch08/ch09 und der Abschluss-Commit danach; dazu Stilpass über Etappen 1–4 |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ☐ |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ☐ |
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
@@ -73,6 +73,14 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Die Beschriftungen der Leo-Leo-Panelkarte in ch06 („Regeln für Lauf“, „ABCD und DCBA“, „Zahlen = Reihenfolge der Schritte …“) kommen aus `figs*.py` und bleiben bis Etappe 17 deutsch. Sonst meldet `german` für Kapitel 06/07 nichts.
 - „Geht auch mit“: Für „als LFO FOUR LFO“ gibt es in ch05 zwei Fassungen („as an LFO“ / „as LFO“); ch06 nimmt durchgehend „as an LFO FOUR LFO“.
 - Neue Funktionsnamen in „Geht auch mit“: Matrix-Sequencer → matrix sequencer, Zufallsschleife, Pulse → random loop, pulses, Drums mit Effekt → drums with effect, Drum-Samples → drum samples, euklidische Gates → Euclidean gates (stehen auch im Glossar).
+
+## Etappe 5: Hinweise
+
+- Neue Stilregel „nicht zu wörtlich“ (xof, 21.12.2026) steht im Glossar unter Grundsätze und im Grundprompt in `plan.md`.
+- Stilpass über Etappen 1–4 (body1, body2, ch02–ch07): Germanismen gesucht und gezielt geglättet, kein kompletter Neuübersatz. Vor allem „dose/dosing“ (17 Zeilen) → set/scale, dazu einzelne Sätze wie „How time comes about in the rack“ → „Where time comes from in the rack“, „Goal before guide value“ → „What you hear comes first“, „thrift rule“, „So that you can still steer …“.
+- „Geht auch mit“: „als LFO FOUR LFO“ heißt jetzt überall „FOUR LFO as an LFO“ (ch02–ch09), in ch05 „cycling, as an LFO“.
+- In ch08/ch09 bleiben nur Grafiktexte aus `figs*.py` deutsch (Etappe 17), z. B. „Throw: Hüllkurve, Gate“, „4 Allpässe“, „nur Abhören“ und die aria-labels der Figuren.
+- Die Spielplatz-Texte der Formleiste kommen aus `script` (Etappe 1); die Knopfbeschriftungen in ch09 folgen ihnen („hard cut allowed“, „Sound on“).
 
 ## Offene Punkte
 
