@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 3.22, 21. Dezember 2026 (Porträts im Inhaltsverzeichnis mit Hersteller und Funktion; seit 3.21 Bauplan Band 4; seit 3.13 Band 4 Patch-Werkstatt (werkstatt.html, stp.html, beads.html), KWP-Register Anhang A, Prüfliste Anhang B; seit 3.18 Kartenkürzel PW-BB/NB/KL/NE/LBE/LMO/LNT und Kartennummer #1–38; keine Rack-Positionen, HP-Breiten oder Gehäuseangaben; Prüfliste 400 Marken. Einzelheiten je Fassung in „Was sich geändert hat“ (body1.html).)
+Stand: Fassung 3.23, 21. Dezember 2026 (Porträts mit Punkten, meta charset utf-8; Porträts im Inhaltsverzeichnis mit Hersteller und Funktion; seit 3.21 Bauplan Band 4; seit 3.13 Band 4 Patch-Werkstatt (werkstatt.html, stp.html, beads.html), KWP-Register Anhang A, Prüfliste Anhang B; seit 3.18 Kartenkürzel PW-BB/NB/KL/NE/LBE/LMO/LNT und Kartennummer #1–38; keine Rack-Positionen, HP-Breiten oder Gehäuseangaben; Prüfliste 400 Marken. Einzelheiten je Fassung in „Was sich geändert hat“ (body1.html).)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
