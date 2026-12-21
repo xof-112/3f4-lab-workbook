@@ -409,3 +409,23 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Frequenzverschieber / Seitenband / Träger | frequency shifter / sideband / carrier | 7 |
 | ganzzahliges / krummes Verhältnis | whole-number / odd ratio | 7 |
 | Probe (kurzer Test am Gerät, „Probe in zwei Minuten“) | test („A two-minute test“) | 7 |
+| Grundöffnung (VCA mit Pegelregler) | base opening | 8 |
+| verteilen / abschwächen / umdrehen und verschieben (Makro) | split / attenuate / invert and offset | 8 |
+| Ziel = Makro × Faktor + Offset | destination = macro × factor + offset | 8 |
+| Gleichlauf / Gegenlauf / Fenster / Morph (Makromuster) | in step / against each other / window / morph | 8 |
+| Adresse (Muxlicer ADDRESS CV) | address | 8 |
+| Kette, Teil-Pattern (OTF PATTERN CHAIN) | chain, sub-pattern | 8 |
+| Step-Gates (OTF) | step gates | 8 |
+| Weg A / B / C (Sync-Kopplung) | way A / B / C | 8 |
+| Stärke / Haken (Tabellenkopf) | strength / catch | 8 |
+| Kenngrößen (Tabellenkopf Effekte) | parameters | 8 |
+| Kreuzkopplung | cross-coupling | 8 |
+| Signalarchitektur / Pegelmanagement / sichere Fehlersuche | signal architecture / gain staging / safe troubleshooting | 8 |
+| Halbieren (Fehlersuche) / Abzweig (Messen) | halve / branch | 8 |
+| Signalverfolger / Testton / Pegelplan | signal tracer / test tone / level plan | 8 |
+| Effektivwert | RMS | 8 |
+| Busplatinen-Kabel | bus board ribbon cable | 8 |
+| Pitch-Modus / Robot-Modus (Roboto) | pitch mode / robot mode | 8 |
+| Ruhepunkt (CV) | resting point | 8 |
+| Laufzeit (Latenz eines Effekts) | latency | 8 |
+| Umschalten oder Halten (Gate-Verhalten) | toggle or hold | 8 |

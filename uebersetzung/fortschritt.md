@@ -14,7 +14,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 5 | `ch08`, `ch09` | 17.600 | ✅ 21.12.2026, Commits 9f8ed53, 218cb63, 4a25e67; dazu Stilpass über Etappen 1–4 |
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ✅ 21.12.2026, Commits a98b8ce, 2f1611e, 23a3e56, 6b97615 und der Abschluss-Commit danach |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ✅ 21.12.2026, Commits der Etappe 7 (Zwischenstände und Abschluss-Commit) |
-| 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ☐ |
+| 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ✅ 21.12.2026, Commit der Etappe 8 |
 | 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ☐ |
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ☐ |
 | 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ☐ |
@@ -96,6 +96,13 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Die `german`-Prüfung meldet im Abschnitt B2-A/B nur Grafiktexte aus `figs7.py` (Schwellen-Grafik in A-01, Clipping-Grafik und Kanalplan in A-02); die kommen in Etappe 17.
 - Tabellenköpfe der Swarm-Buchsen („Ein · Aus“) → “In · Out”; Swarm-Modellnamen (Organ, Strings, Reed …) und Reglernamen in Kleinschrift (spread, character, in, voice vol) bleiben wie auf dem Panel.
 - „dosieren“ auch hier vermieden: „Jedes Ziel bekommt seine Dosis“ → “Each destination gets its own amount”, „über einen Send dosiert“ → “amount set with a send”.
+
+## Etappe 8: Hinweise
+
+- 732 offene Zeilen in B2-C-01 bis B2-E-05 übersetzt (rund 11.600 Wörter). Kartentitel und Abschnittsverweise wie in Etappe 3–7 („patch 5C“, „side note 5S“, „extensions“, „variation 3“); Patch 5C heißt im Text wie in ch05 “Distance”.
+- „Programm“ (Cre8audio) bleibt ohne Artikel („Programm leads“, „Programm’s CHANCE IN“).
+- Die `german`-Prüfung meldet im Abschnitt B2-C bis B2-E nur Grafiktexte aus `figs*.py` (Hüllkurven-Grafik in C-01 „Trigger genügt“, Halbierungs-Grafik in E-04); die kommen in Etappe 17.
+- Roboto (E-05): „am Gerät prüfen“ steht oft mitten im Satz; im Englischen dann mit Doppelpunkt davor („How long the delay is: check on hardware“).
 
 ## Offene Punkte
 
