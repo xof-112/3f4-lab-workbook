@@ -1,0 +1,197 @@
+<section class="part" id="addon-robo">
+<div class="part-h"><span class="pn">Add-on A2 · provisional</span><h2>Robot drums, round two · Reworking PW-BB-03</h2></div>
+{{READER}}
+<p class="lede">Four additions to <a class="xref" href="#stp-03">PW-BB-03</a> that grew out of xof’s questions and a test on the rack: the base patch without a mult, the matrix mixer in front of the Roboto, a glitch variation with the A-151, and the answer to whether ROBOT toggles or holds. The add-on sits next to the book and changes no file of the main book. Every block names its destination and moves over once the translation is done.</p>
+<div class="box-c"><dl class="goal">
+<dt>Status</dt><dd>Add-on A2 of December 22, 2026, based on version 3.25.</dd>
+<dt>From the rack</dt><dd>Just two things: the Blck_Noir sends its stereo output dry to the L6 and its mono output into the Roboto. And the <span class="jack">ROBOT</span> jack toggles, it doesn’t hold.</dd>
+<dt>Suggestion</dt><dd>Everything else, meaning the source levels, the glitch layout, the knob settings and the two-pulse solution, hasn’t been played yet and is marked <span class="tag tag-p">check on hardware</span>.</dd>
+</dl></div>
+
+<h3 id="ar-a">Finding · ROBOT toggles</h3>
+<p>With <b>I/O 4</b> of the A-151 patched to <span class="jack">ROBOT</span>, robot mode is on for one run and off for the next. The Roboto switched each time the A-151 <b>left</b> step 4; on the attenuverter, OFFSET was fully CCW and ATTEN at 12 o’clock. So a sustained gate doesn’t hold the mode: every pulse acts like a press of the button.</p>
+<p>That gives this add-on its rule: <b>a window takes two short pulses</b>, one to switch on and one to switch off. The easiest source for both is a drum track on the Programm. Its gates are only 10 ms long by default <span class="tag tag-h">Maker</span>, so it doesn’t matter whether the Roboto responds to the rising or the falling edge.</p>
+
+<h3 id="ar-b">Draft for the next version</h3>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, Kopf, Kern-Idee, Module, Prüfstatus"><p class="addon-label">Destination: stp.html, PW-BB-03, top of the card (replaced)</p>
+<div class="facts">
+<div><b>7 cables</b><span>3 audio, 2 CV, 2 gate</span></div>
+<div><b><a class="xref" href="#b2-e05">B2-E-05</a></b><span>The Roboto in my rack</span></div>
+<div><b>≈ 15 min</b><span>Setup including levels</span></div>
+<div><b>+ matrix · + glitch</b><span>Variations 3 and 4</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Core idea</dt><dd>The Blck_Noir has two mix outputs, and both work at once: the stereo output holds the dry groove, the mono output feeds the Roboto. The wet path is a layer you bring in with a fader. A drum track on the Programm switches robot mode on in the fourth bar and off again on the next downbeat. A pitch sequence only works in pitch mode <span class="tag tag-h">Maker</span>, so it pauses by itself for as long as robot mode is running.</dd>
+<dt>Modules</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth attenuverter 2 · passive fader · L6; variation 3: Doepfer A-138m, CatSynth 2×4 Mult; variation 4: Doepfer A-160-2, Doepfer A-151, CatSynth attenuverter 1</dd>
+<dt>Check status</dt><dd>Blck_Noir stereo dry and mono into the Roboto, and the toggling at ROBOT <span class="tag tag-ok">verified</span>. Still open: whether two pulses open and close the window cleanly; see stage 2.</dd>
+</dl></div>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-grund, Kabelliste (ersetzt Kabel 1–4)"><p class="addon-label">Destination: stp.html, base patch, cable list (replaced)</p>
+<h4 id="stp03-grund">PW-BB-03 · Base patch: glitch</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Roboto in pitch mode (LED), VIBRATO off · Blck_Noir plays a pattern with kick, snare and hi-hat · L6 ch 5 and ch 6 closed</div><div class="why">Pitch mode first: with PITCH at 12 o’clock the wet path sounds like the drums, only coarser.</div></div></li>
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>Stereo OUT</b> → passive fader → L6 <b>ch 5</b></div><div class="why">The dry groove, in stereo and untouched. No mult needed.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → Roboto <span class="jack">IN</span></div><div class="why">The same mix in mono. The Roboto is mono anyway.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Roboto <span class="jack">OUT</span> → passive fader → L6 <b>ch 6</b></div><div class="why">MIX fully CW: ch 6 carries only the processed signal. The mixing happens at the L6.</div></div></li>
+</ol>
+<p>Starting values and checkpoint stay as they are.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-bruch, ganzer Abschnitt (ersetzt Kabel 5–7)"><p class="addon-label">Destination: stp.html, stage 2 (replaced)</p>
+<h4 id="stp03-bruch">Stage 2 · Break: every fourth bar in robot mode</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Programm on the shared clock, track DRUM 7 set to 64 steps (four bars of sixteenths), hits on <b>step 49</b> and <b>step 1</b>, short gate length · set the Roboto to <b>robot mode</b> before you start</div><div class="why">The first pulse arrives right on step 1 and toggles. Start in robot mode and you are in pitch mode from the downbeat, with the window in the right place.</div></div></li>
+<li><span class="n gate">4</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Step 49 is the downbeat of the fourth bar: robot on. Step 1 of the next round: robot off.</div></div></li>
+</ol>
+<ul>
+<li><b>If it runs the wrong way round</b>, with three bars of robot and one of pitch, press the <span class="jack">ROBOT</span> button once. This also happens when you stop in the middle of a round.</li>
+<li><b>Shorter break.</b> Move the two hits closer together: step 61 and step 1 leave just the last quarter note as a fill.</li>
+<li><b>Long alternation.</b> Only one hit per round: four bars of pitch, four bars of robot.</li>
+<li>Whether both pulses register reliably and the window stays put over many rounds: <span class="tag tag-p" id="pr-422">check on hardware</span>.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-pitch und #stp03-vib, nur Kabelnummern"><p class="addon-label">Destination: stp.html, stages 3 and 4 (new numbers only)</p>
+<ol class="cables">
+<li><span class="n cv">5</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → attenuverter 2 <b>IN A</b></div><div class="why">was cable 8</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">was cable 9</div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">was cable 10</div></div></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-v1 und #stp03-v2, erster Satz"><p class="addon-label">Destination: stp.html, variations 1 and 2 (cabling adjusted)</p>
+<p><b>Variation 1 · Sub voice.</b> The voice has only one output, so this one still needs the mult: SEM <b>MIX-OUT</b> → 2×4 Mult, one branch dry to ch 5, one into Roboto <span class="jack">IN</span>.</p>
+<p><b>Variation 2 · 909.</b> Same for the Samples II: sum output → 2×4 Mult → ch 5 and Roboto <span class="jack">IN</span>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, neu nach #stp03-v2"><p class="addon-label">Destination: stp.html, after variation 2 (new)</p>
+<div class="stp-var v1">
+<h4 id="stp03-v3">Variation 3 · Matrix mixer in front of the Roboto</h4>
+<p>For the drums alone the matrix mixer adds little, because IN LVL already sets the level. It pays off as soon as <b>several sources</b> go into the Roboto. You set each one separately, and nothing changes on the dry channels. Since they all run through the same chip, they fuse into one layer and flip into robot mode together.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · A-138m column A set to <b>unipolar</b>, all knobs in that column closed · unplug cable 2</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → A-138m <b>IN 1</b></div><div class="why">Replaces cable 2.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Extra source → A-138m <b>IN 2</b>, another one → <b>IN 3</b></div><div class="why">If a source should keep playing dry and has only one output, split it with the 2×4 Mult.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">A-138m <b>OUT A</b> → Roboto <span class="jack">IN</span></div></div></li>
+</ol>
+<p class="mh">Source levels · Starting values for variation 3 (suggestion)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Source</th><th>Knob in column A</th><th>Effect</th></tr></thead><tbody>
+<tr><td>Drums</td><td>1 to 2 o’clock</td><td>lead and set the rhythm</td></tr>
+<tr><td>Rings or Elements, short plucks</td><td>9 to 10 o’clock</td><td>pitch between the hits; the best place to start</td></tr>
+<tr><td>258 bass</td><td>8 to 9 o’clock</td><td>growls, but quickly turns to mud</td></tr>
+<tr><td>Noise or Swarm</td><td>barely open</td><td>fills gaps, hisses in robot mode</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Order.</b> First set the drums alone with IN LVL around 9 o’clock, then bring in <b>one</b> source. Each extra one makes the input louder: turn IN LVL down a little, because robot mode depends heavily on level. Values in the table: <span class="tag tag-p" id="pr-423">check on hardware</span>.</li>
+<li><b>Limit.</b> If you can no longer pick out the snare, it’s too much. Short sounds work better than pads and drones, which cover the groove.</li>
+<li><b>Feedback, if you like.</b> Roboto <span class="jack">OUT</span> → 2×4 Mult, one branch to ch 6 as before, one into A-138m <b>IN 4</b>. Start at zero, open it only slightly and keep ch 6 low: it can suddenly squeal. At which setting: <span class="tag tag-p" id="pr-424">check on hardware</span>.</li>
+</ul>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp03-v4">Variation 4 · Glitch with A-160-2 and A-151</h4>
+<p>Instead of moving everything at once, each step of the A-151 gets its own job. Doing it all at once would gain little anyway: in robot mode, PITCH has no effect. <span class="tag tag-h">Maker</span> This variation replaces stages 2 to 4.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Step</th><th>Destination</th><th>comes from</th><th>Effect</th></tr></thead><tbody>
+<tr><td>1</td><td>free</td><td>–</td><td>normal, so the break stands out</td></tr>
+<tr><td>2</td><td><span class="jack">PITCH CV</span></td><td>A-151 I/O 2</td><td>the drums jump up</td></tr>
+<tr><td>3</td><td><span class="jack">RATE CV</span> and <span class="jack">VIBRATO</span></td><td>A-151 I/O 3 and DRUM 8</td><td>the sound crumbles and wobbles</td></tr>
+<tr><td>4</td><td><span class="jack">ROBOT</span></td><td>DRUM 7</td><td>robot voice as a fill</td></tr>
+</tbody></table></div>
+<p>PITCH CV and RATE CV follow the voltage for as long as it is there, which is what the A-151 is good at. ROBOT and VIBRATO toggle on every pulse, so each gets two short hits from the Programm.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · unplug cables 4 to 7 · A-160-2 on powers of two, sixteenths into <b>CLOCK</b>, the same clock as the Programm · A-151 set to four steps · Roboto in <b>robot mode</b> before you start, VIBRATO off</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">No input, OFFSET B at about +5 V on the ZeroScope.</div></div></li>
+<li><span class="n trig">12</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → A-151 <b>TRIG IN</b></div><div class="why">One step per quarter note, one run per bar.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">A-151 <b>I/O 2</b> → attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">OFFSET A at about 2.5 V (original pitch), ATTEN A sets the jump. Left of center it goes down.</div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">A-151 <b>I/O 3</b> → attenuverter 1 <b>IN A</b></div></div></li>
+<li><span class="n cv">16</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → Roboto <span class="jack">RATE CV</span></div><div class="why">CV and knob are added together. <span class="tag tag-h">Maker</span> OFFSET A at 0 V, start with ATTEN A low.</div></div></li>
+<li><span class="n gate">17</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Hits on step 9 (on) and step 13 (off).</div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Hits on step 13 (on) and step 1 (off).</div></div></li>
+<li><span class="n trig">19</span><div class="r"><div class="route">Programm <b>RESET OUT</b> → mult → A-160-2 <b>RESET</b> and A-151 <b>RES IN</b></div><div class="why">Everything starts on step 1. Without a reset the break can sit off the beat, which can sound good too.</div></div></li>
+</ol>
+<p class="mh">Starting values for variation 4 (suggestion)</p>
+<div class="knobs">
+{{KNOB:14|ATTENUVERTER 2 A|jump upward|b}}
+{{KNOB:13|ATTENUVERTER 1 A|just a little · RATE|b}}
+{{KNOB:9|ROBOTO IN LVL|low · modular level}}
+{{KNOB:17|ROBOTO MIX|processed only}}
+</div>
+<p><b>Speed sets the character.</b> When you change the division at the A-151, the hits in the Programm move too:</p>
+<div class="tbl w"><table>
+<thead><tr><th>Division</th><th>one step lasts</th><th>Track length</th><th>DRUM 8 · VIBRATO</th><th>DRUM 7 · ROBOT</th><th>Character</th></tr></thead><tbody>
+<tr><td>÷ 16</td><td>one bar</td><td>64</td><td>33 and 49</td><td>49 and 1</td><td>more like song form</td></tr>
+<tr><td>÷ 4</td><td>a quarter note</td><td>16</td><td>9 and 13</td><td>13 and 1</td><td>good place to start</td></tr>
+<tr><td>÷ 2</td><td>an eighth note</td><td>8</td><td>5 and 7</td><td>7 and 1</td><td>properly glitchy</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Build it in four steps.</b> ROBOT first, then PITCH, then RATE, and VIBRATO last. That way you hear every break on its own once.</li>
+<li><b>Line up step and hit.</b> Whether the A-151 advances exactly on steps 1, 5, 9 and 13, or a few sixteenths off because the divider has to count first: <span class="tag tag-p" id="pr-425">check on hardware</span>. If it’s off, shift the hits in the Programm to match, or clock the A-151 from its own drum track instead of the A-160-2.</li>
+<li><b>Values.</b> How far PITCH and RATE can jump before the groove falls apart: <span class="tag tag-p" id="pr-426">check on hardware</span>.</li>
+<li><b>Longer pattern.</b> Set only one hit on DRUM 8: the vibrato is then on for a whole run and off for the next, and the pattern repeats only after eight steps.</li>
+</ul>
+<div class="check"><b>Checkpoint for variation 4</b> Ch 6 alone, ÷ 4: on the first quarter note the drums sound normal, on the second higher, on the third coarse and wobbly, and on the fourth the robot speaks. The robot mode LED is lit only in the last quarter, in every bar.</div>
+</div>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, Tabelle Wenn es nicht klingt"><p class="addon-label">Destination: stp.html, troubleshooting table (two rows replaced, two new)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>common cause</th><th>Move</th></tr></thead><tbody>
+<tr><td>No change in the fourth bar</td><td>Track DRUM 7 empty, muted or shorter than 64 steps</td><td>Hits on step 49 and step 1, track length 64</td></tr>
+<tr><td>Robot mode on for one run, off for the next</td><td>only one pulse per run; ROBOT toggles and doesn’t hold</td><td>add a second hit that switches it off again</td></tr>
+<tr><td>Robot mode exactly the wrong way round</td><td>started in the wrong mode or stopped in the middle of a round</td><td>press the ROBOT button once</td></tr>
+<tr><td>Snare gets lost in the layer</td><td>too many or too sustained sources in the A-138m</td><td>turn the extra sources down, then IN LVL</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-e05, Kennwerte, Patch-Idee 1, Rezept, Fehlerbild"><p class="addon-label">Destination: band2.html, B2-E-05 (rows replaced)</p>
+<p class="mono">Key figures, row “Toggle or hold”:</p>
+<div class="tbl w"><table><thead><tr><th>Connection or function</th><th>Value</th><th>Status</th></tr></thead><tbody>
+<tr><td>Toggle or hold</td><td>The ROBOT jack toggles on every pulse, like the button; a sustained gate doesn’t hold the mode. A window takes two pulses</td><td><span class="tag tag-ok">verified</span></td></tr>
+<tr><td>Edge at ROBOT</td><td>In the test with the A-151 the change only came when leaving the step, with OFFSET fully CCW. Whether that also holds with a positive voltage</td><td><span class="tag tag-p" id="pr-427">check on hardware</span></td></tr>
+</tbody></table></div>
+<p class="mono">Patch idea 1, path and catch:</p>
+<p>Blck_Noir stereo dry to the L6, MONO OUT into the Roboto. Two short hits from a Programm drum track into <span class="jack">ROBOT</span> open and close the fourth bar. The catch: ROBOT toggles; pitch CV only works in pitch mode.</p>
+<p class="mono">Recipe “Break on the downbeat”:</p>
+<ul>
+<li><b>Break on the downbeat.</b> Two hits from a drum track into <span class="jack">ROBOT</span>, one on the downbeat of the fourth bar, one on the next downbeat. → <a class="xref" href="#stp-03">PW-BB-03</a></li>
+<li><b>Several sources, one robot voice.</b> A-138m in front of the Roboto, the drums lead, a plucked voice sits quietly beside them. → <a class="xref" href="#stp03-v3">PW-BB-03, variation 3</a></li>
+</ul>
+<p class="mono">Troubleshooting, new:</p>
+<ul>
+<li><b>Robot mode only every other run:</b> a single gate per run into <span class="jack">ROBOT</span>; add a second pulse to switch it off.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · B2-E-05 und PW-BB-03"><p class="addon-label">Destination: pruefen.html, Appendix B</p>
+<p>Answered and to be removed: <b>pr-369</b> (ROBOT toggles). Dropped with the rework of stage 2: <b>pr-377</b> and <b>pr-378</b>, along with their marks in the card’s check status. New:</p>
+<h4 class="pr-h"><a href="#b2-e05">B2-E-05</a> Synthrotek Roboto</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="427"><span>Roboto ROBOT jack: with +5 V, does it toggle when the voltage arrives or when it leaves? For comparison: with OFFSET fully CCW the change came when leaving I/O 4.</span></label> <a class="pr-go" href="#pr-427" aria-label="go to item 427">↗&nbsp;see</a></li>
+</ol>
+<h4 class="pr-h"><a href="#stp-03">PW-BB-03</a> Robot drums</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="422"><span>Two hits from DRUM 7 into ROBOT: does the robot window stay in place over many rounds?</span></label> <a class="pr-go" href="#pr-422" aria-label="go to item 422">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="423"><span>A-138m in front of the Roboto: note the knob settings of the sources and IN LVL as clock positions.</span></label> <a class="pr-go" href="#pr-423" aria-label="go to item 423">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="424"><span>Roboto feedback through A-138m IN 4: at which setting does it squeal?</span></label> <a class="pr-go" href="#pr-424" aria-label="go to item 424">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="425"><span>A-160-2 ÷ 4 into the A-151: do the step changes land on steps 1, 5, 9 and 13 of the Programm?</span></label> <a class="pr-go" href="#pr-425" aria-label="go to item 425">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="426"><span>Glitch variation: note a good jump size for PITCH and RATE as clock positions.</span></label> <a class="pr-go" href="#pr-426" aria-label="go to item 426">↗&nbsp;see</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Destination: “What changed”, entry for the version that takes in this add-on</p>
+<h4 id="aend-robo">Version 3.xx · Robot drums, round two</h4><ul><li><b><a class="xref" href="#stp-03">PW-BB-03</a></b> without a mult: Blck_Noir stereo dry, mono into the Roboto. Stage 2 switches robot mode with two hits from the Programm, because <span class="jack">ROBOT</span> toggles and doesn’t hold.</li><li><b>New variations:</b> matrix mixer in front of the Roboto (3) and glitch with A-160-2 and A-151 (4).</li><li><b><a class="xref" href="#b2-e05">B2-E-05</a></b> and checklist: pr-369 answered, pr-377 and 378 dropped, pr-422 to 427 new.</li></ul>
+</div>
+
+<h3 id="ar-mig">Migration</h3>
+<ul>
+<li><b>Patch plan.</b> The function <code>pp_stp03</code> in <code>figs8.py</code> and the captions in <code>stp.html</code> have to follow: mult, A-160-2 and A-151 drop out, the Blck_Noir gets two outputs, the Programm gains DRUM 7; new cable numbers 1 to 7 as above. This add-on doesn’t include a drawing for it yet.</li>
+<li><b>Bread and Butter overview</b> in <code>stp.html</code>, row PW-BB-03: “Varianten Sub-Stimme und 909” becomes “Varianten Sub-Stimme, 909, Matrixmixer und Glitch”.</li>
+<li><b>“Also works with” lines</b> in stage 2 and the new variations: add them in the book’s pattern, including links to the A-138m.</li>
+<li><b>Where it appears:</b> check and add “PW BB-03” in the module overview and in the portraits of the A-138m, A-160-2 and 2×4 Mult.</li>
+<li><b>Check marks</b> pr-422 to 427 are taken; compare with the current state before moving them over.</li>
+</ul>
+{{BACK}}
+</section>

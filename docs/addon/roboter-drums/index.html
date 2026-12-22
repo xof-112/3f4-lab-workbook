@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>3F4-Lab Workbook</title>
+<meta name="claude:search" content="Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
+   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+:root{
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
+  /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
+  --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
+  --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
+  --warn:#D9938F; --warn-soft:#2C2224; color-scheme:dark;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--audio);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--audio);outline-offset:2px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ---------- Inhaltsleiste ---------- */
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side details{border:0}
+.side summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.side summary::-webkit-details-marker{display:none}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.side .grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.side a{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent;line-height:1.25}
+.side a:hover{color:var(--audio)}
+.side a.on{border-left-color:var(--cv);color:var(--cv)}
+.side a.sub{font-size:14.5px;padding-left:22px;color:var(--muted)}
+@media (max-width:980px){
+  .side{position:static;max-height:none;padding:16px 0 0}
+  .side details{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+}
+@media (min-width:981px){.side summary{pointer-events:none}}
+/* ---------- Haupttext ---------- */
+main{min-width:0;max-width:780px;padding-top:36px}
+.cover{padding:28px 0 36px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,8vw,78px);line-height:.92;overflow-wrap:break-word;hyphens:auto;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.cover .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (max-width:640px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands div{border-top:3px solid var(--ink);padding-top:8px}
+.bands b{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em}
+.bands span{font-family:var(--f-display);font-size:17px;line-height:1.15;display:block;margin-top:3px}
+.part{margin-top:64px}
+.part-h{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.part-h .pn{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--cv);text-transform:uppercase;flex:none}
+.part-h h2{min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:44px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;margin:28px 0 8px;letter-spacing:.02em;text-wrap:balance}
+h3,h4,section,[id]{scroll-margin-top:16px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.jack{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);white-space:nowrap}
+.bst{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);margin-bottom:4px}
+.a{color:var(--audio);font-weight:600}.c{color:var(--cv);font-weight:600}.g{color:var(--gate);font-weight:600}.t{color:var(--trig);font-weight:600}
+/* Marken */
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.tag-h{color:var(--audio);border-color:var(--audio)}
+.tag-p{color:var(--warn);border-color:var(--warn);border-style:dashed;background:var(--warn-soft)}
+.tag-d{color:var(--muted);border-color:var(--line)}
+.tag-ok{color:var(--gate);border-color:var(--gate)}
+/* Kästen */
+.box-c{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0}
+.box-c>*:last-child{margin-bottom:0}
+.box-c h4{margin-top:0}
+.goal{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0}
+.goal dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.goal dd{margin:0}
+@media (max-width:560px){.goal{grid-template-columns:minmax(0,1fr);gap:2px}.goal dd{margin-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:none}
+.facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-left-width:4px;border-radius:3px;padding:14px 18px;margin:18px 0}
+.warn>*:last-child{margin-bottom:0}
+.warn strong:first-child{font-family:var(--f-display);font-size:18px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--warn)}
+.check{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:15.5px}
+.check b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gate);margin-right:6px}
+/* Tabellen */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600}
+.tbl.w table{min-width:620px}
+/* Figuren */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 16px 12px}
+figure .sv{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figure.small svg{min-width:0}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+.t-lab{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.t-sub{font-size:11.5px;fill:var(--muted)}
+.t-ax{font-size:11px;fill:var(--muted)}
+.t-zero{stroke:var(--muted);stroke-width:1}
+.t-grid{stroke:var(--line);stroke-width:1}
+.sig{fill:none;stroke-width:2;stroke-linejoin:round}
+.sig-audio{stroke:var(--audio)}.sig-cv{stroke:var(--cv)}.sig-gate{stroke:var(--gate)}.sig-trig{stroke:var(--trig)}
+.sig-step{stroke:var(--audio);stroke-width:2}
+.lab-cv{fill:var(--cv)}.lab-step{fill:var(--audio)}
+.anno{stroke:var(--ink);stroke-width:2}
+.box{fill:var(--surface2);stroke:var(--ink);stroke-width:1.2}
+.box-strong{fill:var(--cv-soft);stroke:var(--cv);stroke-width:2}
+.box-mod{fill:var(--cv-soft);stroke:var(--cv);stroke-width:1.2;stroke-dasharray:4 3}
+.wire-audio{stroke:var(--audio);stroke-width:2.5}.wire-cv{stroke:var(--cv);stroke-width:2;stroke-dasharray:5 4}
+.wire-ink{stroke:var(--ink);stroke-width:1.4}
+.fill-audio{fill:var(--audio)}.fill-cv{fill:var(--cv)}.fill-ink{fill:var(--ink)}
+.bar-mute{fill:var(--line)}.bar-lim{fill:var(--audio-soft);stroke:var(--audio);stroke-width:1}.bar-euro{fill:var(--cv)}
+.mark-euro{stroke:var(--cv);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-a{fill:var(--surface2)}.sec-b{fill:var(--panel);opacity:.55}
+/* Patchplan */
+.pp .mod rect.m{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.pp .mod text.mt{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.03em}
+.pp .mod text.ms{font-size:10.5px;fill:var(--muted)}
+.pp .jk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pp .jk.o{fill:var(--ink)}
+.pp .jl{font-size:10px}
+.pp .cab{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+.pp .cab.audio{stroke:var(--audio)}.pp .cab.cv{stroke:var(--cv)}
+.pp .badge circle{stroke:var(--surface);stroke-width:2}
+.pp .badge.audio circle{fill:var(--audio)}.pp .badge.cv circle{fill:var(--cv)}
+.pp .badge text{fill:var(--surface);font-size:12px;font-weight:500}
+.pp .mod,.pp .cg{transition:opacity .25s}
+.pp .off{opacity:.13}
+@media (prefers-reduced-motion:reduce){.pp .cab,.pp .mod,.pp .cg{transition:none}}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stages button{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+/* Kabelliste */
+.cables{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:none}
+.cables li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0}
+.cables .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;color:var(--surface);margin-top:2px}
+.cables .n.audio{background:var(--audio)}.cables .n.cv{background:var(--cv)}.cables .n.zero{background:var(--muted)}
+.cables .r{min-width:0}
+.cables .route{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cables .route b{font-weight:500}
+.cables .why{font-size:15px;color:var(--muted);margin-top:3px}
+/* Regler */
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 6px;margin:12px 0 4px}
+.knob{width:100%;height:auto}
+.knob .tick{stroke:var(--muted);stroke-width:1.3}
+.knob .tick-c{stroke:var(--ink);stroke-width:2.2}
+.knob .kn{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.knob .kp{stroke:var(--cv);stroke-width:3.2;stroke-linecap:round}
+.knob .k-lab{font-family:var(--f-display);font-weight:600;font-size:14px}
+.knob .k-sub{font-size:10.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+/* Spielplatz */
+.play{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin:22px 0}
+.play h4{margin:0 0 4px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctrls label{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctrls output{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);float:right;text-transform:none;letter-spacing:0}
+.ctrls input[type=range]{width:100%;accent-color:var(--cv)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.btn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--cv);color:var(--cv)}
+.btn[aria-pressed="true"]{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.play svg{display:block;width:100%;height:auto}
+.play .hb{fill:var(--audio)}
+.play .fc{fill:none;stroke:var(--cv);stroke-width:2}
+.play .env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.play .wave{fill:none;stroke:var(--audio);stroke-width:1.2}
+.readout{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Kapitel-Liste Band 1 */
+.chap{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:8px 0}
+.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;color:var(--cv);font-variant-numeric:tabular-nums}
+.chap .ct{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;display:block}
+.chap .cs{font-size:14.5px;color:var(--muted);display:block;font-style:italic}
+.chap .ph{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chap>summary::after{content:"+";font-family:var(--f-mono);color:var(--cv);grid-column:3;grid-row:1}
+.chap[open]>summary::after{content:"−"}
+.chap .cb{padding:0 16px 14px 72px;font-size:15.5px}
+@media (max-width:560px){.chap .cb{padding-left:16px}.chap .ph{display:none}}
+.chap .cb p{margin-bottom:8px}
+.chap.here{border-color:var(--cv);border-width:2px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+/* Schablone */
+.tpl{counter-reset:t -1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:none}
+.tpl li{counter-increment:t;padding:10px 14px 10px 50px;position:relative;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.tpl li:nth-child(odd){border-right:1px solid var(--line)}
+.tpl li::before{content:counter(t,decimal-leading-zero);position:absolute;left:14px;top:9px;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tpl li b{font-family:var(--f-display);font-size:17px;font-weight:600;display:block;line-height:1.2}
+.tpl li.new b::after{content:"neu";font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gate);border:1px solid var(--gate);padding:0 4px;border-radius:2px;margin-left:8px;vertical-align:3px}
+@media (max-width:640px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl li:nth-child(odd){border-right:none}}
+/* Checkliste */
+.todo{list-style:none;padding:0;max-width:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.todo input{margin-top:6px;width:16px;height:16px;accent-color:var(--gate);flex:none}
+.todo label{cursor:pointer}
+/* Fehlercheck */
+.fault{display:grid;gap:10px;margin:14px 0}
+.fault details{background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.fault summary{cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:18px;list-style:none}
+.fault summary::-webkit-details-marker{display:none}
+.fault summary::before{content:"?";font-family:var(--f-mono);font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--trig);color:var(--surface);margin-right:10px;vertical-align:2px}
+.fault ol{padding:0 18px 12px 46px;font-size:15.5px;margin:0}
+/* Musterseiten */
+.sample{border:2px solid var(--ink);border-radius:3px;background:var(--surface);padding:20px 22px;margin:22px 0}
+.sample .sid{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--cv)}
+.sample h3{margin-top:4px}
+.sample h4{font-size:18px;margin-top:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.refs div{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:15px}
+.refs b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.refs .id{font-family:var(--f-mono);font-size:12.5px;color:var(--cv)}
+.src{font-size:14.5px}
+.src li{margin:5px 0}
+.back{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--audio)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+
+/* Gate-Kabel */
+.pp .cab.gate{stroke:var(--gate)}.pp .badge.gate circle{fill:var(--gate)}
+.cables .n.gate{background:var(--gate)}
+/* Inhaltsverzeichnis */
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 20px 18px}
+@media (max-width:700px){.tocgrid{grid-template-columns:minmax(0,1fr)}}
+.tg{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cv);margin:16px 0 6px}
+.tl{list-style:none;padding:0;margin:0;max-width:none}
+.tl li{margin:0;border-bottom:1px solid var(--line);padding:5px 0;font-size:15.5px;line-height:1.35}
+.tl li:last-child{border-bottom:none}
+.tl a{text-decoration:none;color:var(--ink);display:block}
+.tl a:hover{color:var(--audio)}
+.tl .ti{display:inline-block;min-width:3.6em;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tl .todo-i{color:var(--muted)}.tl .todo-i .ti{color:var(--muted)}
+.toc-back{display:inline-flex;gap:6px;align-items:center;margin-top:22px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* Vorlesen */
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:max-content}
+.reader button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.reader button:hover{border-color:var(--cv);color:var(--cv)}
+.reader button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.reader label{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.reader select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:3px 4px}
+.reader .rs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.reading{background:var(--cv-soft);outline:2px solid var(--cv-soft);border-radius:2px}
+.reader .rd-jump{max-width:15em;font-family:var(--f-mono);font-size:11.5px;padding:5px 4px}
+.reader [hidden]{display:none}
+.rd-opt{position:relative}
+.rd-opt summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px}
+.rd-opt summary::-webkit-details-marker{display:none}
+.rd-opt summary::after{content:" ▾"}
+.rd-opt[open] summary{border-color:var(--cv);color:var(--cv)}
+.rd-optbox{position:absolute;z-index:45;top:calc(100% + 4px);left:0;min-width:230px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:5px}
+.reader .rd-optbox label{color:var(--ink);font-size:12px;cursor:pointer}
+.rd-optbox input{accent-color:var(--cv)}
+.rd-oh{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.reader .rd-optbox button{margin-top:6px;font-size:10.5px}
+[data-rd-active] .rd-item{cursor:pointer}
+[data-rd-active] .rd-item:hover:not(.reading){background:var(--surface2);border-radius:2px}
+.rd-dock{position:fixed;z-index:60;left:calc(50% + 144px);transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:var(--f-mono);font-size:11.5px;width:max-content;max-width:calc(100vw - 24px)}
+@media (max-width:980px){.rd-dock{left:max(12px,env(safe-area-inset-left,0px));right:auto;transform:none;max-width:calc(100vw - 88px)}}
+.rd-dock[hidden]{display:none}
+.rd-dock .rd-act{display:none}.rd-dock.active .rd-act{display:flex}.rd-dock.active .rd-idle{display:none}
+.rd-dock .rd-idle,.rd-dock .rd-act{align-items:center;gap:6px;flex-wrap:wrap}
+.rd-dock .rd-idle{display:flex}
+.rd-dock button{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 9px;min-width:34px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.rd-dock button[hidden]{display:none}
+.rd-dock button:hover{border-color:var(--cv);color:var(--cv)}
+.rd-dock button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.rd-dock .rd-x{min-width:0;padding:6px 8px;background:transparent;border-color:transparent;color:var(--muted)}
+.rd-dock .rd-where{color:var(--muted);max-width:19em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-dock select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 4px}
+@media (max-width:560px){.rd-dock .rd-where{flex-basis:100%;max-width:none}}
+@media print{.rd-dock,.reader{display:none!important}}
+
+/* Leo-Leo-Panel und Simulator */
+.panel-bg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.kn2{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}.kp2{stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.sw{fill:var(--ink)}.btn-c{fill:var(--surface2);stroke:var(--ink);stroke-width:1.4}
+.jo{fill:var(--ink)}.ji{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.leo-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:10px 0}
+@media (max-width:700px){.leo-wrap{grid-template-columns:minmax(0,1fr)}}
+.leo-grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:11px;align-items:center;align-content:start}
+.leo-grid .lh{color:var(--muted);text-align:center;align-self:center}
+.leo-grid .cell{border:1px solid var(--line);border-radius:3px;padding:4px;background:var(--surface2);text-align:center}
+.leo-grid .cell.col{background:var(--cv-soft)}
+.leo-grid .cell.cur{outline:2px solid var(--cv);background:var(--cv-soft)}
+.leo-grid .cell input{width:100%;accent-color:var(--cv)}
+.leo-grid .cell span{display:block;color:var(--muted)}
+.leo-grid button{line-height:1.3;font-family:var(--f-mono);font-size:10.5px;padding:4px 2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;width:100%}
+.leo-grid button.r-skip{border-color:var(--warn);color:var(--warn)}
+.leo-grid button.r-stop{background:var(--trig);border-color:var(--trig);color:var(--surface)}
+.leo-grid button.muted{background:var(--ink);color:var(--surface)}
+.leo-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-family:var(--f-mono);font-size:12px;margin-top:10px}
+.leo-out b{font-weight:500;color:var(--muted)}
+.leo-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px;vertical-align:0}
+.leo-led.on{background:var(--gate)}
+/* Trigger-Kabel und zweite Stimme im Spielplatz (Kap. 04) */
+.pp .cab.trig{stroke:var(--trig)}.pp .badge.trig circle{fill:var(--trig)}
+.cables .n.trig{background:var(--trig)}
+.play .hb2{fill:var(--cv)}
+.play .hit{fill:none;stroke:var(--trig);stroke-width:2}
+/* Kapitel 07: Gate- und Trigger-Farben in Abbildungen, Euklid-Spielplatz */
+.fill-gate{fill:var(--gate)}.fill-trig{fill:var(--trig)}
+.wire-gate{stroke:var(--gate);stroke-width:2}.wire-trig{stroke:var(--trig);stroke-width:2}
+.legend i{vertical-align:-1px}
+.eu-off{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.eu-on{fill:var(--trig);opacity:.55}.eu-acc{fill:var(--trig)}
+.eu-on.l1,.eu-acc.l1{fill:var(--audio)}.eu-on.l2,.eu-acc.l2{fill:var(--cv)}
+.eu-ph{fill:none;stroke:var(--ink);stroke-width:2}
+.eu-hit{opacity:1;stroke:var(--ink);stroke-width:1.5}
+/* Kapitel 09: MIDI-Kabel, Formleiste */
+.pp .cab.midi{stroke:var(--muted);stroke-dasharray:7 5}.pp .badge.midi circle{fill:var(--muted)}
+.cables .n.midi{background:var(--muted)}
+#formplay .btn:disabled{opacity:.45;cursor:not-allowed}
+#formplay #flParts .btn{font-size:11px;padding:5px 8px}
+#flSvg{min-width:640px}#flSvg text{user-select:none}
+#flTbl table{min-width:640px;font-size:13.5px}
+#flTbl td,#flTbl th{padding:5px 8px;text-align:center}
+#flTbl td:first-child,#flTbl th:first-child{text-align:left;white-space:nowrap}
+/* Kapitel 10 · Patchkarte und Pegelrechner */
+.pc-head,.pc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.pc-f{display:block}
+.pc-f span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pcard input[type=text],#pcard select{display:block;width:100%;height:auto;margin:2px 0 0;font:inherit;font-size:14px;padding:4px 6px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+#pcard .tbl{margin:6px 0 8px}
+#pcard .tbl table{min-width:560px;font-size:14px}
+#pcard .tbl td{padding:4px 6px}
+#pcard .tbl td:first-child{font-weight:400}
+#pcCab td:first-child{width:58px}
+#pcCab td:nth-child(4){width:104px}
+#pcRec td:first-child{width:72px;font-family:var(--f-mono);font-size:12.5px;vertical-align:middle}
+#pcard td.pc-noprint{width:40px}
+#pcard .mh{margin-top:14px}
+/* ---------- Register (B2-F-03, F-04) ---------- */
+table.reg td a{white-space:nowrap}
+table.reg tr.grp td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);background:var(--surface2);padding-top:10px}
+table.reg tr:target td{background:var(--cv-soft)}
+svg a rect{cursor:pointer}
+svg a:hover rect{stroke-width:2.2}
+
+/* Teil V · Patch-Bibliothek */
+.st{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.st-d{background:var(--gate-soft);color:var(--gate);border:1px solid var(--gate)}
+.st-a{background:var(--cv-soft);color:var(--cv);border:1px solid var(--cv)}
+.st-o{background:var(--surface2);color:var(--muted);border:1px dashed var(--muted)}
+.kwp-sub{font-size:17px;color:var(--muted);margin-top:-4px}
+.kwp-st{font-size:15.5px}
+ul.chg{margin:0;padding-left:18px}ul.chg li{margin:3px 0}
+ul.kwp-var{list-style:none;padding:0;margin:10px 0}ul.kwp-var li{margin:8px 0;font-size:15.5px}
+.kwp-code{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre;max-width:100%}
+
+/* Teil VI · Prüfliste, Modulporträts (2.0) */
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--warn);background:var(--warn-soft);border-radius:2px}
+.pr-bar label{font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.pr-bar .rs{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+h4.pr-h{margin-top:26px}
+h4.pr-h a{font-family:var(--f-mono);margin-right:6px}
+ol.pruef{padding-left:0;list-style:none;margin:6px 0 0}
+ol.pruef li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+ol.pruef li label{display:flex;gap:9px;align-items:flex-start;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ol.pruef li input{margin-top:4px;flex:0 0 auto;accent-color:var(--warn)}
+ol.pruef li.done label span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.pruef .pr-go{flex:0 0 auto;font-family:var(--f-mono);font-size:12px;white-space:nowrap;padding-top:3px}
+:target.tag-p{outline:3px solid var(--warn);outline-offset:3px}
+#prOut{white-space:pre-wrap;max-height:420px;overflow:auto}
+a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
+.modp{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:14px 16px;margin:18px 0}
+.modp h3{margin-top:0}
+.modp .mp-meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.modp .mp-use{font-size:15px;overflow-wrap:anywhere}
+@media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
+code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
+.stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+.ochd-note{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.gam{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:10px 0 12px;font-size:15px;color:var(--muted)}
+.gam a:not(.xref){color:inherit}
+.gam .gam-h{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.gam b{font-weight:600;color:var(--ink)}
+table.fsm tr.grp th{text-align:left;padding-top:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ==================== 3F4-Gestaltung (Fassung 3.0) ====================
+   Schlicht und ruhig: Abschnitt = graue Mono-Versalien + Zeilen mit feinen Trennlinien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine Deko-Symbole. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover,.tl a:hover,.back:hover,.presets button:hover,.btn:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.side .grp,.side summary{font-size:11px}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,table.reg tr.grp td,.mh,.goal dt,.kv dt{color:var(--muted)}
+.part-h .pn,.tg,.sample .sid{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cover{border-bottom:0;padding-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin:32px calc(50% - 50vw) 0}
+@media (min-width:981px){.cover::after{margin-left:0;margin-right:0}}
+.part{margin-top:56px}
+.bands div{border-top:1px solid var(--line)}
+/* Kästen auflösen: Zeilen mit Trennlinien */
+.box-c,.sample,.modp,.play,.tbl,figure,.facts,.tpl,.tocgrid,.refs div,.chap,.fault details,.stp-steig,.reader,.toc-back,.cables li,.pr-bar{background:none;border-radius:0;box-shadow:none}
+.box-c{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.sample{border:0;border-top:1px solid var(--line);padding:28px 0 0;margin:48px 0 0}
+.modp{border:0;border-top:1px solid var(--line);padding:16px 0}
+.play{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+figure{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.tbl{border:0;border-top:1px solid var(--line)}
+.tbl th{background:none;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+.tbl tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:500}
+table.reg tr.grp td{background:none}
+table.reg tr:target td{background:var(--audio-soft)}
+.facts{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{border-right:0}
+.tpl{border:0;border-top:1px solid var(--line)}
+.tpl li:nth-child(odd){border-right:0}
+.tpl li.new b::after{border:0;padding:0;color:var(--muted)}
+.tocgrid{border:0;padding:0}
+.refs div{border:0;border-top:1px solid var(--line);padding:10px 0}
+.chap{border:0;border-bottom:1px solid var(--line);margin:0}
+.chap:first-of-type{border-top:1px solid var(--line)}
+.chap.here{border-width:0 0 1px 0;border-color:var(--line)}.chap.here .ct{color:var(--accent)}
+.chap>summary{padding:12px 0}.chap>summary::after{color:var(--muted)}
+.fault details{border:0;border-bottom:1px solid var(--line)}
+.fault summary{padding:10px 0}.fault summary::before{display:none}
+.fault ol{padding-left:22px}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{border:0;border-bottom:1px solid var(--line);padding:11px 0}
+.kwp-code{border:0;border-radius:0}
+.stp-steig{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stp-steig a{border-right:0}
+.reader{border:0;padding:0}
+.toc-back{border:0;padding:0}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+@media (max-width:980px){.side details{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}}
+/* Hinweise und Warnungen: Absatz mit dünner Linie links */
+.warn{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:2px 0 2px 16px}
+.warn strong:first-child{color:var(--warn);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em}
+.check{border-top:1px solid var(--line)}.check b{color:var(--muted)}
+/* Status-Marker: Mono-Versalien, gedämpft, ohne Hintergrund */
+.tag,.tag-h,.tag-p,.tag-d,.tag-ok,.st,.st-d,.st-a,.st-o{border:0;background:none;padding:0;color:var(--muted);font-size:11px;letter-spacing:.08em;border-radius:0}
+:target.tag-p{outline:1px solid var(--warn);outline-offset:3px}
+/* Bedienelemente flach */
+.stages button,.presets button,.btn,.reader button,.rd-opt summary,.reader select{background:none;border:1px solid var(--line);border-radius:2px}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrls input[type=range],.todo input,.rd-optbox input{accent-color:var(--accent)}
+.jack{background:none;border-color:var(--line)}
+.reading{background:var(--audio-soft);outline-color:var(--audio-soft)}
+/* Diagramme: CV-Wege gestrichelt, Zeiger in Akzent */
+.pp .cab.cv{stroke-dasharray:9 6}
+.knob .kp,.kp2{stroke:var(--accent)}
+.leo-grid .cell.cur{outline-color:var(--accent)}
+/* Umschalter Hell/Dunkel */
+.xof-theme-btn{font:500 11px/1 var(--f-mono)!important;letter-spacing:.12em!important;background:var(--bg)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.xof-theme-btn:hover{color:var(--accent)!important}
+</style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.7: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+
+@media print{.xof-theme-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"Dunkle Ansicht":"Helle Ansicht";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle, E-Book-freundliche Ansicht (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
+<style id="addon-style">
+.addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
+.addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
+.addon-nav a{display:inline-block;margin-right:12px}
+.shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
+.addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
+</style>
+<div class="shell" lang="de">
+<main>
+<p class="addon-bar">Add-on · <a href="en/">English</a> · <a href="https://xof-112.github.io/3f4-lab-workbook/" target="_blank" rel="noopener">zum Workbook</a></p><section class="part" id="addon-robo">
+<div class="part-h"><span class="pn">Add-on A2 · vorläufig</span><h2>Roboter-Drums, zweite Runde · Umbau von PW-BB-03</h2></div>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="lede">Vier Ergänzungen zu <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a> aus den Fragen und dem Test von xof am Pult: der Grundpatch ohne Mult, der Matrixmixer vor dem Roboto, eine Glitch-Variante mit dem A-151 und die Antwort auf die Frage, ob ROBOT umschaltet oder hält. Das Add-on steht neben dem Buch und ändert keine Datei des Hauptbestands. Jeder Block nennt sein Ziel und wird nach der Übersetzung übernommen.</p>
+<div class="box-c"><dl class="goal">
+<dt>Stand</dt><dd>Add-on A2 vom 22. Dezember 2026, Grundlage Fassung 3.25.</dd>
+<dt>Vom Pult</dt><dd>Nur zwei Dinge: Blck_Noir geht mit dem Stereo-Ausgang trocken auf den L6 und mit dem Mono-Ausgang in den Roboto. Und die Buchse <span class="jack">ROBOT</span> schaltet um, sie hält nicht.</dd>
+<dt>Vorschlag</dt><dd>Alles andere, also Dosierung, Glitch-Verteilung, Reglerwerte und die Lösung mit zwei Impulsen, ist noch nicht gespielt und steht als <span class="tag tag-p">am Gerät prüfen</span>.</dd>
+</dl></div>
+
+<h3 id="ar-a">Befund · ROBOT schaltet um</h3>
+<p>Mit <b>I/O 4</b> des A-151 an <span class="jack">ROBOT</span> ist der Robot-Modus einen Durchlauf an und den nächsten aus. Umgeschaltet hat der Roboto dabei jeweils, wenn der A-151 den Schritt 4 <b>verlässt</b>; am Attenuverter stand OFFSET ganz links und ATTEN auf 12 Uhr. Ein stehendes Gate hält den Modus also nicht: Jeder Impuls wirkt wie ein Druck auf den Taster.</p>
+<p>Daraus folgt die Regel für dieses Add-on: <b>Ein Fenster braucht zwei kurze Impulse</b>, einen zum Einschalten und einen zum Ausschalten. Am einfachsten kommen beide von einer Drum-Spur des Programm. Dort sind die Gates ab Werk nur 10 ms lang <span class="tag tag-h">Hersteller</span>; ob der Roboto auf die steigende oder die fallende Flanke reagiert, spielt dann keine Rolle.</p>
+
+<h3 id="ar-b">Entwurf für die nächste Fassung</h3>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, Kopf, Kern-Idee, Module, Prüfstatus"><p class="addon-label">Ziel: stp.html, PW-BB-03, Kopf der Karte (ersetzt)</p>
+<div class="facts">
+<div><b>7 Kabel</b><span>3 Audio, 2 CV, 2 Gate</span></div>
+<div><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b><span>Roboto im Pult</span></div>
+<div><b>≈ 15 min</b><span>Aufbau mit Einpegeln</span></div>
+<div><b>+ Matrix · + Glitch</b><span>Varianten 3 und 4</span></div>
+</div>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Der Blck_Noir hat zwei Summenausgänge, und beide arbeiten zugleich: Der Stereo-Ausgang hält den trockenen Groove, der Mono-Ausgang speist den Roboto. Der nasse Weg ist eine Schicht, die Du mit einem Fader dazu nimmst. Eine Drum-Spur des Programm schaltet den Robot-Modus im vierten Takt ein und auf der nächsten Eins wieder aus. Eine Pitch-Folge wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft.</dd>
+<dt>Module</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth Attenuverter 2 · Passivfader · L6; Variante 3: Doepfer A-138m, CatSynth 2×4 Mult; Variante 4: Doepfer A-160-2, Doepfer A-151, CatSynth Attenuverter 1</dd>
+<dt>Prüfstatus</dt><dd>Blck_Noir Stereo trocken und Mono in den Roboto sowie das Umschalten an ROBOT <span class="tag tag-ok">verifiziert</span>. Offen ist, ob zwei Impulse das Fenster sauber öffnen und schließen; siehe Stufe 2.</dd>
+</dl></div>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-grund, Kabelliste (ersetzt Kabel 1–4)"><p class="addon-label">Ziel: stp.html, Grundpatch, Kabelliste (ersetzt)</p>
+<h4 id="stp03-grund">PW-BB-03 · Grundpatch: glitch</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Roboto im Pitch-Modus (LED), VIBRATO aus · Blck_Noir spielt ein Muster mit Kick, Snare und Hi-Hat · L6 K5 und K6 zu</div><div class="why">Pitch-Modus zuerst: Mit PITCH auf 12 Uhr klingt der nasse Weg wie die Drums, nur gröber.</div></div></li>
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>Stereo OUT</b> → Passivfader → L6 <b>K5</b></div><div class="why">Der trockene Groove, stereo und unverändert. Kein Mult nötig.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → Roboto <span class="jack">IN</span></div><div class="why">Dieselbe Summe, mono. Der Roboto ist ohnehin mono.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Roboto <span class="jack">OUT</span> → Passivfader → L6 <b>K6</b></div><div class="why">MIX ganz rechts: Auf K6 liegt nur das Bearbeitete. Gemischt wird am L6.</div></div></li>
+</ol>
+<p>Startwerte und Kontrollpunkt bleiben, wie sie sind.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-bruch, ganzer Abschnitt (ersetzt Kabel 5–7)"><p class="addon-label">Ziel: stp.html, Stufe 2 (ersetzt)</p>
+<h4 id="stp03-bruch">Stufe 2 · Bruch: jeder vierte Takt im Robot-Modus</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm am gemeinsamen Takt, Spur DRUM 7 auf 64 Schritte (vier Takte Sechzehntel), Hits auf <b>Step 49</b> und <b>Step 1</b>, Gate-Länge kurz · Roboto vor dem Start in den <b>Robot-Modus</b> stellen</div><div class="why">Der erste Impuls kommt gleich auf Step 1 und schaltet um. Startest Du im Robot-Modus, bist Du ab der Eins im Pitch-Modus, und das Fenster liegt richtig.</div></div></li>
+<li><span class="n gate">4</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Step 49 ist die Eins des vierten Takts: Robot an. Step 1 der nächsten Runde: Robot aus.</div></div></li>
+</ol>
+<ul>
+<li><b>Läuft es verkehrt herum</b>, also drei Takte Robot und einer Pitch, einmal den Taster <span class="jack">ROBOT</span> drücken. Das passiert auch, wenn Du mitten in der Runde stoppst.</li>
+<li><b>Kürzerer Bruch.</b> Die zwei Hits zusammenschieben: Step 61 und Step 1 geben nur das letzte Viertel als Fill.</li>
+<li><b>Langer Wechsel.</b> Nur ein Hit pro Runde: vier Takte Pitch, vier Takte Robot.</li>
+<li>Ob beide Impulse zuverlässig zählen und das Fenster über viele Runden stehen bleibt, <span class="tag tag-p" id="pr-422">am Gerät prüfen</span>.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-pitch und #stp03-vib, nur Kabelnummern"><p class="addon-label">Ziel: stp.html, Stufe 3 und 4 (nur neue Nummern)</p>
+<ol class="cables">
+<li><span class="n cv">5</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">bisher Kabel 8</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">bisher Kabel 9</div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">bisher Kabel 10</div></div></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp03-v1 und #stp03-v2, erster Satz"><p class="addon-label">Ziel: stp.html, Varianten 1 und 2 (Kabelangabe angepasst)</p>
+<p><b>Variante 1 · Sub-Stimme.</b> Die Stimme hat nur einen Ausgang, hier braucht es den Mult weiter: SEM <b>MIX-OUT</b> → 2×4 Mult, ein Zweig trocken auf K5, einer in den Roboto <span class="jack">IN</span>.</p>
+<p><b>Variante 2 · 909.</b> Ebenso beim Samples II: Summenausgang → 2×4 Mult → K5 und Roboto <span class="jack">IN</span>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, neu nach #stp03-v2"><p class="addon-label">Ziel: stp.html, nach Variante 2 (neu)</p>
+<div class="stp-var v1">
+<h4 id="stp03-v3">Variante 3 · Matrixmixer vor dem Roboto</h4>
+<p>Für die Drums allein bringt der Matrixmixer wenig, denn den Pegel regelt schon IN LVL. Er lohnt sich, sobald <b>mehrere Quellen</b> in den Roboto gehen. Du dosierst jede einzeln, und auf den trockenen Kanälen ändert sich nichts. Weil alle durch denselben Chip laufen, verschmelzen sie zu einer Schicht und kippen gemeinsam in den Robot-Modus.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · A-138m Spalte A auf <b>unipolar</b>, alle Regler der Spalte zu · Kabel 2 ziehen</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → A-138m <b>IN 1</b></div><div class="why">Ersetzt Kabel 2.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Zusatzquelle → A-138m <b>IN 2</b>, eine weitere → <b>IN 3</b></div><div class="why">Soll eine Quelle trocken weiterlaufen und hat nur einen Ausgang, zweigt der 2×4 Mult sie ab.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">A-138m <b>OUT A</b> → Roboto <span class="jack">IN</span></div></div></li>
+</ol>
+<p class="mh">Dosierung · Startwerte Variante 3 (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Quelle</th><th>Regler in Spalte A</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td>Drums</td><td>1 bis 2 Uhr</td><td>führen und geben den Rhythmus</td></tr>
+<tr><td>Rings oder Elements, kurz gezupft</td><td>9 bis 10 Uhr</td><td>Tonhöhe zwischen den Schlägen; der beste Anfang</td></tr>
+<tr><td>258-Bass</td><td>8 bis 9 Uhr</td><td>knurrt, macht aber schnell Matsch</td></tr>
+<tr><td>Rauschen oder Swarm</td><td>knapp auf</td><td>füllt Lücken, zischelt im Robot-Modus</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Reihenfolge.</b> Zuerst die Drums allein mit IN LVL um 9 Uhr einstellen, dann <b>eine</b> Quelle dazudrehen. Jede weitere macht den Eingang lauter: IN LVL etwas zurück, denn der Robot-Modus hängt stark am Pegel. Die Werte der Tabelle <span class="tag tag-p" id="pr-423">am Gerät prüfen</span>.</li>
+<li><b>Grenze.</b> Ist die Snare nicht mehr herauszuhören, ist es zu viel. Kurze Klänge funktionieren besser als Pads und Drones, die den Groove verdecken.</li>
+<li><b>Feedback, wenn Du magst.</b> Roboto <span class="jack">OUT</span> → 2×4 Mult, ein Zweig wie bisher auf K6, einer in A-138m <b>IN 4</b>. Bei null anfangen, nur minimal öffnen und K6 leise halten: Es kann plötzlich pfeifen. Ab welcher Stellung, <span class="tag tag-p" id="pr-424">am Gerät prüfen</span>.</li>
+</ul>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp03-v4">Variante 4 · Glitch mit A-160-2 und A-151</h4>
+<p>Statt alles gleichzeitig zu bewegen, bekommt jeder Schritt des A-151 eine eigene Aufgabe. Gleichzeitig brächte auch wenig: Im Robot-Modus ist PITCH wirkungslos. <span class="tag tag-h">Hersteller</span> Die Variante ersetzt die Stufen 2 bis 4.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Schritt</th><th>Ziel</th><th>kommt von</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td>1</td><td>frei</td><td>–</td><td>normal, damit der Bruch auffällt</td></tr>
+<tr><td>2</td><td><span class="jack">PITCH CV</span></td><td>A-151 I/O 2</td><td>die Drums springen hoch</td></tr>
+<tr><td>3</td><td><span class="jack">RATE CV</span> und <span class="jack">VIBRATO</span></td><td>A-151 I/O 3 und DRUM 8</td><td>der Klang zerbröselt und eiert</td></tr>
+<tr><td>4</td><td><span class="jack">ROBOT</span></td><td>DRUM 7</td><td>Roboterstimme als Fill</td></tr>
+</tbody></table></div>
+<p>PITCH CV und RATE CV folgen der Spannung, solange sie anliegt; dafür ist der A-151 richtig. ROBOT und VIBRATO schalten bei jedem Impuls um und bekommen darum je zwei kurze Hits vom Programm.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Kabel 4 bis 7 ziehen · A-160-2 auf Zweierpotenzen, Sechzehntel an <b>CLOCK</b>, derselbe Takt wie im Programm · A-151 auf vier Schritte · Roboto vor dem Start im <b>Robot-Modus</b>, VIBRATO aus</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang, OFFSET B auf etwa +5 V am ZeroScope.</div></div></li>
+<li><span class="n trig">12</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → A-151 <b>TRIG IN</b></div><div class="why">Ein Schritt pro Viertel, ein Durchlauf pro Takt.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">A-151 <b>I/O 2</b> → Attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">OFFSET A auf etwa 2,5 V (Originaltonhöhe), ATTEN A bestimmt den Sprung. Links von der Mitte geht er nach unten.</div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">A-151 <b>I/O 3</b> → Attenuverter 1 <b>IN A</b></div></div></li>
+<li><span class="n cv">16</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → Roboto <span class="jack">RATE CV</span></div><div class="why">CV und Regler werden addiert. <span class="tag tag-h">Hersteller</span> OFFSET A auf 0 V, ATTEN A klein anfangen.</div></div></li>
+<li><span class="n gate">17</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Hits auf Step 9 (an) und Step 13 (aus).</div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Hits auf Step 13 (an) und Step 1 (aus).</div></div></li>
+<li><span class="n trig">19</span><div class="r"><div class="route">Programm <b>RESET OUT</b> → Mult → A-160-2 <b>RESET</b> und A-151 <b>RES IN</b></div><div class="why">Beim Start stehen alle auf Schritt 1. Ohne Reset kann der Bruch gegen den Takt verschoben sein; auch das kann gut klingen.</div></div></li>
+</ol>
+<p class="mh">Startwerte Variante 4 (Vorschlag)</p>
+<div class="knobs">
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="ATTENUVERTER 2 A: Sprung nach oben"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick tick-c"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="76.5" y2="30.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">ATTENUVERTER 2 A</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">Sprung nach oben</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="ATTENUVERTER 1 A: ein wenig · RATE"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick tick-c"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="69.5" y2="23.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">ATTENUVERTER 1 A</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">ein wenig · RATE</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="ROBOTO IN LVL: wenig · Modulpegel"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="41" y2="40" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">ROBOTO IN LVL</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">wenig · Modulpegel</text></svg>
+<svg viewBox="0 0 120 118" class="knob" role="img" aria-label="ROBOTO MIX: nur bearbeitet"><line x1="46.5" y1="63.4" x2="44" y2="67.7" class="tick"/><line x1="36.6" y1="53.5" x2="32.3" y2="56" class="tick"/><line x1="33" y1="40" x2="28" y2="40" class="tick"/><line x1="36.6" y1="26.5" x2="32.3" y2="24" class="tick"/><line x1="46.5" y1="16.6" x2="44" y2="12.3" class="tick"/><line x1="60" y1="13" x2="60" y2="8" class="tick"/><line x1="73.5" y1="16.6" x2="76" y2="12.3" class="tick"/><line x1="83.4" y1="26.5" x2="87.7" y2="24" class="tick"/><line x1="87" y1="40" x2="92" y2="40" class="tick"/><line x1="83.4" y1="53.5" x2="87.7" y2="56" class="tick"/><line x1="73.5" y1="63.4" x2="76" y2="67.7" class="tick"/><circle cx="60.0" cy="40" r="22" class="kn"/><line x1="60.0" y1="40" x2="69.5" y2="56.5" class="kp"/><text x="60.0" y="92" text-anchor="middle" class="k-lab">ROBOTO MIX</text><text x="60.0" y="108" text-anchor="middle" class="k-sub">nur bearbeitet</text></svg>
+</div>
+<p><b>Das Tempo macht den Charakter.</b> Mit dem Teiler am A-151 wandern auch die Hits im Programm:</p>
+<div class="tbl w"><table>
+<thead><tr><th>Teiler</th><th>ein Schritt dauert</th><th>Spurlänge</th><th>DRUM 8 · VIBRATO</th><th>DRUM 7 · ROBOT</th><th>Charakter</th></tr></thead><tbody>
+<tr><td>÷ 16</td><td>einen Takt</td><td>64</td><td>33 und 49</td><td>49 und 1</td><td>eher Songform</td></tr>
+<tr><td>÷ 4</td><td>ein Viertel</td><td>16</td><td>9 und 13</td><td>13 und 1</td><td>guter Start</td></tr>
+<tr><td>÷ 2</td><td>ein Achtel</td><td>8</td><td>5 und 7</td><td>7 und 1</td><td>richtig glitchig</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Aufbau in vier Schritten.</b> Erst ROBOT, dann PITCH, dann RATE, zuletzt VIBRATO. So hörst Du jeden Bruch einmal allein.</li>
+<li><b>Schritt und Hit zusammenbringen.</b> Ob der A-151 genau auf Step 1, 5, 9 und 13 weiterschaltet oder um einige Sechzehntel versetzt, weil der Teiler erst zählen muss, <span class="tag tag-p" id="pr-425">am Gerät prüfen</span>. Liegt er daneben, die Hits im Programm mitschieben oder den A-151 statt vom A-160-2 von einer eigenen Drum-Spur takten.</li>
+<li><b>Werte.</b> Wie weit PITCH und RATE springen dürfen, ohne dass der Groove reißt, <span class="tag tag-p" id="pr-426">am Gerät prüfen</span>.</li>
+<li><b>Längeres Muster.</b> Nur einen Hit auf DRUM 8 setzen: Das Vibrato ist dann einen ganzen Durchlauf an und einen aus, und das Muster wiederholt sich erst nach acht Schritten.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt Variante 4</b> K6 allein, ÷ 4: Auf dem ersten Viertel klingen die Drums normal, auf dem zweiten höher, auf dem dritten grob und eiernd, auf dem vierten spricht der Roboter. Die LED für den Robot-Modus leuchtet nur im letzten Viertel, in jedem Takt.</div>
+</div>
+</div>
+
+<div class="addon-ziel" data-ziel="stp.html · #stp-03, Tabelle Wenn es nicht klingt"><p class="addon-label">Ziel: stp.html, Fehlertabelle (zwei Zeilen ersetzt, zwei neu)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
+<tr><td>Kein Wechsel im vierten Takt</td><td>Spur DRUM 7 leer, stumm oder kürzer als 64 Schritte</td><td>Hits auf Step 49 und Step 1, Spurlänge 64</td></tr>
+<tr><td>Robot-Modus einen Durchlauf an, einen aus</td><td>nur ein Impuls pro Durchlauf; ROBOT schaltet um und hält nicht</td><td>zweiten Hit setzen, der wieder ausschaltet</td></tr>
+<tr><td>Robot-Modus genau verkehrt herum</td><td>im falschen Modus gestartet oder mitten in der Runde gestoppt</td><td>Taster ROBOT einmal drücken</td></tr>
+<tr><td>Snare geht in der Schicht unter</td><td>zu viele oder zu lange Quellen im A-138m</td><td>Zusatzquellen zurück, dann IN LVL</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-e05, Kennwerte, Patch-Idee 1, Rezept, Fehlerbild"><p class="addon-label">Ziel: band2.html, B2-E-05 (Zeilen ersetzt)</p>
+<p class="mono">Kennwerte, Zeile „Umschalten oder Halten“:</p>
+<div class="tbl w"><table><thead><tr><th>Anschluss oder Funktion</th><th>Wert</th><th>Status</th></tr></thead><tbody>
+<tr><td>Umschalten oder Halten</td><td>Die Buchse ROBOT schaltet bei jedem Impuls um, wie der Taster; ein stehendes Gate hält den Modus nicht. Für ein Fenster braucht es zwei Impulse</td><td><span class="tag tag-ok">verifiziert</span></td></tr>
+<tr><td>Flanke an ROBOT</td><td>Beim Test mit dem A-151 kam der Wechsel erst beim Verlassen des Schritts, mit OFFSET ganz links. Ob das auch mit positiver Spannung so ist</td><td><span class="tag tag-p" id="pr-427">am Gerät prüfen</span></td></tr>
+</tbody></table></div>
+<p class="mono">Patch-Idee 1, Weg und Haken:</p>
+<p>Blck_Noir Stereo trocken auf den L6, MONO OUT in den Roboto. Zwei kurze Hits einer Drum-Spur des Programm an <span class="jack">ROBOT</span> öffnen und schließen den vierten Takt. Haken: ROBOT schaltet um; Pitch-CV wirkt nur im Pitch-Modus.</p>
+<p class="mono">Rezept „Bruch auf der Eins“:</p>
+<ul>
+<li><b>Bruch auf der Eins.</b> Zwei Hits einer Drum-Spur an <span class="jack">ROBOT</span>, einer auf der Eins des vierten Takts, einer auf der nächsten Eins. → <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></li>
+<li><b>Mehrere Quellen, eine Roboterstimme.</b> A-138m vor den Roboto, die Drums führen, eine gezupfte Stimme leise dazu. → <a class="xref" href="#stp03-v3">PW-BB-03, Variante 3</a></li>
+</ul>
+<p class="mono">Fehlerbild, neu:</p>
+<ul>
+<li><b>Robot-Modus nur jeden zweiten Durchlauf:</b> ein einzelnes Gate pro Durchlauf an <span class="jack">ROBOT</span>; einen zweiten Impuls zum Ausschalten setzen.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · B2-E-05 und PW-BB-03"><p class="addon-label">Ziel: pruefen.html, Anhang B</p>
+<p>Beantwortet und zu streichen: <b>pr-369</b> (ROBOT schaltet um). Entfällt mit dem Umbau von Stufe 2: <b>pr-377</b> und <b>pr-378</b> samt ihren Marken im Prüfstatus der Karte. Neu:</p>
+<h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a> Synthrotek Roboto</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="427"><span>Roboto ROBOT-Buchse: schaltet sie mit +5 V beim Kommen oder beim Gehen der Spannung um? Zum Vergleich: mit OFFSET ganz links kam der Wechsel beim Verlassen von I/O 4.</span></label> <a class="pr-go" href="#pr-427" aria-label="zur Stelle 427">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a> Roboter-Drums</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="422"><span>Zwei Hits von DRUM 7 an ROBOT: steht das Robot-Fenster über viele Runden richtig?</span></label> <a class="pr-go" href="#pr-422" aria-label="zur Stelle 422">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="423"><span>A-138m vor dem Roboto: Reglerstellungen der Quellen und IN LVL als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-423" aria-label="zur Stelle 423">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="424"><span>Roboto-Feedback über A-138m IN 4: ab welcher Stellung pfeift es?</span></label> <a class="pr-go" href="#pr-424" aria-label="zur Stelle 424">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="425"><span>A-160-2 ÷ 4 am A-151: fallen die Schrittwechsel auf Step 1, 5, 9 und 13 des Programm?</span></label> <a class="pr-go" href="#pr-425" aria-label="zur Stelle 425">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="426"><span>Glitch-Variante: gute Sprungweite für PITCH und RATE als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-426" aria-label="zur Stelle 426">↗&nbsp;Stelle</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Ziel: „Was sich geändert hat“, Eintrag für die Fassung, in die das Add-on einfließt</p>
+<h4 id="aend-robo">Fassung 3.xx · Roboter-Drums, zweite Runde</h4><ul><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></b> ohne Mult: Blck_Noir stereo trocken, mono in den Roboto. Stufe 2 schaltet den Robot-Modus mit zwei Hits vom Programm, weil <span class="jack">ROBOT</span> umschaltet und nicht hält.</li><li><b>Neue Varianten:</b> Matrixmixer vor dem Roboto (3) und Glitch mit A-160-2 und A-151 (4).</li><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b> und Prüfliste: pr-369 beantwortet, pr-377 und 378 entfallen, pr-422 bis 427 neu.</li></ul>
+</div>
+
+<h3 id="ar-mig">Migration</h3>
+<ul>
+<li><b>Patchplan.</b> Die Funktion <code>pp_stp03</code> in <code>figs8.py</code> samt Bildunterschriften in <code>stp.html</code> muss mit: Mult, A-160-2 und A-151 fallen heraus, Blck_Noir bekommt zwei Ausgänge, das Programm zusätzlich DRUM 7; neue Kabelnummern 1 bis 7 wie oben. Dieses Add-on enthält dafür noch keine Zeichnung.</li>
+<li><b>Übersicht Brot und Butter</b> in <code>stp.html</code>, Zeile PW-BB-03: „Varianten Sub-Stimme und 909“ wird zu „Varianten Sub-Stimme, 909, Matrixmixer und Glitch“.</li>
+<li><b>Zeilen „Geht auch mit“</b> in Stufe 2 und den neuen Varianten nach dem Muster des Buchs setzen, Verweise auf A-138m ergänzen.</li>
+<li><b>Fundstellen</b> „PW BB-03“ in Modulübersicht und Porträt von A-138m, A-160-2 und 2×4 Mult prüfen und ergänzen.</li>
+<li><b>Prüfmarken</b> pr-422 bis 427 sind vergeben; vor der Übernahme gegen den aktuellen Stand prüfen.</li>
+</ul>
+
+</section>
+
+</main>
+</div>
+</html>

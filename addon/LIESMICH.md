@@ -6,6 +6,7 @@ Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie ges
 | Add-on | Inhalt | Stand |
 |---|---|---|
 | `pads/` (A1) | Pads nach The Unperson: Prüfbericht, Karte PW-BB-14 (#39), Einschübe B1-04, B1-08, B2-F-01, B3-01, PW-LBE-04, PW-LBE-07, Prüfmarken pr-408–419 | 21.12.2026, Basis Fassung 3.24 |
+| `roboter-drums/` (A2) | PW-BB-03 Roboter-Drums: Grundpatch ohne Mult, ROBOT schaltet um (Befund am Pult), Variante 3 Matrixmixer, Variante 4 Glitch, Korrekturen in B2-E-05, Prüfmarken pr-422–427 (pr-369 beantwortet, pr-377/378 entfallen); Patchplan `pp_stp03` muss bei der Übernahme neu gezeichnet werden | 22.12.2026, Basis Fassung 3.25 |
 
 ## Aufbau eines Add-ons
 - `<name>/<name>.html` deutsche Quelle im Markup des Buchs; jeder Einschub steckt in `<div class="addon-ziel" data-ziel="Datei · Stelle">`.
