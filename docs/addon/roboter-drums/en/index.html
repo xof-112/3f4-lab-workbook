@@ -609,7 +609,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Core idea</dt><dd>The Blck_Noir has two mix outputs, and both work at once: the stereo output holds the dry groove, the mono output feeds the Roboto. The wet path is a layer you bring in with a fader. A drum track on the Programm switches robot mode on in the fourth bar and off again on the next downbeat. A pitch sequence only works in pitch mode <span class="tag tag-h">Maker</span>, so it pauses by itself for as long as robot mode is running.</dd>
-<dt>Modules</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth attenuverter 2 · passive fader · L6; variation 3: Doepfer A-138m, CatSynth 2×4 Mult; variation 4: Doepfer A-160-2, Doepfer A-151, CatSynth attenuverter 1; variation 5: Behringer FOUR LFO, Doepfer A-118-2, Doepfer A-160-2, CatSynth attenuverter 1, with the switch also Doepfer A-151</dd>
+<dt>Modules</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth attenuverter 2 · passive fader · L6; variation 3: Doepfer A-138m, CatSynth 2×4 Mult; variation 4: Doepfer A-160-2, Doepfer A-151, CatSynth attenuverter 1; variation 5: Behringer FOUR LFO, Doepfer A-118-2, Doepfer A-160-2, CatSynth attenuverter 1, with the switch also one or two Doepfer A-151</dd>
 <dt>Check status</dt><dd>Blck_Noir stereo dry and mono into the Roboto, and the toggling at ROBOT <span class="tag tag-ok">verified</span>. Still open: whether two pulses open and close the window cleanly; see stage 2.</dd>
 </dl></div>
 </div>
@@ -748,6 +748,27 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><span class="n trig">27</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → mult → A-118-2 <b>Clk</b> and A-151 <b>TRIG IN</b></div><div class="why">Replaces cable 22; reset as in cable 19. To roll in eighth notes, move only Clk to ÷ 2 and leave the A-151 on ÷ 4.</div></div></li>
 </ol>
 <p>Whether the pitch drops straight back to the original on the empty steps: <span class="tag tag-p" id="pr-430">check on hardware</span>. If it doesn’t, feed 0 V into I/O 1, for example from an attenuverter output with OFFSET at zero.</p>
+<h4 id="stp03-v5b">Variation 5 · Extension: both A-151s, 3 against 4</h4>
+<p>This is how xof has it patched on the rack on December 22, 2026: one A-151 runs through <b>three</b> steps and switches RATE on step 3, the other runs through <b>four</b> and switches PITCH on step 2. Since 3 and 4 only meet again after twelve steps, each of three bars sounds different, yet the robot hit always lands on beat 4. The cable routes below are a <i>suggestion</i> for it; whether PITCH is meant to use step 2 or two steps is still open.</p>
+<ol class="cables">
+<li><span class="n trig">28</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → mult → <b>TRIG IN</b> on both A-151s and A-118-2 <b>Clk</b></div><div class="why">Replaces cable 27. One A-151 set to three steps, the other to four.</div></div></li>
+<li><span class="n cv">29</span><div class="r"><div class="route">FOUR LFO <b>1 SINE</b> → A-151 (3 steps) <b>I/O 3</b></div><div class="why">Replaces cable 20.</div></div></li>
+<li><span class="n cv">30</span><div class="r"><div class="route">A-151 (3 steps) <b>O/I</b> → attenuverter 1 <b>IN A</b></div><div class="why">From there to RATE CV as in cable 21.</div></div></li>
+<li><span class="n cv">31</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → A-151 (4 steps) <b>I/O 2</b></div><div class="why">Replaces cable 25; no passive mult needed. From there to PITCH CV as in cables 26 and 24.</div></div></li>
+</ol>
+<div class="tbl w"><table>
+<thead><tr><th>Bar</th><th>Beat 1</th><th>Beat 2</th><th>Beat 3</th><th>Beat 4</th></tr></thead><tbody>
+<tr><td>1</td><td>normal</td><td>PITCH</td><td>RATE</td><td>ROBOT</td></tr>
+<tr><td>2</td><td>normal</td><td>PITCH + RATE</td><td>normal</td><td>ROBOT</td></tr>
+<tr><td>3</td><td>RATE</td><td>PITCH</td><td>normal</td><td>ROBOT + RATE</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Reset.</b> Don’t reset the three-step switch every bar, or the shift is gone. The Programm’s RESET OUT (cable 19) works: it only fires on start, stop and an incoming reset. <span class="tag tag-h">Maker</span></li>
+<li><b>More movement.</b> Clock only the three-step switch with ÷ 2: RATE flits by in eighth notes while PITCH stays calm in quarter notes.</li>
+<li><b>PITCH on two steps.</b> Use I/O 2 and I/O 3, as in cable 25; beat 1 then stays at the original pitch.</li>
+<li><b>Fixed breaks instead of LFO and random.</b> The same split works with the fixed voltage from variation 4: 5 V into <b>O/I</b> on both switches, then I/O 3 goes to RATE and I/O 2 to PITCH.</li>
+<li>Whether the pattern starts exactly at bar 1 of the table again after a restart: <span class="tag tag-p" id="pr-431">check on hardware</span>.</li>
+</ul>
 <div class="check"><b>Checkpoint for variation 5</b> Ch 6 alone: the grain slowly gets coarser and finer again over several bars. Every quarter note jumps to a different pitch, or only beats 2 and 3 with the A-151. On beat 4 the robot speaks in every bar.</div>
 </div>
 </div>
@@ -782,7 +803,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </div>
 
 <div class="addon-ziel" data-ziel="pruefen.html · B2-E-05 und PW-BB-03"><p class="addon-label">Destination: pruefen.html, Appendix B</p>
-<p>Answered and to be removed: <b>pr-369</b> (ROBOT toggles). Dropped with the rework of stage 2: <b>pr-377</b> and <b>pr-378</b>, along with their marks in the card’s check status. New:</p>
+<p>Answered and to be removed: <b>pr-369</b> (ROBOT toggles). Dropped with the rework of stage 2: <b>pr-377</b> and <b>pr-378</b>, along with their marks in the card’s check status. Note on <b>pr-83</b> and <b>pr-200</b>: xof runs one A-151 with three steps, which points to version 2. New:</p>
 <h4 class="pr-h"><a href="https://xof-112.github.io/3f4-lab-workbook/en/#b2-e05" target="_blank" rel="noopener">B2-E-05</a> Synthrotek Roboto</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="427"><span>Roboto ROBOT jack: with +5 V, does it toggle when the voltage arrives or when it leaves? For comparison: with OFFSET fully CCW the change came when leaving I/O 4.</span></label> <a class="pr-go" href="#pr-427" aria-label="go to item 427">↗&nbsp;see</a></li>
 </ol>
@@ -795,11 +816,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><label><input type="checkbox" data-pr="428"><span>A-118-2 TH/SH into Roboto PITCH CV: note the level on the ZeroScope and a good jump size at ATTEN A.</span></label> <a class="pr-go" href="#pr-428" aria-label="go to item 428">↗&nbsp;see</a></li>
 <li><label><input type="checkbox" data-pr="429"><span>FOUR LFO into RATE CV: note the depth and speed at which the groove still holds.</span></label> <a class="pr-go" href="#pr-429" aria-label="go to item 429">↗&nbsp;see</a></li>
 <li><label><input type="checkbox" data-pr="430"><span>A-151 backward: does PITCH drop straight back to the original on the empty steps 1 and 4?</span></label> <a class="pr-go" href="#pr-430" aria-label="go to item 430">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="431"><span>Both A-151s, 3 against 4: does the pattern start at bar 1 again after a restart?</span></label> <a class="pr-go" href="#pr-431" aria-label="go to item 431">↗&nbsp;see</a></li>
 </ol>
 </div>
 
 <div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Destination: “What changed”, entry for the version that takes in this add-on</p>
-<h4 id="aend-robo">Version 3.xx · Robot drums, round two</h4><ul><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/en/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></b> without a mult: Blck_Noir stereo dry, mono into the Roboto. Stage 2 switches robot mode with two hits from the Programm, because <span class="jack">ROBOT</span> toggles and doesn’t hold.</li><li><b>New variations:</b> matrix mixer in front of the Roboto (3), glitch with A-160-2 and A-151 (4), LFO on RATE and random on PITCH (5).</li><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/en/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b> and checklist: pr-369 answered, pr-377 and 378 dropped, pr-422 to 430 new.</li></ul>
+<h4 id="aend-robo">Version 3.xx · Robot drums, round two</h4><ul><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/en/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></b> without a mult: Blck_Noir stereo dry, mono into the Roboto. Stage 2 switches robot mode with two hits from the Programm, because <span class="jack">ROBOT</span> toggles and doesn’t hold.</li><li><b>New variations:</b> matrix mixer in front of the Roboto (3), glitch with A-160-2 and A-151 (4), LFO on RATE and random on PITCH, also with both A-151s as 3 against 4 (5).</li><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/en/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b> and checklist: pr-369 answered, pr-377 and 378 dropped, pr-422 to 431 new.</li></ul>
 </div>
 
 <h3 id="ar-mig">Migration</h3>
@@ -808,7 +830,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><b>Bread and Butter overview</b> in <code>stp.html</code>, row PW-BB-03: “Varianten Sub-Stimme und 909” becomes “Varianten Sub-Stimme, 909, Matrixmixer, Glitch und Zufall”.</li>
 <li><b>“Also works with” lines</b> in stage 2 and the new variations: add them in the book’s pattern, including links to the A-138m.</li>
 <li><b>Where it appears:</b> check and add “PW BB-03” in the module overview and in the portraits of the A-138m, A-160-2, 2×4 Mult, FOUR LFO and A-118-2.</li>
-<li><b>Check marks</b> pr-422 to 430 are taken; compare with the current state before moving them over.</li>
+<li><b>Check marks</b> pr-422 to 431 are taken; compare with the current state before moving them over.</li>
 </ul>
 
 </section>
