@@ -587,7 +587,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <p class="addon-bar">Add-on · <a href="en/">English</a> · <a href="https://xof-112.github.io/3f4-lab-workbook/" target="_blank" rel="noopener">zum Workbook</a></p><section class="part" id="addon-robo">
 <div class="part-h"><span class="pn">Add-on A2 · vorläufig</span><h2>Roboter-Drums, zweite Runde · Umbau von PW-BB-03</h2></div>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
-<p class="lede">Vier Ergänzungen zu <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a> aus den Fragen und dem Test von xof am Pult: der Grundpatch ohne Mult, der Matrixmixer vor dem Roboto, eine Glitch-Variante mit dem A-151 und die Antwort auf die Frage, ob ROBOT umschaltet oder hält. Das Add-on steht neben dem Buch und ändert keine Datei des Hauptbestands. Jeder Block nennt sein Ziel und wird nach der Übersetzung übernommen.</p>
+<p class="lede">Fünf Ergänzungen zu <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a> aus den Fragen und dem Test von xof am Pult: der Grundpatch ohne Mult, der Matrixmixer vor dem Roboto, eine Glitch-Variante mit dem A-151, eine mit LFO und Zufall und die Antwort auf die Frage, ob ROBOT umschaltet oder hält. Das Add-on steht neben dem Buch und ändert keine Datei des Hauptbestands. Jeder Block nennt sein Ziel und wird nach der Übersetzung übernommen.</p>
 <div class="box-c"><dl class="goal">
 <dt>Stand</dt><dd>Add-on A2 vom 22. Dezember 2026, Grundlage Fassung 3.25.</dd>
 <dt>Vom Pult</dt><dd>Nur zwei Dinge: Blck_Noir geht mit dem Stereo-Ausgang trocken auf den L6 und mit dem Mono-Ausgang in den Roboto. Und die Buchse <span class="jack">ROBOT</span> schaltet um, sie hält nicht.</dd>
@@ -605,11 +605,11 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <div><b>7 Kabel</b><span>3 Audio, 2 CV, 2 Gate</span></div>
 <div><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b><span>Roboto im Pult</span></div>
 <div><b>≈ 15 min</b><span>Aufbau mit Einpegeln</span></div>
-<div><b>+ Matrix · + Glitch</b><span>Varianten 3 und 4</span></div>
+<div><b>+ Matrix · + Glitch</b><span>Varianten 3 bis 5</span></div>
 </div>
 <div class="box-c"><dl class="goal">
 <dt>Kern-Idee</dt><dd>Der Blck_Noir hat zwei Summenausgänge, und beide arbeiten zugleich: Der Stereo-Ausgang hält den trockenen Groove, der Mono-Ausgang speist den Roboto. Der nasse Weg ist eine Schicht, die Du mit einem Fader dazu nimmst. Eine Drum-Spur des Programm schaltet den Robot-Modus im vierten Takt ein und auf der nächsten Eins wieder aus. Eine Pitch-Folge wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft.</dd>
-<dt>Module</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth Attenuverter 2 · Passivfader · L6; Variante 3: Doepfer A-138m, CatSynth 2×4 Mult; Variante 4: Doepfer A-160-2, Doepfer A-151, CatSynth Attenuverter 1</dd>
+<dt>Module</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth Attenuverter 2 · Passivfader · L6; Variante 3: Doepfer A-138m, CatSynth 2×4 Mult; Variante 4: Doepfer A-160-2, Doepfer A-151, CatSynth Attenuverter 1; Variante 5: Behringer FOUR LFO, Doepfer A-118-2, Doepfer A-160-2, CatSynth Attenuverter 1, mit Schalter auch Doepfer A-151</dd>
 <dt>Prüfstatus</dt><dd>Blck_Noir Stereo trocken und Mono in den Roboto sowie das Umschalten an ROBOT <span class="tag tag-ok">verifiziert</span>. Offen ist, ob zwei Impulse das Fenster sauber öffnen und schließen; siehe Stufe 2.</dd>
 </dl></div>
 </div>
@@ -716,11 +716,39 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 </tbody></table></div>
 <ul>
 <li><b>Aufbau in vier Schritten.</b> Erst ROBOT, dann PITCH, dann RATE, zuletzt VIBRATO. So hörst Du jeden Bruch einmal allein.</li>
-<li><b>Schritt und Hit zusammenbringen.</b> Ob der A-151 genau auf Step 1, 5, 9 und 13 weiterschaltet oder um einige Sechzehntel versetzt, weil der Teiler erst zählen muss, <span class="tag tag-p" id="pr-425">am Gerät prüfen</span>. Liegt er daneben, die Hits im Programm mitschieben oder den A-151 statt vom A-160-2 von einer eigenen Drum-Spur takten.</li>
+<li><b>Schritt und Hit zusammenbringen.</b> Ob der A-151 genau auf Step 1, 5, 9 und 13 weiterschaltet oder um einige Sechzehntel versetzt, weil der Teiler erst zählen muss, <span class="tag tag-p" id="pr-425">am Gerät prüfen</span>. Liegt er daneben, die Hits im Programm mitschieben oder den A-151 ganz vom Programm takten: DRUM 6 mit Hits auf 1, 5, 9 und 13 → <b>TRIG IN</b>; der A-160-2 entfällt dann. Zur Kontrolle: Beim Robot-Schlag muss die vierte LED am A-151 leuchten.</li>
+<li><b>RATE auch im Robot-Schlag.</b> I/O 3 und I/O 4 über einen passiven Mult zusammen auf Attenuverter 1: Die Körnung bleibt dann bis zum Taktende verbogen, denn RATE wirkt in beiden Modi. <span class="tag tag-h">Hersteller</span></li>
 <li><b>Werte.</b> Wie weit PITCH und RATE springen dürfen, ohne dass der Groove reißt, <span class="tag tag-p" id="pr-426">am Gerät prüfen</span>.</li>
 <li><b>Längeres Muster.</b> Nur einen Hit auf DRUM 8 setzen: Das Vibrato ist dann einen ganzen Durchlauf an und einen aus, und das Muster wiederholt sich erst nach acht Schritten.</li>
 </ul>
 <div class="check"><b>Kontrollpunkt Variante 4</b> K6 allein, ÷ 4: Auf dem ersten Viertel klingen die Drums normal, auf dem zweiten höher, auf dem dritten grob und eiernd, auf dem vierten spricht der Roboter. Die LED für den Robot-Modus leuchtet nur im letzten Viertel, in jedem Takt.</div>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp03-v5">Variante 5 · RATE atmet, PITCH würfelt</h4>
+<p>Eine Idee von xof: Statt fester Schritte bewegt ein LFO die Körnung, und der A-118-2 gibt der Tonhöhe Zufallswerte. Der Robot-Schlag vom Programm bleibt der feste Anker. Verkabelung und Werte sind ein <i>Vorschlag</i> und noch nicht gespielt. Die Variante ersetzt die Stufen 3 und 4 und kommt ohne den A-151 aus.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Kabel 1 bis 4 stecken, alle anderen ziehen · DRUM 7 auf 16 Schritte, Hits auf Step 13 und Step 1 · FOUR LFO auf <b>FREE</b> · A-118-2: Schalter auf <b>SH</b>, <b>RATE</b> nach links</div><div class="why">RATE am A-118-2 läuft gegen die übliche Richtung: links ist schnell. <span class="tag tag-h">Hersteller</span> Steht er rechts, wandert der Zufall so langsam, dass aufeinanderfolgende Stufen fast gleich sind.</div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">FOUR LFO <b>1 SINE</b> → Attenuverter 1 <b>IN A</b></div><div class="why">Langsam anfangen: ein Durchlauf über vier bis acht Takte.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → Roboto <span class="jack">RATE CV</span></div><div class="why">OFFSET A auf 0 V, ATTEN A wenig aufdrehen. Der RATE-Regler am Roboto legt die Mitte fest.</div></div></li>
+<li><span class="n trig">22</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → A-118-2 <b>Clk</b></div><div class="why">Sechzehntel am Teiler: jedes Viertel ein neuer Wert. Clk braucht ein sauberes Gate. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">Das S&amp;H hält Werte seines eigenen stetigen Zufalls; ein Signaleingang fehlt und wird hier nicht gebraucht.</div></div></li>
+<li><span class="n cv">24</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Erst ATTEN A auf 12 Uhr und OFFSET A drehen, bis die Drums normal klingen (etwa 2,5 V). Dann ATTEN A öffnen.</div></div></li>
+</ol>
+<ul>
+<li><b>PITCH.</b> Wenig ATTEN gibt Nachbarstufen, viel das ganze Chaos. ÷ 2 statt ÷ 4 an Clk würfelt in Achteln und klingt deutlich glitchiger. Pegel des Zufalls und gute Sprungweite <span class="tag tag-p" id="pr-428">am Gerät prüfen</span>.</li>
+<li><b>RATE.</b> Zu viel Hub, und der Groove ist die halbe Zeit weg. Etwa ein Durchlauf pro Viertel macht aus dem Atmen ein Leiern. Hub und Tempo <span class="tag tag-p" id="pr-429">am Gerät prüfen</span>.</li>
+<li><b>Im Robot-Schlag</b> würfelt PITCH unhörbar weiter, RATE wirkt in beiden Modi. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Statt FOUR LFO:</b> der øchd, wenn die Körnung frei und organisch wandern soll, oder Egressus, wenn sie im Takt bleiben soll.</li>
+</ul>
+<p><b>Mit dem A-151 bleibt die Eins sauber.</b> Der Switch lässt den Zufall nur auf den Schlägen 2 und 3 durch. Der Bruch wirkt stärker, wenn Schlag 1 normal klingt; auf Schlag 4 kommt der Robot. Der A-151 läuft dabei rückwärts, vier Anschlüsse auf einen, und die feste Spannung aus Variante 4 entfällt.</p>
+<ol class="cables">
+<li><span class="n cv">25</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → passiver Mult → A-151 <b>I/O 2</b> und <b>I/O 3</b></div><div class="why">Ersetzt Kabel 23. Passiv genügt, weil immer nur ein Weg offen ist.</div></div></li>
+<li><span class="n cv">26</span><div class="r"><div class="route">A-151 <b>O/I</b> → Attenuverter 2 <b>IN A</b></div><div class="why">I/O 1 und I/O 4 bleiben leer: Dort liegt nur OFFSET A an, also die Originaltonhöhe.</div></div></li>
+<li><span class="n trig">27</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → Mult → A-118-2 <b>Clk</b> und A-151 <b>TRIG IN</b></div><div class="why">Ersetzt Kabel 22; Reset wie Kabel 19. Für Achtel-Würfel nur Clk auf ÷ 2 legen, der A-151 bleibt auf ÷ 4.</div></div></li>
+</ol>
+<p>Ob die Tonhöhe auf den leeren Schritten sofort auf die Originalstufe zurückfällt, <span class="tag tag-p" id="pr-430">am Gerät prüfen</span>. Wenn nicht, einen Stecker mit 0 V in I/O 1 geben, etwa einen Attenuverter-Ausgang mit OFFSET auf null.</p>
+<div class="check"><b>Kontrollpunkt Variante 5</b> K6 allein: Die Körnung wird über mehrere Takte langsam gröber und wieder feiner. Jedes Viertel springt in eine andere Tonhöhe, mit dem A-151 nur Schlag 2 und 3. Auf Schlag 4 spricht in jedem Takt der Roboter.</div>
 </div>
 </div>
 
@@ -764,20 +792,23 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><label><input type="checkbox" data-pr="424"><span>Roboto-Feedback über A-138m IN 4: ab welcher Stellung pfeift es?</span></label> <a class="pr-go" href="#pr-424" aria-label="zur Stelle 424">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="425"><span>A-160-2 ÷ 4 am A-151: fallen die Schrittwechsel auf Step 1, 5, 9 und 13 des Programm?</span></label> <a class="pr-go" href="#pr-425" aria-label="zur Stelle 425">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="426"><span>Glitch-Variante: gute Sprungweite für PITCH und RATE als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-426" aria-label="zur Stelle 426">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="428"><span>A-118-2 TH/SH am Roboto PITCH CV: Pegel am ZeroScope und gute Sprungweite an ATTEN A notieren.</span></label> <a class="pr-go" href="#pr-428" aria-label="zur Stelle 428">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="429"><span>FOUR LFO an RATE CV: Hub und Tempo notieren, bei denen der Groove noch trägt.</span></label> <a class="pr-go" href="#pr-429" aria-label="zur Stelle 429">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="430"><span>A-151 rückwärts: fällt PITCH auf den leeren Schritten 1 und 4 sofort auf die Originalstufe zurück?</span></label> <a class="pr-go" href="#pr-430" aria-label="zur Stelle 430">↗&nbsp;Stelle</a></li>
 </ol>
 </div>
 
 <div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Ziel: „Was sich geändert hat“, Eintrag für die Fassung, in die das Add-on einfließt</p>
-<h4 id="aend-robo">Fassung 3.xx · Roboter-Drums, zweite Runde</h4><ul><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></b> ohne Mult: Blck_Noir stereo trocken, mono in den Roboto. Stufe 2 schaltet den Robot-Modus mit zwei Hits vom Programm, weil <span class="jack">ROBOT</span> umschaltet und nicht hält.</li><li><b>Neue Varianten:</b> Matrixmixer vor dem Roboto (3) und Glitch mit A-160-2 und A-151 (4).</li><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b> und Prüfliste: pr-369 beantwortet, pr-377 und 378 entfallen, pr-422 bis 427 neu.</li></ul>
+<h4 id="aend-robo">Fassung 3.xx · Roboter-Drums, zweite Runde</h4><ul><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#stp-03" target="_blank" rel="noopener">PW-BB-03</a></b> ohne Mult: Blck_Noir stereo trocken, mono in den Roboto. Stufe 2 schaltet den Robot-Modus mit zwei Hits vom Programm, weil <span class="jack">ROBOT</span> umschaltet und nicht hält.</li><li><b>Neue Varianten:</b> Matrixmixer vor dem Roboto (3), Glitch mit A-160-2 und A-151 (4), LFO an RATE und Zufall an PITCH (5).</li><li><b><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-e05" target="_blank" rel="noopener">B2-E-05</a></b> und Prüfliste: pr-369 beantwortet, pr-377 und 378 entfallen, pr-422 bis 430 neu.</li></ul>
 </div>
 
 <h3 id="ar-mig">Migration</h3>
 <ul>
 <li><b>Patchplan.</b> Die Funktion <code>pp_stp03</code> in <code>figs8.py</code> samt Bildunterschriften in <code>stp.html</code> muss mit: Mult, A-160-2 und A-151 fallen heraus, Blck_Noir bekommt zwei Ausgänge, das Programm zusätzlich DRUM 7; neue Kabelnummern 1 bis 7 wie oben. Dieses Add-on enthält dafür noch keine Zeichnung.</li>
-<li><b>Übersicht Brot und Butter</b> in <code>stp.html</code>, Zeile PW-BB-03: „Varianten Sub-Stimme und 909“ wird zu „Varianten Sub-Stimme, 909, Matrixmixer und Glitch“.</li>
+<li><b>Übersicht Brot und Butter</b> in <code>stp.html</code>, Zeile PW-BB-03: „Varianten Sub-Stimme und 909“ wird zu „Varianten Sub-Stimme, 909, Matrixmixer, Glitch und Zufall“.</li>
 <li><b>Zeilen „Geht auch mit“</b> in Stufe 2 und den neuen Varianten nach dem Muster des Buchs setzen, Verweise auf A-138m ergänzen.</li>
-<li><b>Fundstellen</b> „PW BB-03“ in Modulübersicht und Porträt von A-138m, A-160-2 und 2×4 Mult prüfen und ergänzen.</li>
-<li><b>Prüfmarken</b> pr-422 bis 427 sind vergeben; vor der Übernahme gegen den aktuellen Stand prüfen.</li>
+<li><b>Fundstellen</b> „PW BB-03“ in Modulübersicht und Porträt von A-138m, A-160-2, 2×4 Mult, FOUR LFO und A-118-2 prüfen und ergänzen.</li>
+<li><b>Prüfmarken</b> pr-422 bis 430 sind vergeben; vor der Übernahme gegen den aktuellen Stand prüfen.</li>
 </ul>
 
 </section>
