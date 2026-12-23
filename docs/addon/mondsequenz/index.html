@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>3F4-Lab Workbook</title>
+<meta name="claude:search" content="Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
+   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+:root{
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
+  /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
+  --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
+  --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
+  --warn:#D9938F; --warn-soft:#2C2224; color-scheme:dark;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--audio);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--audio);outline-offset:2px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ---------- Inhaltsleiste ---------- */
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side details{border:0}
+.side summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.side summary::-webkit-details-marker{display:none}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.side .grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.side a{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent;line-height:1.25}
+.side a:hover{color:var(--audio)}
+.side a.on{border-left-color:var(--cv);color:var(--cv)}
+.side a.sub{font-size:14.5px;padding-left:22px;color:var(--muted)}
+@media (max-width:980px){
+  .side{position:static;max-height:none;padding:16px 0 0}
+  .side details{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+}
+@media (min-width:981px){.side summary{pointer-events:none}}
+/* ---------- Haupttext ---------- */
+main{min-width:0;max-width:780px;padding-top:36px}
+.cover{padding:28px 0 36px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,8vw,78px);line-height:.92;overflow-wrap:break-word;hyphens:auto;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.cover .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (max-width:640px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands div{border-top:3px solid var(--ink);padding-top:8px}
+.bands b{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em}
+.bands span{font-family:var(--f-display);font-size:17px;line-height:1.15;display:block;margin-top:3px}
+.part{margin-top:64px}
+.part-h{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.part-h .pn{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--cv);text-transform:uppercase;flex:none}
+.part-h h2{min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:44px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;margin:28px 0 8px;letter-spacing:.02em;text-wrap:balance}
+h3,h4,section,[id]{scroll-margin-top:16px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.jack{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);white-space:nowrap}
+.bst{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);margin-bottom:4px}
+.a{color:var(--audio);font-weight:600}.c{color:var(--cv);font-weight:600}.g{color:var(--gate);font-weight:600}.t{color:var(--trig);font-weight:600}
+/* Marken */
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.tag-h{color:var(--audio);border-color:var(--audio)}
+.tag-p{color:var(--warn);border-color:var(--warn);border-style:dashed;background:var(--warn-soft)}
+.tag-d{color:var(--muted);border-color:var(--line)}
+.tag-ok{color:var(--gate);border-color:var(--gate)}
+/* Kästen */
+.box-c{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0}
+.box-c>*:last-child{margin-bottom:0}
+.box-c h4{margin-top:0}
+.goal{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0}
+.goal dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.goal dd{margin:0}
+@media (max-width:560px){.goal{grid-template-columns:minmax(0,1fr);gap:2px}.goal dd{margin-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:none}
+.facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-left-width:4px;border-radius:3px;padding:14px 18px;margin:18px 0}
+.warn>*:last-child{margin-bottom:0}
+.warn strong:first-child{font-family:var(--f-display);font-size:18px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--warn)}
+.check{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:15.5px}
+.check b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gate);margin-right:6px}
+/* Tabellen */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600}
+.tbl.w table{min-width:620px}
+/* Figuren */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 16px 12px}
+figure .sv{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figure.small svg{min-width:0}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+.t-lab{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.t-sub{font-size:11.5px;fill:var(--muted)}
+.t-ax{font-size:11px;fill:var(--muted)}
+.t-zero{stroke:var(--muted);stroke-width:1}
+.t-grid{stroke:var(--line);stroke-width:1}
+.sig{fill:none;stroke-width:2;stroke-linejoin:round}
+.sig-audio{stroke:var(--audio)}.sig-cv{stroke:var(--cv)}.sig-gate{stroke:var(--gate)}.sig-trig{stroke:var(--trig)}
+.sig-step{stroke:var(--audio);stroke-width:2}
+.lab-cv{fill:var(--cv)}.lab-step{fill:var(--audio)}
+.anno{stroke:var(--ink);stroke-width:2}
+.box{fill:var(--surface2);stroke:var(--ink);stroke-width:1.2}
+.box-strong{fill:var(--cv-soft);stroke:var(--cv);stroke-width:2}
+.box-mod{fill:var(--cv-soft);stroke:var(--cv);stroke-width:1.2;stroke-dasharray:4 3}
+.wire-audio{stroke:var(--audio);stroke-width:2.5}.wire-cv{stroke:var(--cv);stroke-width:2;stroke-dasharray:5 4}
+.wire-ink{stroke:var(--ink);stroke-width:1.4}
+.fill-audio{fill:var(--audio)}.fill-cv{fill:var(--cv)}.fill-ink{fill:var(--ink)}
+.bar-mute{fill:var(--line)}.bar-lim{fill:var(--audio-soft);stroke:var(--audio);stroke-width:1}.bar-euro{fill:var(--cv)}
+.mark-euro{stroke:var(--cv);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-a{fill:var(--surface2)}.sec-b{fill:var(--panel);opacity:.55}
+/* Patchplan */
+.pp .mod rect.m{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.pp .mod text.mt{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.03em}
+.pp .mod text.ms{font-size:10.5px;fill:var(--muted)}
+.pp .jk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pp .jk.o{fill:var(--ink)}
+.pp .jl{font-size:10px}
+.pp .cab{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+.pp .cab.audio{stroke:var(--audio)}.pp .cab.cv{stroke:var(--cv)}
+.pp .badge circle{stroke:var(--surface);stroke-width:2}
+.pp .badge.audio circle{fill:var(--audio)}.pp .badge.cv circle{fill:var(--cv)}
+.pp .badge text{fill:var(--surface);font-size:12px;font-weight:500}
+.pp .mod,.pp .cg{transition:opacity .25s}
+.pp .off{opacity:.13}
+@media (prefers-reduced-motion:reduce){.pp .cab,.pp .mod,.pp .cg{transition:none}}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stages button{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+/* Kabelliste */
+.cables{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:none}
+.cables li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0}
+.cables .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;color:var(--surface);margin-top:2px}
+.cables .n.audio{background:var(--audio)}.cables .n.cv{background:var(--cv)}.cables .n.zero{background:var(--muted)}
+.cables .r{min-width:0}
+.cables .route{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cables .route b{font-weight:500}
+.cables .why{font-size:15px;color:var(--muted);margin-top:3px}
+/* Regler */
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 6px;margin:12px 0 4px}
+.knob{width:100%;height:auto}
+.knob .tick{stroke:var(--muted);stroke-width:1.3}
+.knob .tick-c{stroke:var(--ink);stroke-width:2.2}
+.knob .kn{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.knob .kp{stroke:var(--cv);stroke-width:3.2;stroke-linecap:round}
+.knob .k-lab{font-family:var(--f-display);font-weight:600;font-size:14px}
+.knob .k-sub{font-size:10.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+/* Spielplatz */
+.play{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin:22px 0}
+.play h4{margin:0 0 4px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctrls label{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctrls output{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);float:right;text-transform:none;letter-spacing:0}
+.ctrls input[type=range]{width:100%;accent-color:var(--cv)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.btn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--cv);color:var(--cv)}
+.btn[aria-pressed="true"]{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.play svg{display:block;width:100%;height:auto}
+.play .hb{fill:var(--audio)}
+.play .fc{fill:none;stroke:var(--cv);stroke-width:2}
+.play .env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.play .wave{fill:none;stroke:var(--audio);stroke-width:1.2}
+.readout{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Kapitel-Liste Band 1 */
+.chap{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:8px 0}
+.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;color:var(--cv);font-variant-numeric:tabular-nums}
+.chap .ct{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;display:block}
+.chap .cs{font-size:14.5px;color:var(--muted);display:block;font-style:italic}
+.chap .ph{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chap>summary::after{content:"+";font-family:var(--f-mono);color:var(--cv);grid-column:3;grid-row:1}
+.chap[open]>summary::after{content:"−"}
+.chap .cb{padding:0 16px 14px 72px;font-size:15.5px}
+@media (max-width:560px){.chap .cb{padding-left:16px}.chap .ph{display:none}}
+.chap .cb p{margin-bottom:8px}
+.chap.here{border-color:var(--cv);border-width:2px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+/* Schablone */
+.tpl{counter-reset:t -1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:none}
+.tpl li{counter-increment:t;padding:10px 14px 10px 50px;position:relative;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.tpl li:nth-child(odd){border-right:1px solid var(--line)}
+.tpl li::before{content:counter(t,decimal-leading-zero);position:absolute;left:14px;top:9px;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tpl li b{font-family:var(--f-display);font-size:17px;font-weight:600;display:block;line-height:1.2}
+.tpl li.new b::after{content:"neu";font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gate);border:1px solid var(--gate);padding:0 4px;border-radius:2px;margin-left:8px;vertical-align:3px}
+@media (max-width:640px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl li:nth-child(odd){border-right:none}}
+/* Checkliste */
+.todo{list-style:none;padding:0;max-width:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.todo input{margin-top:6px;width:16px;height:16px;accent-color:var(--gate);flex:none}
+.todo label{cursor:pointer}
+/* Fehlercheck */
+.fault{display:grid;gap:10px;margin:14px 0}
+.fault details{background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.fault summary{cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:18px;list-style:none}
+.fault summary::-webkit-details-marker{display:none}
+.fault summary::before{content:"?";font-family:var(--f-mono);font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--trig);color:var(--surface);margin-right:10px;vertical-align:2px}
+.fault ol{padding:0 18px 12px 46px;font-size:15.5px;margin:0}
+/* Musterseiten */
+.sample{border:2px solid var(--ink);border-radius:3px;background:var(--surface);padding:20px 22px;margin:22px 0}
+.sample .sid{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--cv)}
+.sample h3{margin-top:4px}
+.sample h4{font-size:18px;margin-top:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.refs div{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:15px}
+.refs b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.refs .id{font-family:var(--f-mono);font-size:12.5px;color:var(--cv)}
+.src{font-size:14.5px}
+.src li{margin:5px 0}
+.back{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--audio)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+
+/* Gate-Kabel */
+.pp .cab.gate{stroke:var(--gate)}.pp .badge.gate circle{fill:var(--gate)}
+.cables .n.gate{background:var(--gate)}
+/* Inhaltsverzeichnis */
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 20px 18px}
+@media (max-width:700px){.tocgrid{grid-template-columns:minmax(0,1fr)}}
+.tg{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cv);margin:16px 0 6px}
+.tl{list-style:none;padding:0;margin:0;max-width:none}
+.tl li{margin:0;border-bottom:1px solid var(--line);padding:5px 0;font-size:15.5px;line-height:1.35}
+.tl li:last-child{border-bottom:none}
+.tl a{text-decoration:none;color:var(--ink);display:block}
+.tl a:hover{color:var(--audio)}
+.tl .ti{display:inline-block;min-width:3.6em;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tl .todo-i{color:var(--muted)}.tl .todo-i .ti{color:var(--muted)}
+.toc-back{display:inline-flex;gap:6px;align-items:center;margin-top:22px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* Vorlesen */
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:max-content}
+.reader button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.reader button:hover{border-color:var(--cv);color:var(--cv)}
+.reader button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.reader label{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.reader select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:3px 4px}
+.reader .rs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.reading{background:var(--cv-soft);outline:2px solid var(--cv-soft);border-radius:2px}
+.reader .rd-jump{max-width:15em;font-family:var(--f-mono);font-size:11.5px;padding:5px 4px}
+.reader [hidden]{display:none}
+.rd-opt{position:relative}
+.rd-opt summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px}
+.rd-opt summary::-webkit-details-marker{display:none}
+.rd-opt summary::after{content:" ▾"}
+.rd-opt[open] summary{border-color:var(--cv);color:var(--cv)}
+.rd-optbox{position:absolute;z-index:45;top:calc(100% + 4px);left:0;min-width:230px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:5px}
+.reader .rd-optbox label{color:var(--ink);font-size:12px;cursor:pointer}
+.rd-optbox input{accent-color:var(--cv)}
+.rd-oh{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.reader .rd-optbox button{margin-top:6px;font-size:10.5px}
+[data-rd-active] .rd-item{cursor:pointer}
+[data-rd-active] .rd-item:hover:not(.reading){background:var(--surface2);border-radius:2px}
+.rd-dock{position:fixed;z-index:60;left:calc(50% + 144px);transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:var(--f-mono);font-size:11.5px;width:max-content;max-width:calc(100vw - 24px)}
+@media (max-width:980px){.rd-dock{left:max(12px,env(safe-area-inset-left,0px));right:auto;transform:none;max-width:calc(100vw - 88px)}}
+.rd-dock[hidden]{display:none}
+.rd-dock .rd-act{display:none}.rd-dock.active .rd-act{display:flex}.rd-dock.active .rd-idle{display:none}
+.rd-dock .rd-idle,.rd-dock .rd-act{align-items:center;gap:6px;flex-wrap:wrap}
+.rd-dock .rd-idle{display:flex}
+.rd-dock button{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 9px;min-width:34px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.rd-dock button[hidden]{display:none}
+.rd-dock button:hover{border-color:var(--cv);color:var(--cv)}
+.rd-dock button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.rd-dock .rd-x{min-width:0;padding:6px 8px;background:transparent;border-color:transparent;color:var(--muted)}
+.rd-dock .rd-where{color:var(--muted);max-width:19em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-dock select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 4px}
+@media (max-width:560px){.rd-dock .rd-where{flex-basis:100%;max-width:none}}
+@media print{.rd-dock,.reader{display:none!important}}
+
+/* Leo-Leo-Panel und Simulator */
+.panel-bg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.kn2{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}.kp2{stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.sw{fill:var(--ink)}.btn-c{fill:var(--surface2);stroke:var(--ink);stroke-width:1.4}
+.jo{fill:var(--ink)}.ji{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.leo-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:10px 0}
+@media (max-width:700px){.leo-wrap{grid-template-columns:minmax(0,1fr)}}
+.leo-grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:11px;align-items:center;align-content:start}
+.leo-grid .lh{color:var(--muted);text-align:center;align-self:center}
+.leo-grid .cell{border:1px solid var(--line);border-radius:3px;padding:4px;background:var(--surface2);text-align:center}
+.leo-grid .cell.col{background:var(--cv-soft)}
+.leo-grid .cell.cur{outline:2px solid var(--cv);background:var(--cv-soft)}
+.leo-grid .cell input{width:100%;accent-color:var(--cv)}
+.leo-grid .cell span{display:block;color:var(--muted)}
+.leo-grid button{line-height:1.3;font-family:var(--f-mono);font-size:10.5px;padding:4px 2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;width:100%}
+.leo-grid button.r-skip{border-color:var(--warn);color:var(--warn)}
+.leo-grid button.r-stop{background:var(--trig);border-color:var(--trig);color:var(--surface)}
+.leo-grid button.muted{background:var(--ink);color:var(--surface)}
+.leo-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-family:var(--f-mono);font-size:12px;margin-top:10px}
+.leo-out b{font-weight:500;color:var(--muted)}
+.leo-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px;vertical-align:0}
+.leo-led.on{background:var(--gate)}
+/* Trigger-Kabel und zweite Stimme im Spielplatz (Kap. 04) */
+.pp .cab.trig{stroke:var(--trig)}.pp .badge.trig circle{fill:var(--trig)}
+.cables .n.trig{background:var(--trig)}
+.play .hb2{fill:var(--cv)}
+.play .hit{fill:none;stroke:var(--trig);stroke-width:2}
+/* Kapitel 07: Gate- und Trigger-Farben in Abbildungen, Euklid-Spielplatz */
+.fill-gate{fill:var(--gate)}.fill-trig{fill:var(--trig)}
+.wire-gate{stroke:var(--gate);stroke-width:2}.wire-trig{stroke:var(--trig);stroke-width:2}
+.legend i{vertical-align:-1px}
+.eu-off{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.eu-on{fill:var(--trig);opacity:.55}.eu-acc{fill:var(--trig)}
+.eu-on.l1,.eu-acc.l1{fill:var(--audio)}.eu-on.l2,.eu-acc.l2{fill:var(--cv)}
+.eu-ph{fill:none;stroke:var(--ink);stroke-width:2}
+.eu-hit{opacity:1;stroke:var(--ink);stroke-width:1.5}
+/* Kapitel 09: MIDI-Kabel, Formleiste */
+.pp .cab.midi{stroke:var(--muted);stroke-dasharray:7 5}.pp .badge.midi circle{fill:var(--muted)}
+.cables .n.midi{background:var(--muted)}
+#formplay .btn:disabled{opacity:.45;cursor:not-allowed}
+#formplay #flParts .btn{font-size:11px;padding:5px 8px}
+#flSvg{min-width:640px}#flSvg text{user-select:none}
+#flTbl table{min-width:640px;font-size:13.5px}
+#flTbl td,#flTbl th{padding:5px 8px;text-align:center}
+#flTbl td:first-child,#flTbl th:first-child{text-align:left;white-space:nowrap}
+/* Kapitel 10 · Patchkarte und Pegelrechner */
+.pc-head,.pc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.pc-f{display:block}
+.pc-f span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pcard input[type=text],#pcard select{display:block;width:100%;height:auto;margin:2px 0 0;font:inherit;font-size:14px;padding:4px 6px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+#pcard .tbl{margin:6px 0 8px}
+#pcard .tbl table{min-width:560px;font-size:14px}
+#pcard .tbl td{padding:4px 6px}
+#pcard .tbl td:first-child{font-weight:400}
+#pcCab td:first-child{width:58px}
+#pcCab td:nth-child(4){width:104px}
+#pcRec td:first-child{width:72px;font-family:var(--f-mono);font-size:12.5px;vertical-align:middle}
+#pcard td.pc-noprint{width:40px}
+#pcard .mh{margin-top:14px}
+/* ---------- Register (B2-F-03, F-04) ---------- */
+table.reg td a{white-space:nowrap}
+table.reg tr.grp td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);background:var(--surface2);padding-top:10px}
+table.reg tr:target td{background:var(--cv-soft)}
+svg a rect{cursor:pointer}
+svg a:hover rect{stroke-width:2.2}
+
+/* Teil V · Patch-Bibliothek */
+.st{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.st-d{background:var(--gate-soft);color:var(--gate);border:1px solid var(--gate)}
+.st-a{background:var(--cv-soft);color:var(--cv);border:1px solid var(--cv)}
+.st-o{background:var(--surface2);color:var(--muted);border:1px dashed var(--muted)}
+.kwp-sub{font-size:17px;color:var(--muted);margin-top:-4px}
+.kwp-st{font-size:15.5px}
+ul.chg{margin:0;padding-left:18px}ul.chg li{margin:3px 0}
+ul.kwp-var{list-style:none;padding:0;margin:10px 0}ul.kwp-var li{margin:8px 0;font-size:15.5px}
+.kwp-code{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre;max-width:100%}
+
+/* Teil VI · Prüfliste, Modulporträts (2.0) */
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--warn);background:var(--warn-soft);border-radius:2px}
+.pr-bar label{font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.pr-bar .rs{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+h4.pr-h{margin-top:26px}
+h4.pr-h a{font-family:var(--f-mono);margin-right:6px}
+ol.pruef{padding-left:0;list-style:none;margin:6px 0 0}
+ol.pruef li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+ol.pruef li label{display:flex;gap:9px;align-items:flex-start;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ol.pruef li input{margin-top:4px;flex:0 0 auto;accent-color:var(--warn)}
+ol.pruef li.done label span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.pruef .pr-go{flex:0 0 auto;font-family:var(--f-mono);font-size:12px;white-space:nowrap;padding-top:3px}
+:target.tag-p{outline:3px solid var(--warn);outline-offset:3px}
+#prOut{white-space:pre-wrap;max-height:420px;overflow:auto}
+a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
+.modp{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:14px 16px;margin:18px 0}
+.modp h3{margin-top:0}
+.modp .mp-meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.modp .mp-use{font-size:15px;overflow-wrap:anywhere}
+@media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
+code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
+.stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+.ochd-note{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.gam{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:10px 0 12px;font-size:15px;color:var(--muted)}
+.gam a:not(.xref){color:inherit}
+.gam .gam-h{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.gam b{font-weight:600;color:var(--ink)}
+table.fsm tr.grp th{text-align:left;padding-top:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ==================== 3F4-Gestaltung (Fassung 3.0) ====================
+   Schlicht und ruhig: Abschnitt = graue Mono-Versalien + Zeilen mit feinen Trennlinien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine Deko-Symbole. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover,.tl a:hover,.back:hover,.presets button:hover,.btn:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.side .grp,.side summary{font-size:11px}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,table.reg tr.grp td,.mh,.goal dt,.kv dt{color:var(--muted)}
+.part-h .pn,.tg,.sample .sid{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cover{border-bottom:0;padding-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin:32px calc(50% - 50vw) 0}
+@media (min-width:981px){.cover::after{margin-left:0;margin-right:0}}
+.part{margin-top:56px}
+.bands div{border-top:1px solid var(--line)}
+/* Kästen auflösen: Zeilen mit Trennlinien */
+.box-c,.sample,.modp,.play,.tbl,figure,.facts,.tpl,.tocgrid,.refs div,.chap,.fault details,.stp-steig,.reader,.toc-back,.cables li,.pr-bar{background:none;border-radius:0;box-shadow:none}
+.box-c{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.sample{border:0;border-top:1px solid var(--line);padding:28px 0 0;margin:48px 0 0}
+.modp{border:0;border-top:1px solid var(--line);padding:16px 0}
+.play{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+figure{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.tbl{border:0;border-top:1px solid var(--line)}
+.tbl th{background:none;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+.tbl tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:500}
+table.reg tr.grp td{background:none}
+table.reg tr:target td{background:var(--audio-soft)}
+.facts{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{border-right:0}
+.tpl{border:0;border-top:1px solid var(--line)}
+.tpl li:nth-child(odd){border-right:0}
+.tpl li.new b::after{border:0;padding:0;color:var(--muted)}
+.tocgrid{border:0;padding:0}
+.refs div{border:0;border-top:1px solid var(--line);padding:10px 0}
+.chap{border:0;border-bottom:1px solid var(--line);margin:0}
+.chap:first-of-type{border-top:1px solid var(--line)}
+.chap.here{border-width:0 0 1px 0;border-color:var(--line)}.chap.here .ct{color:var(--accent)}
+.chap>summary{padding:12px 0}.chap>summary::after{color:var(--muted)}
+.fault details{border:0;border-bottom:1px solid var(--line)}
+.fault summary{padding:10px 0}.fault summary::before{display:none}
+.fault ol{padding-left:22px}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{border:0;border-bottom:1px solid var(--line);padding:11px 0}
+.kwp-code{border:0;border-radius:0}
+.stp-steig{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stp-steig a{border-right:0}
+.reader{border:0;padding:0}
+.toc-back{border:0;padding:0}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+@media (max-width:980px){.side details{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}}
+/* Hinweise und Warnungen: Absatz mit dünner Linie links */
+.warn{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:2px 0 2px 16px}
+.warn strong:first-child{color:var(--warn);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em}
+.check{border-top:1px solid var(--line)}.check b{color:var(--muted)}
+/* Status-Marker: Mono-Versalien, gedämpft, ohne Hintergrund */
+.tag,.tag-h,.tag-p,.tag-d,.tag-ok,.st,.st-d,.st-a,.st-o{border:0;background:none;padding:0;color:var(--muted);font-size:11px;letter-spacing:.08em;border-radius:0}
+:target.tag-p{outline:1px solid var(--warn);outline-offset:3px}
+/* Bedienelemente flach */
+.stages button,.presets button,.btn,.reader button,.rd-opt summary,.reader select{background:none;border:1px solid var(--line);border-radius:2px}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrls input[type=range],.todo input,.rd-optbox input{accent-color:var(--accent)}
+.jack{background:none;border-color:var(--line)}
+.reading{background:var(--audio-soft);outline-color:var(--audio-soft)}
+/* Diagramme: CV-Wege gestrichelt, Zeiger in Akzent */
+.pp .cab.cv{stroke-dasharray:9 6}
+.knob .kp,.kp2{stroke:var(--accent)}
+.leo-grid .cell.cur{outline-color:var(--accent)}
+/* Umschalter Hell/Dunkel */
+.xof-theme-btn{font:500 11px/1 var(--f-mono)!important;letter-spacing:.12em!important;background:var(--bg)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.xof-theme-btn:hover{color:var(--accent)!important}
+</style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.7: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+
+@media print{.xof-theme-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"Dunkle Ansicht":"Helle Ansicht";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle, E-Book-freundliche Ansicht (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
+<style id="addon-style">
+.addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
+.addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
+.addon-nav a{display:inline-block;margin-right:12px}
+.addon-toc ul{list-style:none;margin:4px 0 18px;padding:0}
+.addon-toc li{margin:3px 0}
+.addon-toc h4{margin:18px 0 4px}
+.shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
+.addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
+.notes input[type=text]{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;font:inherit;font-size:15px;padding:6px 8px;background:var(--box,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:2px}
+</style>
+<div class="shell" lang="de">
+<main>
+<p class="addon-bar">Add-on · <a href="en/">English</a> · <a href="https://xof-112.github.io/3f4-lab-workbook/" target="_blank" rel="noopener">zum Workbook</a></p><section class="part" id="addon-mond">
+<div class="part-h"><span class="pn">Add-on A4 · vorläufig</span><h2>16-Step-Mondsequenz</h2></div>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="lede">Sechzehn Schritte, fünf Intervalle, ein Grundton, der sich langsam bewegt. Das Gegenstück zu den drei Tönen aus A3: Hier zieht nicht die Verschiebung, sondern die Vorhersehbarkeit.</p>
+<div class="box-c"><dl class="goal">
+<dt>Stand</dt><dd>Add-on A4 vom 24. Dezember 2026, Grundlage Fassung 3.25. Aus xofs Zusammenfassung der beiden Videos, dem Buch und den Handbüchern hergeleitet, noch nicht gespielt.</dd>
+<dt>Sprung</dt><dd class="addon-nav"><a href="#ms-bericht">Prüfbericht</a><a href="#ms-rhythmus">Rhythm First</a><a href="#ms-quant">Reihenfolge</a><a href="#ms-vgl">Vergleich</a><a href="#pw-kl-07">Karte</a><a href="#ms-turn">Your Turn</a><a href="#ms-pruef">Prüfmarken</a></dd>
+</dl></div>
+
+<h3 id="ms-bericht">Prüfbericht</h3>
+<p class="mh">Welcher Sequencer?</p>
+<div class="tbl w"><table>
+<thead><tr><th>Kandidat</th><th>Ton + MOD</th><th>Pause · Tie · Ratchet</th><th>Urteil</th></tr></thead><tbody>
+<tr><td><b>Programm SEQ.1</b></td><td>16 Schritte; eigene Ausgänge für Ton, Gate und eine freie CV von 0 bis 5 V <span class="tag tag-h">Hersteller</span></td><td>Pause: Schritt aus. Gate-Länge und Ratchet pro Schritt <span class="tag tag-h">Hersteller</span> Tie: im Handbuch nicht beschrieben, siehe pr-440</td><td><b>Hauptweg: alles in einer Spur</b></td></tr>
+<tr><td>Leo Leo</td><td>16 Schritte nur über ABCD; dann ist keine Zeile mehr für MOD frei</td><td>MUTE gilt pro Spalte, die Pause käme viermal. Kein Ratchet</td><td>Besser als Grundton-Pult (Variante 1)</td></tr>
+<tr><td>Muxlicer</td><td>8 Schritte, ein Wert pro Schritt</td><td>Gate-Art per CV, braucht eine zweite Folge</td><td>Dauerhaft belegt, und zu kurz</td></tr>
+<tr><td>ON-THE-FLY</td><td>8 Schritte, eine CV, kein MOD-Ausgang</td><td>Gate-Länge pro Schritt am Poti; Ratchet als Griff, nicht als gespeicherter Schritt</td><td>Gut für „The Pump“ und als Solostimme</td></tr>
+<tr><td>µTuring + Volts/Voltages</td><td>16 Schritte in fester Schleife, aber nicht komponierbar</td><td>Pulse aus Bits, keine Längen</td><td>Als MOD-Quelle (Variante 2), nicht für die Töne</td></tr>
+<tr><td>A-160-2 + 2× A-151</td><td>–</td><td>Machbar: Ein A-151 zählt Sechzehntel, der zweite Viertel. Kostet über zehn Kabel</td><td>Hier nicht. Der einfache Weg steht in PW-KL-06, Patch 3</td></tr>
+</tbody></table></div>
+<p class="mh">Transposition und Teiler</p>
+<ul>
+<li><b>Kein Quantizer nötig.</b> SEQ.1 und SEQ.2 geben quantisierte Töne aus, der A-185-2 zählt sie nur zusammen. Kommt die Folge aus einer unquantisierten Quelle, gehört der A-156 oder Penrose <b>vor</b> den Addierer (<a class="xref" href="#ms-quant">warum</a>).</li>
+<li><b>Beide Töne an IN 2 und IN 3,</b> nicht an IN 1: Dessen Regler Lev.1 verstimmt die Intervalle, sobald er nicht ganz offen ist.</li>
+<li><b>Der A-160-2 wird hier nicht gebraucht.</b> SEQ.2 teilt selbst. Für den Weg über den Leo Leo gilt: ÷ 32 aus Vierteln sind 8 Takte.</li>
+</ul>
+<p class="mh">Welches Echo?</p>
+<div class="tbl w"><table>
+<thead><tr><th>Gerät</th><th>So kommt die punktierte Achtel zustande</th><th>Urteil</th></tr></thead><tbody>
+<tr><td><b>disting NT</b>, Delay (Stereo)</td><td>Viertel-Clock, Delay multiplier 3/4; Fractional aus gibt laut Handbuch ein sehr sauberes Digitalecho <span class="tag tag-h">Hersteller</span></td><td>Technisch am saubersten, kostet aber zwei Ausgänge. Deshalb Variante 3</td></tr>
+<tr><td><b>Morphor Echo</b></td><td>Zählspur mit Länge 3 an SYNC, Faktor 1, abgehört nur an <span class="jack">TAP 4</span>. Die übrigen Taps liegen auf ¼, ½ und ¾ dieser Zeit, also neben dem Raster</td><td><b>Hauptweg: im Takt, analog, kein NT-Ausgang</b></td></tr>
+<tr><td>Milky Way</td><td>Pingpong oder Tape Echo, Clock in Sechzehnteln <span class="tag tag-h">Hersteller</span></td><td>Spielt immer nur einen Effekt. Bleibt Hall-Ersatz für den MESA</td></tr>
+</tbody></table></div>
+<p class="mh">Wohin im Buch?</p>
+<div class="tbl w"><table>
+<thead><tr><th>Dein Vorschlag</th><th>heutige Stelle</th><th>Inhalt</th></tr></thead><tbody>
+<tr><td>Band 1</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k6" target="_blank" rel="noopener">B1-06</a>, neu nach 6.8</td><td>Rhythm First, drei Archetypen, vier Fehlerbilder</td></tr>
+<tr><td>Band 2</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-a03" target="_blank" rel="noopener">B2-A-03</a></td><td>Rechenbeispiel zur Reihenfolge. Die Regel selbst steht dort schon</td></tr>
+<tr><td>Band 3</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-05" target="_blank" rel="noopener">B3-05</a></td><td>Vergleich 3, 5 und 16 Schritte</td></tr>
+<tr><td>Teil V, STP-xx</td><td>Band 4, Reihe Klassiker: <a class="xref" href="#pw-kl-07">PW-KL-07</a></td><td>Die Karte. Die STP-Kürzel gibt es seit Fassung 3.13 nicht mehr</td></tr>
+<tr><td>Teil VI</td><td>Anhang B</td><td>Prüfmarken pr-439 bis pr-447</td></tr>
+</tbody></table></div>
+<div class="check"><b>Skies oder Beads</b> Diese Seite folgt der Rack-Liste vom 23. Dezember: Skies ja, Beads nein. Buch und A3 führen noch den Beads. Der Hauptweg hier braucht keinen von beiden.</div>
+
+<div class="addon-ziel" data-ziel="ch06.html · nach #k6-8"><p class="addon-label">Ziel: ch06.html, Band 1, neuer Abschnitt 6.9</p>
+<h4 id="ms-rhythmus">6.9 · Rhythm First: sechzehn Schritte, fünf Intervalle</h4>
+<p>Bau zuerst den Rhythmus, alle Schritte auf dem Grundton. Was auf einem Ton nicht zieht, retten auch Noten nicht.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Griff</th><th>Ziel</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td><b>Gate-Länge</b></td><td>Jeder Ton hat Körper, und zwischen zwei Tönen ist Luft. Zu kurz bleibt nur ein Klick, zu lang verschmiert alles</td><td>45 % des Schritts, bei 112 BPM rund 60 ms</td></tr>
+<tr><td><b>Eine Pause</b></td><td>Der Ton danach landet härter</td><td>Schritt 6</td></tr>
+<tr><td><b>Eine Bindung (Tie)</b></td><td>Ein langer Ton im kurzen Puls</td><td>Schritt 10, klingt über 11</td></tr>
+<tr><td><b>Ein Ratchet</b></td><td>Schiebt in den nächsten Schlag</td><td>Schritt 14, zweifach</td></tr>
+<tr><td><b>Puls</b></td><td>Gerade, ohne Swing</td><td>Sechzehntel, etwa 112 BPM</td></tr>
+</tbody></table></div>
+<p>Dann die Töne: <b>0</b> auf die Schläge, dazu <b>+12</b>, <b>+7</b> und <b>+10</b>, das zur Oktave zieht. Die <b>+3</b> kommt genau einmal, spät in der zweiten Hälfte. Ausprobieren kannst Du das in <a class="xref" href="#pw-kl-07">PW-KL-07</a>.</p>
+<p class="mh">Drei Archetypen für eine Spur</p>
+<div class="tbl w"><table>
+<thead><tr><th>Archetyp</th><th>Töne</th><th>Wofür</th><th>Im Pult</th></tr></thead><tbody>
+<tr><td><b>The Pump</b></td><td>0, +12</td><td>Reiner Antrieb, passt unter jeden Akkordwechsel</td><td>Grundton halten und Oktaven von Hand: A-185-2, leerer Eingang 4, Schalter auf addieren <span class="tag tag-h">Hersteller</span></td></tr>
+<tr><td><b>The Arpeggio</b></td><td>0, +3, +7, +10, +12, +15</td><td>Ausgespielter Akkord. Braucht Platz: Pad und Bass zurücknehmen</td><td>Programm SEQ.1, Echo leiser als sonst</td></tr>
+<tr><td><b>Pedal and Tune</b></td><td>0 auf 1, 3, 5 …, Melodie auf 2, 4, 6 …</td><td>Zwei Stimmen aus einer Folge</td><td>SEQ.1 CV auf den geraden Schritten höher: Die Melodie wird heller als das Pedal</td></tr>
+</tbody></table></div>
+<p class="mh">Vier Fehlerbilder (in den Block bei Schritt 12)</p>
+<div class="fault">
+<details><summary>Die Folge hat kein Zuhause</summary><ol>
+<li>Zu viele verschiedene Töne? Höchstens fünf Intervalle, der Grundton auf 1 und 9.</li>
+</ol></details>
+<details><summary>Es klingt falsch, obwohl die Skala stimmt</summary><ol>
+<li>Liegt ein Halbton (+1) auf Schlag 1 oder 3? Spannung gehört auf schwache Schritte, direkt vor einen stabilen Ton.</li>
+<li>Ruht die Folge auf der Quarte (+5)? Nur als Durchgang benutzen.</li>
+</ol></details>
+<details><summary>Alles klebt aneinander</summary><ol>
+<li>Gate kürzer, mindestens eine Pause setzen. Dann erst am Echo sparen.</li>
+</ol></details>
+<details><summary>Es wird unruhig statt hypnotisch</summary><ol>
+<li>Jeden Takt ein neues Muster? Laufen lassen und alle 8 bis 16 Takte genau eine Sache ändern.</li>
+<li>Zufällige Laufrichtung oder offener Zufall? Schleife an µTuring oder Chaos einfrieren, sonst kann das Ohr nichts vorhersagen.</li>
+</ol></details>
+</div>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-a03, nach „Die Reihenfolge entscheidet“"><p class="addon-label">Ziel: band2.html, B2-A-03, nach „Die Reihenfolge entscheidet“</p>
+<h4 id="ms-quant">Rechenbeispiel: Folge in A, Grundton rückt auf F</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Intervall</th><th>auf A</th><th>auf F, Addierer <b>nach</b> dem Quantizer</th><th>auf F, Addierer <b>vor</b> A-Moll</th></tr></thead><tbody>
+<tr><td>0</td><td>A</td><td>F</td><td>F</td></tr>
+<tr><td>+3</td><td>C</td><td>As</td><td><b>G oder A, flattert</b></td></tr>
+<tr><td>+7</td><td>E</td><td>C</td><td>C</td></tr>
+<tr><td>+10</td><td>G</td><td>Es</td><td><b>D oder E, flattert</b></td></tr>
+<tr><td>+12</td><td>A</td><td>F</td><td>F</td></tr>
+</tbody></table></div>
+<p>Der Skalen-Quantizer kennt kein As und kein Es. Beide liegen genau in der Mitte zwischen zwei erlaubten Tönen, deshalb rundet er mal so, mal so. Auf G passiert dasselbe mit der Terz (B zwischen A und H).</p>
+<ul>
+<li><b>Starr verschieben:</b> A-156 oder Penrose → A-185-2 → Oszillator. Oder am A-156 den Eingang <span class="jack">TRANSPOSE</span>: Er rundet auf Halbtöne und addiert erst hinter dem Quantizer. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Erst addieren geht auch,</b> wenn danach chromatisch quantisiert wird, etwa mit A-156 Q1. Dann ist jeder Halbton erlaubt.</li>
+<li><b>In der Tonart bleiben:</b> Addierer vor den Skalen-Quantizer, wie in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#pw-kl-06" target="_blank" rel="noopener">PW-KL-06</a>.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-05, Abschnitt 5 Vergleich"><p class="addon-label">Ziel: band3.html, B3-05, Abschnitt 5</p>
+<h4 id="ms-vgl">Drei Wege zur Hypnose</h4>
+<div class="tbl w"><table>
+<thead><tr><th></th><th>3 Schritte · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#pw-kl-06" target="_blank" rel="noopener">PW-KL-06</a></th><th>5 Schritte · B3-05A</th><th>16 Schritte · <a class="xref" href="#pw-kl-07">PW-KL-07</a></th></tr></thead><tbody>
+<tr><td><b>Was zieht</b></td><td>Verschiebung gegen den Takt</td><td>Verschiebung gegen Kick und Akzent</td><td>Vorhersehbarkeit und eine kleine Belohnung (+3 auf Schritt 12)</td></tr>
+<tr><td><b>Die Eins</b></td><td>jeden Takt ein anderer Ton</td><td>wandert</td><td>immer der Grundton</td></tr>
+<tr><td><b>Punktiertes Echo</b></td><td>trifft denselben Ton, also Viertel nehmen</td><td>zieht mit dem Akzent mit</td><td>trifft auf jedem Anschlag einen anderen Ton: Gegenstimme</td></tr>
+<tr><td><b>Was sich ändert</b></td><td>Grundton in der Skala, Filter, Decay</td><td>Besetzung, Versatz</td><td>nur der Grundton, starr verschoben</td></tr>
+</tbody></table></div>
+<p>Lange Folgen nutzen sich ab, wenn sie Melodien sein wollen. Mit fünf Intervallen und festem Grundton auf den Schlägen bleibt auch eine 16er-Folge ein Puls.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-klassik, nach PW-KL-06"><p class="addon-label">Ziel: werkstatt.html, Reihe Klassiker, nach PW-KL-06</p>
+<article class="sample" id="pw-kl-07">
+<span class="sid">PW-KL-07 · Klassiker · Berlin School</span>
+<h3>16-Step-Mondsequenz</h3>
+<p class="mono muted pw-born">Karte #41 · seit 24.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Sieni Instruments, Berlin School with KLAUS 1/10</p>
+<div class="facts">
+<div><b>19 Kabel</b><span>8 Audio, 9 CV, 2 Gate</span></div>
+<div><b>5 Intervalle</b><span>0 · +12 · +7 · +10 · einmal +3</span></div>
+<div><b>112 BPM</b><span>A · F · G · A, je 8 Takte: 69 s pro Runde</span></div>
+</div>
+<p>Eine Folge, die Du nach zwei Takten auswendig kannst, und ein Grundton, der sich alle acht Takte darunter wegbewegt. Hälfte 2 beginnt wie Hälfte 1; die kleine Terz auf Schritt 12 ist die einzige Überraschung.</p>
+<h4 id="ms-raster">Das Muster</h4>
+<figure><div class="sv"><svg viewBox="0 0 830 262" role="img" aria-label="Sechzehn Schritte mit Intervall, Gate, Filterwert und punktiertem Achtel-Echo; alle Werte stehen auch in der Tabelle.">
+<text x="0" y="84" style="font-size:12px;fill:var(--muted)">Ton</text>
+<text x="0" y="131" style="font-size:12px;fill:var(--muted)">Gate</text>
+<text x="0" y="182" style="font-size:12px;fill:var(--muted)">MOD</text>
+<text x="0" y="232" style="font-size:12px;fill:var(--muted)">Echo (+ 3)</text>
+<line x1="115" y1="8" x2="115" y2="246" style="stroke:var(--line);stroke-width:1.5"/>
+<text x="136" y="20" text-anchor="middle" style="font-size:12px;fill:var(--ink)">1</text>
+<rect x="118" y="84" width="36" height="8" style="fill:var(--cv)"/>
+<text x="136" y="80" text-anchor="middle" style="font-size:12px;fill:var(--ink)">0</text>
+<rect x="118" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="118" y="156" width="36" height="30" style="fill:var(--cv)"/>
+<text x="136" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+7</text>
+<text x="180" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">2</text>
+<rect x="162" y="48" width="36" height="44" style="fill:var(--cv)"/>
+<text x="180" y="44" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+12</text>
+<rect x="162" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="162" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="180" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+10</text>
+<text x="224" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">3</text>
+<rect x="206" y="84" width="36" height="8" style="fill:var(--cv)"/>
+<text x="224" y="80" text-anchor="middle" style="font-size:12px;fill:var(--ink)">0</text>
+<rect x="206" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="206" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="224" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+12</text>
+<text x="268" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">4</text>
+<rect x="250" y="63" width="36" height="29" style="fill:var(--cv)"/>
+<text x="268" y="59" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+7</text>
+<rect x="250" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="250" y="168" width="36" height="18" style="fill:var(--cv)"/>
+<text x="268" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">0</text>
+<line x1="291" y1="8" x2="291" y2="246" style="stroke:var(--line);stroke-width:1.5"/>
+<text x="312" y="20" text-anchor="middle" style="font-size:12px;fill:var(--ink)">5</text>
+<rect x="294" y="84" width="36" height="8" style="fill:var(--cv)"/>
+<text x="312" y="80" text-anchor="middle" style="font-size:12px;fill:var(--ink)">0</text>
+<rect x="294" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="294" y="162" width="36" height="24" style="fill:var(--cv)"/>
+<text x="312" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+12</text>
+<text x="356" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">6</text>
+<text x="356" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">0</text>
+<text x="400" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">7</text>
+<rect x="382" y="54" width="36" height="38" style="fill:var(--cv)"/>
+<text x="400" y="50" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+10</text>
+<rect x="382" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="382" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="400" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+7</text>
+<text x="444" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">8</text>
+<rect x="426" y="48" width="36" height="44" style="fill:var(--cv)"/>
+<text x="444" y="44" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+12</text>
+<rect x="426" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="426" y="168" width="36" height="18" style="fill:var(--cv)"/>
+<text x="444" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">0</text>
+<line x1="467" y1="8" x2="467" y2="246" style="stroke:var(--line);stroke-width:1.5"/>
+<text x="488" y="20" text-anchor="middle" style="font-size:12px;fill:var(--ink)">9</text>
+<rect x="470" y="84" width="36" height="8" style="fill:var(--cv)"/>
+<text x="488" y="80" text-anchor="middle" style="font-size:12px;fill:var(--ink)">0</text>
+<rect x="470" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="470" y="156" width="36" height="30" style="fill:var(--cv)"/>
+<text x="532" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">10</text>
+<rect x="514" y="48" width="36" height="44" style="fill:var(--cv)"/>
+<text x="532" y="44" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+12</text>
+<rect x="514" y="118" width="64" height="16" style="fill:var(--gate)"/>
+<rect x="514" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="532" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+10</text>
+<text x="576" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">11</text>
+<rect x="558" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="576" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+12</text>
+<text x="620" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">12</text>
+<rect x="602" y="75" width="36" height="17" style="fill:var(--cv)"/>
+<text x="620" y="71" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+3</text>
+<rect x="602" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="602" y="162" width="36" height="24" style="fill:var(--cv)"/>
+<text x="620" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">0</text>
+<line x1="643" y1="8" x2="643" y2="246" style="stroke:var(--line);stroke-width:1.5"/>
+<text x="664" y="20" text-anchor="middle" style="font-size:12px;fill:var(--ink)">13</text>
+<rect x="646" y="84" width="36" height="8" style="fill:var(--cv)"/>
+<text x="664" y="80" text-anchor="middle" style="font-size:12px;fill:var(--ink)">0</text>
+<rect x="646" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="646" y="162" width="36" height="24" style="fill:var(--cv)"/>
+<text x="664" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+12</text>
+<text x="708" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">14</text>
+<rect x="690" y="63" width="36" height="29" style="fill:var(--cv)"/>
+<text x="708" y="59" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+7</text>
+<rect x="690" y="118" width="10" height="16" style="fill:var(--trig)"/>
+<rect x="712" y="118" width="10" height="16" style="fill:var(--trig)"/>
+<rect x="690" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="752" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">15</text>
+<rect x="734" y="54" width="36" height="38" style="fill:var(--cv)"/>
+<text x="752" y="50" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+10</text>
+<rect x="734" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="734" y="180" width="36" height="6" style="fill:var(--cv)"/>
+<text x="752" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">+3</text>
+<text x="796" y="20" text-anchor="middle" style="font-size:12px;fill:var(--muted)">16</text>
+<rect x="778" y="48" width="36" height="44" style="fill:var(--cv)"/>
+<text x="796" y="44" text-anchor="middle" style="font-size:12px;fill:var(--ink)">+12</text>
+<rect x="778" y="118" width="20" height="16" style="fill:var(--gate)"/>
+<rect x="778" y="168" width="36" height="18" style="fill:var(--cv)"/>
+<text x="796" y="232" text-anchor="middle" style="font-size:12px;fill:var(--audio)">0</text>
+</svg></div>
+<figcaption>Die erste Wiederholung kommt drei Schritte später und trifft auf jedem Anschlag einen anderen Ton. Sie füllt die Pause auf 6. Auf 9 schweigt sie, weil dort das Echo der Pause läge: Der Grundton steht frei.</figcaption></figure>
+<div class="tbl w"><table>
+<thead><tr><th>Schritt</th><th><b>1</b></th><th>2</th><th>3</th><th>4</th><th><b>5</b></th><th>6</th><th>7</th><th>8</th></tr></thead><tbody>
+<tr><td>Ton</td><td>0</td><td>+12</td><td>0</td><td>+7</td><td>0</td><td>–</td><td>+10</td><td>+12</td></tr>
+<tr><td>MOD</td><td>weit</td><td>zu</td><td>zu</td><td>halb</td><td>halb</td><td>–</td><td>zu</td><td>halb</td></tr>
+</tbody></table></div>
+<div class="tbl w"><table>
+<thead><tr><th>Schritt</th><th><b>9</b></th><th>10</th><th>11</th><th>12</th><th><b>13</b></th><th>14</th><th>15</th><th>16</th></tr></thead><tbody>
+<tr><td>Ton</td><td>0</td><td>+12</td><td>gebunden</td><td>+3</td><td>0</td><td>+7 ×2</td><td>+10</td><td>+12</td></tr>
+<tr><td>MOD</td><td>weit</td><td>zu</td><td>zu</td><td>halb</td><td>halb</td><td>zu</td><td>zu</td><td>halb</td></tr>
+</tbody></table></div>
+<p class="muted">Verteilung der Töne: Vorschlag nach den Regeln aus dem Video, nicht das Originalmuster.</p>
+<h4 id="ms-plan">Patchplan</h4>
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppkl07">
+  <button type="button" data-stage="R" aria-pressed="true">1 · Rhythmus und Ton</button>
+  <button type="button" data-stage="M" aria-pressed="false">2 · Akzente</button>
+  <button type="button" data-stage="T" aria-pressed="false">3 · Grundton</button>
+  <button type="button" data-stage="E" aria-pressed="false">4 · Echo und Hall</button>
+</div>
+<figure>
+<div class="sv" id="ppkl07"><svg class="pp" viewBox="0 0 1020 615" role="img" aria-label="Patchplan PW-KL-07 in vier Stufen; alle Kabel stehen in der Liste darunter.">
+<g class="mod" data-st="R M T E">
+<rect class="m" x="20" y="20" width="160" height="330" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">spielt alles</text>
+<circle class="jk o" cx="165" cy="85" r="7"/>
+<text class="jl" x="153" y="89" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="165" cy="135" r="7"/>
+<text class="jl" x="153" y="139" text-anchor="end">SEQ.1 GATE</text>
+<circle class="jk o" cx="165" cy="185" r="7"/>
+<text class="jl" x="153" y="189" text-anchor="end">SEQ.1 CV</text>
+<circle class="jk o" cx="165" cy="240" r="7"/>
+<text class="jl" x="153" y="244" text-anchor="end">SEQ.2 PITCH</text>
+<circle class="jk o" cx="165" cy="310" r="7"/>
+<text class="jl" x="153" y="314" text-anchor="end">DRUM 3</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="250" y="20" width="130" height="130" rx="3"/>
+<text class="mt" x="262" y="44">A-185-2</text>
+<text class="ms" x="262" y="60">Addierer</text>
+<circle class="jk" cx="265" cy="80" r="7"/>
+<text class="jl" x="277" y="84">IN 2</text>
+<circle class="jk" cx="265" cy="120" r="7"/>
+<text class="jl" x="277" y="124">IN 3</text>
+<circle class="jk o" cx="365" cy="100" r="7"/>
+<text class="jl" x="353" y="104" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="250" y="175" width="130" height="120" rx="3"/>
+<text class="mt" x="262" y="199">281t</text>
+<text class="ms" x="262" y="215">Kanal 1</text>
+<circle class="jk" cx="265" cy="235" r="7"/>
+<text class="jl" x="277" y="239">TRIG 1</text>
+<circle class="jk o" cx="365" cy="265" r="7"/>
+<text class="jl" x="353" y="269" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="440" y="175" width="130" height="130" rx="3"/>
+<text class="mt" x="452" y="199">2×4 Mult</text>
+<text class="ms" x="452" y="215">Teil A</text>
+<circle class="jk" cx="455" cy="235" r="7"/>
+<text class="jl" x="467" y="239">IN</text>
+<circle class="jk o" cx="555" cy="235" r="7"/>
+<text class="jl" x="543" y="239" text-anchor="end"></text>
+<circle class="jk o" cx="555" cy="280" r="7"/>
+<text class="jl" x="543" y="284" text-anchor="end"></text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="630" y="235" width="150" height="135" rx="3"/>
+<text class="mt" x="642" y="259">Attenuverter 1</text>
+<circle class="jk" cx="645" cy="295" r="7"/>
+<text class="jl" x="657" y="299">IN A</text>
+<circle class="jk o" cx="765" cy="295" r="7"/>
+<text class="jl" x="753" y="299" text-anchor="end">OUT A</text>
+<circle class="jk" cx="645" cy="345" r="7"/>
+<text class="jl" x="657" y="349">IN B</text>
+<circle class="jk o" cx="765" cy="345" r="7"/>
+<text class="jl" x="753" y="349" text-anchor="end">OUT B</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="440" y="20" width="130" height="120" rx="3"/>
+<text class="mt" x="452" y="44">258t</text>
+<text class="ms" x="452" y="60">OSC 1</text>
+<circle class="jk" cx="455" cy="80" r="7"/>
+<text class="jl" x="467" y="84">1V/OCT</text>
+<circle class="jk o" cx="555" cy="110" r="7"/>
+<text class="jl" x="543" y="114" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="850" y="20" width="150" height="170" rx="3"/>
+<text class="mt" x="862" y="44">A-106-5</text>
+<text class="ms" x="862" y="60">SEM</text>
+<circle class="jk" cx="865" cy="75" r="7"/>
+<text class="jl" x="877" y="79">AUDIO IN</text>
+<circle class="jk" cx="865" cy="110" r="7"/>
+<text class="jl" x="877" y="114">CV2 IN</text>
+<circle class="jk" cx="865" cy="145" r="7"/>
+<text class="jl" x="877" y="149">CV1 IN</text>
+<circle class="jk o" cx="985" cy="170" r="7"/>
+<text class="jl" x="973" y="174" text-anchor="end">MIX-OUT</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="850" y="250" width="150" height="125" rx="3"/>
+<text class="mt" x="862" y="274">A-130-8</text>
+<text class="ms" x="862" y="290">Kanal 1</text>
+<circle class="jk" cx="865" cy="350" r="7"/>
+<text class="jl" x="877" y="354">CV 1</text>
+<circle class="jk" cx="865" cy="310" r="7"/>
+<text class="jl" x="877" y="314">IN 1</text>
+<circle class="jk o" cx="985" cy="335" r="7"/>
+<text class="jl" x="973" y="339" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="250" y="465" width="130" height="130" rx="3"/>
+<text class="mt" x="262" y="489">2×4 Mult</text>
+<text class="ms" x="262" y="505">Teil B</text>
+<circle class="jk" cx="265" cy="525" r="7"/>
+<text class="jl" x="277" y="529">IN</text>
+<circle class="jk o" cx="365" cy="570" r="7"/>
+<text class="jl" x="353" y="574" text-anchor="end"></text>
+<circle class="jk o" cx="365" cy="525" r="7"/>
+<text class="jl" x="353" y="529" text-anchor="end"></text>
+</g>
+<g class="mod off" data-st="E">
+<rect class="m" x="440" y="420" width="150" height="130" rx="3"/>
+<text class="mt" x="452" y="444">Morphor Echo</text>
+<text class="ms" x="452" y="460">nur nass</text>
+<circle class="jk" cx="455" cy="525" r="7"/>
+<text class="jl" x="467" y="529">IN</text>
+<circle class="jk" cx="455" cy="480" r="7"/>
+<text class="jl" x="467" y="484">SYNC IN</text>
+<circle class="jk o" cx="575" cy="515" r="7"/>
+<text class="jl" x="563" y="519" text-anchor="end">TAP 4</text>
+</g>
+<g class="mod off" data-st="E">
+<rect class="m" x="660" y="420" width="140" height="140" rx="3"/>
+<text class="mt" x="672" y="444">MESA</text>
+<text class="ms" x="672" y="460">Hall</text>
+<circle class="jk" cx="675" cy="515" r="7"/>
+<text class="jl" x="687" y="519">IN L</text>
+<circle class="jk o" cx="785" cy="490" r="7"/>
+<text class="jl" x="773" y="494" text-anchor="end">OUT L</text>
+<circle class="jk o" cx="785" cy="535" r="7"/>
+<text class="jl" x="773" y="539" text-anchor="end">OUT R</text>
+</g>
+<g class="mod" data-st="R M T E">
+<rect class="m" x="880" y="420" width="120" height="180" rx="3"/>
+<text class="mt" x="892" y="444">Fader·L6</text>
+<circle class="jk" cx="895" cy="580" r="7"/>
+<text class="jl" x="907" y="584">K1</text>
+<circle class="jk" cx="895" cy="490" r="7"/>
+<text class="jl" x="907" y="494">K3</text>
+<circle class="jk" cx="895" cy="535" r="7"/>
+<text class="jl" x="907" y="539">K4</text>
+</g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M165,85 C210,85 220,80 265,80"/><g class="badge cv"><circle cx="215" cy="82.5" r="11"/><text x="215" y="86.5" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M365,100 C405.5,100 414.5,80 455,80"/><g class="badge cv"><circle cx="410" cy="90" r="11"/><text x="410" y="94" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab gate" d="M165,135 C210,135 220,235 265,235"/><g class="badge gate"><circle cx="215" cy="185" r="11"/><text x="215" y="189" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab audio" d="M555,110 C694.5,110 725.5,75 865,75"/><g class="badge audio"><circle cx="710" cy="92.5" r="11"/><text x="710" y="96.5" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab audio" d="M985,170 C1055,191 795,289 865,310"/><g class="badge audio"><circle cx="925" cy="240" r="11"/><text x="925" y="244" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M365,265 C405.5,265 414.5,235 455,235"/><g class="badge cv"><circle cx="410" cy="250" r="11"/><text x="410" y="254" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M555,280 C595.5,280 604.5,295 645,295"/><g class="badge cv"><circle cx="600" cy="287.5" r="11"/><text x="600" y="291.5" text-anchor="middle">7</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M765,295 C810,295 820,350 865,350"/><g class="badge cv"><circle cx="815" cy="322.5" r="11"/><text x="815" y="326.5" text-anchor="middle">8</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab cv" d="M555,235 C694.5,235 725.5,110 865,110"/><g class="badge cv"><circle cx="710" cy="172.5" r="11"/><text x="710" y="176.5" text-anchor="middle">9</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab audio" d="M985,335 C1055,363.5 195,496.5 265,525"/><g class="badge audio"><circle cx="625" cy="430" r="11"/><text x="625" y="434" text-anchor="middle">10</text></g></g>
+<g class="cg" data-st="R M T E"><path class="cab audio" d="M365,570 C603.5,570 656.5,580 895,580"/><g class="badge audio"><circle cx="630" cy="575" r="11"/><text x="630" y="579" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="M T E"><path class="cab cv" d="M165,185 C381,185 429,345 645,345"/><g class="badge cv"><circle cx="405" cy="265" r="11"/><text x="405" y="269" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="M T E"><path class="cab cv" d="M765,345 C810,345 820,145 865,145"/><g class="badge cv"><circle cx="815" cy="245" r="11"/><text x="815" y="249" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="T E"><path class="cab cv" d="M165,240 C210,240 220,120 265,120"/><g class="badge cv"><circle cx="215" cy="180" r="11"/><text x="215" y="184" text-anchor="middle">14</text></g></g>
+<g class="cg off" data-st="E"><path class="cab audio" d="M365,525 C405.5,525 414.5,525 455,525"/><g class="badge audio"><circle cx="410" cy="525" r="11"/><text x="410" y="529" text-anchor="middle">15</text></g></g>
+<g class="cg off" data-st="E"><path class="cab gate" d="M165,310 C295.5,310 324.5,480 455,480"/><g class="badge gate"><circle cx="310" cy="395" r="11"/><text x="310" y="399" text-anchor="middle">16</text></g></g>
+<g class="cg off" data-st="E"><path class="cab audio" d="M575,515 C620,515 630,515 675,515"/><g class="badge audio"><circle cx="625" cy="515" r="11"/><text x="625" y="519" text-anchor="middle">17</text></g></g>
+<g class="cg off" data-st="E"><path class="cab audio" d="M785,490 C834.5,490 845.5,490 895,490"/><g class="badge audio"><circle cx="840" cy="490" r="11"/><text x="840" y="494" text-anchor="middle">18</text></g></g>
+<g class="cg off" data-st="E"><path class="cab audio" d="M785,535 C834.5,535 845.5,535 895,535"/><g class="badge audio"><circle cx="840" cy="535" r="11"/><text x="840" y="539" text-anchor="middle">19</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span>○ Eingang · ● Ausgang</span></div>
+<figcaption class="ppcap" data-cap-R="Stufe 1: eine Spur, eine Stimme, trocken (1–11)." data-cap-M="Stufe 2: Die MOD-Reihe öffnet das Filter (12, 13)." data-cap-T="Stufe 3: Der Grundton wandert (14)." data-cap-E="Stufe 4: punktiertes Echo und Hall (15–19).">Stufe 1: eine Spur, eine Stimme, trocken (1–11).</figcaption>
+</figure>
+<h4 id="p-pwkl07">Aufbau</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>SEM</b>: A-124 Wasp, SURGES · <b>281t</b>: CatSynth 2HP ADSR, NANO SERRA · <b>258t</b>: Cali, Big-O · <b>MESA</b>: Milky Way, Skies</p>
+<div class="tbl w"><table>
+<thead><tr><th>Spur im Programm</th><th>Länge</th><th>Clock Division</th><th>Aufgabe</th></tr></thead><tbody>
+<tr><td>SEQ.1</td><td>16</td><td>1</td><td>Ton, Gate und MOD</td></tr>
+<tr><td>SEQ.2</td><td>32</td><td>16</td><td>Grundton: je 8 Schritte A · F · G · A, also 8 Takte pro Grundton</td></tr>
+<tr><td>DRUM 3</td><td>3</td><td>1</td><td>Hit auf 1: ein Puls pro punktierter Achtel für das Echo</td></tr>
+</tbody></table></div>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm: interne Clock, 112 BPM, Tonart a-Moll, Groove aus · A-185-2: Schalter 1, 3 und 4 aus, 2 auf addieren · 281t Kanal 1 auf Attack/Hold/Decay · SEM-Mix ganz links, Tiefpass <span class="tag tag-ok">verifiziert</span></div><div class="why">Attack/Hold/Decay hält den Ton, solange das Gate steht. Nur so hörst Du Gate-Länge und Bindung.</div></div></li>
+<li><span class="n cv">1</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → A-185-2 <span class="jack">IN 2</span></div><div class="why">Schon quantisiert, 0 bis 10 V. Ein Quantizer entfällt. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">A-185-2 <span class="jack">OUT</span> → 258t OSC 1 <span class="jack">1V/OCT</span></div></div></li>
+<li><span class="n gate">3</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 GATE</span> → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">258t <span class="jack">OSC 1 OUT</span> → A-106-5 <span class="jack">AUDIO IN</span></div><div class="why">Kabel 4 bis 9 sind die Stimme aus PW-KL-06 (dort 5, 6 und 8 bis 11).</div></div></li>
+<li><span class="n audio">5</span><div class="r"><div class="route">A-106-5 <span class="jack">MIX-OUT</span> → A-130-8 <span class="jack">IN 1</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → 2×4 Mult Teil A <span class="jack">IN</span></div></div></li>
+<li><span class="n cv">7</span><div class="r"><div class="route">Mult A → Attenuverter 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → A-130-8 <span class="jack">CV 1</span></div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Mult A → A-106-5 <span class="jack">CV2 IN</span></div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">A-130-8 <span class="jack">OUT 1</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">Mult B → Passivfader → L6 <span class="jack">K1</span></div><div class="why">Die Stimme bleibt trocken und mittig.</div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 CV</span> → Attenuverter 1 <span class="jack">IN B</span></div><div class="why">Die MOD-Reihe: 0 bis 5 V, pro Schritt frei. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT B</span> → A-106-5 <span class="jack">CV1 IN</span></div><div class="why">CV1 hat keinen Abschwächer, der Attenuverter dosiert. Bleibt der Wert über den ganzen Schritt stehen? <span class="tag tag-p" id="pr-442">am Gerät prüfen</span></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Programm <span class="jack">SEQ.2 PITCH</span> → A-185-2 <span class="jack">IN 3</span></div><div class="why">Dann Schalter 3 auf addieren. Leg F, G und A in dieselbe, tiefste Oktave und stimm den 258t, während A anliegt. Wechselt der Grundton genau auf der Eins? <span class="tag tag-p" id="pr-443">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">15</span><div class="r"><div class="route">Mult B → Morphor Echo <span class="jack">IN</span></div></div></li>
+<li><span class="n gate">16</span><div class="r"><div class="route">Programm <span class="jack">DRUM 3</span> → Morphor Echo <span class="jack">SYNC IN</span></div><div class="why">Einstellung wie in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#p-8b" target="_blank" rel="noopener">8B</a>: 1 PPQN, Faktor 1. Bei 112 BPM sind das 402 ms.</div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">Morphor Echo <span class="jack">TAP 4</span> → MESA, linker Eingang</div><div class="why">Nur Tap 4 liegt genau drei Schritte später. Ist der Abgriff rein nass? <span class="tag tag-p" id="pr-445">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">18</span><div class="r"><div class="route">MESA, linker Ausgang → Passivfader → L6 <span class="jack">K3</span></div><div class="why">Beschriftung, und ob ein Kabel für beide Seiten reicht: <span class="tag tag-p" id="pr-446">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">19</span><div class="r"><div class="route">MESA, rechter Ausgang → Passivfader → L6 <span class="jack">K4</span></div><div class="why">K3 ganz links, K4 ganz rechts.</div></div></li>
+</ol>
+<ul>
+<li><b>Gate-Länge.</b> LENGTH aller Schritte, bis Ton und Lücke etwa gleich lang sind. Den Wert dafür notieren. <span class="tag tag-p" id="pr-439">am Gerät prüfen</span></li>
+<li><b>Bindung auf 10.</b> LENGTH auf Maximum, Schritt 11 aus. Reicht das Gate nicht über den Schritt hinaus: DRUM 5 mit Hits auf 10 (150 ms) und 11 (120 ms), am CatSynth Logic Gate per OR mit SEQ.1 GATE verknüpft, Ausgang an <span class="jack">TRIG 1</span>. <span class="tag tag-p" id="pr-440">am Gerät prüfen</span></li>
+<li><b>Ratchet auf 14.</b> RATCHET nach rechts (Roll) <span class="tag tag-h">Hersteller</span>, bis zwei Schläge kommen. Sie liegen 67 ms auseinander; der 281t muss dazwischen fallen. <span class="tag tag-p" id="pr-441">am Gerät prüfen</span></li>
+</ul>
+<p class="mh">Startwerte (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Schritte mit MOD „zu“ sind dunkel, aber noch als Ton erkennbar</td><td>SEM FREQ</td><td>9 Uhr</td></tr>
+<tr><td>Etwas Biss, kein Pfeifen</td><td>SEM RESO</td><td>11 Uhr</td></tr>
+<tr><td>Jeder Ton bekommt einen kleinen Anstoß</td><td>SEM CV2</td><td>1 Uhr (bipolar, 12 Uhr = 0)</td></tr>
+<tr><td>Schritt 1 und 9 springen heraus, ohne lauter zu sein</td><td>ATTEN B</td><td>1 bis 2 Uhr (bipolar), OFFSET B 12 Uhr</td></tr>
+<tr><td>Voller Pegel, keine Verzerrung am VCA</td><td>ATTEN A</td><td>3 Uhr (halbiert 10 V auf 5 V), OFFSET A 12 Uhr</td></tr>
+<tr><td>Der Ton endet mit dem Gate, ohne Knacken</td><td>281t ATTACK · DECAY</td><td>7 Uhr · 8 Uhr</td></tr>
+<tr><td>Zwei bis drei hörbare Wiederholungen</td><td>Echo FEEDBACK</td><td>10 Uhr</td></tr>
+<tr><td>Das Echo bleibt als Rhythmus hörbar, der Hall liegt dahinter</td><td>MESA DECAY · DRY/WET</td><td>12 Uhr · 11 Uhr</td></tr>
+</tbody></table></div>
+<div class="check"><b>Kontrollpunkt</b> Stufe 1 trocken: Du zählst die Eins mit, ohne nachzudenken. Stufe 2: Die Schläge leuchten auf, die Töne bleiben gleich. Stufe 3: Der Grundton rückt, und die Folge klingt vertraut, nur woanders. Sind F und G verstimmt, prüf zuerst auf jedem Grundton die Oktave von 0 zu +12. <span class="tag tag-p" id="pr-444">am Gerät prüfen</span> Stufe 4: Eine zweite Stimme antwortet, die niemand spielt.</div>
+<h4 id="ms-form">Den Grundton bewegen</h4>
+<ul>
+<li><b>Tempo der Wechsel.</b> Alle 2 Takte wirkt hektisch, 4 reichen für eine Demo, 8 bis 16 tragen ein Stück. SEQ.2 mit Länge 16, 32 oder 64 ergibt 4, 8 oder 16 Takte pro Grundton.</li>
+<li><b>Das Pad muss mit.</b> Die Folge wird zu Am7, Fm7 und Gm7. Spiel im Pad nur Grundton und Quinte, dann reibt sich nichts.</li>
+<li><b>Vor dem Wechsel Echo zurück.</b> Sonst liegen A-Moll-Echos über dem neuen F.</li>
+</ul>
+<h4 id="ms-var">Varianten</h4>
+<ol>
+<li><b>Grundton von Hand.</b> A-160-2 <span class="jack">÷ 32</span> → Leo Leo <span class="jack">RIGHT</span>, <span class="jack">ROW CV OUT A</span> → A-156 <span class="jack">Q1 CV IN</span>, <span class="jack">Q1 CV OUT</span> → A-185-2 <span class="jack">IN 3</span> statt Kabel 14. Q1 steht auf Halbtönen. Mit den vier Handtastern rufst Du jeden Grundton sofort ab, und SEQ.2 wird frei für einen Bass. <span class="tag tag-p" id="pr-447">am Gerät prüfen</span></li>
+<li><b>Akzente aus der Schleife.</b> µTuring im selben Takt, LENGTH 16, Schleife fest. Volts statt SEQ.1 CV an <span class="jack">IN B</span>. Du hast die Akzente nicht geschrieben, aber sie kommen jeden Takt gleich wieder.</li>
+<li><b>Das sauberste Echo.</b> disting NT, Delay (Stereo), Mode Ping-pong, Mix 100 %, Viertel an den Clock-Eingang, Delay multiplier 3/4. Ersetzt das Morphor Echo und belegt zwei NT-Ausgänge. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Dunkler.</b> +8 statt +7 auf Schritt 14: Der Ratchet zieht dunkel zur Septime. +5 nur auf Schritt 2 oder 4 als Durchgang.</li>
+<li><b>Hall tauschen.</b> Skies oder Milky Way statt MESA, wenn der belegt ist.</li>
+</ol>
+<p class="mh">Teiler für Variante 1</p>
+<div class="tbl w"><table>
+<thead><tr><th>Takt für den A-160-2 (Zweierpotenzen)</th><th>4 Takte</th><th>8 Takte</th><th>16 Takte</th></tr></thead><tbody>
+<tr><td>Viertel (Programm DRUM 4, Länge 4, Hit auf 1)</td><td>÷ 16</td><td><b>÷ 32</b></td><td>÷ 64</td></tr>
+<tr><td>Sechzehntel (Programm CLOCK OUT × 1)</td><td>÷ 64</td><td>÷ 128</td><td>geht nicht, 128 ist das Ende</td></tr>
+</tbody></table></div>
+<h4 id="ms-turn">Your Turn</h4>
+<ol>
+<li><b>Nur Rhythmus.</b> Alle Schritte auf 0. Gate-Länge, eine Pause, eine Bindung, ein Ratchet. Erst weiter, wenn es ohne Melodie zieht.</li>
+<li><b>Fünf Intervalle.</b> 0 auf 1 und 9, +3 genau einmal. Nimm danach einen Ton wieder weg.</li>
+<li><b>Licht und Echo.</b> MOD auf den Schlägen und dem Schritt davor, dann das punktierte Echo. Keine neue Note.</li>
+<li><b>Grundton und Hände weg.</b> A · F · G · A, je 8 Takte. Pro Grundton darfst Du genau eine Sache ändern. Aufnehmen, am nächsten Tag hören.</li>
+</ol>
+<p class="refs-line">Verweise: <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#pw-kl-06" target="_blank" rel="noopener">PW-KL-06</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k6" target="_blank" rel="noopener">B1-06</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-a03" target="_blank" rel="noopener">B2-A-03</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-05" target="_blank" rel="noopener">B3-05</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · nach PW-KL-06"><p class="addon-label">Ziel: pruefen.html, Anhang B</p>
+<h4 id="ms-pruef" class="pr-h"><a href="#pw-kl-07">PW-KL-07</a> 16-Step-Mondsequenz</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="439"><span>Programm SEQ.1: Bei welchem LENGTH-Wert sind Ton und Lücke gleich lang (Ziel rund 60 ms bei 112 BPM)?</span></label> <a class="pr-go" href="#pr-439" aria-label="zur Stelle 439">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="440"><span>Programm SEQ.1: Hält das Gate bei LENGTH-Maximum über den nächsten, leeren Schritt? Sonst: Klingt der OR-Weg ohne Lücke?</span></label> <a class="pr-go" href="#pr-440" aria-label="zur Stelle 440">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="441"><span>Ratchet auf Schritt 14: Welche Stellung gibt genau zwei Schläge, und trennt der 281t sie?</span></label> <a class="pr-go" href="#pr-441" aria-label="zur Stelle 441">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="442"><span>SEQ.1 CV: Steht der Wert über den ganzen Schritt, auch auf der Pause? ATTEN B als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-442" aria-label="zur Stelle 442">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="443"><span>SEQ.2 mit Länge 32 und Clock Division 16: Wechselt der Grundton genau auf der Eins von Takt 9?</span></label> <a class="pr-go" href="#pr-443" aria-label="zur Stelle 443">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="444"><span>A-185-2, IN 2 + IN 3: Stimmen 0 und +12 auf A, F und G am 258t?</span></label> <a class="pr-go" href="#pr-444" aria-label="zur Stelle 444">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="445"><span>Morphor Echo TAP 4: rein nass, und genau drei Schritte später?</span></label> <a class="pr-go" href="#pr-445" aria-label="zur Stelle 445">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="446"><span>MESA: Beschriftung der Buchsen; reicht ein Kabel links für beide Seiten?</span></label> <a class="pr-go" href="#pr-446" aria-label="zur Stelle 446">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="447"><span>A-160-2 ÷ 32 an Leo Leo RIGHT: Kommt der erste Wechsel nach 8 Takten, und braucht der Teiler einen Reset beim Start?</span></label> <a class="pr-go" href="#pr-447" aria-label="zur Stelle 447">↗&nbsp;Stelle</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="anhang.html · Quellen"><p class="addon-label">Ziel: anhang.html, Quellen</p>
+<h4 id="ms-quellen">Quellen</h4>
+<ul>
+<li>PW-KL-07: <a href="https://www.youtube.com/watch?v=GK-BjMSBM4U" target="_blank" rel="noopener">Sieni Instruments · Why 16 notes hypnotize | Berlin School quick lesson 1/10</a> · <a href="https://www.youtube.com/watch?v=flglox-gTuM" target="_blank" rel="noopener">Sieni Instruments · Build a Berlin School sequence from INIT | Berlin School with KLAUS 1/10</a> (beide nach Zusammenfassung von xof)</li>
+<li><a href="https://cdn.korn.eu/documents/product/291747_m.pdf" target="_blank" rel="noopener">Cre8audio Programm · Handbuch (Schritt-Parameter S. 18, Ausgänge S. 19, Clock Division S. 32)</a> · <a href="https://www.analoguehaven.com/doepfer/a-156/manual.pdf" target="_blank" rel="noopener">Doepfer A-156 · Handbuch (Transpose nach dem Quantizer)</a> · Handbuch disting NT 1.20, S. 123</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, Inhaltsverzeichnis, Seitenleiste"><p class="addon-label">Ziel: body1.html, „Was sich geändert hat“, Inhaltsverzeichnis und Seitenleiste</p>
+<h4 id="aend-mond">Fassung 3.xx · 16-Step-Mondsequenz</h4>
+<ul>
+<li><b>Neue Karte PW-KL-07</b> „16-Step-Mondsequenz“ in der Reihe Klassiker, 19 Kabel, fünf Varianten, Übung „Your Turn“.</li>
+<li><b>B1-06, B2-A-03, B3-05</b>: Abschnitt 6.9 mit drei Archetypen und vier Fehlerbildern, Rechenbeispiel zur Quantizer-Reihenfolge, Vergleich 3, 5 und 16 Schritte.</li>
+<li>Prüfmarken pr-439 bis pr-447, zwei Videoquellen.</li>
+</ul>
+<p class="mh">Neue Zeilen für Inhaltsverzeichnis und Seitenleiste</p>
+<ul>
+<li><a href="#ms-rhythmus">6.9 · Rhythm First: sechzehn Schritte, fünf Intervalle</a></li>
+<li><a href="#pw-kl-07">PW-KL-07 · 16-Step-Mondsequenz</a></li>
+</ul>
+</div>
+
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll(".stages[data-for]").forEach(grp=>{
+    const box=$(grp.dataset.for), pp=box.querySelector(".pp"), cap=box.closest("figure").querySelector(".ppcap");
+    grp.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      const s=b.dataset.stage;
+      grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+      pp.querySelectorAll("[data-st]").forEach(g=>g.classList.toggle("off",!g.dataset.st.split(" ").includes(s)));
+      const c=cap&&cap.getAttribute("data-cap-"+s); if(c) cap.innerHTML=c;
+    }));
+  });
+  document.querySelectorAll("input[data-note]").forEach(i=>{const k="wb-addon-"+i.closest("section").id+"-"+i.dataset.note;
+  try{i.value=localStorage.getItem(k)||"";}catch(e){}
+  i.addEventListener("input",()=>{try{localStorage.setItem(k,i.value);}catch(e){}});});
+})();
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+(function(){
+  const pps=[...document.querySelectorAll("svg.pp")];
+  const ends=p=>{const n=(p.getAttribute("d").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);return n.length<4?[]:[[n[0],n[1]],[n[n.length-2],n[n.length-1]]];};
+  const off=g=>g.classList.contains("off");
+  pps.forEach(pp=>{
+    const mods=[...pp.querySelectorAll("g.mod")].map(g=>{const r=g.querySelector("rect.m");return r?{g,x:+r.getAttribute("x"),y:+r.getAttribute("y"),w:+r.getAttribute("width"),h:+r.getAttribute("height")}:null;}).filter(Boolean);
+    const cgs=[...pp.querySelectorAll("g.cg")].map(g=>{const p=g.querySelector("path.cab"),t=g.querySelector(".badge text");return {g,e:p?ends(p):[],n:t?t.textContent.trim():null,mods:[]};});
+    cgs.forEach(c=>c.e.forEach(([x,y])=>mods.forEach(m=>{if(x>=m.x-12&&x<=m.x+m.w+12&&y>=m.y-12&&y<=m.y+m.h+12&&!c.mods.includes(m))c.mods.push(m);})));
+    const clear=()=>{pp.classList.remove("hl");pp.querySelectorAll(".hl-on").forEach(e=>e.classList.remove("hl-on"));document.querySelectorAll(".cables li.hl-on").forEach(e=>e.classList.remove("hl-on"));};
+    const show=(cs,ms)=>{clear();if(!cs.length&&!ms.length)return;pp.classList.add("hl");cs.forEach(c=>{c.g.classList.add("hl-on");c.mods.forEach(m=>m.g.classList.add("hl-on"));});ms.forEach(m=>m.g.classList.add("hl-on"));};
+    pp._hl={cgs,show,clear};
+    cgs.forEach(c=>{c.g.addEventListener("mouseenter",()=>{if(!off(c.g))show([c],[]);});c.g.addEventListener("mouseleave",clear);});
+    mods.forEach(m=>{m.g.addEventListener("mouseenter",()=>{if(!off(m.g))show(cgs.filter(c=>c.mods.includes(m)&&!off(c.g)),[m]);});m.g.addEventListener("mouseleave",clear);});
+  });
+  document.querySelectorAll("ol.cables").forEach(ol=>{
+    let pp=null;for(const p of pps){if(p.compareDocumentPosition(ol)&Node.DOCUMENT_POSITION_FOLLOWING)pp=p;else break;}
+    if(!pp||!pp._hl)return;
+    ol.querySelectorAll(":scope > li").forEach(li=>{const n=li.querySelector(".n");if(!n)return;const num=n.textContent.trim();const cs=pp._hl.cgs.filter(c=>c.n===num);if(!cs.length)return;
+      li.addEventListener("mouseenter",()=>{pp._hl.show(cs.filter(c=>!off(c.g)),[]);li.classList.add("hl-on");});li.addEventListener("mouseleave",pp._hl.clear);});
+  });
+})();
+</script>
+</html>
