@@ -9,6 +9,7 @@ die Hauptdateien noch i18n/: Die Seite übernimmt nur CSS und E-Book-Ansicht aus
   python3 addon/build_addon.py pads --align EN.html
         richtet eine englische Parallelfassung Zeile für Zeile an der deutschen Quelle aus und
         schreibt addon/pads/i18n/en.json (beide Dateien müssen dasselbe Markup haben)
+  python3 addon/build_addon.py alle            → docs/addon/alle/: alle Add-ons aus ALLE in einem Dokument
 
 Verweise auf Stellen im Hauptbuch (#k4, #lab-04 …) zeigen in der Vorschau auf die GitHub-Pages-Fassung.
 """
@@ -21,10 +22,14 @@ os.chdir(ROOT)
 import figs, i18n  # noqa: E402
 
 PAGES = {"de": "https://xof-112.github.io/3f4-lab-workbook/", "en": "https://xof-112.github.io/3f4-lab-workbook/en/"}
+ALLE = ["pads", "roboter-drums", "berlin-school"]  # Reihenfolge im Sammeldokument; neue Add-ons hier anhängen
 STYLE = """<style id="addon-style">
 .addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
 .addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
 .addon-nav a{display:inline-block;margin-right:12px}
+.addon-toc ul{list-style:none;margin:4px 0 18px;padding:0}
+.addon-toc li{margin:3px 0}
+.addon-toc h4{margin:18px 0 4px}
 .shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
 .addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
 .notes input[type=text]{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;font:inherit;font-size:15px;padding:6px 8px;background:var(--box,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:2px}
@@ -51,24 +56,63 @@ def rows_for(name):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
 
 
-def page(name, lang):
+def toc(html, lang):
+    """Inhaltsverzeichnis des Sammeldokuments aus Teilen, Karten und Zwischentiteln mit id."""
+    out = []
+    for sec in re.findall(r'<section class="part".*?</section>', html, flags=re.S):
+        sid, pn, title = re.search(r'id="([^"]+)".*?<span class="pn">(.*?)</span><h2>(.*?)</h2>', sec, flags=re.S).groups()
+        items = []
+        for m in re.finditer(r'<article[^>]*\sid="([^"]+)"[^>]*>\s*<span class="sid">(.*?)</span>\s*<h3>(.*?)</h3>'
+                             r'|<h[34] id="([^"]+)">(.*?)</h[34]>', sec, flags=re.S):
+            i, text = (m[1], m[2].split(" · ")[0] + " · " + m[3]) if m[1] else (m[4], m[5])
+            if not i.startswith("aend-"):
+                items.append(f'<li><a href="#{i}">{re.sub("<[^>]+>", "", text)}</a></li>')
+        out.append(f'<div><h4><a href="#{sid}">{pn.split(" · ")[0].replace("Add-on ", "")} · {title}</a></h4><ul>{"".join(items)}</ul></div>')
+    head = "Alle Add-ons" if lang == "de" else "All add-ons"
+    lede = ("Die vorläufigen Ergänzungen zum 3F4-Lab Workbook in einem Dokument. Sie stehen neben dem Buch und werden "
+            "nach der Übersetzung übernommen." if lang == "de" else
+            "The provisional additions to the 3F4-Lab Workbook in one document. They sit alongside the book and will be "
+            "merged into it once the translation is finished.")
+    return (f'<section class="part" id="addon-alle">\n<div class="part-h"><h2>{head}</h2></div>\n<p class="lede">{lede}</p>\n'
+            f'<div class="addon-toc">{"".join(out)}</div>\n</section>\n')
+
+
+def body(name, lang, snip):
+    """Quelltext eines Add-ons in der Zielsprache, mit seiner eigenen Übersetzungstabelle."""
     src = open(os.path.join("addon", name, name + ".html"), encoding="utf-8").read()
-    head = open("head.html", encoding="utf-8").read()
-    snip = i18n.snippets()
     if lang != "de":
         table = i18n.global_table(lang)
         table.update({r["h"]: r["en"] for r in rows_for(name) if r.get("en")})
         src = i18n.translate(src, table)
-        head = i18n.localize("head.html", head, table, lang)
         snip = {k: i18n.translate(v, table) for k, v in snip.items()}
-    html = src.replace("{{READER}}", snip["READER"]).replace("{{BACK}}", "")
+    return src.replace("{{READER}}", snip["READER"]).replace("{{BACK}}", "")
+
+
+def page(name, lang):
+    head = open("head.html", encoding="utf-8").read()
+    if lang != "de":
+        table = i18n.global_table(lang)
+        if name != "alle":
+            table.update({r["h"]: r["en"] for r in rows_for(name) if r.get("en")})
+        head = i18n.localize("head.html", head, table, lang)
+    snip = i18n.snippets()
+    if name == "alle":
+        html = "\n".join(body(n, lang, snip) for n in ALLE)
+        html = toc(html, lang) + html
+        head = re.sub(r"<title>.*?</title>", "<title>3F4-Lab Workbook · Add-ons</title>", head, count=1)
+    else:
+        html = body(name, lang, snip)
     html = re.sub(r"\{\{KNOB:([\d.]+)\|([^|]*)\|([^|}]*)(?:\|(b))?\}\}",
                   lambda m: figs.knob(float(m.group(1)), m.group(2), m.group(3), bip=bool(m.group(4))), html)
     assert "{{" not in html, re.findall(r"\{\{[^}]*\}\}", html)
-    ids = set(re.findall(r'\sid="([^"]+)"', html))
+    found = re.findall(r'\sid="([^"]+)"', html)
+    ids = set(found)
+    assert len(ids) == len(found), "doppelte id: " + ", ".join(sorted(i for i in ids if found.count(i) > 1))
     html = re.sub(r'href="#([^"]+)"', lambda m: m.group(0) if m.group(1) in ids else
                   f'href="{PAGES[lang]}#{m.group(1)}" target="_blank" rel="noopener"', html)
     other = "en/" if lang == "de" else "../"
+    if name == "alle":  # absolut, damit der Sprachwechsel auch aus der heruntergeladenen Datei geht
+        other = PAGES["de"] + "addon/alle/" + ("en/" if lang == "de" else "")
     bar = (f'<p class="addon-bar">Add-on · <a href="{other}">{"English" if lang == "de" else "Deutsch"}</a> · '
            f'<a href="{PAGES[lang]}" target="_blank" rel="noopener">{"zum Workbook" if lang == "de" else "to the workbook"}</a></p>')
     return (f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'

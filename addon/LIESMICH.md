@@ -15,6 +15,7 @@ Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie ges
 - `<name>/i18n/en.json` Zeilen im Format der Übersetzung (h, k, de, en), erzeugt mit `python3 addon/build_addon.py <name> --align addon/<name>/<name>.en.html`.
 - Vorschau bauen: `python3 addon/build_addon.py <name>` → `docs/addon/<name>/index.html` und `docs/addon/<name>/en/index.html` (GitHub Pages: https://xof-112.github.io/3f4-lab-workbook/addon/<name>/).
 
+- Sammeldokument mit allen Add-ons und Inhaltsverzeichnis: `python3 addon/build_addon.py alle` → `docs/addon/alle/` (https://xof-112.github.io/3f4-lab-workbook/addon/alle/). Nach jeder Änderung an einem Add-on neu bauen; neue Add-ons in `ALLE` in `build_addon.py` eintragen. Reine Ausgabe, Quelle bleiben die einzelnen Ordner.
 - Stufen-Knöpfe, Hervorhebung im Patchplan und Notizfelder (`input[data-note]`) bindet `build_addon.py` von selbst ein, sobald die Quelle sie nutzt.
 
 ## Übernahme ins Buch
