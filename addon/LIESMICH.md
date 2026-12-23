@@ -7,12 +7,15 @@ Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie ges
 |---|---|---|
 | `pads/` (A1) | Pads nach The Unperson: Prüfbericht, Karte PW-BB-14 (#39), Einschübe B1-04, B1-08, B2-F-01, B3-01, PW-LBE-04, PW-LBE-07, Prüfmarken pr-408–419 | 21.12.2026, Basis Fassung 3.24 |
 | `roboter-drums/` (A2) | PW-BB-03 Roboter-Drums: Grundpatch ohne Mult, ROBOT schaltet um (Befund am Pult), Variante 3 Matrixmixer, Variante 4 Glitch, Variante 5 LFO und Zufall (auch 3 gegen 4 mit beiden A-151), Korrekturen in B2-E-05, Prüfmarken pr-422–431 (pr-369 beantwortet, pr-377/378 entfallen); Patchplan `pp_stp03` muss bei der Übernahme neu gezeichnet werden | 22.12.2026, Basis Fassung 3.25 |
+| `berlin-school/` (A3) | Simples Berlin School Sequencing: Karte PW-KL-06 (#40) mit Grundstimme, drei Patches (Transposition, Delay, Ratchet), fünf Ideen, drei Übungen, Notizfeldern und Patchplan in vier Stufen; Hauptweg mit Leo Leo statt Muxlicer; Prüfmarken pr-432–438 | 23.12.2026, Basis Fassung 3.25 |
 
 ## Aufbau eines Add-ons
 - `<name>/<name>.html` deutsche Quelle im Markup des Buchs; jeder Einschub steckt in `<div class="addon-ziel" data-ziel="Datei · Stelle">`.
 - `<name>/<name>.en.html` englische Parallelfassung mit identischem Markup (nur zum Schreiben und Abgleichen).
 - `<name>/i18n/en.json` Zeilen im Format der Übersetzung (h, k, de, en), erzeugt mit `python3 addon/build_addon.py <name> --align addon/<name>/<name>.en.html`.
 - Vorschau bauen: `python3 addon/build_addon.py <name>` → `docs/addon/<name>/index.html` und `docs/addon/<name>/en/index.html` (GitHub Pages: https://xof-112.github.io/3f4-lab-workbook/addon/<name>/).
+
+- Stufen-Knöpfe, Hervorhebung im Patchplan und Notizfelder (`input[data-note]`) bindet `build_addon.py` von selbst ein, sobald die Quelle sie nutzt.
 
 ## Übernahme ins Buch
 1. Jeden `addon-ziel`-Block ohne Rahmen und `addon-label` an die genannte Stelle setzen.

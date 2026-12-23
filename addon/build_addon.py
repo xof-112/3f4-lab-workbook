@@ -27,7 +27,23 @@ STYLE = """<style id="addon-style">
 .addon-nav a{display:inline-block;margin-right:12px}
 .shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
 .addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
+.notes input[type=text]{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;font:inherit;font-size:15px;padding:6px 8px;background:var(--box,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:2px}
 </style>"""
+
+
+def script():
+    """Stufen-Knöpfe und Hervorhebung der Patchpläne aus script.html, dazu Notizfelder (input[data-note])."""
+    src = open("script.html", encoding="utf-8").read()
+    a = src.index('document.querySelectorAll(".stages[data-for]")')
+    stages = src[a:src.index("\n  });\n", a) + 6]
+    b = src.index("/* Fassung 3.10: Hover-Hervorhebung")
+    hover = src[b:src.index("</script>", b)]
+    notes = """document.querySelectorAll("input[data-note]").forEach(i=>{const k="wb-addon-"+i.closest("section").id+"-"+i.dataset.note;
+  try{i.value=localStorage.getItem(k)||"";}catch(e){}
+  i.addEventListener("input",()=>{try{localStorage.setItem(k,i.value);}catch(e){}});});"""
+    return ("<script>\n(function(){\n  const $=id=>document.getElementById(id);\n  " + stages + "\n  " + notes
+            + "\n})();\n" + hover + "</script>\n")
+
 
 
 def rows_for(name):
@@ -57,7 +73,8 @@ def page(name, lang):
            f'<a href="{PAGES[lang]}" target="_blank" rel="noopener">{"zum Workbook" if lang == "de" else "to the workbook"}</a></p>')
     return (f'<!DOCTYPE html>\n<html lang="{lang}">\n<head>\n<meta charset="utf-8">\n'
             '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            + head + STYLE + f'\n<div class="shell" lang="{lang}">\n<main>\n' + bar + html + '\n</main>\n</div>\n</html>\n')
+            + head + STYLE + f'\n<div class="shell" lang="{lang}">\n<main>\n' + bar + html + '\n</main>\n</div>\n'
+            + (script() if 'class="stages"' in html or "data-note=" in html else "") + '</html>\n')
 
 
 def align(name, en_path):

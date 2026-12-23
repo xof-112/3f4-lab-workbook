@@ -1,0 +1,592 @@
+<section class="part" id="addon-berlin">
+<div class="part-h"><span class="pn">Add-on A3 · provisional</span><h2>Simple Berlin School sequencing</h2></div>
+{{READER}}
+<p class="lede">Three notes, a delay, a slow root: the principle behind Tangerine Dream and Klaus Schulze, built with the modules in the rack. The main route works without the Muxlicer, which is permanently in use. For the times it is free, the Muxlicer route is listed alongside.</p>
+<div class="box-c"><dl class="goal">
+<dt>Status</dt><dd>Add-on A3 of December 23, 2026, based on version 3.25. Everything is derived from the book and the manuals and has not been played yet; knob values are suggestions.</dd>
+<dt>Jump to</dt><dd class="addon-nav"><a href="#bs-prinzip">Principle</a><a href="#bs-saeulen">Four pillars</a><a href="#bs-1">Patch 1</a><a href="#bs-2">Patch 2</a><a href="#bs-3">Patch 3</a><a href="#bs-abseits">Off the path</a><a href="#bs-ueb">Exercises</a><a href="#bs-notiz">Notes</a></dd>
+</dl></div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-klassik, nach kwp-09"><p class="addon-label">Destination: werkstatt.html, Classics series, after PW-KL-05</p>
+<article class="sample" id="pw-kl-06">
+<span class="sid">PW-KL-06 · Classics · Berlin School</span>
+<h3>Three notes, two clocks</h3>
+<p class="mono muted pw-born">Card #40 · since December 23, 2026</p>
+<p class="kwp-st"><span class="st st-o">not played yet</span> Outline by xof, adapted to the rack</p>
+<div class="facts">
+<div><b>17 cables</b><span>Basic voice: 7 audio, 7 CV, 3 gate</span></div>
+<div><b>+ 5 · + 4 · + 9</b><span>Patch 1 · Patch 2 · Patch 3 with switch</span></div>
+<div><b>84 BPM</b><span>starting value, good from 75 to 95</span></div>
+</div>
+
+<h4 id="bs-prinzip">Core principle</h4>
+<p>After two rounds the ear has learned three to five notes; from then on it stops following the melody and hears everything that changes around it. Because three does not divide into sixteen, every bar starts on a different note, and the clocked delay turns one voice into several. Slow, free movement on filter and decay keeps any two rounds from being the same, while a fully composed 16-step line tends to wear off with each pass.</p>
+<figure><div class="sv"><svg viewBox="0 0 840 196" role="img" aria-label="Grid across three bars: three notes against sixteen sixteenths, plus echo clock and ratchet on step 16.">
+<text x="0" y="47" style="font-size:12px;fill:var(--muted)">Leo Leo, 3 stages</text>
+<text x="0" y="97" style="font-size:12px;fill:var(--muted)">Echo, quarters</text>
+<text x="0" y="137" style="font-size:12px;fill:var(--muted)">Ratchet, step 16</text>
+<text x="128.0" y="12" style="font-size:12px;fill:var(--muted)">Bar 1</text>
+<text x="360.0" y="12" style="font-size:12px;fill:var(--muted)">Bar 2</text>
+<text x="592.0" y="12" style="font-size:12px;fill:var(--muted)">Bar 3</text>
+<line x1="128.0" y1="16" x2="128.0" y2="150" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="360.0" y1="16" x2="360.0" y2="150" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="592.0" y1="16" x2="592.0" y2="150" style="stroke:var(--line);stroke-width:1.5"/>
+<line x1="824.0" y1="16" x2="824.0" y2="150" style="stroke:var(--line);stroke-width:1.5"/>
+<rect x="129.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="129.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="144.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="158.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="173.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="187.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="187.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="202.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="216.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="231.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="245.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="245.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="260.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="274.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="289.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="303.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="303.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="318.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="332.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="347.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="347.0" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<rect x="353.2" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<text x="352.8" y="168" text-anchor="middle" style="font-size:13px">C</text>
+<rect x="361.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="361.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="376.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="390.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="405.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="419.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="419.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="434.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="448.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="463.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="477.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="477.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="492.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="506.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="521.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="535.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="535.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="550.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="564.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="579.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="579.0" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<rect x="585.2" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<text x="584.8" y="168" text-anchor="middle" style="font-size:13px">G</text>
+<rect x="593.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="593.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="608.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="622.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="637.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="651.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="651.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="666.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="680.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="695.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="709.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="709.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="724.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="738.5" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="753.0" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="767.5" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="767.5" y="86" width="11.5" height="14" style="fill:var(--gate)"/>
+<rect x="782.0" y="48" width="11.5" height="14" style="fill:var(--audio)"/>
+<rect x="796.5" y="36" width="11.5" height="26" style="fill:var(--cv)"/>
+<rect x="811.0" y="24" width="11.5" height="38" style="fill:var(--cv)"/>
+<rect x="811.0" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<rect x="817.2" y="124" width="4.6" height="16" style="fill:var(--trig)"/>
+<text x="816.8" y="168" text-anchor="middle" style="font-size:13px">C′</text>
+<text x="0" y="168" style="font-size:12px;fill:var(--muted)">hits the note</text>
+</svg></div>
+<figcaption>Three bars in sixteenths. After three bars the figure is back on the one. A ratchet on step 16 hits a different note in every bar.</figcaption></figure>
+
+<h4 id="bs-saeulen">The four pillars</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Pillar</th><th>Set up</th><th>Is it right?</th></tr></thead><tbody>
+<tr><td><b>Odd length</b></td><td>3, 5 or 7 steps against an even pulse</td><td>The one lands on a different note in every bar</td></tr>
+<tr><td><b>Delay and reverb</b></td><td>Match the delay time to the length, large reverb behind it</td><td>Between the played notes you hear other notes, not the same ones</td></tr>
+<tr><td><b>Sequencing the sequencer</b></td><td>A second, very slow sequence adds to the first, then quantize</td><td>The root changes bar by bar, the figure keeps running</td></tr>
+<tr><td><b>Free movement</b></td><td>Unsynced LFOs on cutoff and decay, small depth</td><td>After a minute it sounds different, but you cannot name the moment</td></tr>
+</tbody></table></div>
+<div class="check"><b>Watch out with the dotted eighth</b> It lasts three sixteenths. If the three-note figure runs in sixteenths, that is exactly one round: the delay always lands on the same note and only adds level. With three steps use quarters; with five or seven the dotted eighth works beautifully.</div>
+<p class="mh">Which note does the delay bring? Figure in sixteenths, times at 84 BPM</p>
+<div class="tbl w"><table>
+<thead><tr><th>Delay time</th><th>ms</th><th>3 steps</th><th>5 steps</th><th>7 steps</th></tr></thead><tbody>
+<tr><td>Eighth</td><td>357 ms</td><td>2 steps back</td><td>2 steps back</td><td>2 steps back</td></tr>
+<tr><td>Dotted eighth</td><td>536 ms</td><td><b>same note</b></td><td>3 steps back</td><td>3 steps back</td></tr>
+<tr><td>Quarter</td><td>714 ms</td><td>1 step back</td><td>4 steps back</td><td>4 steps back</td></tr>
+<tr><td>Dotted quarter</td><td>1071 ms</td><td><b>same note</b></td><td>1 step back</td><td>6 steps back</td></tr>
+</tbody></table></div>
+<h4 id="bs-module">Outline and rack</h4>
+<div class="tbl w"><table>
+<thead><tr><th>in the outline</th><th>in the rack</th><th>why</th></tr></thead><tbody>
+<tr><td>Befaco Muxlicer</td><td><b>Leo Leo</b></td><td>The Muxlicer is permanently in use, in the book as the song desk (<a class="xref" href="#kwp-13">PW-BB-09</a>). Here the Leo Leo can do even more: four rows at once, and every stage can be set to SKIP. <span class="tag tag-h">Maker</span></td></tr>
+<tr><td>Dual Mini, Behringer 1027</td><td><b>Programm SEQ.1</b></td><td>Quantized, with its own clock division up to 16 <span class="tag tag-h">Maker</span></td></tr>
+<tr><td>A-160-1</td><td><b>Programm drum tracks</b>, the A-160-2 for patch 3</td><td>Each track has its own length, which makes it a free divider</td></tr>
+<tr><td>A-185-2v, Penrose, A-156</td><td>A-185-2, A-156</td><td>The Penrose stays free for “Off the path”</td></tr>
+<tr><td>Brains, System 100</td><td>258t, SEM, 281t, A-130-8</td><td>The voice from patch <a class="xref" href="#p-2a">2A</a>. For Plaits sounds: disting NT, Macro Oscillator 2</td></tr>
+<tr><td>Chorus</td><td>leave out</td><td>The delay provides the width. If you want one: Chorus (Vintage) on the disting NT as a joker</td></tr>
+<tr><td>Skies, DLD</td><td>Beads in delay mode</td><td>The Skies has been removed</td></tr>
+</tbody></table></div>
+
+<h4 id="bs-plan">Patch plan</h4>
+<div class="stages" role="group" aria-label="Show stage" data-for="ppkl06">
+  <button type="button" data-stage="G" aria-pressed="true">Basic voice</button>
+  <button type="button" data-stage="T" aria-pressed="false">Patch 1 · transposition</button>
+  <button type="button" data-stage="D" aria-pressed="false">Patch 2 · delay</button>
+  <button type="button" data-stage="R" aria-pressed="false">Patch 3 · ratchet</button>
+</div>
+<figure>
+<div class="sv" id="ppkl06"><svg class="pp" viewBox="0 0 1325 700" role="img" aria-label="Patch plan PW-KL-06 in four stages; every cable is in the lists below.">
+<g class="mod" data-st="G T D R">
+<rect class="m" x="20" y="20" width="150" height="300" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">one clock for all</text>
+<circle class="jk o" cx="155" cy="75" r="7"/>
+<text class="jl" x="143" y="79" text-anchor="end">DRUM 1</text>
+<circle class="jk o" cx="155" cy="115" r="7"/>
+<text class="jl" x="143" y="119" text-anchor="end">DRUM 2</text>
+<circle class="jk o" cx="155" cy="155" r="7"/>
+<text class="jl" x="143" y="159" text-anchor="end">DRUM 3</text>
+<circle class="jk o" cx="155" cy="195" r="7"/>
+<text class="jl" x="143" y="199" text-anchor="end">DRUM 4</text>
+<circle class="jk o" cx="155" cy="240" r="7"/>
+<text class="jl" x="143" y="244" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="155" cy="290" r="7"/>
+<text class="jl" x="143" y="294" text-anchor="end">CLOCK OUT</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="225" y="20" width="140" height="120" rx="3"/>
+<text class="mt" x="237" y="44">Leo Leo</text>
+<text class="ms" x="237" y="60">three stages</text>
+<circle class="jk" cx="240" cy="75" r="7"/>
+<text class="jl" x="252" y="79">RIGHT</text>
+<circle class="jk o" cx="350" cy="110" r="7"/>
+<text class="jl" x="338" y="114" text-anchor="end">ROW A</text>
+</g>
+<g class="mod off" data-st="R">
+<rect class="m" x="225" y="350" width="140" height="150" rx="3"/>
+<text class="mt" x="237" y="374">A-160-2</text>
+<text class="ms" x="237" y="390">Integer · Trigger</text>
+<circle class="jk" cx="240" cy="405" r="7"/>
+<text class="jl" x="252" y="409">CLOCK</text>
+<circle class="jk o" cx="350" cy="440" r="7"/>
+<text class="jl" x="338" y="444" text-anchor="end">÷ 6</text>
+<circle class="jk o" cx="350" cy="475" r="7"/>
+<text class="jl" x="338" y="479" text-anchor="end">÷ 3</text>
+</g>
+<g class="mod off" data-st="R">
+<rect class="m" x="420" y="350" width="130" height="150" rx="3"/>
+<text class="mt" x="432" y="374">1×8 Mult</text>
+<circle class="jk" cx="435" cy="405" r="7"/>
+<text class="jl" x="447" y="409">IN</text>
+<circle class="jk o" cx="535" cy="395" r="7"/>
+<text class="jl" x="523" y="399" text-anchor="end"></text>
+<circle class="jk o" cx="535" cy="420" r="7"/>
+<text class="jl" x="523" y="424" text-anchor="end"></text>
+<circle class="jk o" cx="535" cy="440" r="7"/>
+<text class="jl" x="523" y="444" text-anchor="end"></text>
+<circle class="jk o" cx="535" cy="460" r="7"/>
+<text class="jl" x="523" y="464" text-anchor="end"></text>
+<circle class="jk o" cx="535" cy="480" r="7"/>
+<text class="jl" x="523" y="484" text-anchor="end"></text>
+</g>
+<g class="mod off" data-st="R">
+<rect class="m" x="610" y="350" width="150" height="180" rx="3"/>
+<text class="mt" x="622" y="374">A-151</text>
+<text class="ms" x="622" y="390">4 steps</text>
+<circle class="jk" cx="625" cy="400" r="7"/>
+<text class="jl" x="637" y="404">TRIG IN</text>
+<circle class="jk" cx="625" cy="425" r="7"/>
+<text class="jl" x="637" y="429">I/O 1</text>
+<circle class="jk" cx="625" cy="450" r="7"/>
+<text class="jl" x="637" y="454">I/O 2</text>
+<circle class="jk" cx="625" cy="475" r="7"/>
+<text class="jl" x="637" y="479">I/O 3</text>
+<circle class="jk" cx="625" cy="505" r="7"/>
+<text class="jl" x="637" y="509">I/O 4</text>
+<circle class="jk o" cx="745" cy="400" r="7"/>
+<text class="jl" x="733" y="404" text-anchor="end">O/I</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="420" y="20" width="130" height="130" rx="3"/>
+<text class="mt" x="432" y="44">A-185-2</text>
+<text class="ms" x="432" y="60">adder</text>
+<circle class="jk" cx="435" cy="75" r="7"/>
+<text class="jl" x="447" y="79">IN 1</text>
+<circle class="jk" cx="435" cy="115" r="7"/>
+<text class="jl" x="447" y="119">IN 2</text>
+<circle class="jk o" cx="535" cy="95" r="7"/>
+<text class="jl" x="523" y="99" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="610" y="20" width="130" height="110" rx="3"/>
+<text class="mt" x="622" y="44">A-156</text>
+<text class="ms" x="622" y="60">Q2 · minor</text>
+<circle class="jk" cx="625" cy="75" r="7"/>
+<text class="jl" x="637" y="79">CV IN</text>
+<circle class="jk o" cx="725" cy="105" r="7"/>
+<text class="jl" x="713" y="109" text-anchor="end">CV OUT</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="800" y="20" width="130" height="110" rx="3"/>
+<text class="mt" x="812" y="44">258t</text>
+<text class="ms" x="812" y="60">OSC 1</text>
+<circle class="jk" cx="815" cy="75" r="7"/>
+<text class="jl" x="827" y="79">1V/OCT</text>
+<circle class="jk o" cx="915" cy="105" r="7"/>
+<text class="jl" x="903" y="109" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="225" y="185" width="140" height="135" rx="3"/>
+<text class="mt" x="237" y="209">281t</text>
+<text class="ms" x="237" y="225">channel 1</text>
+<circle class="jk" cx="240" cy="240" r="7"/>
+<text class="jl" x="252" y="244">TRIG 1</text>
+<circle class="jk" cx="240" cy="290" r="7"/>
+<text class="jl" x="252" y="294">DECAY CV</text>
+<circle class="jk o" cx="350" cy="265" r="7"/>
+<text class="jl" x="338" y="269" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="420" y="185" width="130" height="130" rx="3"/>
+<text class="mt" x="432" y="209">Mult</text>
+<text class="ms" x="432" y="225">active</text>
+<circle class="jk" cx="435" cy="240" r="7"/>
+<text class="jl" x="447" y="244">IN</text>
+<circle class="jk o" cx="535" cy="240" r="7"/>
+<text class="jl" x="523" y="244" text-anchor="end"></text>
+<circle class="jk o" cx="535" cy="285" r="7"/>
+<text class="jl" x="523" y="289" text-anchor="end"></text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="610" y="170" width="150" height="145" rx="3"/>
+<text class="mt" x="622" y="194">Attenuverter 1</text>
+<circle class="jk" cx="625" cy="220" r="7"/>
+<text class="jl" x="637" y="224">IN A</text>
+<circle class="jk o" cx="745" cy="220" r="7"/>
+<text class="jl" x="733" y="224" text-anchor="end">OUT A</text>
+<circle class="jk" cx="625" cy="275" r="7"/>
+<text class="jl" x="637" y="279">IN B</text>
+<circle class="jk o" cx="745" cy="275" r="7"/>
+<text class="jl" x="733" y="279" text-anchor="end">OUT B</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="990" y="20" width="140" height="170" rx="3"/>
+<text class="mt" x="1002" y="44">A-106-5</text>
+<text class="ms" x="1002" y="60">SEM</text>
+<circle class="jk" cx="1005" cy="75" r="7"/>
+<text class="jl" x="1017" y="79">AUDIO IN</text>
+<circle class="jk" cx="1005" cy="110" r="7"/>
+<text class="jl" x="1017" y="114">CV2 IN</text>
+<circle class="jk" cx="1005" cy="145" r="7"/>
+<text class="jl" x="1017" y="149">CV1 IN</text>
+<circle class="jk o" cx="1115" cy="170" r="7"/>
+<text class="jl" x="1103" y="174" text-anchor="end">MIX-OUT</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="800" y="180" width="130" height="130" rx="3"/>
+<text class="mt" x="812" y="204">A-130-8</text>
+<text class="ms" x="812" y="220">channel 1</text>
+<circle class="jk" cx="815" cy="230" r="7"/>
+<text class="jl" x="827" y="234">CV 1</text>
+<circle class="jk" cx="815" cy="270" r="7"/>
+<text class="jl" x="827" y="274">IN 1</text>
+<circle class="jk o" cx="915" cy="250" r="7"/>
+<text class="jl" x="903" y="254" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod off" data-st="T D R">
+<rect class="m" x="20" y="570" width="150" height="110" rx="3"/>
+<text class="mt" x="32" y="594">øchd</text>
+<text class="ms" x="32" y="610">free-running</text>
+<circle class="jk o" cx="155" cy="620" r="7"/>
+<text class="jl" x="143" y="624" text-anchor="end">OUT 7</text>
+<circle class="jk o" cx="155" cy="655" r="7"/>
+<text class="jl" x="143" y="659" text-anchor="end">OUT 8</text>
+</g>
+<g class="mod off" data-st="T D R">
+<rect class="m" x="225" y="570" width="140" height="110" rx="3"/>
+<text class="mt" x="237" y="594">Attenuverter 2</text>
+<circle class="jk" cx="240" cy="655" r="7"/>
+<text class="jl" x="252" y="659">IN A</text>
+<circle class="jk o" cx="350" cy="625" r="7"/>
+<text class="jl" x="338" y="629" text-anchor="end">OUT A</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="800" y="350" width="150" height="180" rx="3"/>
+<text class="mt" x="812" y="374">Morphor Echo</text>
+<circle class="jk" cx="815" cy="405" r="7"/>
+<text class="jl" x="827" y="409">IN</text>
+<circle class="jk" cx="815" cy="450" r="7"/>
+<text class="jl" x="827" y="454">SYNC IN</text>
+<circle class="jk o" cx="935" cy="415" r="7"/>
+<text class="jl" x="923" y="419" text-anchor="end">ALL TAPS L</text>
+<circle class="jk o" cx="935" cy="475" r="7"/>
+<text class="jl" x="923" y="479" text-anchor="end">ALL TAPS R</text>
+<circle class="jk o" cx="935" cy="510" r="7"/>
+<text class="jl" x="923" y="514" text-anchor="end">TAP 3</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="1010" y="350" width="130" height="130" rx="3"/>
+<text class="mt" x="1022" y="374">Milky Way</text>
+<text class="ms" x="1022" y="390">AIRWAYS 1</text>
+<circle class="jk" cx="1025" cy="415" r="7"/>
+<text class="jl" x="1037" y="419">IN 1</text>
+<circle class="jk" cx="1025" cy="455" r="7"/>
+<text class="jl" x="1037" y="459">IN 2</text>
+<circle class="jk o" cx="1125" cy="415" r="7"/>
+<text class="jl" x="1113" y="419" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="1125" cy="455" r="7"/>
+<text class="jl" x="1113" y="459" text-anchor="end">OUT 2</text>
+</g>
+<g class="mod off" data-st="D">
+<rect class="m" x="1010" y="550" width="130" height="130" rx="3"/>
+<text class="mt" x="1022" y="574">Beads</text>
+<text class="ms" x="1022" y="590">SIZE at ∞</text>
+<circle class="jk" cx="1025" cy="605" r="7"/>
+<text class="jl" x="1037" y="609">IN L</text>
+<circle class="jk" cx="1025" cy="650" r="7"/>
+<text class="jl" x="1037" y="654">SEED</text>
+<circle class="jk o" cx="1125" cy="605" r="7"/>
+<text class="jl" x="1113" y="609" text-anchor="end">OUT L</text>
+<circle class="jk o" cx="1125" cy="650" r="7"/>
+<text class="jl" x="1113" y="654" text-anchor="end">OUT R</text>
+</g>
+<g class="mod" data-st="G T D R">
+<rect class="m" x="1195" y="350" width="110" height="330" rx="3"/>
+<text class="mt" x="1207" y="374">Fader·L6</text>
+<circle class="jk" cx="1210" cy="415" r="7"/>
+<text class="jl" x="1222" y="419">K3</text>
+<circle class="jk" cx="1210" cy="455" r="7"/>
+<text class="jl" x="1222" y="459">K4</text>
+<circle class="jk" cx="1210" cy="605" r="7"/>
+<text class="jl" x="1222" y="609">K5</text>
+<circle class="jk" cx="1210" cy="650" r="7"/>
+<text class="jl" x="1222" y="654">K6</text>
+</g>
+<g class="cg" data-st="G T D"><path class="cab gate" d="M155,75 C195,75 200,75 240,75"/><g class="badge gate"><circle cx="197.5" cy="75" r="11"/><text x="197.5" y="79" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M350,110 C390,110 395,75 435,75"/><g class="badge cv"><circle cx="392.5" cy="92.5" r="11"/><text x="392.5" y="96.5" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M535,95 C575.5,95 584.5,75 625,75"/><g class="badge cv"><circle cx="580" cy="85" r="11"/><text x="580" y="89" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M725,105 C765.5,105 774.5,75 815,75"/><g class="badge cv"><circle cx="770" cy="90" r="11"/><text x="770" y="94" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M915,105 C955.5,105 964.5,75 1005,75"/><g class="badge audio"><circle cx="960" cy="90" r="11"/><text x="960" y="94" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M1115,170 C1185,185 745,255 815,270"/><g class="badge audio"><circle cx="965" cy="220" r="11"/><text x="965" y="224" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="G T D"><path class="cab gate" d="M155,115 C195,115 200,240 240,240"/><g class="badge gate"><circle cx="197.5" cy="177.5" r="11"/><text x="197.5" y="181.5" text-anchor="middle">7</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M350,265 C390,265 395,240 435,240"/><g class="badge cv"><circle cx="392.5" cy="252.5" r="11"/><text x="392.5" y="256.5" text-anchor="middle">8</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M535,240 C575.5,240 584.5,220 625,220"/><g class="badge cv"><circle cx="580" cy="230" r="11"/><text x="580" y="234" text-anchor="middle">9</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M745,220 C785,220 775,230 815,230"/><g class="badge cv"><circle cx="780" cy="225" r="11"/><text x="780" y="229" text-anchor="middle">10</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab cv" d="M535,285 C746.5,285 793.5,110 1005,110"/><g class="badge cv"><circle cx="770" cy="197.5" r="11"/><text x="770" y="201.5" text-anchor="middle">11</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M915,250 C985,273.2 745,381.8 815,405"/><g class="badge audio"><circle cx="865" cy="327.5" r="11"/><text x="865" y="331.5" text-anchor="middle">12</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab gate" d="M155,155 C452,155 518,450 815,450"/><g class="badge gate"><circle cx="485" cy="302.5" r="11"/><text x="485" y="306.5" text-anchor="middle">13</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M935,415 C975.5,415 984.5,415 1025,415"/><g class="badge audio"><circle cx="980" cy="415" r="11"/><text x="980" y="419" text-anchor="middle">14</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M935,475 C975.5,475 984.5,455 1025,455"/><g class="badge audio"><circle cx="980" cy="465" r="11"/><text x="980" y="469" text-anchor="middle">15</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M1125,415 C1165,415 1170,415 1210,415"/><g class="badge audio"><circle cx="1167.5" cy="415" r="11"/><text x="1167.5" y="419" text-anchor="middle">16</text></g></g>
+<g class="cg" data-st="G T D R"><path class="cab audio" d="M1125,455 C1165,455 1170,455 1210,455"/><g class="badge audio"><circle cx="1167.5" cy="455" r="11"/><text x="1167.5" y="459" text-anchor="middle">17</text></g></g>
+<g class="cg off" data-st="T D R"><path class="cab cv" d="M155,240 C281,240 309,115 435,115"/><g class="badge cv"><circle cx="295" cy="177.5" r="11"/><text x="295" y="181.5" text-anchor="middle">18</text></g></g>
+<g class="cg off" data-st="T D R"><path class="cab cv" d="M155,620 C366.5,620 413.5,275 625,275"/><g class="badge cv"><circle cx="390" cy="447.5" r="11"/><text x="390" y="451.5" text-anchor="middle">19</text></g></g>
+<g class="cg off" data-st="T D R"><path class="cab cv" d="M745,275 C862,275 888,145 1005,145"/><g class="badge cv"><circle cx="875" cy="210" r="11"/><text x="875" y="214" text-anchor="middle">20</text></g></g>
+<g class="cg off" data-st="T D R"><path class="cab cv" d="M155,655 C195,655 200,655 240,655"/><g class="badge cv"><circle cx="197.5" cy="655" r="11"/><text x="197.5" y="659" text-anchor="middle">21</text></g></g>
+<g class="cg off" data-st="T D R"><path class="cab cv" d="M350,625 C420,574.8 170,340.2 240,290"/><g class="badge cv"><circle cx="295" cy="457.5" r="11"/><text x="295" y="461.5" text-anchor="middle">22</text></g></g>
+<g class="cg off" data-st="D"><path class="cab audio" d="M935,510 C975.5,510 984.5,605 1025,605"/><g class="badge audio"><circle cx="980" cy="557.5" r="11"/><text x="980" y="561.5" text-anchor="middle">23</text></g></g>
+<g class="cg off" data-st="D"><path class="cab gate" d="M155,195 C546.5,195 633.5,650 1025,650"/><g class="badge gate"><circle cx="590" cy="422.5" r="11"/><text x="590" y="426.5" text-anchor="middle">24</text></g></g>
+<g class="cg off" data-st="D"><path class="cab audio" d="M1125,605 C1165,605 1170,605 1210,605"/><g class="badge audio"><circle cx="1167.5" cy="605" r="11"/><text x="1167.5" y="609" text-anchor="middle">25</text></g></g>
+<g class="cg off" data-st="D"><path class="cab audio" d="M1125,650 C1165,650 1170,650 1210,650"/><g class="badge audio"><circle cx="1167.5" cy="650" r="11"/><text x="1167.5" y="654" text-anchor="middle">26</text></g></g>
+<g class="cg off" data-st="R"><path class="cab gate" d="M155,290 C195,290 200,405 240,405"/><g class="badge gate"><circle cx="197.5" cy="347.5" r="11"/><text x="197.5" y="351.5" text-anchor="middle">27</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M350,440 C390,440 395,405 435,405"/><g class="badge trig"><circle cx="392.5" cy="422.5" r="11"/><text x="392.5" y="426.5" text-anchor="middle">28</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M535,395 C605,347 170,123 240,75"/><g class="badge trig"><circle cx="387.5" cy="235" r="11"/><text x="387.5" y="239" text-anchor="middle">29</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M535,420 C575.5,420 584.5,400 625,400"/><g class="badge trig"><circle cx="580" cy="410" r="11"/><text x="580" y="414" text-anchor="middle">30</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M535,440 C575.5,440 584.5,425 625,425"/><g class="badge trig"><circle cx="580" cy="432.5" r="11"/><text x="580" y="436.5" text-anchor="middle">31</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M535,460 C575.5,460 584.5,450 625,450"/><g class="badge trig"><circle cx="580" cy="455" r="11"/><text x="580" y="459" text-anchor="middle">32</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M535,480 C575.5,480 584.5,475 625,475"/><g class="badge trig"><circle cx="580" cy="477.5" r="11"/><text x="580" y="481.5" text-anchor="middle">33</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M350,475 C473.8,475 501.2,505 625,505"/><g class="badge trig"><circle cx="487.5" cy="490" r="11"/><text x="487.5" y="494" text-anchor="middle">34</text></g></g>
+<g class="cg off" data-st="R"><path class="cab trig" d="M745,400 C815,376 170,264 240,240"/><g class="badge trig"><circle cx="492.5" cy="320" r="11"/><text x="492.5" y="324" text-anchor="middle">35</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ input · ● output</span></div>
+<figcaption class="ppcap" data-cap-G="Basic voice: three notes, one voice, delay and reverb (1–17)." data-cap-T="Patch 1: the root moves (18), filter and decay breathe (19–22)." data-cap-D="Patch 2: the Beads as a second delay with its own length (23–26)." data-cap-R="Patch 3, the route with the switch: 29 replaces 1, 35 replaces 7. The Beads from patch 2 is hidden here and can stay patched.">Basic voice: three notes, one voice, delay and reverb (1–17).</figcaption>
+</figure>
+
+<h4 id="p-pwkl06">Basic voice for all three patches</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Programm track</th><th>Length</th><th>Hits</th><th>Task</th></tr></thead><tbody>
+<tr><td>DRUM 1</td><td>16</td><td>all</td><td>advances the Leo Leo</td></tr>
+<tr><td>DRUM 2</td><td>16</td><td>all</td><td>fires the envelope; the ratchets go here later</td></tr>
+<tr><td>DRUM 3</td><td>4</td><td>1</td><td>quarters for the delay</td></tr>
+<tr><td>DRUM 4</td><td>5</td><td>1</td><td>separate length for the Beads (patch 2)</td></tr>
+<tr><td>SEQ.1</td><td>4, clock division 16</td><td>–</td><td>one root per bar (patch 1)</td></tr>
+</tbody></table></div>
+<p>Advancing and striking are two separate tracks. That is the real trick: rhythm and note sequence may have different lengths.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Programm on internal clock, 84 BPM, steps are sixteenths, short gates · Leo Leo: rules for → on PLAY, <b>stage 4 on SKIP</b>, all MUTE off · A-185-2: switches 2 to 4 off · A-156 quantizer 2 on minor · 281t channel 1 on Attack/Decay</div><div class="why">SKIP turns four stages into three, with no reset cable. <span class="tag tag-h">Maker</span> Whether the three-note figure runs without a gap: <span class="tag tag-p" id="pr-432">check on hardware</span>.</div></div></li>
+<li><span class="n gate">1</span><div class="r"><div class="route">Programm <b>DRUM 1</b> → Leo Leo <b>RIGHT</b></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Leo Leo <b>ROW CV OUT A</b> → A-185-2 <b>IN 1</b></div><div class="why">One row spans about ten octaves. Lev.1 compresses it: turn it down until full knob travel covers about two octaves. Then the notes are easy to hit.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-185-2 <b>OUT</b> → A-156 <b>Q2 CV IN</b></div><div class="why">Add first, then quantize.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">A-156 <b>Q2 CV OUT</b> → 258t OSC 1 <b>1V/OCT</b></div></div></li>
+<li><span class="n audio">5</span><div class="r"><div class="route">258t <b>OSC 1 OUT</b> → A-106-5 <b>AUDIO IN</b></div><div class="why">SHAPE on saw.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">A-106-5 <b>MIX-OUT</b> → A-130-8 <b>IN 1</b></div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <b>DRUM 2</b> → 281t <b>TRIG 1</b></div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">281t <b>OUT 1</b> → active mult <b>IN</b></div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Mult → Attenuverter 1 <b>IN A</b></div><div class="why">Halve the 281t’s 10 V to the 5 V the A-130-8 needs.</div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → A-130-8 <b>CV 1</b></div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Mult → A-106-5 <b>CV2 IN</b></div><div class="why">The same envelope opens the filter; the polarizer sets how far.</div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">A-130-8 <b>OUT 1</b> → Morphor Echo <b>IN</b></div></div></li>
+<li><span class="n gate">13</span><div class="r"><div class="route">Programm <b>DRUM 3</b> → Morphor Echo <b>SYNC IN</b></div><div class="why">Sync at 1 PPQN, factor 1 (<a class="xref" href="#p-8b">8B</a>). The four taps sit at ¼, ½, ¾ and 1 of the time, here 1, 2, 3 and 4 sixteenths: they play the whole figure as a canon.</div></div></li>
+<li><span class="n audio">14</span><div class="r"><div class="route">Echo <b>ALL TAPS + MIX L</b> → Milky Way <b>IN 1</b></div></div></li>
+<li><span class="n audio">15</span><div class="r"><div class="route">Echo <b>ALL TAPS + MIX R</b> → Milky Way <b>IN 2</b></div></div></li>
+<li><span class="n audio">16</span><div class="r"><div class="route">Milky Way <b>OUT 1</b> → passive fader → L6 <b>K3</b></div><div class="why">Bank AIRWAYS, algorithm 1, high-pass on.</div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">Milky Way <b>OUT 2</b> → passive fader → L6 <b>K4</b></div><div class="why">K3 hard left, K4 hard right.</div></div></li>
+</ol>
+<p class="mh">Starting values (suggestion)</p>
+<div class="knobs">
+{{KNOB:9.5|SEM FREQ|slightly closed}}
+{{KNOB:11|SEM RESO|a little}}
+{{KNOB:14|SEM CV2|envelope opens|b}}
+{{KNOB:9|281t DECAY|about 150 ms}}
+{{KNOB:12|ECHO DRY/WET|half and half}}
+{{KNOB:11|ECHO FEEDBACK|three to four rounds}}
+{{KNOB:10|CABIN PRESSURE|reverb behind}}
+</div>
+<div class="check"><b>Checkpoint basic voice</b> Tune C2, G2 and C3. Dry only at first: three short, dark notes circle, and the one shifts against your count. Then open the delay: the three notes become a continuous weave, and you can no longer be sure of their order.</div>
+
+<h4 id="bs-1">Patch 1 · Three steps, automatic transposition</h4>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · SEQ.1 with four roots, for example C · C · A♭ · F, as low as possible · A-185-2 switch 2 on add</div></div></li>
+<li><span class="n cv">18</span><div class="r"><div class="route">Programm <b>SEQ.1 PITCH</b> → A-185-2 <b>IN 2</b></div><div class="why">Input 2 adds with an exact factor of 1. <span class="tag tag-h">Maker</span></div></div></li>
+<li><span class="n cv">19</span><div class="r"><div class="route">øchd <b>output 7</b> → Attenuverter 1 <b>IN B</b></div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">Attenuverter 1 <b>OUT B</b> → A-106-5 <b>CV1 IN</b></div><div class="why">Cutoff breathes. ATTEN B just right of 12 o’clock.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">øchd <b>output 8</b> → Attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → 281t <b>DECAY CV 1</b></div><div class="why">Over minutes the notes get longer, then shorter again. Good depth: <span class="tag tag-p" id="pr-433">check on hardware</span>.</div></div></li>
+</ol>
+<p class="mh">When does everything repeat?</p>
+<div class="tbl w"><table>
+<thead><tr><th>Figure</th><th>Figure against the bar</th><th>4 roots, half a bar each (÷ 8)</th><th>4 roots, one bar each (÷ 16)</th></tr></thead><tbody>
+<tr><td>3 steps</td><td>3 bars</td><td>6 bars</td><td>12 bars</td></tr>
+<tr><td>5 steps</td><td>5 bars</td><td>10 bars</td><td>20 bars</td></tr>
+<tr><td>7 steps</td><td>7 bars</td><td>14 bars</td><td>28 bars</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Two ways to transpose.</b> Through the adder everything stays in key: C–E♭–G becomes A♭ major on A♭ and F minor on F. If you patch SEQ.1 (with switch 2 off) into <b>A-156 TRANSPOSE</b> instead, the figure shifts rigidly in semitones <span class="tag tag-h">Maker</span>, like an old analog sequencer. With C–G–C both sound the same on C, E♭, F, G, A♭ and B♭; only the third makes the difference.</li>
+<li><b>Set the third a touch sharp.</b> Exactly between two scale notes the quantizer can flutter. With the knob for E♭ just above the note it always rounds up, and the chords come out right. <span class="tag tag-p" id="pr-434">check on hardware</span></li>
+<li><b>Change the length live.</b> Stage 4 from SKIP to PLAY: four notes, everything locks to the bar. Back to SKIP: it floats again. For five or seven steps let Programm SEQ.2 play the figure (SEQ.2 PITCH to A-185-2 IN 3, switch 3 on add, pull cable 2, Lev.1 closed).</li>
+</ul>
+<div class="check"><b>Checkpoint patch 1</b> The root changes on the one while the figure runs across it without restarting. Set switch 2 to off for one pass: the music stands still at once, although just as many notes are playing. Leave the cable in, because the empty input adds an octave.</div>
+<p class="mh">When the Muxlicer is free</p>
+<p><b>COM I/O</b> instead of cable 2, <b>CLOCK IN</b> instead of cable 1, <b>GATE OUT 4 → RESET</b>. The reset cuts off step 4 and leaves 1 to 3. Moved to GATE OUT 6 you get five notes, to GATE OUT 8 seven, so always an odd number. Whether gate 4 flashes briefly: <span class="tag tag-p" id="pr-435">check on hardware</span>.</p>
+<h4 id="bs-2">Patch 2 · The delay composes</h4>
+<p>Switch 2 on the A-185-2 to off: no second sequencer, just three notes. The Morphor Echo stays on four sixteenths, the Beads gets five. Both repeat the same figure, but offset from each other, and with every round of feedback the Beads moves on by one note. The result is intervals nobody played.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Beads: <b>SIZE fully CW</b> (∞, delay mode), SHAPE fully CCW, PITCH at 12 o’clock, DRY/WET fully wet, REVERB closed, FREEZE off <span class="tag tag-h">Maker</span></div></div></li>
+<li><span class="n audio">23</span><div class="r"><div class="route">Echo <b>TAP 3</b> → Beads <b>IN L</b></div><div class="why">The Beads only gets the delayed signal, not the dry voice. TAP 3 sits exactly one round later, so the note order stays the same, and this branch needs no mult. With TAP 4 the five would cancel out again.</div></div></li>
+<li><span class="n gate">24</span><div class="r"><div class="route">Programm <b>DRUM 4</b> → Beads <b>SEED</b></div><div class="why">The spacing of the pulses is the base time, TIME picks a multiple, DENSITY a subdivision. <span class="tag tag-h">Maker</span> Good settings on the clone: <span class="tag tag-p" id="pr-436">check on hardware</span>.</div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">Beads <b>OUT L</b> → passive fader → L6 <b>K5</b></div></div></li>
+<li><span class="n audio">26</span><div class="r"><div class="route">Beads <b>OUT R</b> → passive fader → L6 <b>K6</b></div><div class="why">K5 left, K6 right, quieter than K3 and K4.</div></div></li>
+</ol>
+<p class="mh">Four moves that turn three notes into a development</p>
+<div class="tbl w"><table>
+<thead><tr><th>Move</th><th>what happens</th></tr></thead><tbody>
+<tr><td><b>Layer</b> · Beads FEEDBACK slowly up to 3 o’clock</td><td>Old rounds linger while you change one note on the Leo Leo row. The new note meets the old ones.</td></tr>
+<tr><td><b>Hold</b> · FREEZE</td><td>The Beads loops a slice, TIME chooses which one. <span class="tag tag-h">Maker</span> You can retune on top of it: this is the loop of the DLD.</td></tr>
+<tr><td><b>Divide</b> · DRUM 4 from 5 to 7 or 3</td><td>With 7 the repeats run through the three notes the other way round, with 3 they always land on the same note and calm things down.</td></tr>
+<tr><td><b>Reverse</b> · Milky Way DARKWAVES, Reversed</td><td>The reverb swells backward into every note. In delay mode the Beads itself does not play backward; that would need SIZE to the left, and then it is granular again.</td></tr>
+</tbody></table></div>
+<p><b>The better DLD.</b> If the disting NT has two outputs free, use its <b>Augustus Loop</b> algorithm instead of the Beads: a tape delay with clock input, four read heads, up to 44 seconds and a tape that runs in reverse. <span class="tag tag-h">Maker</span> At 84 BPM that is about 15 bars, enough for a whole layer.</p>
+<div class="check"><b>Checkpoint patch 2</b> Pull cable 7: the voice falls silent, but the figure carries on for a few rounds and changes as it goes. If it gets louder instead of quieter, turn FEEDBACK down.</div>
+<p class="mh">When the Muxlicer is free</p>
+<p>The Muxlicer only replaces the Leo Leo, as in patch 1. Nothing changes in the delay part.</p>
+<h4 id="bs-3">Patch 3 · Ratchets</h4>
+<p>A ratchet is a note that strikes two or three times within the same step. The pitch stays put, only the envelope fires more often. Switch 2 is back on add.</p>
+<p><b>Route A · without a single new cable</b></p>
+<ul>
+<li>Set a ratchet on step 16 of <b>DRUM 2</b>, double to begin with. <span class="tag tag-h">Maker</span> Which multiples the track offers and whether the 281t catches every hit: <span class="tag tag-p" id="pr-437">check on hardware</span>.</li>
+<li><b>Length 16:</b> the ratchet hits a different note every bar (see the chart above). <b>Length 12:</b> it always stays on the same note. The first one drives, the second becomes a motif.</li>
+<li><b>Bring in chance.</b> A slow øchd output through an attenuverter with OFFSET into <b>CHANCE IN</b> makes ratchets come and go. Exclude DRUM 1, 3 and 4 from the variation in the Programm, or the clock will stumble.</li>
+</ul>
+<p><b>Route B · the classic way with divider and switch</b> · A-160-2 and A-151. The timing comes from the 24 PPQN clock: ÷ 6 gives sixteenths, ÷ 3 is twice and ÷ 2 three times as fast.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Pull cables 1 and 7 · Programm CLOCK OUT at ×6 · A-160-2 on Integer and Trigger · A-151 on four steps</div></div></li>
+<li><span class="n gate">27</span><div class="r"><div class="route">Programm <b>CLOCK OUT</b> → A-160-2 <b>CLOCK</b></div></div></li>
+<li><span class="n trig">28</span><div class="r"><div class="route">A-160-2 <b>÷ 6</b> → active 1×8 mult <b>IN</b></div></div></li>
+<li><span class="n trig">29</span><div class="r"><div class="route">Mult → Leo Leo <b>RIGHT</b></div><div class="why">Replaces cable 1.</div></div></li>
+<li><span class="n trig">30</span><div class="r"><div class="route">Mult → A-151 <b>TRIG IN</b></div></div></li>
+<li><span class="n trig">31</span><div class="r"><div class="route">Mult → A-151 <b>I/O 1</b></div></div></li>
+<li><span class="n trig">32</span><div class="r"><div class="route">Mult → A-151 <b>I/O 2</b></div></div></li>
+<li><span class="n trig">33</span><div class="r"><div class="route">Mult → A-151 <b>I/O 3</b></div><div class="why">Switching and striking come from the same pulse. Whether this causes double hits: <span class="tag tag-p" id="pr-438">check on hardware</span>. If so, clock the switch from Programm DRUM 1.</div></div></li>
+<li><span class="n trig">34</span><div class="r"><div class="route">A-160-2 <b>÷ 3</b> → A-151 <b>I/O 4</b></div><div class="why">The ratchet. Moved to ÷ 2 it becomes a triplet.</div></div></li>
+<li><span class="n trig">35</span><div class="r"><div class="route">A-151 <b>O/I</b> → 281t <b>TRIG 1</b></div><div class="why">Replaces cable 7.</div></div></li>
+</ol>
+<ul>
+<li><b>Four against three.</b> The switch runs in four steps, the figure in three: the ratchet travels through all three notes and is back at the start after twelve sixteenths. With the A-151 on three steps and ÷ 3 on I/O 3 it stays on one note.</li>
+<li><b>Decay shorter than the ratchet.</b> At 84 BPM double hits are 89 ms apart, triple hits 60 ms. If the decay is longer, they merge into one long note.</li>
+</ul>
+<div class="check"><b>Checkpoint patch 3</b> You hear a short roll that sits on a different note each time, and the delay throws it back. If it sounds hectic, do not lower the tempo, take ratchets away: one per bar is almost always enough.</div>
+<p class="mh">When the Muxlicer is free</p>
+<p><b>ALL GATES</b> to the 281t, gate type per step via <b>GATE MODE IN</b>. COM I/O already supplies the pitch here, so the control voltage comes from Leo Leo row B on the same clock: each stage then has its own ratchet density. Fader and gate type from one voltage is covered in patch <a class="xref" href="#p-7c">7C</a>.</p>
+<h4 id="bs-abseits">Off the path · five ideas for this rack</h4>
+<p>In this rack the Leo Leo comes closest to the Moog 960, which also had a switch for Normal, Skip and Stop on every stage, plus three rows. Chris Franke used those rows not only for notes but also for filter and volume. That is where idea 1 comes from.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Idea</th><th>Patch</th><th>what happens</th></tr></thead><tbody>
+<tr><td><b>1 · Rows instead of knobs</b></td><td>ROW B → Attenuverter 1 IN B (instead of cable 19) · ROW C → Attenuverter 2 IN A (instead of cable 21)</td><td>Each of the three notes has its own brightness and length. Played live, this is often more interesting than new notes.</td></tr>
+<tr><td><b>2 · Verses</b></td><td>Cable 2 from ABCD instead of ROW A · Programm DRUM 5 (length 8, clock division 16, hit on 1) → Leo Leo DOWN</td><td>Every eight bars the Leo Leo moves down one row: four figures in 32 bars, a whole section from one sequencer.</td></tr>
+<tr><td><b>3 · Three against five</b></td><td>SEQ.2 PITCH (length 5) → A-156 Q1 → Cali → Wasp → A-130-8 IN 2 → L6 K2 · SEQ.2 GATE → 281t TRIG 2, OUT 2 → Attenuverter 2 B → CV 2 · move SEQ.1 from IN 2 to A-156 TRANSPOSE, switch 2 off</td><td>Two voices that meet again after 15 sixteenths and transpose together. Keep the second one dry so it stands out from the delay weave.</td></tr>
+<tr><td><b>4 · Chance picks the root</b></td><td>Programm DRUM 6 (length 2, clock division 16, hit on 1) → µTuring CLOCK · µTuring CV → attenuverter → Penrose → A-156 TRANSPOSE, switch 2 on the A-185-2 off · on the Penrose light only C, F and G</td><td>Every two bars a root you do not know but have allowed. The Penrose keys become a harmony keyboard: add A♭, drop G, and you have a new section.</td></tr>
+<tr><td><b>5 · The free hand</b></td><td>OTF as the solo voice, SEQ.1 also to CV IN TRANSP through the active mult</td><td>Your solo follows the root. SLIDE TIME long, with its own delay from the Lyra8-FX.</td></tr>
+</tbody></table></div>
+<h4 id="bs-ueb">Three exercises</h4>
+<p><b>Exercise 1 · Reduction, 3 minutes</b><br>Basic voice, C–G–C, switch 2 on the A-185-2 off. No note changes. All you have is delay FEEDBACK, CABIN PRESSURE and SEM FREQ. Rule: one knob at a time, and every move takes at least four bars (a good 11 seconds). Record it and listen back for the spots that pull you in.</p>
+<p><b>Exercise 2 · Harmony</b><br>Switch 2 on add. SEQ.1 with clock division 16 first, then 8, three passes each. Count the bars out loud and note which note of the figure the root changes on. Then set stage 4 to PLAY: what is lost when everything lines up?</p>
+<p><b>Exercise 3 · Dynamics and ratchets</b><br>Route A: one more ratchet every eight bars until it is too much, then drop them all at once. Meanwhile change the length on the Leo Leo: stage 4 to SKIP or PLAY, then stage 3 as well. With the Muxlicer: move the reset cable between GATE OUT 4, 6 and 8, giving three, five and seven notes.</p>
+
+<p class="mh">To finish: an arc of about ten minutes</p>
+<div class="tbl w"><table>
+<thead><tr><th>Minute</th><th>Move</th></tr></thead><tbody>
+<tr><td>0–2</td><td>Space only: a sustained sound, such as the pad from <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/pads/#pw-bb-14" target="_blank" rel="noopener">PW-BB-14</a></td></tr>
+<tr><td>2–4</td><td>The figure enters with the filter closed, SEM FREQ opens over two minutes</td></tr>
+<tr><td>4–6</td><td>Switch 2 on the A-185-2 to add: the root starts to move</td></tr>
+<tr><td>6–8</td><td>Ratchets, plus the free hand on the OTF</td></tr>
+<tr><td>8–10</td><td>Mute DRUM 2, FREEZE on the Beads, the figure dissolves into the reverb</td></tr>
+</tbody></table></div>
+<h4 id="bs-notiz">Your patch notes</h4>
+<p class="muted">Saved in this browser, and only there.</p>
+<div class="pc-head notes">
+<label class="pc-f"><span>Tempo (BPM)</span><input type="text" data-note="bpm" placeholder="84"></label>
+<label class="pc-f"><span>Scale · root</span><input type="text" data-note="scale" placeholder="C minor"></label>
+<label class="pc-f"><span>Step lengths</span><input type="text" data-note="len" placeholder="Figure 3 · rhythm 16"></label>
+<label class="pc-f"><span>Division, transposition</span><input type="text" data-note="divt" placeholder="÷ 16, four roots"></label>
+<label class="pc-f"><span>Division, delay</span><input type="text" data-note="divd" placeholder="Echo 4 · Beads 5"></label>
+<label class="pc-f"><span>Ratchet step</span><input type="text" data-note="rat" placeholder="16, double"></label>
+<label class="pc-f"><span>Sweet spot cutoff</span><input type="text" data-note="cut" placeholder="clock position"></label>
+<label class="pc-f"><span>Sweet spot decay</span><input type="text" data-note="dec" placeholder="clock position"></label>
+<label class="pc-f"><span>Sweet spot feedback</span><input type="text" data-note="fb" placeholder="clock position"></label>
+<label class="pc-f"><span>What worked?</span><input type="text" data-note="free" placeholder="one sentence"></label>
+</div>
+<p class="refs-line">Sources: <a href="https://docs.cherryaudio.com/cherry-audio-mrb/vm900-960" target="_blank" rel="noopener">960 stage switches (Cherry Audio’s emulation)</a> · <a href="https://www.muzines.co.uk/articles/chris-franke-on-sequencers/5932" target="_blank" rel="noopener">Chris Franke on sequencers</a> · <a href="https://www.analoguehaven.com/doepfer/a-156/manual.pdf" target="_blank" rel="noopener">A-156 manual</a> · <a href="https://pichenette.readthedocs.io/en/latest/modules/beads/manual/" target="_blank" rel="noopener">Beads manual</a> · disting NT manual 1.20</p>
+<p class="refs-line">References: <a class="xref" href="#k6">B1-06</a> · <a class="xref" href="#k7">B1-07</a> · <a class="xref" href="#k8">B1-08</a> · <a class="xref" href="#b2-d02">B2-D-02</a> · <a class="xref" href="#b2-e01">B2-E-01</a> · <a class="xref" href="#b3-05">B3-05</a> · <a class="xref" href="#kwp-16">PW-BB-11</a> · <a class="xref" href="#lab-05">PW-LBE-05</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · nach PW-KL-05"><p class="addon-label">Destination: pruefen.html, Appendix B</p>
+<h4 class="pr-h"><a href="#pw-kl-06">PW-KL-06</a> Three notes, two clocks</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="432"><span>Leo Leo with stage 4 on SKIP: do three stages run evenly, without a gap?</span></label> <a class="pr-go" href="#pr-432" aria-label="go to 432">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="433"><span>øchd into DECAY CV 1: note the ATTEN A position at which the notes stay short.</span></label> <a class="pr-go" href="#pr-433" aria-label="go to 433">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="434"><span>A-156 in minor: does a slightly sharp third round up on every root?</span></label> <a class="pr-go" href="#pr-434" aria-label="go to 434">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="435"><span>Muxlicer GATE OUT 4 into RESET: does gate 4 flash audibly?</span></label> <a class="pr-go" href="#pr-435" aria-label="go to 435">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="436"><span>Beads in delay mode with a pulse every five sixteenths: note the TIME and DENSITY positions.</span></label> <a class="pr-go" href="#pr-436" aria-label="go to 436">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="437"><span>Programm DRUM 2 with ratchet: which multiples are there, and does the 281t catch every hit?</span></label> <a class="pr-go" href="#pr-437" aria-label="go to 437">↗&nbsp;see</a></li>
+<li><label><input type="checkbox" data-pr="438"><span>A-151 with A-160-2: does stepping cause double hits?</span></label> <a class="pr-go" href="#pr-438" aria-label="go to 438">↗&nbsp;see</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, neuer Eintrag oben"><p class="addon-label">Destination: “What changed”</p>
+<h4 id="aend-berlin">Version 3.xx · Berlin School</h4><ul><li><b>New card PW-KL-06</b> “Three notes, two clocks” in the Classics series: three patches, five ideas, three exercises, note fields, checklist items pr-432 to 438.</li></ul>
+</div>
+<h3 id="bs-mig">Migration</h3>
+<ul>
+<li>Add a PW-KL-06 row to the overview of the Classics series, the contents and the sidebar.</li>
+<li>Add “PW KL-06” to the module overview and portraits, especially for the Leo Leo (no patch card so far) and the Penrose.</li>
+<li>Stage buttons and highlighting work in the book as they are. The note fields need the small script from build_addon.py.</li>
+</ul>
+{{BACK}}
+</section>
