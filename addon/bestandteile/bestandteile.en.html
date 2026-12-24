@@ -1,0 +1,87 @@
+<section class="part" id="addon-bestandteile">
+<div class="part-h"><span class="pn">Overview · as of 12/24/2026</span><h2>What the add-ons change in the workbook</h2></div>
+{{READER}}
+<p class="lede">Every part of the book that an add-on extends or changes. This list is the checklist for the later merge.</p>
+<div class="box-c"><dl class="goal">
+<dt>Basis</dt><dd>Version 3.25 and add-ons A1 to A7. The main edition is untouched. The order of the add-ons is also the order of the merge, because later inserts sit behind earlier ones.</dd>
+<dt>Jump to</dt><dd class="addon-nav"><a href="#bt-aendern">Change</a><a href="#bt-offen">Open</a><a href="#bt-b1">Volume 1</a><a href="#bt-b2">Volume 2</a><a href="#bt-b3">Volume 3</a><a href="#bt-b4">Patch workshop</a><a href="#bt-rest">Appendix and frame</a></dd>
+</dl></div>
+
+<h3 id="bt-aendern">Change: the old text is no longer right here</h3>
+<div class="tbl w"><table>
+<thead><tr><th>Location</th><th>Change</th><th>From</th></tr></thead><tbody>
+<tr><td><a class="xref" href="#b2-b01">B2-B-01</a>, <a class="xref" href="#b2-b03">B2-B-03</a></td><td>“Surges (3×)” becomes 2×. And on the SURGES only <span class="jack">IN 1</span> has a level control.</td><td><a class="xref" href="#addon-monotrail">A6</a></td></tr>
+<tr><td><a class="xref" href="#stp-03">PW-BB-03</a></td><td>Base patch without a mult, cables 1 to 7 renumbered, stage 2 replaced, variations 3 to 5 new. Redraw the patch diagram.</td><td><a class="xref" href="#addon-robo">A2</a></td></tr>
+<tr><td><a class="xref" href="#b2-e05">B2-E-05</a></td><td><span class="jack">ROBOT</span> toggles per pulse and does not hold. Adapt specs, patch idea 1, recipe and fault entry.</td><td><a class="xref" href="#addon-robo">A2</a></td></tr>
+<tr><td>Checklist, appendix B</td><td>pr-369 is answered, pr-377 and pr-378 are dropped.</td><td><a class="xref" href="#addon-robo">A2</a></td></tr>
+</tbody></table></div>
+
+<h3 id="bt-offen">Open: decide first, then merge</h3>
+<ul>
+<li><b>PW-BB-01, cables 25 and 55:</b> the book uses Elements <span class="jack">OUT L</span>. With a small SPACE that is where the exciter sits; the resonator is on <span class="jack">OUT R</span>. Whether to correct this directly in the book is not decided yet.</li>
+<li><b>Beads or Skies:</b> the book has the Beads, your list names the Skies. A4 assumes the Skies, A6 and A7 name both.</li>
+<li><b>A-156, jumper J1:</b> from the factory quantizer 1 rounds to semitones. Where a card says “Q1 minor”, the jumper must be set.</li>
+</ul>
+
+<h3 id="bt-b1">Volume 1</h3>
+<div class="tbl w"><table>
+<thead><tr><th>Chapter</th><th>Added</th></tr></thead><tbody>
+<tr><td><a class="xref" href="#k2">B1-02</a></td><td><a class="xref" href="#lw-wellen">Bringing basic waveforms to life</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#k4">B1-04</a></td><td><a class="xref" href="#addon-pads">Reverb as a pad generator</a> (A1)</td></tr>
+<tr><td><a class="xref" href="#k5">B1-05</a></td><td><a class="xref" href="#mt-mod">Four moves with one source</a>, <a class="xref" href="#mt-acht">Eight questions</a> (A6)</td></tr>
+<tr><td><a class="xref" href="#k6">B1-06</a></td><td><a class="xref" href="#ms-rhythmus">6.9 · Rhythm First</a> (A4)</td></tr>
+<tr><td><a class="xref" href="#k7">B1-07</a></td><td><a class="xref" href="#mc-takt">Compatible subdivisions</a>, <a class="xref" href="#mc-groove">Pattern and groove</a> (A5) · <a class="xref" href="#lw-dichte">Three rhythm rules</a>, <a class="xref" href="#lw-pitchclock">Euclid clocks the pitch</a>, <a class="xref" href="#lw-einton">Single-pitch percussion</a>, <a class="xref" href="#lw-kick">Kick</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#k8">B1-08</a></td><td><a class="xref" href="#addon-pads">Stacking effects</a> (A1) · <a class="xref" href="#mt-delay">Delay moves</a> (A6) · <a class="xref" href="#lw-hall">Reverb on hi-hats only</a>, <a class="xref" href="#lw-djfilter">DJ filter</a>, <a class="xref" href="#lw-looper">Echo as looper</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#k9">B1-09</a></td><td><a class="xref" href="#mc-ged">Transposing with fixed voltages</a> (A5)</td></tr>
+<tr><td><a class="xref" href="#k10">B1-10</a></td><td><a class="xref" href="#mc-note">One note, two lines</a> (A5)</td></tr>
+</tbody></table></div>
+
+<h3 id="bt-b2">Volume 2</h3>
+<div class="tbl w"><table>
+<thead><tr><th>Page</th><th>Added</th></tr></thead><tbody>
+<tr><td><a class="xref" href="#b2-a03">B2-A-03</a></td><td><a class="xref" href="#ms-quant">Worked example on transposing</a> (A4) · <a class="xref" href="#lw-morph">Morphing two sequences</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b2-b02">B2-B-02</a></td><td><a class="xref" href="#lw-west">Four building blocks, one small Buchla</a>, <a class="xref" href="#lw-split">DPLPG and filter in parallel</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b2-b03">B2-B-03</a></td><td><a class="xref" href="#mt-stereo">Stereo from mono</a> (A6)</td></tr>
+<tr><td><a class="xref" href="#b2-b04">B2-B-04</a></td><td><a class="xref" href="#lw-rings">Rings, second engine</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b2-c02">B2-C-02</a></td><td><a class="xref" href="#mt-pluck">One envelope, two targets</a> (A6)</td></tr>
+<tr><td><a class="xref" href="#b2-c03">B2-C-03</a></td><td><a class="xref" href="#mc-chance">Chance or stochastics</a>, <a class="xref" href="#mc-chaos">Chaos, five moves</a> (A5) · <a class="xref" href="#mt-phasen">Character phases</a> (A6)</td></tr>
+<tr><td><a class="xref" href="#b2-c04">B2-C-04</a></td><td><a class="xref" href="#mc-rings">Rings with bow pressure</a> (A5)</td></tr>
+<tr><td><a class="xref" href="#b2-d03">B2-D-03</a></td><td><a class="xref" href="#lw-schalter">Four switches for the jam</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b2-f01">B2-F-01</a></td><td><a class="xref" href="#addon-pads">Two recipes, one fault entry</a> (A1) · <a class="xref" href="#mc-mono">Three ways to polyphony</a> (A5) · <a class="xref" href="#mt-duo">Duophonic pad</a> (A6)</td></tr>
+</tbody></table></div>
+
+<h3 id="bt-b3">Volume 3 and Beads lab</h3>
+<div class="tbl w"><table>
+<thead><tr><th>Lesson</th><th>Added</th></tr></thead><tbody>
+<tr><td><a class="xref" href="#b3-01">B3-01</a></td><td><a class="xref" href="#addon-pads">Variation: arp in reverb</a> (A1)</td></tr>
+<tr><td><a class="xref" href="#b3-02">B3-02</a></td><td><a class="xref" href="#lw-jam">Live jam guide</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b3-03">B3-03</a></td><td><a class="xref" href="#lw-mikro">Hook without a scale</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#b3-04">B3-04</a></td><td><a class="xref" href="#mc-frei">Seven rules</a>, <a class="xref" href="#mc-skala">Six notes</a> (A5) · <a class="xref" href="#mt-ambient">Ambient in four steps</a>, <a class="xref" href="#mt-triage">Frequency triage</a> (A6)</td></tr>
+<tr><td><a class="xref" href="#b3-05">B3-05</a></td><td><a class="xref" href="#ms-vgl">Three ways to hypnosis</a> (A4) · <a class="xref" href="#lw-berlin">Three Berlin School tricks</a> (A7)</td></tr>
+<tr><td><a class="xref" href="#lab-04">PW-LBE-04</a>, <a class="xref" href="#lab-07">PW-LBE-07</a></td><td><a class="xref" href="#addon-pads">Drone instead of tail; granulator of the disting NT</a> (A1)</td></tr>
+</tbody></table></div>
+
+<h3 id="bt-b4">Patch workshop: nine new cards</h3>
+<div class="tbl w"><table>
+<thead><tr><th>Card</th><th>Title</th><th>Add-on</th></tr></thead><tbody>
+<tr><td>#39 · <a class="xref" href="#pw-bb-14">PW-BB-14</a></td><td>Arp in reverb</td><td>A1</td></tr>
+<tr><td>#40 · <a class="xref" href="#pw-kl-06">PW-KL-06</a></td><td>Three notes, two clocks</td><td>A3</td></tr>
+<tr><td>#41 · <a class="xref" href="#pw-kl-07">PW-KL-07</a></td><td>16-step moon sequence</td><td>A4</td></tr>
+<tr><td>#42 · <a class="xref" href="#pw-bb-15">PW-BB-15</a></td><td>Chaos counterpoint</td><td>A5</td></tr>
+<tr><td>#43 · <a class="xref" href="#pw-bb-16">PW-BB-16</a></td><td>One note, then everything</td><td>A5</td></tr>
+<tr><td>#44 · <a class="xref" href="#pw-bb-17">PW-BB-17</a></td><td>Generative two-voice patch</td><td>A6</td></tr>
+<tr><td>#45 · <a class="xref" href="#pw-bb-18">PW-BB-18</a></td><td>Live jam techno</td><td>A7</td></tr>
+<tr><td>#46 · <a class="xref" href="#pw-kl-08">PW-KL-08</a></td><td>Buchla DFAM</td><td>A7</td></tr>
+<tr><td>#47 · <a class="xref" href="#pw-bb-19">PW-BB-19</a></td><td>Rings into the granular</td><td>A7</td></tr>
+</tbody></table></div>
+
+<h3 id="bt-rest">Appendix and frame</h3>
+<ul>
+<li><b>Checklist:</b> new marks pr-408 to 419 (A1), 422 to 431 (A2), 432 to 438 (A3), 439 to 447 (A4), 448 to 461 (A5), 462 to 476 (A6), 477 to 493 (A7). Update the counter in the appendix.</li>
+<li><b>Sources:</b> one block each from A1, A4, A5, A6 and A7.</li>
+<li><b>Change log, table of contents, sidebar:</b> finished lines are at the end of each add-on.</li>
+<li><b>Overview tables of the series:</b> Bread and Butter up to PW-BB-19, Classics up to PW-KL-08.</li>
+<li><b>Module portraits and module overview:</b> add the references to the nine cards.</li>
+</ul>
+{{BACK}}
+</section>

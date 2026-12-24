@@ -1,0 +1,953 @@
+<section class="part" id="addon-livewest">
+<div class="part-h"><span class="pn">Add-on A7 · provisional</span><h2>Live jam and West Coast</h2></div>
+{{READER}}
+<p class="lede">A techno framework with switches, a drum made of three Buchla building blocks, and the chord synth hidden inside Rings. Plus the rules that keep a jam danceable.</p>
+<div class="box-c"><dl class="goal">
+<dt>Status</dt><dd>Add-on A7 of December 24, 2026, based on version 3.25 and add-ons A1 to A6. The videos could not be opened from here. The concepts come from xof’s summary; cabling, values and calculations are our own suggestions. None of it has been played yet.</dd>
+<dt>Jump to</dt><dd class="addon-nav">
+<a href="#lw-bericht">Review</a><a href="#lw-wellen">Basic waveforms</a><a href="#lw-dichte">Three rhythm rules</a><a href="#lw-kick">Kick</a><a href="#lw-djfilter">DJ filter</a><a href="#lw-looper">Echo as looper</a><a href="#lw-schalter">Four switches</a><a href="#lw-morph">Morphing sequences</a><a href="#lw-rings">Rings, second engine</a><a href="#lw-jam">Live jam guide</a><a href="#pw-bb-18">PW-BB-18</a><a href="#pw-kl-08">PW-KL-08</a><a href="#pw-bb-19">PW-BB-19</a><a href="#lw-pruef">Check marks</a><a href="#lw-quellen">Sources</a></dd>
+</dl></div>
+
+<h3 id="lw-bericht">Step A · Review</h3>
+<p class="mh">What the review changes</p>
+<ul>
+<li><b>Rings does not have six hidden modes but one second engine.</b> Fat Mono Synth, Dystopian Pads, Drone Machine and Vowel Filter are settings of the same chord synth. That is what the source code of the Mutable firmware says <span class="tag tag-h">Maker</span>. Whether the Tunefish clone contains it can only be checked on the rack.</li>
+<li><b>The A-138f morphs sequences by hand only.</b> It passes DC, but has no CV input for the fade <span class="tag tag-h">Maker</span>. What the 257t does in the video is done under CV by the Crossfader in the disting NT <span class="tag tag-h">Maker</span>. And instead of the Muxlicer, which is taken, the Leo Leo plays the second sequence.</li>
+<li><b>The A-151 is not a switch with a button.</b> It only advances one step per trigger <span class="tag tag-h">Maker</span>. So to switch by hand you need a trigger: a tap on the Ears.</li>
+<li><b>The DJ filter is already in the Blck_Noir.</b> THROTTLE is a low-pass on the left, a high-pass on the right and open in the center, and it also acts on <span class="jack">AUX IN</span> <span class="tag tag-h">Maker</span>. The SEM does not work for this: its center is a notch <span class="tag tag-h">Maker</span>.</li>
+<li><b>Reverb on the hi-hats only costs no cable.</b> On the Blck_Noir every drum group has its own toggle switch into the effect <span class="tag tag-h">Maker</span>.</li>
+<li><b>An echo as a one-bar looper only works on the Morphor Echo from 118 BPM up.</b> It reaches 2040 ms <span class="tag tag-h">Maker</span>. At 84 BPM a bar lasts 2857 ms; use the disting NT for that.</li>
+<li><b>Miscounts in the brief.</b> The list holds 23 links, not 22. Of the 14 points on basic waveforms, 12 are named. The two missing ones are left open here, not invented.</li>
+</ul>
+<p class="mh">The techniques on the rack</p>
+<div class="tbl w"><table>
+<thead><tr><th>Question</th><th>Verdict</th><th>How it works</th></tr></thead><tbody>
+<tr><td><b>Striking the DPLPG</b></td><td>Works with the 281t</td><td>Up to 10 V from the 281t opens it reliably. Whether 5 V from the Arythmatik or Pulses is enough is open; otherwise take the detour through the 281t.</td></tr>
+<tr><td><b>Envelope length by CV</b></td><td>Works</td><td><span class="jack">DECAY CV</span> per channel on the 281t <span class="tag tag-h">Maker</span>. Programm <span class="jack">SEQ.1 CV</span> supplies 0 to 5 V <span class="tag tag-h">Maker</span>.</td></tr>
+<tr><td><b>Kick without a drum module</b></td><td>Cali before 258t</td><td><span class="jack">LOG FM</span> on the Cali has its own attenuator <span class="tag tag-h">Maker</span>. On the 258t the pitch envelope would have to go through <span class="jack">1V/OCT</span> and the A-185-2; its FM input is AC-coupled <span class="tag tag-h">Maker</span>. <a class="xref" href="#lw-kick">B1-07</a></td></tr>
+<tr><td><b>µTuring into DPLPG and filter</b></td><td>Works</td><td>One mult after the oscillator, two routes, two knobs. <a class="xref" href="#lw-split">B2-B-02</a></td></tr>
+<tr><td><b>Quantized versus raw</b></td><td>Works</td><td>A-151 on two steps, route 1 through the A-156, route 2 direct. <a class="xref" href="#lw-schalter">B2-D-03</a></td></tr>
+<tr><td><b>Ears triggers Samples II</b></td><td>Likely</td><td>The gate of the Mutable Ears is 8 V <span class="tag tag-h">Maker</span>. The threshold on the Samples II and the behavior of the clone are open.</td></tr>
+<tr><td><b>Rings into the granular</b></td><td>Works</td><td><span class="jack">ODD</span> and <span class="jack">EVEN</span> in stereo into Beads or Skies. Freeze by button or gate <span class="tag tag-h">Maker</span>. <a class="xref" href="#pw-bb-19">PW-BB-19</a></td></tr>
+</tbody></table></div>
+<p class="mh">Already there, so only linked</p>
+<ul>
+<li><b>All nine Monotrail videos</b> are in <a class="xref" href="#addon-monotrail">A6</a>: eight questions, inverse modulation, macro, noise FM, duophonic pad, stereo filter, tape flutter, high-pass before the granular, S&amp;H with slew, ambient in four steps, frequency triage and card <a class="xref" href="#pw-bb-17">PW-BB-17</a>.</li>
+<li><b>Density and energy</b> are in <a class="xref" href="#k9-energie">B1-09</a>, <b>transitions</b> in <a class="xref" href="#k9-ueber">B1-09, section 7</a>, <b>mutes and macros</b> in <a class="xref" href="#k10-mutes">B1-10</a>, <b>from experiment to performance</b> in <a class="xref" href="#k10-weg">B1-10, section 9</a>.</li>
+<li><b>Polymeter 16, 5, 3</b> is in <a class="xref" href="#k7-poly">B1-07</a>, the <b>bongo</b> with its pitch strike in <a class="xref" href="#kwp-08">PW-KL-04</a>, the <b>complex oscillator</b> in <a class="xref" href="#kwp-07">PW-KL-03</a>.</li>
+</ul>
+<p class="mh">Where it goes</p>
+<div class="tbl w"><table>
+<thead><tr><th>Your proposal</th><th>Location</th><th>Content</th></tr></thead><tbody>
+<tr><td>Volume 1</td><td><a class="xref" href="#k2">B1-02</a>, <a class="xref" href="#k7">B1-07</a>, <a class="xref" href="#k8">B1-08</a></td><td>Checklist goes with the oscillators in B1-02. Rhythm rules and kick go to <b>B1-07 instead of B1-06</b>, because that is where Euclid and drums live. Reverb discipline, DJ filter and echo looper go to B1-08</td></tr>
+<tr><td>Volume 2</td><td><a class="xref" href="#b2-b02">B2-B-02</a>, <a class="xref" href="#b2-b04">B2-B-04</a>, <a class="xref" href="#b2-d03">B2-D-03</a>, <a class="xref" href="#b2-a03">B2-A-03</a></td><td>West Coast set, parallel route and breakdown drone; Rings; four switches; morphing sequences</td></tr>
+<tr><td>Volume 3</td><td><a class="xref" href="#b3-02">B3-02</a>, <a class="xref" href="#b3-03">B3-03</a>, <a class="xref" href="#b3-05">B3-05</a></td><td>One table, four levers, one paragraph on the crooked hook, three lines of Berlin School</td></tr>
+<tr><td>Part V, STP-xx</td><td>Volume 4</td><td><a class="xref" href="#pw-bb-18">PW-BB-18</a> live jam techno, <a class="xref" href="#pw-kl-08">PW-KL-08</a> Buchla DFAM, <a class="xref" href="#pw-bb-19">PW-BB-19</a> Rings into the granular. Two cards instead of one, because they share no core module</td></tr>
+<tr><td>Part VI</td><td>Appendix B</td><td><a class="xref" href="#lw-pruef">Check marks</a> pr-477 to pr-493</td></tr>
+</tbody></table></div>
+<h3 id="lw-entwurf">Step B · Draft for the next version</h3>
+
+<div class="addon-ziel" data-ziel="ch02.html · nach #k2-lpg"><p class="addon-label">Destination: ch02.html, Volume 1, after section 5</p>
+<h4 id="lw-wellen">Bringing basic waveforms to life</h4>
+<p>A bare sawtooth sounds like a factory preset. Pick <b>two</b> moves from the list, not eight. One moves the tone, one the space around it. </p>
+<div class="tbl w"><table>
+<thead><tr><th>Move</th><th>On the rack</th><th>Goal</th></tr></thead><tbody>
+<tr><td><b>Vibrato</b></td><td>øchd → A-185-2 <span class="jack">IN 1</span>, Lev.1 barely open</td><td>Alive, not seasick</td></tr>
+<tr><td><b>PWM</b></td><td>Cali, pulse output, slow LFO to the pulse width</td><td>Sounds like two oscillators</td></tr>
+<tr><td><b>Wavefolding</b></td><td>Sine → Big-O <span class="jack">F.IN</span>, envelope to the fold CV</td><td>Bright on the attack, round in the tail</td></tr>
+<tr><td><b>Glissando</b></td><td>Pitch → CatSynth Slew → oscillator</td><td>Only some notes slide: switch the slew in with the A-151</td></tr>
+<tr><td><b>High-pass</b></td><td>SURGES <span class="jack">HIGH PASS OUT</span></td><td>Room for the bass; the tone gets thin and close</td></tr>
+<tr><td><b>Low Pass Gate</b></td><td>DPLPG, struck by the 281t: <a class="xref" href="#k2-lpg">section 5</a></td><td>Brightness falls with the volume</td></tr>
+<tr><td><b>Sample &amp; Hold</b></td><td>A-118-2 <span class="jack">TH/SH</span> to the waveform, clocked by the note’s gate</td><td>Every note has its own color</td></tr>
+<tr><td><b>Stereo</b></td><td>Two SURGES with mirrored CV: <a class="xref" href="#mt-stereo">A6</a></td><td>Wide without tipping out of the center</td></tr>
+<tr><td><b>AM</b></td><td>Tone → FOUR PLAY, second oscillator to <span class="jack">CV IN</span></td><td>Rough, but the pitch stays</td></tr>
+<tr><td><b>Distortion</b></td><td>Lyra8-FX <span class="jack">MAIN OUT</span> or Roboto</td><td>Quiet turns dense</td></tr>
+<tr><td><b>FM</b></td><td>258t OSC 2 → FM of OSC 1: <a class="xref" href="#k2-fm">B1-02</a></td><td>Metal only in the attack</td></tr>
+<tr><td><b>Effect</b></td><td>Echo or reverb last, never first</td><td>The tone holds up without it</td></tr>
+</tbody></table></div>
+<p>Test: pull the effect cable. If the tone is dull now, a move is missing, not reverb.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch07.html · nach #k7-poly"><p class="addon-label">Destination: ch07.html, Volume 1, after section 5</p>
+<h4 id="lw-dichte">Three rules to keep it danceable</h4>
+<ul>
+<li><b>Only one voice may come often.</b> The most common mistake in a jam is several leads that all run nonstop. Count the events per bar for every voice: one is high, all others come rarely. What comes rarely may be loud and strange.</li>
+<li><b>Eight steps instead of sixteen.</b> A half-bar pattern drives because the ear knows it at once. Steps to 8 on the Arythmatik. Variety comes from the filter and the mutes, not from the pattern.</li>
+<li><b>One voice counts differently.</b> Give exactly one track five steps, ideally the percussion. Against eight steps it only meets again after 40 sixteenths, two and a half bars.</li>
+</ul>
+<h4 id="lw-pitchclock">Euclid clocks the pitch</h4>
+<p>Pitch and strike need not share a clock. One channel of the Arythmatik advances the sequencer, another one strikes. A short sequence then sounds different every time although no note changes.</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 3</span>, E(3,8) → µTuring <span class="jack">CLOCK</span></div><div class="why">Leo Leo <span class="jack">RIGHT</span> works just as well.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 4</span>, E(2,5) → 281t <span class="jack">TRIG 1</span></div><div class="why">The strike. Fully patched in <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</div></div></li>
+</ol>
+<h4 id="lw-einton">Percussion with a single pitch</h4>
+<p>One oscillator, one filter, one short envelope, then a clocked echo. No cable at the pitch: the voice is a drum, not a melody. Then the second envelope: 281t <span class="jack">OUT 2</span> → Cali <span class="jack">LOG FM</span>, attenuator on the Cali fully closed. In the jam you open it, and the knock turns into a tom. Close it again and nothing is broken.</p>
+<h4 id="lw-kick">A kick from scratch</h4>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → 2×4 Mult section B <span class="jack">IN</span></div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 2</span></div><div class="why">Both channels on Transient, ATTACK fully CCW.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → Cali <span class="jack">LOG FM</span></div><div class="why">The drop in pitch; that is the click.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <span class="jack">OUT 2</span> → Attenuverter 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → A-130-8 <span class="jack">CV 1</span></div><div class="why">Halves 10 V to 5 V; the A-130-8 needs no more <span class="tag tag-h">Maker</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Cali <span class="jack">OUT</span>, sine → A-130-8 <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">A-130-8 <span class="jack">OUT 1</span> → Lyra8-FX <span class="jack">IN</span></div><div class="why">Without dirt, go straight to the fader.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Lyra8-FX <span class="jack">MAIN OUT</span> → passive fader → L6</div></div></li>
+</ol>
+<div class="tbl w"><table>
+<thead><tr><th>Goal</th><th>Knob</th><th>Suggested</th></tr></thead><tbody>
+<tr><td>The floor: you feel it without naming a note</td><td>Cali COARSE</td><td>about 50 Hz</td></tr>
+<tr><td>A click, not a laser</td><td>281t DECAY 1 · Cali LOG FM</td><td>30 to 60 ms · two to three octaves</td></tr>
+<tr><td>Gone before the next one</td><td>281t DECAY 2</td><td>250 to 400 ms</td></tr>
+<tr><td>Pushes on small speakers</td><td>Lyra8-FX, distortion</td><td>only at the very end, until overtones appear</td></tr>
+</tbody></table></div>
+<p>The Cali runs free, so the click comes out slightly different every time <span class="tag tag-p" id="pr-477">check on hardware</span>. If that bothers you, drop the oscillator: a SURGES at full resonance self-oscillates <span class="tag tag-h">Maker</span> and rings when a short envelope hits <span class="jack">FREQ CV IN</span>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · nach #k8-hall"><p class="addon-label">Destination: ch08.html, Volume 1, after section 3</p>
+<h4 id="lw-hall">In techno, reverb belongs to the hi-hats</h4>
+<p>In ambient and Berlin School everything may sit in the room. In a club jam it is the other way round: kick, bass and main voice stay dry, only the hi-hats get reverb. You hear space, but the floor stays firm. On the Blck_Noir, flip only the toggle of the hi-hat group and open CABIN PRESSURE. Goal: without hi-hats it sounds completely dry again. Suggested: 10 o’clock. <span class="tag tag-p" id="pr-478">check on hardware</span></p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · nach #k8-form"><p class="addon-label">Destination: ch08.html, Volume 1, after section 8</p>
+<h4 id="lw-djfilter">DJ filter: one knob for the transition</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Route</th><th>Cables</th><th>When</th></tr></thead><tbody>
+<tr><td><b>Blck_Noir THROTTLE</b></td><td>All other voices through a 4× Mixer to <span class="jack">AUX IN</span> <span class="tag tag-p" id="pr-479">check on hardware</span></td><td>First choice, one cable. The voices become mono</td></tr>
+<tr><td><b>disting NT, DJ Filter</b></td><td>Stereo sum into two inputs, Width 2, Sweep on a knob <span class="tag tag-h">Maker</span></td><td>When the whole piece should stay stereo</td></tr>
+</tbody></table></div>
+<p>Goal: turned right, the floor disappears and everyone waits for it. Turn for eight bars, back to the center on the one. Keep FLAPS small, high values whistle <span class="tag tag-h">Maker</span>.</p>
+<h4 id="lw-looper">Echo as looper</h4>
+<p>An echo of exactly one bar at around 95 percent feedback repeats what you play and lets it decay over minutes. So you are not playing against a recording but against a memory. To empty it, turn the feedback down and wait.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Tempo</th><th>One bar</th><th>Tool</th></tr></thead><tbody>
+<tr><td>128 BPM</td><td>1875 ms</td><td>Morphor Echo, up to 2040 ms <span class="tag tag-h">Maker</span>. Every pass gets darker <span class="tag tag-p" id="pr-480">check on hardware</span></td></tr>
+<tr><td>112 BPM</td><td>2143 ms</td><td>Morphor Echo with half a bar, 1071 ms</td></tr>
+<tr><td>84 BPM</td><td>2857 ms</td><td>disting NT: Augustus Loop, up to 44 s, clocked <span class="tag tag-h">Maker</span>. Stays clear <span class="tag tag-p" id="pr-481">check on hardware</span></td></tr>
+</tbody></table></div>
+<p>Careful: from 100 percent up it gets louder instead of quieter. Keep a hand on the L6 fader.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-b02, vor „Fehlerbilder“"><p class="addon-label">Destination: band2.html, B2-B-02, before “Troubleshooting”</p>
+<h4 id="lw-west">Four building blocks, one small Buchla</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Role</th><th>On the rack</th><th>What you turn</th></tr></thead><tbody>
+<tr><td><b>Sound</b></td><td>258t</td><td>OSC 2 modulates OSC 1, SHAPE opens the overtones</td></tr>
+<tr><td><b>Gesture</b></td><td>281t</td><td>Length by <span class="jack">DECAY CV</span>, the next channel starts from <span class="jack">PULSE OUT</span></td></tr>
+<tr><td><b>Body</b></td><td>DPLPG</td><td>No knob. You play it through strength and length of the strike</td></tr>
+<tr><td><b>Chance</b></td><td>Chaos or A-118-2</td><td>To the length, not to the pitch</td></tr>
+</tbody></table></div>
+<p>Try this: send the same strike once as a short trigger straight to the DPLPG and once through the 281t <span class="tag tag-p" id="pr-482">check on hardware</span>. The trigger knocks, the envelope sings. Built in <a class="xref" href="#pw-kl-08">PW-KL-08</a>.</p>
+<h4 id="lw-split">One tone, two routes: DPLPG and filter</h4>
+<p>The oscillator runs through a mult into both. The DPLPG supplies the strike, the resonant filter the body that stays. Two knobs on the mixer blend drum and drone without the tone changing. Open only the filter side and take the clock away from the µTuring: percussion becomes the <b>breakdown drone</b>. The sequence freezes on one note, the filter opens, and it is still the same voice.</p>
+<p>More life: send the locked µTuring to the timbre as well, for example to <span class="jack">Wave-Shape CV</span> on the Cali through an attenuverter. And a rare accent: A-160-2 <span class="jack">÷ 32</span> → 281t <span class="jack">TRIG 3</span>, <span class="jack">OUT 3</span> → Big-O fold CV. Every two bars a single note folds open. Built in <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-a03, nach „Rechenbeispiel“ (A4)"><p class="addon-label">Destination: band2.html, B2-A-03, after the worked example from A4</p>
+<h4 id="lw-morph">Morphing two sequences</h4>
+<ol class="cables">
+<li><span class="n cv">1</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → A-138f channel 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Leo Leo <span class="jack">ROW CV A</span> → A-138f channel 1 <span class="jack">IN B</span></div><div class="why">Both sequencers on the same clock.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-138f <span class="jack">OUT</span> → Penrose, CV input</div><div class="why">Fade first, then round. The other way round you land between the notes.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Penrose, CV output → oscillator</div></div></li>
+</ol>
+<p>Fully CCW you hear sequence A, in the center sequence B. In between, melodies appear that are in neither. Goal: turn so slowly that each position stays for one pass. <span class="tag tag-p" id="pr-483">check on hardware</span> The other hand stops sequence B: without a clock the Leo Leo rests on one note, and the fade now pulls everything toward it.</p>
+<p>By CV instead of by hand: the Crossfader in the disting NT, 0 to 5 V fades from A to B <span class="tag tag-h">Maker</span>. Put an øchd in front and the sequence changes by itself.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-b04, vor „Fehlerbilder“"><p class="addon-label">Destination: band2.html, B2-B-04, before “Troubleshooting”</p>
+<h4 id="lw-rings">Rings, second engine: the hidden chord synth</h4>
+<p>The firmware contains a small polyphonic synth with effects; Mutable calls it Disastrous Peace <span class="tag tag-h">Maker</span>. The handshake is awkward on purpose. It applies to the original; whether it works on the Tunefish: <span class="tag tag-p" id="pr-484">check on hardware</span>.</p>
+<div class="tbl w"><table>
+<thead><tr><th></th><th>FREQUENCY</th><th>STRUCTURE</th><th>BRIGHTNESS</th><th>DAMPING</th><th>POSITION</th></tr></thead><tbody>
+<tr><td><b>Large knob</b></td><td>7 o’clock</td><td>5 o’clock</td><td>7 o’clock</td><td>12 o’clock</td><td>5 o’clock</td></tr>
+<tr><td><b>Small knob (CV)</b></td><td>5 o’clock</td><td>5 o’clock</td><td>7 o’clock</td><td>7 o’clock</td><td>7 o’clock</td></tr>
+</tbody></table></div>
+<p>Then hold the resonator button for a few seconds until the LEDs animate. The same move takes you back. The state survives power-off <span class="tag tag-h">Maker</span>. If the clone lacks the small knobs, the move probably does not work.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Sound</th><th>How to set it</th></tr></thead><tbody>
+<tr><td><b>Fat mono synth</b></td><td>Polyphony button to 1, STRUCTURE fully CCW: octaves and unison</td></tr>
+<tr><td><b>Chords by knob</b></td><td>STRUCTURE picks one of eleven chords, <span class="jack">V/OCT</span> the root</td></tr>
+<tr><td><b>Chance per strike</b></td><td>A-118-2 <span class="jack">TH/SH</span> to the CV of STRUCTURE or BRIGHTNESS, the same trigger to <span class="jack">STRUM</span></td></tr>
+<tr><td><b>Dystopian pads</b></td><td>DAMPING right of center: the note swells. Effect on chorus or reverb</td></tr>
+<tr><td><b>Drone</b></td><td>DAMPING fully CW: the sound never stops</td></tr>
+<tr><td><b>Vowels</b></td><td>Effect on formant, POSITION speaks. Also for external signals at <span class="jack">IN</span></td></tr>
+</tbody></table></div>
+<p>BRIGHTNESS blends the registers like an organ. A short press on the resonator button cycles formant, chorus and reverb, a long press selects the second variant <span class="tag tag-h">Maker</span>. Built in <a class="xref" href="#pw-bb-19">PW-BB-19</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-d03, nach „Rezepte“"><p class="addon-label">Destination: band2.html, B2-D-03, after “Recipes”</p>
+<h4 id="lw-schalter">Four switches for the jam</h4>
+<p>An A-151 on two steps is a changeover switch. It stays put until a trigger arrives: by hand with a tap on the Ears, automatically from a drum track that fires once every 16 bars.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Switch</th><th>Cables</th><th>What happens</th></tr></thead><tbody>
+<tr><td><b>Hi-hat closed or open</b></td><td>Sixteenths → <span class="jack">O/I</span> · <span class="jack">I/O 1</span> → closed · <span class="jack">I/O 2</span> → open. Euclidean accent to the hi-hats’ velocity CV</td><td>The groove opens without a single extra hit</td></tr>
+<tr><td><b>Clean or dirty</b></td><td>Blck_Noir <span class="jack">MONO OUT</span> → <span class="jack">O/I</span> · <span class="jack">I/O 1</span> stays empty · <span class="jack">I/O 2</span> → Lyra8-FX or Roboto <span class="tag tag-p" id="pr-485">check on hardware</span></td><td>The dry route always stays, the dirt comes on top</td></tr>
+<tr><td><b>Two oscillators, one filter</b></td><td>Cali → <span class="jack">I/O 1</span> · Big-O → <span class="jack">I/O 2</span> · <span class="jack">O/I</span> → SURGES <span class="jack">IN 1</span></td><td>Same line, different character. Soft instead of hard: A-138f by hand</td></tr>
+<tr><td><b>Quantized or raw</b></td><td>A-156 <span class="jack">Q1 CV OUT</span> → <span class="jack">I/O 1</span> · µTuring <span class="jack">OUT</span> → <span class="jack">I/O 2</span> · <span class="jack">O/I</span> → <span class="jack">V/OCT</span> <span class="tag tag-p" id="pr-486">check on hardware</span></td><td>Raw for pressure, quantized for the break</td></tr>
+</tbody></table></div>
+<p>Use at most two of them in one patch; you have two A-151. Put the switching pulse on the one, otherwise you hear a cut instead of a change.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-02, Abschnitt 4 Arrangement"><p class="addon-label">Destination: band3.html, B3-02, section 4, linked from B3-03</p>
+<h4 id="lw-jam">Live jam: fewer voices, more levers</h4>
+<p>Decide before the first note which four roles the rack plays, and leave the rest off. You can only play what you find blind.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Role</th><th>How often</th><th>Reverb</th></tr></thead><tbody>
+<tr><td><b>Floor:</b> kick, bass</td><td>always, and always the same</td><td>none</td></tr>
+<tr><td><b>Main voice:</b> exactly one</td><td>often, it is the piece</td><td>none, at most a clocked echo</td></tr>
+<tr><td><b>Air:</b> hi-hats</td><td>in the gaps of the main voice</td><td>yes, only here: <a class="xref" href="#lw-hall">B1-08</a></td></tr>
+<tr><td><b>Disturbance:</b> noise, sample</td><td>once in eight bars or less</td><td>dub throw, by hand</td></tr>
+</tbody></table></div>
+<p>Between two states, <b>one</b> of these levers is enough:</p>
+<ol>
+<li><b>Switch.</b> Raw versus quantized, clean versus dirty: <a class="xref" href="#lw-schalter">B2-D-03</a>.</li>
+<li><b>DJ filter.</b> Turn for eight bars, let go on the one: <a class="xref" href="#lw-djfilter">B1-08</a>.</li>
+<li><b>Breakdown drone.</b> Clock off, filter open: <a class="xref" href="#lw-split">B2-B-02</a>.</li>
+<li><b>A tap.</b> Ears, gate output → Samples II <span class="jack">TRIG 4</span>, one strange noise <span class="tag tag-p" id="pr-487">check on hardware</span>. Once per section, never the same twice.</li>
+</ol>
+<p>Fully patched in <a class="xref" href="#pw-bb-18">PW-BB-18</a>. For rehearsing, see <a class="xref" href="#k10-weg">B1-10, section 9</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-03, Abschnitt 6 Eigene Variante"><p class="addon-label">Destination: band3.html, B3-03, section 6</p>
+<h4 id="lw-mikro">Variation: the hook that fits no scale</h4>
+<p>Lock the µTuring, LENGTH 4 to 6, output straight to the pitch without a quantizer. For the first four passes it sounds wrong, then like a hook: repetition proves it right. SCALE at 9 o’clock, otherwise it jumps too far. Put nothing tuned next to it; kick, noise and the drum from <a class="xref" href="#pw-kl-08">PW-KL-08</a> are enough.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-05, Abschnitt 5, nach „Drei Wege zur Hypnose“ (A4)"><p class="addon-label">Destination: band3.html, B3-05, section 5, after A4</p>
+<h4 id="lw-berlin">Berlin School: three phrasing tricks</h4>
+<ul>
+<li><b>Leave holes.</b> Two bars playing, two bars silent. A second sequence answers in the gap.</li>
+<li><b>Check the meeting points.</b> With two sequences of different length, what sounds together counts. If there is a semitone, change the note in the second sequence. 8 against 6 steps meet every 24.</li>
+<li><b>Stop into the echo.</b> Play the last pass into the one-bar echo, stop the sequencer, let it decay: <a class="xref" href="#lw-looper">B1-08</a>.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach PW-BB-17"><p class="addon-label">Destination: werkstatt.html, Bread and Butter series, after PW-BB-17</p>
+<article class="sample" id="pw-bb-18">
+<span class="sid">PW-BB-18 · Bread and Butter · Live</span>
+<h3>Live jam techno with two switches</h3>
+<p class="mono muted pw-born">Card #45 · since 12/24/2026</p>
+<p class="kwp-st"><span class="st st-o">not played yet</span> after Nero Di Seppia, Free Tribe (As’teka) and Stazma</p>
+<div class="facts">
+<div><b>26 cables</b><span>10 audio, 7 CV, 9 trigger</span></div>
+<div><b>4 stages</b><span>stage 2 is already a piece</span></div>
+<div><b>128 BPM</b><span>everything meets every 40 sixteenths</span></div>
+</div>
+<p>Four roles, no more: kick, hi-hats, one voice, one disturbance. The voice runs twice, once as a drum and once as a drone. Everything passes the same DJ filter. You do not play notes, you flip switches.</p>
+<h4 id="lw-plan-t">Patch diagram</h4>
+<div class="stages" role="group" aria-label="Show stage" data-for="ppbb18">
+<button type="button" data-stage="D" aria-pressed="true">1 · Floor and air</button>
+<button type="button" data-stage="V" aria-pressed="false">2 · Voice as a drum</button>
+<button type="button" data-stage="F" aria-pressed="false">3 · Voice as a drone</button>
+<button type="button" data-stage="S" aria-pressed="false">4 · Switches</button>
+</div>
+<figure>
+<div class="sv" id="ppbb18"><svg class="pp" viewBox="0 0 1080 820" role="img" aria-label="Patch diagram PW-BB-18 in four stages; all cables are in the list below.">
+<g class="mod" data-st="D V F S">
+<rect class="m" x="20" y="20" width="140" height="194" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">clock and kick</text>
+<circle class="jk o" cx="145" cy="88" r="7"/>
+<text class="jl" x="133" y="92" text-anchor="end">CLOCK OUT</text>
+<circle class="jk o" cx="145" cy="121" r="7"/>
+<text class="jl" x="133" y="125" text-anchor="end">RESET OUT</text>
+<circle class="jk o" cx="145" cy="154" r="7"/>
+<text class="jl" x="133" y="158" text-anchor="end">DRUM 1</text>
+<circle class="jk o" cx="145" cy="187" r="7"/>
+<text class="jl" x="133" y="191" text-anchor="end">DRUM 7</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="225" y="20" width="165" height="194" rx="3"/>
+<text class="mt" x="237" y="44">Arythmatik</text>
+<text class="ms" x="237" y="60">Euklid</text>
+<circle class="jk" cx="240" cy="88" r="7"/>
+<text class="jl" x="252" y="92">CLK</text>
+<circle class="jk" cx="240" cy="121" r="7"/>
+<text class="jl" x="252" y="125">RST</text>
+<circle class="jk o" cx="375" cy="88" r="7"/>
+<text class="jl" x="363" y="92" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="375" cy="121" r="7"/>
+<text class="jl" x="363" y="125" text-anchor="end">OUT 2</text>
+<circle class="jk o" cx="375" cy="154" r="7"/>
+<text class="jl" x="363" y="158" text-anchor="end">OUT 3</text>
+<circle class="jk o" cx="375" cy="187" r="7"/>
+<text class="jl" x="363" y="191" text-anchor="end">OUT 4</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="640" y="20" width="185" height="194" rx="3"/>
+<text class="mt" x="652" y="44">Blck_Noir</text>
+<text class="ms" x="652" y="60">DJ filter THROTTLE</text>
+<circle class="jk" cx="655" cy="88" r="7"/>
+<text class="jl" x="667" y="92">BD</text>
+<circle class="jk" cx="655" cy="121" r="7"/>
+<text class="jl" x="667" y="125">CH</text>
+<circle class="jk" cx="655" cy="154" r="7"/>
+<text class="jl" x="667" y="158">OH</text>
+<circle class="jk" cx="655" cy="187" r="7"/>
+<text class="jl" x="667" y="191">AUX IN</text>
+<circle class="jk o" cx="810" cy="88" r="7"/>
+<text class="jl" x="798" y="92" text-anchor="end">STEREO</text>
+<circle class="jk o" cx="810" cy="121" r="7"/>
+<text class="jl" x="798" y="125" text-anchor="end">MONO</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="925" y="20" width="135" height="128" rx="3"/>
+<text class="mt" x="937" y="44">L6</text>
+<text class="ms" x="937" y="60">via passive faders</text>
+<circle class="jk" cx="940" cy="88" r="7"/>
+<text class="jl" x="952" y="92">K5</text>
+<circle class="jk" cx="940" cy="121" r="7"/>
+<text class="jl" x="952" y="125">K4</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="20" y="275" width="140" height="128" rx="3"/>
+<text class="mt" x="32" y="299">µTuring</text>
+<text class="ms" x="32" y="315">LENGTH 5</text>
+<circle class="jk" cx="35" cy="343" r="7"/>
+<text class="jl" x="47" y="347">CLOCK</text>
+<circle class="jk o" cx="145" cy="376" r="7"/>
+<text class="jl" x="133" y="380" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="225" y="275" width="130" height="128" rx="3"/>
+<text class="mt" x="237" y="299">2×4 Mult B</text>
+<text class="ms" x="237" y="315">pitch</text>
+<circle class="jk" cx="240" cy="343" r="7"/>
+<text class="jl" x="252" y="347">IN</text>
+<circle class="jk o" cx="340" cy="376" r="7"/>
+<text class="jl" x="328" y="380" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="420" y="222" width="140" height="128" rx="3"/>
+<text class="mt" x="432" y="246">A-156</text>
+<text class="ms" x="432" y="262">Q1</text>
+<circle class="jk" cx="435" cy="290" r="7"/>
+<text class="jl" x="447" y="294">CV IN</text>
+<circle class="jk o" cx="545" cy="323" r="7"/>
+<text class="jl" x="533" y="327" text-anchor="end">CV OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="640" y="275" width="165" height="161" rx="3"/>
+<text class="mt" x="652" y="299">A-151 #1</text>
+<text class="ms" x="652" y="315">quantized · raw</text>
+<circle class="jk" cx="655" cy="343" r="7"/>
+<text class="jl" x="667" y="347">I/O 1</text>
+<circle class="jk" cx="655" cy="376" r="7"/>
+<text class="jl" x="667" y="380">I/O 2</text>
+<circle class="jk" cx="655" cy="409" r="7"/>
+<text class="jl" x="667" y="413">TRIG IN</text>
+<circle class="jk o" cx="790" cy="343" r="7"/>
+<text class="jl" x="778" y="347" text-anchor="end">O/I</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="20" y="435" width="140" height="128" rx="3"/>
+<text class="mt" x="32" y="459">281t</text>
+<text class="ms" x="32" y="475">channel 1</text>
+<circle class="jk" cx="35" cy="503" r="7"/>
+<text class="jl" x="47" y="507">TRIG 1</text>
+<circle class="jk o" cx="145" cy="536" r="7"/>
+<text class="jl" x="133" y="540" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="225" y="435" width="130" height="128" rx="3"/>
+<text class="mt" x="237" y="459">Cali</text>
+<text class="ms" x="237" y="475">sawtooth</text>
+<circle class="jk" cx="240" cy="503" r="7"/>
+<text class="jl" x="252" y="507">V/OCT</text>
+<circle class="jk o" cx="340" cy="536" r="7"/>
+<text class="jl" x="328" y="540" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="420" y="435" width="140" height="128" rx="3"/>
+<text class="mt" x="432" y="459">2×4 Mult A</text>
+<text class="ms" x="432" y="475">split</text>
+<circle class="jk" cx="435" cy="503" r="7"/>
+<text class="jl" x="447" y="507">IN</text>
+<circle class="jk o" cx="545" cy="536" r="7"/>
+<text class="jl" x="533" y="540" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="640" y="470" width="165" height="128" rx="3"/>
+<text class="mt" x="652" y="494">DPLPG</text>
+<text class="ms" x="652" y="510">drum</text>
+<circle class="jk" cx="655" cy="538" r="7"/>
+<text class="jl" x="667" y="542">IN 1</text>
+<circle class="jk" cx="655" cy="571" r="7"/>
+<text class="jl" x="667" y="575">TRIG 1</text>
+<circle class="jk o" cx="790" cy="538" r="7"/>
+<text class="jl" x="778" y="542" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="905" y="400" width="155" height="161" rx="3"/>
+<text class="mt" x="917" y="424">4× Mixer</text>
+<text class="ms" x="917" y="440">drum · drone</text>
+<circle class="jk" cx="920" cy="468" r="7"/>
+<text class="jl" x="932" y="472">IN 1</text>
+<circle class="jk" cx="920" cy="501" r="7"/>
+<text class="jl" x="932" y="505">IN 2</text>
+<circle class="jk o" cx="1045" cy="534" r="7"/>
+<text class="jl" x="1033" y="538" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="F S">
+<rect class="m" x="225" y="640" width="130" height="95" rx="3"/>
+<text class="mt" x="237" y="664">øchd</text>
+<text class="ms" x="237" y="680">free</text>
+<circle class="jk o" cx="340" cy="708" r="7"/>
+<text class="jl" x="328" y="712" text-anchor="end">8</text>
+</g>
+<g class="mod off" data-st="F S">
+<rect class="m" x="640" y="640" width="185" height="128" rx="3"/>
+<text class="mt" x="652" y="664">SURGES</text>
+<text class="ms" x="652" y="680">Drone</text>
+<circle class="jk" cx="655" cy="708" r="7"/>
+<text class="jl" x="667" y="712">IN 1</text>
+<circle class="jk" cx="655" cy="741" r="7"/>
+<text class="jl" x="667" y="745">FREQ CV</text>
+<circle class="jk o" cx="810" cy="708" r="7"/>
+<text class="jl" x="798" y="712" text-anchor="end">LOW PASS</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="20" y="640" width="140" height="95" rx="3"/>
+<text class="mt" x="32" y="664">Ears</text>
+<text class="ms" x="32" y="680">finger tap</text>
+<circle class="jk o" cx="145" cy="708" r="7"/>
+<text class="jl" x="133" y="712" text-anchor="end">GATE</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="420" y="640" width="140" height="161" rx="3"/>
+<text class="mt" x="432" y="664">A-151 #2</text>
+<text class="ms" x="432" y="680">clean · dirty</text>
+<circle class="jk" cx="435" cy="708" r="7"/>
+<text class="jl" x="447" y="712">O/I</text>
+<circle class="jk" cx="435" cy="741" r="7"/>
+<text class="jl" x="447" y="745">TRIG IN</text>
+<circle class="jk o" cx="545" cy="774" r="7"/>
+<text class="jl" x="533" y="778" text-anchor="end">I/O 2</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="905" y="640" width="155" height="128" rx="3"/>
+<text class="mt" x="917" y="664">Lyra8-FX</text>
+<text class="ms" x="917" y="680">distortion</text>
+<circle class="jk" cx="920" cy="708" r="7"/>
+<text class="jl" x="932" y="712">IN</text>
+<circle class="jk o" cx="1045" cy="741" r="7"/>
+<text class="jl" x="1033" y="745" text-anchor="end">MAIN OUT</text>
+</g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,88 C192.5,88 192.5,88 240,88"/><g class="badge trig"><circle cx="192.5" cy="88" r="11"/><text x="192.5" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,121 C192.5,121 192.5,121 240,121"/><g class="badge trig"><circle cx="209.6" cy="121" r="11"/><text x="209.6" y="125" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,154 C400,154 400,88 655,88"/><g class="badge trig"><circle cx="459.1" cy="106.6" r="11"/><text x="459.1" y="110.6" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M375,88 C515,88 515,121 655,121"/><g class="badge trig"><circle cx="559.2" cy="113.9" r="11"/><text x="559.2" y="117.9" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M375,121 C515,121 515,154 655,154"/><g class="badge trig"><circle cx="509.7" cy="136.3" r="11"/><text x="509.7" y="140.3" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab audio" d="M810,88 C875,88 875,88 940,88"/><g class="badge audio"><circle cx="875" cy="88" r="11"/><text x="875" y="92" text-anchor="middle">6</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab trig" d="M375,154 C467.7,154 -57.7,343 35,343"/><g class="badge trig"><circle cx="205" cy="248.5" r="11"/><text x="205" y="252.5" text-anchor="middle">7</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M145,376 C192.5,376 192.5,343 240,343"/><g class="badge cv"><circle cx="192.5" cy="359.5" r="11"/><text x="192.5" y="363.5" text-anchor="middle">8</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M340,376 C387.5,376 387.5,290 435,290"/><g class="badge cv"><circle cx="387.5" cy="333" r="11"/><text x="387.5" y="337" text-anchor="middle">9</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M545,323 C600,323 600,343 655,343"/><g class="badge cv"><circle cx="600" cy="333" r="11"/><text x="600" y="337" text-anchor="middle">10</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M790,343 C879.2,343 150.8,503 240,503"/><g class="badge cv"><circle cx="515" cy="423" r="11"/><text x="515" y="427" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M340,536 C387.5,536 387.5,503 435,503"/><g class="badge audio"><circle cx="387.5" cy="519.5" r="11"/><text x="387.5" y="523.5" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M545,536 C600,536 600,538 655,538"/><g class="badge audio"><circle cx="600" cy="537" r="11"/><text x="600" y="541" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab trig" d="M375,187 C482.9,187 -72.9,503 35,503"/><g class="badge trig"><circle cx="301.3" cy="276.0" r="11"/><text x="301.3" y="280.0" text-anchor="middle">14</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M145,536 C400,536 400,571 655,571"/><g class="badge cv"><circle cx="480.6" cy="563.4" r="11"/><text x="480.6" y="567.4" text-anchor="middle">15</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M790,538 C855,538 855,468 920,468"/><g class="badge audio"><circle cx="852.6" cy="505.6" r="11"/><text x="852.6" y="509.6" text-anchor="middle">16</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M1045,534 C1156.6,534 543.4,187 655,187"/><g class="badge audio"><circle cx="868.8" cy="373.5" r="11"/><text x="868.8" y="377.5" text-anchor="middle">17</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M545,536 C600,536 600,708 655,708"/><g class="badge audio"><circle cx="606.2" cy="641.2" r="11"/><text x="606.2" y="645.2" text-anchor="middle">18</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab cv" d="M340,708 C497.5,708 497.5,741 655,741"/><g class="badge cv"><circle cx="497.5" cy="724.5" r="11"/><text x="497.5" y="728.5" text-anchor="middle">19</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M810,708 C865,708 865,501 920,501"/><g class="badge audio"><circle cx="865" cy="604.5" r="11"/><text x="865" y="608.5" text-anchor="middle">20</text></g></g>
+<g class="cg off" data-st="S"><path class="cab cv" d="M340,376 C497.5,376 497.5,376 655,376"/><g class="badge cv"><circle cx="454.5" cy="376.0" r="11"/><text x="454.5" y="380.0" text-anchor="middle">21</text></g></g>
+<g class="cg off" data-st="S"><path class="cab trig" d="M145,708 C400,708 400,409 655,409"/><g class="badge trig"><circle cx="351.2" cy="613.4" r="11"/><text x="351.2" y="617.4" text-anchor="middle">22</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M810,121 C940,121 305,708 435,708"/><g class="badge audio"><circle cx="731.0" cy="286.4" r="11"/><text x="731.0" y="290.4" text-anchor="middle">23</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M545,774 C732.5,774 732.5,708 920,708"/><g class="badge audio"><circle cx="732.5" cy="741" r="11"/><text x="732.5" y="745" text-anchor="middle">24</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M1045,741 C1175,741 810,121 940,121"/><g class="badge audio"><circle cx="992.5" cy="431" r="11"/><text x="992.5" y="435" text-anchor="middle">25</text></g></g>
+<g class="cg off" data-st="S"><path class="cab trig" d="M145,187 C290,187 290,741 435,741"/><g class="badge trig"><circle cx="279.1" cy="422.6" r="11"/><text x="279.1" y="426.6" text-anchor="middle">26</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Input · ● Output</span></div>
+<figcaption class="ppcap" data-cap-D="Stage 1: kick, two hi-hats, one filter (1–6)." data-cap-V="Stage 2: the locked sequence knocks through the DPLPG (7–17)." data-cap-F="Stage 3: the same tone stands as a drone in the filter (18–20)." data-cap-S="Stage 4: switches for pitch and for dirt (21–26).">Stage 1: kick, two hi-hats, one filter (1–6).</figcaption>
+</figure>
+<h4 id="p-pwbb18">Setup</h4>
+<p class="gam"><span class="gam-h">Also works with</span> <b>Arythmatik</b>: mGrids, Programm · <b>Blck_Noir</b>: Samples II, then DJ filter in the disting NT · <b>Cali</b>: 258t, Big-O · <b>SURGES</b>: Wasp · <b>281t</b>: Volcan, NANO SERRA · <b>øchd</b>: Egressus, if the movement should breathe in time · <b>Lyra8-FX</b>: Roboto</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Programm 128 BPM, <span class="jack">CLOCK OUT</span> × 1; DRUM 1 hits on 1, 5, 9, 13; DRUM 7 one hit every 16 bars · Arythmatik: channel 1 E(4,8) offset 1, channel 2 E(2,8) offset 2, channel 3 E(3,8), channel 4 E(2,5) · µTuring locked, LENGTH 5 · A-156 Q1 minor if jumper J1 is set, otherwise semitones · both A-151 on two steps</div></div></li>
+</ol>
+<p class="mh">Stage 1 · Floor and air</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">CLOCK OUT</span> → Arythmatik <span class="jack">CLK</span></div><div class="why">Sixteenths.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Programm <span class="jack">RESET OUT</span> → Arythmatik <span class="jack">RST</span></div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → Blck_Noir, bass drum trigger</div><div class="why">With a cable in the trigger, the kick’s button is a mute <span class="tag tag-h">Maker</span>.</div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 1</span> → Blck_Noir, closed hi-hat</div><div class="why">Steps 2, 4, 6, 8.</div></div></li>
+<li><span class="n trig">5</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 2</span> → Blck_Noir, open hi-hat</div><div class="why">Steps 3 and 7, right between the kicks. The closed one then cuts it off <span class="tag tag-h">Maker</span>.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Blck_Noir <span class="jack">STEREO OUT</span> → passive faders → L6 <span class="jack">K5</span></div><div class="why">Effect toggle on for the hi-hats only.</div></div></li>
+</ol>
+<p class="mh">Stage 2 · The voice as a drum</p>
+<ol class="cables">
+<li><span class="n trig">7</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 3</span> → µTuring <span class="jack">CLOCK</span></div><div class="why">Three notes in eight steps.</div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">µTuring <span class="jack">OUT</span> → 2×4 Mult section B <span class="jack">IN</span></div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Mult B → A-156 <span class="jack">Q1 CV IN</span></div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">A-156 <span class="jack">Q1 CV OUT</span> → A-151 #1 <span class="jack">I/O 1</span></div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">A-151 #1 <span class="jack">O/I</span> → Cali <span class="jack">V/OCT</span></div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">Cali <span class="jack">OUT</span> → 2×4 Mult section A <span class="jack">IN</span></div></div></li>
+<li><span class="n audio">13</span><div class="r"><div class="route">Mult A → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n trig">14</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 4</span> → 281t <span class="jack">TRIG 1</span></div><div class="why">Two hits in five steps: the voice that counts differently.</div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div><div class="why">Short, at the full 10 V.</div></div></li>
+<li><span class="n audio">16</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → 4× Mixer <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">4× Mixer <span class="jack">OUT</span> → Blck_Noir <span class="jack">AUX IN</span></div><div class="why">From here the voice runs through THROTTLE. AUX TRIM closed at first. <span class="tag tag-p" id="pr-488">check on hardware</span></div></div></li>
+</ol>
+<p class="mh">Stage 3 · The same voice as a drone</p>
+<ol class="cables">
+<li><span class="n audio">18</span><div class="r"><div class="route">Mult A → SURGES <span class="jack">IN 1</span></div></div></li>
+<li><span class="n cv">19</span><div class="r"><div class="route">øchd output 8 → SURGES <span class="jack">FREQ CV IN</span></div><div class="why">Very slow, never in time.</div></div></li>
+<li><span class="n audio">20</span><div class="r"><div class="route">SURGES <span class="jack">LOW PASS OUT</span> → 4× Mixer <span class="jack">IN 2</span></div></div></li>
+</ol>
+<p class="mh">Stage 4 · The switches</p>
+<ol class="cables">
+<li><span class="n cv">21</span><div class="r"><div class="route">Mult B → A-151 #1 <span class="jack">I/O 2</span></div><div class="why">The raw route, past the A-156.</div></div></li>
+<li><span class="n trig">22</span><div class="r"><div class="route">Ears, gate output → A-151 #1 <span class="jack">TRIG IN</span></div><div class="why">One tap: switched.</div></div></li>
+<li><span class="n audio">23</span><div class="r"><div class="route">Blck_Noir <span class="jack">MONO OUT</span> → A-151 #2 <span class="jack">O/I</span></div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">A-151 #2 <span class="jack">I/O 2</span> → Lyra8-FX <span class="jack">IN</span></div><div class="why"><span class="jack">I/O 1</span> stays empty: step 1 is clean.</div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">Lyra8-FX <span class="jack">MAIN OUT</span> → passive fader → L6 <span class="jack">K4</span></div></div></li>
+<li><span class="n trig">26</span><div class="r"><div class="route">Programm <span class="jack">DRUM 7</span> → A-151 #2 <span class="jack">TRIG IN</span></div><div class="why">Every 16 bars the dirt comes or goes.</div></div></li>
+</ol>
+<p class="mh">Starting values (suggestion)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Goal</th><th>Knob</th><th>Suggested</th></tr></thead><tbody>
+<tr><td>The kick carries on its own</td><td>Blck_Noir, bass drum level</td><td>1 o’clock; below 2 o’clock it stays clean</td></tr>
+<tr><td>Space only at the top</td><td>CABIN PRESSURE</td><td>10 o’clock</td></tr>
+<tr><td>Everything open</td><td>THROTTLE · FLAPS</td><td>12 o’clock · 8 o’clock</td></tr>
+<tr><td>The hook stays within one octave</td><td>µTuring SCALE</td><td>9 to 10 o’clock</td></tr>
+<tr><td>A knock, not a note</td><td>281t ATTACK · DECAY 1</td><td>7 o’clock · 120 ms</td></tr>
+<tr><td>The drone resonates but does not whistle</td><td>SURGES FREQ · RESO</td><td>10 o’clock · 1 o’clock</td></tr>
+<tr><td>Drum in front, drone only a hint</td><td>4× Mixer 1 · 2</td><td>1 o’clock · 8 o’clock</td></tr>
+<tr><td>Dirt under the groove, not in front</td><td>L6 K4</td><td>half as loud as K5</td></tr>
+</tbody></table></div>
+<div class="check"><b>Checkpoint</b> Stage 1: THROTTLE left and everything gets dull; right and the kick disappears. Stage 2: the voice knocks against the kick and falls back in line after two and a half bars. Stage 3: mixer 1 closed, 2 open, and the same melody stands in the room as a drone. Stage 4: one tap makes the line crooked, the next one straightens it.</div>
+<h4 id="lw-form">A form for six minutes</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Bars</th><th>Hand</th><th>Lever</th></tr></thead><tbody>
+<tr><td>1–32</td><td>Kick and hi-hats, the voice enters with mixer 1</td><td>none</td></tr>
+<tr><td>33–80</td><td>Move only DECAY 1 and the drone</td><td>dirt comes and goes by itself</td></tr>
+<tr><td>81–96</td><td>THROTTLE slowly to the right</td><td>DJ filter</td></tr>
+<tr><td>97–128</td><td>THROTTLE to the center, kick level down, pull cable 7, mixer 1 closed, 2 open, SURGES FREQ slowly open</td><td>breakdown drone</td></tr>
+<tr><td>129–192</td><td>Everything back on the one, plus a tap on the Ears</td><td>raw instead of quantized</td></tr>
+</tbody></table></div>
+<h4 id="lw-var-t">Variations</h4>
+<ol>
+<li><b>Hook without a scale.</b> Cables 9 and 10 out, cable 21 to <span class="jack">I/O 1</span>. <span class="jack">I/O 2</span> gets a fixed voltage from the attenuverter: a tap freezes the line on one note.</li>
+<li><b>A folder before the split.</b> Cali <span class="jack">OUT</span> → Big-O <span class="jack">F.IN</span>, <span class="jack">FOLD</span> → mult A. The rare accent from <a class="xref" href="#lw-split">B2-B-02</a> goes to the fold CV.</li>
+<li><b>With the Samples II.</b> The same triggers, a separate output for the kick. The disting NT takes over the DJ filter.</li>
+<li><b>Your own kick.</b> The Cali is taken here; the kick from <a class="xref" href="#lw-kick">B1-07</a> then works with a self-oscillating SURGES.</li>
+</ol>
+<div class="fault">
+<details><summary>The voice stays on one note</summary><ol>
+<li>A-151 #1 is on the empty step in stage 2. Switch once, or plug cable 21 now.</li>
+<li>The µTuring is locked on identical bits: open briefly, lock again.</li>
+</ol></details>
+<details><summary>The drum barely comes through</summary><ol>
+<li>The DPLPG is passive. Open mixer 1 first, then AUX TRIM, not the resonance.</li>
+</ol></details>
+<details><summary>It is full, but it does not drive</summary><ol>
+<li>Two voices come often: <a class="xref" href="#lw-dichte">B1-07</a>. Close the drone or set channel 4 to one hit.</li>
+</ol></details>
+</div>
+<p class="refs-line">See also: <a class="xref" href="#lw-dichte">B1-07</a> · <a class="xref" href="#lw-djfilter">B1-08</a> · <a class="xref" href="#lw-split">B2-B-02</a> · <a class="xref" href="#lw-schalter">B2-D-03</a> · <a class="xref" href="#lw-jam">B3-02</a> · <a class="xref" href="#mp-uturing">MOD-µTuring</a> · <a class="xref" href="#mp-a-151">MOD-A-151</a> · <a class="xref" href="#mp-dplpg">MOD-DPLPG</a> · <a class="xref" href="#mp-arythmatik">MOD-Arythmatik</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-klassik, nach PW-KL-07"><p class="addon-label">Destination: werkstatt.html, Classics series, after PW-KL-07</p>
+<article class="sample" id="pw-kl-08">
+<span class="sid">PW-KL-08 · Classics · West Coast</span>
+<h3>Buchla DFAM: a drum from three modules</h3>
+<p class="mono muted pw-born">Card #46 · since 12/24/2026</p>
+<p class="kwp-st"><span class="st st-o">not played yet</span> after Stazma, Having fun with a mini Buchla based eurorack system</p>
+<div class="facts">
+<div><b>14 cables</b><span>4 audio, 7 CV, 3 gate</span></div>
+<div><b>2 stages</b><span>first drum, then metal</span></div>
+<div><b>120 BPM</b><span>eight steps, half a bar</span></div>
+</div>
+<p>The Moog DFAM is eight steps, two oscillators, a bit of FM and an envelope. You already have all of that. The difference: a low pass gate shapes the tone here instead of a filter, and that sounds like skin rather than machine. The bongo from <a class="xref" href="#kwp-08">PW-KL-04</a> plays one note; here every step has its own pitch and its own length.</p>
+<h4 id="lw-plan-b">Patch diagram</h4>
+<div class="stages" role="group" aria-label="Show stage" data-for="ppkl08">
+<button type="button" data-stage="A" aria-pressed="true">1 · Drum</button>
+<button type="button" data-stage="M" aria-pressed="false">2 · Metal and length</button>
+</div>
+<figure>
+<div class="sv" id="ppkl08"><svg class="pp" viewBox="0 0 1080 470" role="img" aria-label="Patch diagram PW-KL-08 in two stages; all cables are in the list below.">
+<g class="mod" data-st="A M">
+<rect class="m" x="20" y="20" width="150" height="161" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">eight steps</text>
+<circle class="jk o" cx="155" cy="88" r="7"/>
+<text class="jl" x="143" y="92" text-anchor="end">SEQ.1 GATE</text>
+<circle class="jk o" cx="155" cy="121" r="7"/>
+<text class="jl" x="143" y="125" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="155" cy="154" r="7"/>
+<text class="jl" x="143" y="158" text-anchor="end">SEQ.1 CV</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="245" y="20" width="130" height="128" rx="3"/>
+<text class="mt" x="257" y="44">2×4 Mult B</text>
+<text class="ms" x="257" y="60">Gate</text>
+<circle class="jk" cx="260" cy="88" r="7"/>
+<text class="jl" x="272" y="92">IN</text>
+<circle class="jk o" cx="360" cy="121" r="7"/>
+<text class="jl" x="348" y="125" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="450" y="20" width="185" height="161" rx="3"/>
+<text class="mt" x="462" y="44">281t</text>
+<text class="ms" x="462" y="60">strike · pitch drop</text>
+<circle class="jk" cx="465" cy="88" r="7"/>
+<text class="jl" x="477" y="92">TRIG 1</text>
+<circle class="jk" cx="465" cy="121" r="7"/>
+<text class="jl" x="477" y="125">TRIG 2</text>
+<circle class="jk" cx="465" cy="154" r="7"/>
+<text class="jl" x="477" y="158">DECAY CV 1</text>
+<circle class="jk o" cx="620" cy="88" r="7"/>
+<text class="jl" x="608" y="92" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="620" cy="121" r="7"/>
+<text class="jl" x="608" y="125" text-anchor="end">OUT 2</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="710" y="20" width="165" height="128" rx="3"/>
+<text class="mt" x="722" y="44">DPLPG</text>
+<text class="ms" x="722" y="60">skin</text>
+<circle class="jk" cx="725" cy="88" r="7"/>
+<text class="jl" x="737" y="92">TRIG 1</text>
+<circle class="jk" cx="725" cy="121" r="7"/>
+<text class="jl" x="737" y="125">IN 1</text>
+<circle class="jk o" cx="860" cy="88" r="7"/>
+<text class="jl" x="848" y="92" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="945" y="20" width="115" height="95" rx="3"/>
+<text class="mt" x="957" y="44">L6</text>
+<text class="ms" x="957" y="60"></text>
+<circle class="jk" cx="960" cy="88" r="7"/>
+<text class="jl" x="972" y="92">K3</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="245" y="232" width="165" height="128" rx="3"/>
+<text class="mt" x="257" y="256">A-185-2</text>
+<text class="ms" x="257" y="272">sequence + drop</text>
+<circle class="jk" cx="260" cy="300" r="7"/>
+<text class="jl" x="272" y="304">IN 1</text>
+<circle class="jk" cx="260" cy="333" r="7"/>
+<text class="jl" x="272" y="337">IN 2</text>
+<circle class="jk o" cx="395" cy="300" r="7"/>
+<text class="jl" x="383" y="304" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="480" y="232" width="185" height="128" rx="3"/>
+<text class="mt" x="492" y="256">258t</text>
+<text class="ms" x="492" y="272">OSC 1 · OSC 2</text>
+<circle class="jk" cx="495" cy="300" r="7"/>
+<text class="jl" x="507" y="304">1V/OCT 1</text>
+<circle class="jk" cx="495" cy="333" r="7"/>
+<text class="jl" x="507" y="337">FM 1</text>
+<circle class="jk o" cx="650" cy="300" r="7"/>
+<text class="jl" x="638" y="304" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="650" cy="333" r="7"/>
+<text class="jl" x="638" y="337" text-anchor="end">OUT 2</text>
+</g>
+<g class="mod off" data-st="M">
+<rect class="m" x="20" y="300" width="150" height="128" rx="3"/>
+<text class="mt" x="32" y="324">2×4 Mult A</text>
+<text class="ms" x="32" y="340">CV</text>
+<circle class="jk" cx="35" cy="368" r="7"/>
+<text class="jl" x="47" y="372">IN</text>
+<circle class="jk o" cx="155" cy="401" r="7"/>
+<text class="jl" x="143" y="405" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="M">
+<rect class="m" x="740" y="300" width="185" height="128" rx="3"/>
+<text class="mt" x="752" y="324">FOUR PLAY</text>
+<text class="ms" x="752" y="340">amount of FM</text>
+<circle class="jk" cx="755" cy="368" r="7"/>
+<text class="jl" x="767" y="372">IN 1</text>
+<circle class="jk" cx="755" cy="401" r="7"/>
+<text class="jl" x="767" y="405">CV IN 1</text>
+<circle class="jk o" cx="910" cy="368" r="7"/>
+<text class="jl" x="898" y="372" text-anchor="end">OUT 1</text>
+</g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M155,88 C207.5,88 207.5,88 260,88"/><g class="badge gate"><circle cx="207.5" cy="88" r="11"/><text x="207.5" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M360,121 C412.5,121 412.5,88 465,88"/><g class="badge gate"><circle cx="412.5" cy="104.5" r="11"/><text x="412.5" y="108.5" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M360,121 C412.5,121 412.5,121 465,121"/><g class="badge gate"><circle cx="439.0" cy="121" r="11"/><text x="439.0" y="125" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M620,88 C672.5,88 672.5,88 725,88"/><g class="badge cv"><circle cx="672.5" cy="88" r="11"/><text x="672.5" y="92" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M620,121 C711.5,121 168.5,300 260,300"/><g class="badge cv"><circle cx="406.3" cy="223.9" r="11"/><text x="406.3" y="227.9" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M155,121 C207.5,121 207.5,333 260,333"/><g class="badge cv"><circle cx="207.5" cy="227" r="11"/><text x="207.5" y="231" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M395,300 C445,300 445,300 495,300"/><g class="badge cv"><circle cx="445" cy="300" r="11"/><text x="445" y="304" text-anchor="middle">7</text></g></g>
+<g class="cg" data-st="A M"><path class="cab audio" d="M650,300 C695,300 680,121 725,121"/><g class="badge audio"><circle cx="687.5" cy="210.5" r="11"/><text x="687.5" y="214.5" text-anchor="middle">8</text></g></g>
+<g class="cg" data-st="A M"><path class="cab audio" d="M860,88 C910,88 910,88 960,88"/><g class="badge audio"><circle cx="910" cy="88" r="11"/><text x="910" y="92" text-anchor="middle">9</text></g></g>
+<g class="cg off" data-st="M"><path class="cab audio" d="M650,333 C702.5,333 702.5,368 755,368"/><g class="badge audio"><circle cx="702.5" cy="350.5" r="11"/><text x="702.5" y="354.5" text-anchor="middle">10</text></g></g>
+<g class="cg off" data-st="M"><path class="cab audio" d="M910,368 C984.2,368 420.8,333 495,333"/><g class="badge audio"><circle cx="839.1" cy="360.4" r="11"/><text x="839.1" y="364.4" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,154 C250.7,154 -60.7,368 35,368"/><g class="badge cv"><circle cx="95" cy="261" r="11"/><text x="95" y="265" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,401 C310,401 310,154 465,154"/><g class="badge cv"><circle cx="321.7" cy="259.0" r="11"/><text x="321.7" y="263.0" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,401 C455,401 455,401 755,401"/><g class="badge cv"><circle cx="455" cy="401" r="11"/><text x="455" y="405" text-anchor="middle">14</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Input · ● Output</span></div>
+<figcaption class="ppcap" data-cap-A="Stage 1: one oscillator, two envelopes, one low pass gate (1–9)." data-cap-M="Stage 2: one CV lane makes hits longer and more metallic (10–14).">Stage 1: one oscillator, two envelopes, one low pass gate (1–9).</figcaption>
+</figure>
+<h4 id="p-pwkl08">Setup</h4>
+<p class="gam"><span class="gam-h">Also works with</span> <b>Programm</b>: Leo Leo, row A for pitch, row B for length · <b>258t</b>: Cali + Big-O · <b>281t</b>: Volcan, NANO SERRA · <b>DPLPG</b>: SEM + FOUR PLAY</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Programm 120 BPM, SEQ.1 length 8, six notes, two rests, CV lane with two high values · 281t channels 1 and 2 on Transient · A-185-2: IN 1 and IN 2 on add · 258t: SHAPE 1 and 2 fully CCW</div></div></li>
+</ol>
+<p class="mh">Stage 1 · Drum</p>
+<ol class="cables">
+<li><span class="n gate">1</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 GATE</span> → 2×4 Mult section B <span class="jack">IN</span></div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n gate">3</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 2</span></div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div><div class="why">The strike, unattenuated at 10 V.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <span class="jack">OUT 2</span> → A-185-2 <span class="jack">IN 1</span></div><div class="why">Lev.1 is the attenuator for the pitch drop. <span class="tag tag-p" id="pr-489">check on hardware</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → A-185-2 <span class="jack">IN 2</span></div></div></li>
+<li><span class="n cv">7</span><div class="r"><div class="route">A-185-2 <span class="jack">OUT</span> → 258t OSC 1 <span class="jack">1V/OCT</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">258t OSC 1 <span class="jack">OUT</span> → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → passive fader → L6 <span class="jack">K3</span></div><div class="why">Dry. Space only once the groove works.</div></div></li>
+</ol>
+<p class="mh">Stage 2 · Metal and length</p>
+<ol class="cables">
+<li><span class="n audio">10</span><div class="r"><div class="route">258t OSC 2 <span class="jack">OUT</span> → FOUR PLAY <span class="jack">IN 1</span></div><div class="why">LEVEL 1 fully closed.</div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">FOUR PLAY <span class="jack">OUT 1</span> → 258t, FM input of OSC 1</div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 CV</span> → 2×4 Mult section A <span class="jack">IN</span></div><div class="why">One lane for two targets.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Mult A → 281t <span class="jack">DECAY CV 1</span></div><div class="why">High values ring longer. <span class="tag tag-p" id="pr-490">check on hardware</span></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Mult A → FOUR PLAY <span class="jack">CV IN 1</span></div><div class="why">The same steps sound more metallic.</div></div></li>
+</ol>
+<p class="mh">Starting values (suggestion)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Goal</th><th>Knob</th><th>Suggested</th></tr></thead><tbody>
+<tr><td>Tom, not bass</td><td>258t FREQ 1</td><td>about 90 Hz on the lowest note</td></tr>
+<tr><td>The attack cracks without singing</td><td>281t DECAY 2 · A-185-2 Lev.1</td><td>40 ms · about one octave</td></tr>
+<tr><td>Short, with a few long hits</td><td>281t ATTACK · DECAY 1</td><td>7 o’clock · 80 ms</td></tr>
+<tr><td>Sheet metal only on the accented steps</td><td>258t FREQ 2 · FM knob OSC 1</td><td>crooked, about factor 1.4 · 2 o’clock (bipolar)</td></tr>
+</tbody></table></div>
+<div class="check"><b>Checkpoint</b> Stage 1: six hits, each getting duller as it decays, not just quieter. Stage 2: two of them stick out as long sheet metal. Turn FREQ 2 while it plays: the drum stays where it is, only the metal moves.</div>
+<h4 id="lw-var-b">Variations</h4>
+<ol>
+<li><b>Skin with snares.</b> A-118-2 <span class="jack">C NOISE</span> → DPLPG <span class="jack">IN 2</span> · Mult B → 281t <span class="jack">TRIG 3</span>, <span class="jack">OUT 3</span> → DPLPG <span class="jack">TRIG 2</span> · <span class="jack">OUT 2</span> to its own fader.</li>
+<li><b>Chains instead of steps.</b> 281t <span class="jack">PULSE OUT 1</span> → <span class="jack">TRIG 2</span>: the pitch drop comes after the hit, and the drum falls over.</li>
+<li><b>Industrial.</b> DPLPG <span class="jack">OUT 1</span> → Roboto or Lyra8-FX, only then to the fader.</li>
+<li><b>Chance on the length.</b> Chaos <span class="jack">X1</span> through an attenuverter instead of <span class="jack">SEQ.1 CV</span>.</li>
+</ol>
+<div class="fault">
+<details><summary>All hits sound equally long</summary><ol>
+<li>DECAY 1 is already too far open. Start from fully CCW and the CV takes effect.</li>
+</ol></details>
+<details><summary>It beeps instead of knocking</summary><ol>
+<li>Lev.1 back and DECAY 2 shorter. Then SHAPE 1 fully CCW.</li>
+</ol></details>
+</div>
+<p class="refs-line">See also: <a class="xref" href="#lw-west">B2-B-02</a> · <a class="xref" href="#lw-kick">B1-07</a> · <a class="xref" href="#kwp-07">PW-KL-03</a> · <a class="xref" href="#kwp-08">PW-KL-04</a> · <a class="xref" href="#mp-258t">MOD-258t</a> · <a class="xref" href="#mp-281t">MOD-281t</a> · <a class="xref" href="#mp-dplpg">MOD-DPLPG</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach PW-BB-18"><p class="addon-label">Destination: werkstatt.html, Bread and Butter series, after PW-BB-18</p>
+<article class="sample" id="pw-bb-19">
+<span class="sid">PW-BB-19 · Bread and Butter · Voices and pads</span>
+<h3>Rings into the granular, open and hidden</h3>
+<p class="mono muted pw-born">Card #47 · since 12/24/2026</p>
+<p class="kwp-st"><span class="st st-o">not played yet</span> after The Unperson, Rings into Clouds and Exploring the hidden modes</p>
+<div class="facts">
+<div><b>7 cables</b><span>4 audio, 1 CV, 1 gate, 1 trigger</span></div>
+<div><b>3 ways to play</b><span>freeze, external signal, drone</span></div>
+<div><b>60 BPM</b><span>one strike every two bars</span></div>
+</div>
+<p>Rings strikes, the granular processor holds on to what is left. The Beads is used here, as in the book. If you have the Skies in the rack, the cables stay the same: POSITION is TIME, TEXTURE is SHAPE, BLEND is DRY/WET.</p>
+<h4 id="lw-plan-r">Patch diagram</h4>
+<figure>
+<div class="sv" id="ppbb19"><svg class="pp" viewBox="0 0 1080 205" role="img" aria-label="Patch diagram PW-BB-19; all cables are in the list below.">
+<g class="mod" data-st="A">
+<rect class="m" x="20" y="20" width="150" height="161" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">strike and note</text>
+<circle class="jk o" cx="155" cy="88" r="7"/>
+<text class="jl" x="143" y="92" text-anchor="end">DRUM 1</text>
+<circle class="jk o" cx="155" cy="121" r="7"/>
+<text class="jl" x="143" y="125" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="155" cy="154" r="7"/>
+<text class="jl" x="143" y="158" text-anchor="end">SEQ.2 GATE</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="300" y="20" width="185" height="128" rx="3"/>
+<text class="mt" x="312" y="44">Rings</text>
+<text class="ms" x="312" y="60">four voices</text>
+<circle class="jk" cx="315" cy="88" r="7"/>
+<text class="jl" x="327" y="92">STRUM</text>
+<circle class="jk" cx="315" cy="121" r="7"/>
+<text class="jl" x="327" y="125">V/OCT</text>
+<circle class="jk o" cx="470" cy="88" r="7"/>
+<text class="jl" x="458" y="92" text-anchor="end">ODD</text>
+<circle class="jk o" cx="470" cy="121" r="7"/>
+<text class="jl" x="458" y="125" text-anchor="end">EVEN</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="610" y="20" width="185" height="161" rx="3"/>
+<text class="mt" x="622" y="44">Beads</text>
+<text class="ms" x="622" y="60">or Skies</text>
+<circle class="jk" cx="625" cy="88" r="7"/>
+<text class="jl" x="637" y="92">IN L</text>
+<circle class="jk" cx="625" cy="121" r="7"/>
+<text class="jl" x="637" y="125">IN R</text>
+<circle class="jk" cx="625" cy="154" r="7"/>
+<text class="jl" x="637" y="158">FREEZE</text>
+<circle class="jk o" cx="780" cy="88" r="7"/>
+<text class="jl" x="768" y="92" text-anchor="end">OUT L</text>
+<circle class="jk o" cx="780" cy="121" r="7"/>
+<text class="jl" x="768" y="125" text-anchor="end">OUT R</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="925" y="20" width="135" height="128" rx="3"/>
+<text class="mt" x="937" y="44">L6</text>
+<text class="ms" x="937" y="60">via passive faders</text>
+<circle class="jk" cx="940" cy="88" r="7"/>
+<text class="jl" x="952" y="92">K1</text>
+<circle class="jk" cx="940" cy="121" r="7"/>
+<text class="jl" x="952" y="125">K2</text>
+</g>
+<g class="cg" data-st="A"><path class="cab trig" d="M155,88 C235,88 235,88 315,88"/><g class="badge trig"><circle cx="235" cy="88" r="11"/><text x="235" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="A"><path class="cab cv" d="M155,121 C235,121 235,121 315,121"/><g class="badge cv"><circle cx="194.7" cy="121.0" r="11"/><text x="194.7" y="125.0" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M470,88 C547.5,88 547.5,88 625,88"/><g class="badge audio"><circle cx="547.5" cy="88" r="11"/><text x="547.5" y="92" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M470,121 C547.5,121 547.5,121 625,121"/><g class="badge audio"><circle cx="508.4" cy="121.0" r="11"/><text x="508.4" y="125.0" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M780,88 C860,88 860,88 940,88"/><g class="badge audio"><circle cx="860" cy="88" r="11"/><text x="860" y="92" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M780,121 C860,121 860,121 940,121"/><g class="badge audio"><circle cx="819.7" cy="121.0" r="11"/><text x="819.7" y="125.0" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="A"><path class="cab gate" d="M155,154 C390,154 390,154 625,154"/><g class="badge gate"><circle cx="390" cy="154" r="11"/><text x="390" y="158" text-anchor="middle">7</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Input · ● Output</span></div>
+<figcaption class="ppcap">Seven cables. Everything else happens at the knobs.</figcaption>
+</figure>
+<h4 id="p-pwbb19">Setup</h4>
+<p class="gam"><span class="gam-h">Also works with</span> <b>Rings</b>: Elements · <b>Beads</b>: Skies, disting NT Granulator · <b>Programm</b>: OTF, µYarns</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Preparation</b> · Programm 60 BPM, DRUM 1 one hit every two bars, SEQ.1 with three notes, SEQ.2 one long gate every eight bars · Rings: four voices, resonator of your choice</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → Rings <span class="jack">STRUM</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → Rings <span class="jack">V/OCT</span></div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Rings <span class="jack">ODD</span> → Beads <span class="jack">IN L</span></div><div class="why">Input level low at first. Rings can get loud. <span class="tag tag-p" id="pr-491">check on hardware</span></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Rings <span class="jack">EVEN</span> → Beads <span class="jack">IN R</span></div></div></li>
+<li><span class="n audio">5</span><div class="r"><div class="route">Beads <span class="jack">OUT L</span> → passive fader → L6 <span class="jack">K1</span></div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Beads <span class="jack">OUT R</span> → passive fader → L6 <span class="jack">K2</span></div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <span class="jack">SEQ.2 GATE</span> → Beads <span class="jack">FREEZE</span></div><div class="why">While the gate is high, the cloud stands still. By hand, use the button.</div></div></li>
+</ol>
+<p class="mh">Three ways to play</p>
+<div class="tbl w"><table>
+<thead><tr><th>Way</th><th>Change</th><th>Goal</th></tr></thead><tbody>
+<tr><td><b>Freeze</b></td><td>Cables 1 to 7. Freeze in the middle of the tail, then play new notes on top</td><td>One chord stands while the next one forms</td></tr>
+<tr><td><b>External signal</b></td><td>Cable 1 out, Ears or Samples II → Rings <span class="jack">IN</span></td><td>Every knock gets a pitch</td></tr>
+<tr><td><b>Drone</b></td><td>Noise from the A-118-2, very quiet → Rings <span class="jack">IN</span>, DAMPING wide open, SIZE large</td><td>The pad carries itself without a strike</td></tr>
+</tbody></table></div>
+<p class="mh">The hidden engine</p>
+<p>If the handshake from <a class="xref" href="#lw-rings">B2-B-04</a> works, all cables stay in place. <span class="jack">STRUM</span> now triggers chords, STRUCTURE picks them. With DAMPING fully CW you no longer need cable 1. If it does not work, the card is still complete.</p>
+<p class="mh">Starting values (suggestion)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Goal</th><th>Knob</th><th>Suggested</th></tr></thead><tbody>
+<tr><td>The note survives until the next one</td><td>Rings DAMPING</td><td>2 o’clock</td></tr>
+<tr><td>String, not sheet metal</td><td>Rings STRUCTURE · BRIGHTNESS</td><td>10 o’clock · 11 o’clock</td></tr>
+<tr><td>A cloud in which you still recognize the strike</td><td>Beads SIZE · DENSITY</td><td>2 o’clock · 2 o’clock</td></tr>
+<tr><td>Strike in front, cloud behind</td><td>Beads DRY/WET · REVERB</td><td>12 o’clock · 10 o’clock</td></tr>
+</tbody></table></div>
+<div class="check"><b>Checkpoint</b> The sound is wide because the notes arrive left and right in turn. When you freeze, the last note does not stop, and the next one lies on top, dry and clear. Pull cable 4: every second note is missing.</div>
+<h4 id="lw-var-r">Variations</h4>
+<ol>
+<li><b>Vowel filter.</b> Hidden engine, effect on formant, Blck_Noir <span class="jack">MONO OUT</span> → Rings <span class="jack">IN</span>, øchd → CV of POSITION. The drums speak. <span class="tag tag-p" id="pr-492">check on hardware</span></li>
+<li><b>Organic instead of clocked.</b> øchd output 7 → Rings <span class="jack">STRUM</span> instead of cable 1: a strike comes when it comes. <span class="tag tag-p" id="pr-493">check on hardware</span></li>
+</ol>
+<div class="fault">
+<details><summary>The cloud hisses or distorts</summary><ol>
+<li>Turn down the input level on the granular until the LED only lights on strikes.</li>
+</ol></details>
+<details><summary>Freeze sounds empty</summary><ol>
+<li>Frozen too late: the buffer only holds the tail. TIME to the right reaches further back.</li>
+</ol></details>
+</div>
+<p class="refs-line">See also: <a class="xref" href="#lw-rings">B2-B-04</a> · <a class="xref" href="#lab-04">PW-LBE-04</a> · <a class="xref" href="#pw-bb-14">PW-BB-14</a> · <a class="xref" href="#mp-rings">MOD-Rings</a> · <a class="xref" href="#mp-beads">MOD-Beads</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · nach den Marken aus A6"><p class="addon-label">Destination: pruefen.html, Appendix B</p>
+<h4 id="lw-pruef" class="pr-h">Live jam and West Coast · seventeen check marks</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="477"><span>Kick from the free-running Cali: does the changing click bother you, or does it bring the kick to life?</span></label> <a class="pr-go" href="#pr-477" aria-label="to location 477">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="478"><span>Blck_Noir: effect toggle on for the hi-hats only. Does the kick really stay dry, also at MONO OUT?</span></label> <a class="pr-go" href="#pr-478" aria-label="to location 478">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="479"><span>Blck_Noir AUX IN: does the signal pass THROTTLE, does it reach both sums, and how wide is the neutral center?</span></label> <a class="pr-go" href="#pr-479" aria-label="to location 479">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="480"><span>Morphor Echo, one bar at 128 BPM: FEEDBACK position just before runaway, and after how many passes is the sound only dull?</span></label> <a class="pr-go" href="#pr-480" aria-label="to location 480">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="481"><span>disting NT, Augustus Loop clocked by the Programm: does the loop stay in time over several minutes?</span></label> <a class="pr-go" href="#pr-481" aria-label="to location 481">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="482"><span>DPLPG straight from 5 V of Arythmatik and Pulses, then through the 281t: does it open enough, and how big is the difference?</span></label> <a class="pr-go" href="#pr-482" aria-label="to location 482">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="483"><span>A-138f with two pitches: does the Penrose flutter during a slow fade, and does the sequence arrive in tune at the end stop?</span></label> <a class="pr-go" href="#pr-483" aria-label="to location 483">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="484"><span>Tunefish Rings: does it have the small CV knobs, and does the handshake start the second engine? Which button?</span></label> <a class="pr-go" href="#pr-484" aria-label="to location 484">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="485"><span>A-151 with audio: does it click when switching, and is the empty step really silent?</span></label> <a class="pr-go" href="#pr-485" aria-label="to location 485">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="486"><span>Ears gate into A-151 TRIG IN: does one tap switch exactly once, or does it bounce?</span></label> <a class="pr-go" href="#pr-486" aria-label="to location 486">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="487"><span>Ears gate into Samples II: does every tap trigger, and how sensitive must the gain be?</span></label> <a class="pr-go" href="#pr-487" aria-label="to location 487">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="488"><span>PW-BB-18: position of AUX TRIM and mixer 1 where the drum stands next to the kick. Note it as a clock position.</span></label> <a class="pr-go" href="#pr-488" aria-label="to location 488">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="489"><span>A-185-2, envelope at IN 1: Lev.1 for a pitch drop of one octave, as a clock position.</span></label> <a class="pr-go" href="#pr-489" aria-label="to location 489">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="490"><span>281t DECAY CV 1 with 0 to 5 V: do high values make it longer or shorter, and how far does the range reach from 80 ms?</span></label> <a class="pr-go" href="#pr-490" aria-label="to location 490">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="491"><span>Rings into Beads or Skies: input level at which four voices do not distort.</span></label> <a class="pr-go" href="#pr-491" aria-label="to location 491">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="492"><span>Rings, second engine: does an external signal at IN pass through formant, chorus and reverb?</span></label> <a class="pr-go" href="#pr-492" aria-label="to location 492">↗&nbsp;Location</a></li>
+<li><label><input type="checkbox" data-pr="493"><span>øchd into Rings STRUM: does such a slow edge trigger cleanly, or does it bounce?</span></label> <a class="pr-go" href="#pr-493" aria-label="to location 493">↗&nbsp;Location</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="anhang.html · Quellen"><p class="addon-label">Destination: anhang.html, Sources</p>
+<h4 id="lw-quellen">Sources</h4>
+<p>Thanks to the people behind the ideas. The basis was xof’s summary in each case; titles are taken over where they were given or confirmed on a second page.</p>
+<p class="mh">The Unperson</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=dDZ2Ft2WVBs" target="_blank" rel="noopener">Patch Tips &amp; Tricks for Improving Basic Waveforms, Part 1</a>: <a class="xref" href="#lw-wellen">Basic waveforms</a></li>
+<li><a href="https://www.youtube.com/watch?v=qybDATbuFyU" target="_blank" rel="noopener">Patch Tips &amp; Tricks for Improving Basic Waveforms, Part 2</a>: <a class="xref" href="#lw-wellen">Basic waveforms</a></li>
+<li><a href="https://www.youtube.com/watch?v=KEWzKNDeiwM" target="_blank" rel="noopener">Exploring the hidden modes of Mutable Instruments Rings!</a>: <a class="xref" href="#lw-rings">B2-B-04</a>, <a class="xref" href="#pw-bb-19">PW-BB-19</a></li>
+<li><a href="https://www.youtube.com/watch?v=sgxERkmKPpM" target="_blank" rel="noopener">Mutable Instruments Rings into Mutable Instruments Clouds!</a>: <a class="xref" href="#pw-bb-19">PW-BB-19</a></li>
+<li><a href="https://www.youtube.com/watch?v=RFmbYWkAV9w" target="_blank" rel="noopener">How to Plan a Eurorack Live-Set!</a>: <a class="xref" href="#lw-jam">B3-02</a></li>
+</ul>
+<p class="mh">Stazma</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=O0TLIwk_5I4" target="_blank" rel="noopener">Having fun with a mini Buchla based eurorack system</a>: <a class="xref" href="#lw-west">B2-B-02</a>, <a class="xref" href="#pw-kl-08">PW-KL-08</a></li>
+<li><a href="https://www.youtube.com/watch?v=zXUYXaW4BE4" target="_blank" rel="noopener">Buchla &amp; Tiptop Essential System 200t Vol. 2</a>: <a class="xref" href="#lw-west">B2-B-02</a>, <a class="xref" href="#pw-kl-08">PW-KL-08</a></li>
+<li><a href="https://www.youtube.com/watch?v=2vIo2zPgzbQ" target="_blank" rel="noopener">Two 245t &amp; the 257t</a>: <a class="xref" href="#lw-morph">B2-A-03</a></li>
+<li><a href="https://www.youtube.com/watch?v=1FGscYDWCTY" target="_blank" rel="noopener">Analog Kick Drum tutorial</a>: <a class="xref" href="#lw-kick">B1-07</a></li>
+<li><a href="https://www.youtube.com/watch?v=Md87A8ug7Uw" target="_blank" rel="noopener">Repeat Eater Live Setup</a>: <a class="xref" href="#lw-jam">B3-02</a>, reduction and dub send</li>
+</ul>
+<p class="mh">Nero Di Seppia</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=5SM2VmBqK_s" target="_blank" rel="noopener">Live jam video 1</a> and <a href="https://www.youtube.com/watch?v=y2ZWAvBs6jI" target="_blank" rel="noopener">Live jam video 2</a>: <a class="xref" href="#lw-dichte">B1-07</a>, <a class="xref" href="#lw-hall">B1-08</a>, <a class="xref" href="#lw-djfilter">B1-08</a>, <a class="xref" href="#lw-schalter">B2-D-03</a>, <a class="xref" href="#lw-jam">B3-02</a>, <a class="xref" href="#pw-bb-18">PW-BB-18</a>. The original titles are still missing; the summary only gives the links and credits the moves to both together.</li>
+</ul>
+<p class="mh">Free Tribe / As’teka</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=tmdUi3RWfF4" target="_blank" rel="noopener">Tekno Sound Design 101, Part 7</a>: <a class="xref" href="#lw-split">B2-B-02</a>, <a class="xref" href="#lw-mikro">B3-03</a>, <a class="xref" href="#pw-bb-18">PW-BB-18</a></li>
+</ul>
+<p class="mh">Synth Seeker</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Bp0Xp-VKUcU" target="_blank" rel="noopener">A Step By Step Guide to Composing Berlin School Music</a>: <a class="xref" href="#lw-berlin">B3-05</a>, <a class="xref" href="#lw-looper">B1-08</a></li>
+</ul>
+<p>The nine videos by <b>Monotrail Tech Talk</b> from the same list are credited with their use in <a class="xref" href="#mt-quellen">A6</a>. Together that is all 23.</p>
+<p>Makers and technology: <a href="https://pichenette.readthedocs.io/en/latest/modules/rings/secrets/" target="_blank" rel="noopener">Mutable Instruments Rings, Secrets</a> · <a href="https://github.com/pichenettes/eurorack" target="_blank" rel="noopener">Mutable firmware, source code</a> · <a href="https://modulargrid.net/e/tunefish-modular-urings-rings" target="_blank" rel="noopener">Tunefish µRings</a> · <a href="https://doepfer.de/A138f.htm" target="_blank" rel="noopener">Doepfer A-138f</a> · <a href="https://doepfer.de/a151.htm" target="_blank" rel="noopener">Doepfer A-151</a> · <a href="https://www.analoguehaven.com/endorphindotes/blck_noir/manual.pdf" target="_blank" rel="noopener">Endorphin.es Blck_Noir</a> · <a href="https://schneidersladen.de/en/meng-qi-music-dplpg-dual-passive-low-pass-gate" target="_blank" rel="noopener">Meng Qi DPLPG</a> · disting NT, manual 1.20, pp. 118, 131</p>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, Inhaltsverzeichnis, Seitenleiste"><p class="addon-label">Destination: body1.html, “What has changed”, table of contents and sidebar</p>
+<h4 id="aend-livewest">Version 3.xx · Live jam and West Coast</h4>
+<ul>
+<li><b>Three new cards:</b> PW-BB-18 “Live jam techno with two switches”, PW-KL-08 “Buchla DFAM”, PW-BB-19 “Rings into the granular”.</li>
+<li><b>B1-02, B1-07, B1-08:</b> checklist for basic waveforms; three rhythm rules, Euclid as pitch clock, single-pitch percussion, kick; reverb on hi-hats only, DJ filter, echo as looper.</li>
+<li><b>B2-A-03, B2-B-02, B2-B-04, B2-D-03:</b> morphing sequences, West Coast set and parallel route, Rings’ second engine, four switches.</li>
+<li><b>B3-02, B3-03, B3-05:</b> live jam guide, hook without a scale, three Berlin School tricks.</li>
+<li>Check marks pr-477 to pr-493, 14 new video sources.</li>
+</ul>
+<p class="mh">New lines for the table of contents and sidebar</p>
+<ul>
+<li><a href="#lw-wellen">Bringing basic waveforms to life</a></li>
+<li><a href="#lw-dichte">Three rules to keep it danceable</a></li>
+<li><a href="#lw-pitchclock">Euclid clocks the pitch</a></li>
+<li><a href="#lw-einton">Percussion with a single pitch</a></li>
+<li><a href="#lw-kick">A kick from scratch</a></li>
+<li><a href="#lw-hall">Reverb belongs to the hi-hats</a></li>
+<li><a href="#lw-djfilter">DJ filter</a></li>
+<li><a href="#lw-looper">Echo as looper</a></li>
+<li><a href="#lw-morph">Morphing two sequences</a></li>
+<li><a href="#lw-west">Four building blocks, one small Buchla</a></li>
+<li><a href="#lw-split">One tone, two routes</a></li>
+<li><a href="#lw-rings">Rings, second engine</a></li>
+<li><a href="#lw-schalter">Four switches for the jam</a></li>
+<li><a href="#lw-jam">Live jam: fewer voices, more levers</a></li>
+<li><a href="#pw-bb-18">PW-BB-18 · Live jam techno</a></li>
+<li><a href="#pw-kl-08">PW-KL-08 · Buchla DFAM</a></li>
+<li><a href="#pw-bb-19">PW-BB-19 · Rings into the granular</a></li>
+</ul>
+</div>
+
+{{BACK}}
+</section>

@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>3F4-Lab Workbook</title>
+<meta name="claude:search" content="Ein ruhiges, durchgehend verlinktes Lern- und Nachschlagewerk zu einem Eurorack-Modularsystem: Lernpfad in zehn Kapiteln, Technikseiten, Modulporträts, Stilübungen, Patchkarten und Standard-Patches mit Kabellisten, Reglerstellungen und Patchplänen. Mit umschaltbarer E-Book-Ansicht, Vorlesefunktion und einer abhakbaren Prüfliste. Ähnlich einem Synthesizer-Handbuch oder Patch-Kochbuch.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
+   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+:root{
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
+  /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
+  --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
+  --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
+  --warn:#D9938F; --warn-soft:#2C2224; color-scheme:dark;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--audio);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--audio);outline-offset:2px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ---------- Inhaltsleiste ---------- */
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side details{border:0}
+.side summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.side summary::-webkit-details-marker{display:none}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.side .grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.side a{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent;line-height:1.25}
+.side a:hover{color:var(--audio)}
+.side a.on{border-left-color:var(--cv);color:var(--cv)}
+.side a.sub{font-size:14.5px;padding-left:22px;color:var(--muted)}
+@media (max-width:980px){
+  .side{position:static;max-height:none;padding:16px 0 0}
+  .side details{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+}
+@media (min-width:981px){.side summary{pointer-events:none}}
+/* ---------- Haupttext ---------- */
+main{min-width:0;max-width:780px;padding-top:36px}
+.cover{padding:28px 0 36px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,8vw,78px);line-height:.92;overflow-wrap:break-word;hyphens:auto;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.cover .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (max-width:640px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands div{border-top:3px solid var(--ink);padding-top:8px}
+.bands b{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em}
+.bands span{font-family:var(--f-display);font-size:17px;line-height:1.15;display:block;margin-top:3px}
+.part{margin-top:64px}
+.part-h{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.part-h .pn{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--cv);text-transform:uppercase;flex:none}
+.part-h h2{min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:44px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;margin:28px 0 8px;letter-spacing:.02em;text-wrap:balance}
+h3,h4,section,[id]{scroll-margin-top:16px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.jack{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);white-space:nowrap}
+.bst{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);margin-bottom:4px}
+.a{color:var(--audio);font-weight:600}.c{color:var(--cv);font-weight:600}.g{color:var(--gate);font-weight:600}.t{color:var(--trig);font-weight:600}
+/* Marken */
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.tag-h{color:var(--audio);border-color:var(--audio)}
+.tag-p{color:var(--warn);border-color:var(--warn);border-style:dashed;background:var(--warn-soft)}
+.tag-d{color:var(--muted);border-color:var(--line)}
+.tag-ok{color:var(--gate);border-color:var(--gate)}
+/* Kästen */
+.box-c{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0}
+.box-c>*:last-child{margin-bottom:0}
+.box-c h4{margin-top:0}
+.goal{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0}
+.goal dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.goal dd{margin:0}
+@media (max-width:560px){.goal{grid-template-columns:minmax(0,1fr);gap:2px}.goal dd{margin-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:none}
+.facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-left-width:4px;border-radius:3px;padding:14px 18px;margin:18px 0}
+.warn>*:last-child{margin-bottom:0}
+.warn strong:first-child{font-family:var(--f-display);font-size:18px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--warn)}
+.check{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:15.5px}
+.check b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gate);margin-right:6px}
+/* Tabellen */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600}
+.tbl.w table{min-width:620px}
+/* Figuren */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 16px 12px}
+figure .sv{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figure.small svg{min-width:0}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+.t-lab{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.t-sub{font-size:11.5px;fill:var(--muted)}
+.t-ax{font-size:11px;fill:var(--muted)}
+.t-zero{stroke:var(--muted);stroke-width:1}
+.t-grid{stroke:var(--line);stroke-width:1}
+.sig{fill:none;stroke-width:2;stroke-linejoin:round}
+.sig-audio{stroke:var(--audio)}.sig-cv{stroke:var(--cv)}.sig-gate{stroke:var(--gate)}.sig-trig{stroke:var(--trig)}
+.sig-step{stroke:var(--audio);stroke-width:2}
+.lab-cv{fill:var(--cv)}.lab-step{fill:var(--audio)}
+.anno{stroke:var(--ink);stroke-width:2}
+.box{fill:var(--surface2);stroke:var(--ink);stroke-width:1.2}
+.box-strong{fill:var(--cv-soft);stroke:var(--cv);stroke-width:2}
+.box-mod{fill:var(--cv-soft);stroke:var(--cv);stroke-width:1.2;stroke-dasharray:4 3}
+.wire-audio{stroke:var(--audio);stroke-width:2.5}.wire-cv{stroke:var(--cv);stroke-width:2;stroke-dasharray:5 4}
+.wire-ink{stroke:var(--ink);stroke-width:1.4}
+.fill-audio{fill:var(--audio)}.fill-cv{fill:var(--cv)}.fill-ink{fill:var(--ink)}
+.bar-mute{fill:var(--line)}.bar-lim{fill:var(--audio-soft);stroke:var(--audio);stroke-width:1}.bar-euro{fill:var(--cv)}
+.mark-euro{stroke:var(--cv);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-a{fill:var(--surface2)}.sec-b{fill:var(--panel);opacity:.55}
+/* Patchplan */
+.pp .mod rect.m{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.pp .mod text.mt{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.03em}
+.pp .mod text.ms{font-size:10.5px;fill:var(--muted)}
+.pp .jk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pp .jk.o{fill:var(--ink)}
+.pp .jl{font-size:10px}
+.pp .cab{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+.pp .cab.audio{stroke:var(--audio)}.pp .cab.cv{stroke:var(--cv)}
+.pp .badge circle{stroke:var(--surface);stroke-width:2}
+.pp .badge.audio circle{fill:var(--audio)}.pp .badge.cv circle{fill:var(--cv)}
+.pp .badge text{fill:var(--surface);font-size:12px;font-weight:500}
+.pp .mod,.pp .cg{transition:opacity .25s}
+.pp .off{opacity:.13}
+@media (prefers-reduced-motion:reduce){.pp .cab,.pp .mod,.pp .cg{transition:none}}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stages button{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+/* Kabelliste */
+.cables{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:none}
+.cables li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0}
+.cables .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;color:var(--surface);margin-top:2px}
+.cables .n.audio{background:var(--audio)}.cables .n.cv{background:var(--cv)}.cables .n.zero{background:var(--muted)}
+.cables .r{min-width:0}
+.cables .route{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cables .route b{font-weight:500}
+.cables .why{font-size:15px;color:var(--muted);margin-top:3px}
+/* Regler */
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 6px;margin:12px 0 4px}
+.knob{width:100%;height:auto}
+.knob .tick{stroke:var(--muted);stroke-width:1.3}
+.knob .tick-c{stroke:var(--ink);stroke-width:2.2}
+.knob .kn{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.knob .kp{stroke:var(--cv);stroke-width:3.2;stroke-linecap:round}
+.knob .k-lab{font-family:var(--f-display);font-weight:600;font-size:14px}
+.knob .k-sub{font-size:10.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+/* Spielplatz */
+.play{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin:22px 0}
+.play h4{margin:0 0 4px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctrls label{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctrls output{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);float:right;text-transform:none;letter-spacing:0}
+.ctrls input[type=range]{width:100%;accent-color:var(--cv)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.btn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--cv);color:var(--cv)}
+.btn[aria-pressed="true"]{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.play svg{display:block;width:100%;height:auto}
+.play .hb{fill:var(--audio)}
+.play .fc{fill:none;stroke:var(--cv);stroke-width:2}
+.play .env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.play .wave{fill:none;stroke:var(--audio);stroke-width:1.2}
+.readout{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Kapitel-Liste Band 1 */
+.chap{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:8px 0}
+.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;color:var(--cv);font-variant-numeric:tabular-nums}
+.chap .ct{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;display:block}
+.chap .cs{font-size:14.5px;color:var(--muted);display:block;font-style:italic}
+.chap .ph{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chap>summary::after{content:"+";font-family:var(--f-mono);color:var(--cv);grid-column:3;grid-row:1}
+.chap[open]>summary::after{content:"−"}
+.chap .cb{padding:0 16px 14px 72px;font-size:15.5px}
+@media (max-width:560px){.chap .cb{padding-left:16px}.chap .ph{display:none}}
+.chap .cb p{margin-bottom:8px}
+.chap.here{border-color:var(--cv);border-width:2px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+/* Schablone */
+.tpl{counter-reset:t -1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:none}
+.tpl li{counter-increment:t;padding:10px 14px 10px 50px;position:relative;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.tpl li:nth-child(odd){border-right:1px solid var(--line)}
+.tpl li::before{content:counter(t,decimal-leading-zero);position:absolute;left:14px;top:9px;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tpl li b{font-family:var(--f-display);font-size:17px;font-weight:600;display:block;line-height:1.2}
+.tpl li.new b::after{content:"neu";font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gate);border:1px solid var(--gate);padding:0 4px;border-radius:2px;margin-left:8px;vertical-align:3px}
+@media (max-width:640px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl li:nth-child(odd){border-right:none}}
+/* Checkliste */
+.todo{list-style:none;padding:0;max-width:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.todo input{margin-top:6px;width:16px;height:16px;accent-color:var(--gate);flex:none}
+.todo label{cursor:pointer}
+/* Fehlercheck */
+.fault{display:grid;gap:10px;margin:14px 0}
+.fault details{background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.fault summary{cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:18px;list-style:none}
+.fault summary::-webkit-details-marker{display:none}
+.fault summary::before{content:"?";font-family:var(--f-mono);font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--trig);color:var(--surface);margin-right:10px;vertical-align:2px}
+.fault ol{padding:0 18px 12px 46px;font-size:15.5px;margin:0}
+/* Musterseiten */
+.sample{border:2px solid var(--ink);border-radius:3px;background:var(--surface);padding:20px 22px;margin:22px 0}
+.sample .sid{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--cv)}
+.sample h3{margin-top:4px}
+.sample h4{font-size:18px;margin-top:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.refs div{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:15px}
+.refs b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.refs .id{font-family:var(--f-mono);font-size:12.5px;color:var(--cv)}
+.src{font-size:14.5px}
+.src li{margin:5px 0}
+.back{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--audio)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+
+/* Gate-Kabel */
+.pp .cab.gate{stroke:var(--gate)}.pp .badge.gate circle{fill:var(--gate)}
+.cables .n.gate{background:var(--gate)}
+/* Inhaltsverzeichnis */
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 20px 18px}
+@media (max-width:700px){.tocgrid{grid-template-columns:minmax(0,1fr)}}
+.tg{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cv);margin:16px 0 6px}
+.tl{list-style:none;padding:0;margin:0;max-width:none}
+.tl li{margin:0;border-bottom:1px solid var(--line);padding:5px 0;font-size:15.5px;line-height:1.35}
+.tl li:last-child{border-bottom:none}
+.tl a{text-decoration:none;color:var(--ink);display:block}
+.tl a:hover{color:var(--audio)}
+.tl .ti{display:inline-block;min-width:3.6em;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tl .todo-i{color:var(--muted)}.tl .todo-i .ti{color:var(--muted)}
+.toc-back{display:inline-flex;gap:6px;align-items:center;margin-top:22px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* Vorlesen */
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:max-content}
+.reader button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.reader button:hover{border-color:var(--cv);color:var(--cv)}
+.reader button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.reader label{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.reader select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:3px 4px}
+.reader .rs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.reading{background:var(--cv-soft);outline:2px solid var(--cv-soft);border-radius:2px}
+.reader .rd-jump{max-width:15em;font-family:var(--f-mono);font-size:11.5px;padding:5px 4px}
+.reader [hidden]{display:none}
+.rd-opt{position:relative}
+.rd-opt summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px}
+.rd-opt summary::-webkit-details-marker{display:none}
+.rd-opt summary::after{content:" ▾"}
+.rd-opt[open] summary{border-color:var(--cv);color:var(--cv)}
+.rd-optbox{position:absolute;z-index:45;top:calc(100% + 4px);left:0;min-width:230px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:5px}
+.reader .rd-optbox label{color:var(--ink);font-size:12px;cursor:pointer}
+.rd-optbox input{accent-color:var(--cv)}
+.rd-oh{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.reader .rd-optbox button{margin-top:6px;font-size:10.5px}
+[data-rd-active] .rd-item{cursor:pointer}
+[data-rd-active] .rd-item:hover:not(.reading){background:var(--surface2);border-radius:2px}
+.rd-dock{position:fixed;z-index:60;left:calc(50% + 144px);transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:var(--f-mono);font-size:11.5px;width:max-content;max-width:calc(100vw - 24px)}
+@media (max-width:980px){.rd-dock{left:max(12px,env(safe-area-inset-left,0px));right:auto;transform:none;max-width:calc(100vw - 88px)}}
+.rd-dock[hidden]{display:none}
+.rd-dock .rd-act{display:none}.rd-dock.active .rd-act{display:flex}.rd-dock.active .rd-idle{display:none}
+.rd-dock .rd-idle,.rd-dock .rd-act{align-items:center;gap:6px;flex-wrap:wrap}
+.rd-dock .rd-idle{display:flex}
+.rd-dock button{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 9px;min-width:34px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.rd-dock button[hidden]{display:none}
+.rd-dock button:hover{border-color:var(--cv);color:var(--cv)}
+.rd-dock button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.rd-dock .rd-x{min-width:0;padding:6px 8px;background:transparent;border-color:transparent;color:var(--muted)}
+.rd-dock .rd-where{color:var(--muted);max-width:19em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-dock select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 4px}
+@media (max-width:560px){.rd-dock .rd-where{flex-basis:100%;max-width:none}}
+@media print{.rd-dock,.reader{display:none!important}}
+
+/* Leo-Leo-Panel und Simulator */
+.panel-bg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.kn2{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}.kp2{stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.sw{fill:var(--ink)}.btn-c{fill:var(--surface2);stroke:var(--ink);stroke-width:1.4}
+.jo{fill:var(--ink)}.ji{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.leo-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:10px 0}
+@media (max-width:700px){.leo-wrap{grid-template-columns:minmax(0,1fr)}}
+.leo-grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:11px;align-items:center;align-content:start}
+.leo-grid .lh{color:var(--muted);text-align:center;align-self:center}
+.leo-grid .cell{border:1px solid var(--line);border-radius:3px;padding:4px;background:var(--surface2);text-align:center}
+.leo-grid .cell.col{background:var(--cv-soft)}
+.leo-grid .cell.cur{outline:2px solid var(--cv);background:var(--cv-soft)}
+.leo-grid .cell input{width:100%;accent-color:var(--cv)}
+.leo-grid .cell span{display:block;color:var(--muted)}
+.leo-grid button{line-height:1.3;font-family:var(--f-mono);font-size:10.5px;padding:4px 2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;width:100%}
+.leo-grid button.r-skip{border-color:var(--warn);color:var(--warn)}
+.leo-grid button.r-stop{background:var(--trig);border-color:var(--trig);color:var(--surface)}
+.leo-grid button.muted{background:var(--ink);color:var(--surface)}
+.leo-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-family:var(--f-mono);font-size:12px;margin-top:10px}
+.leo-out b{font-weight:500;color:var(--muted)}
+.leo-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px;vertical-align:0}
+.leo-led.on{background:var(--gate)}
+/* Trigger-Kabel und zweite Stimme im Spielplatz (Kap. 04) */
+.pp .cab.trig{stroke:var(--trig)}.pp .badge.trig circle{fill:var(--trig)}
+.cables .n.trig{background:var(--trig)}
+.play .hb2{fill:var(--cv)}
+.play .hit{fill:none;stroke:var(--trig);stroke-width:2}
+/* Kapitel 07: Gate- und Trigger-Farben in Abbildungen, Euklid-Spielplatz */
+.fill-gate{fill:var(--gate)}.fill-trig{fill:var(--trig)}
+.wire-gate{stroke:var(--gate);stroke-width:2}.wire-trig{stroke:var(--trig);stroke-width:2}
+.legend i{vertical-align:-1px}
+.eu-off{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.eu-on{fill:var(--trig);opacity:.55}.eu-acc{fill:var(--trig)}
+.eu-on.l1,.eu-acc.l1{fill:var(--audio)}.eu-on.l2,.eu-acc.l2{fill:var(--cv)}
+.eu-ph{fill:none;stroke:var(--ink);stroke-width:2}
+.eu-hit{opacity:1;stroke:var(--ink);stroke-width:1.5}
+/* Kapitel 09: MIDI-Kabel, Formleiste */
+.pp .cab.midi{stroke:var(--muted);stroke-dasharray:7 5}.pp .badge.midi circle{fill:var(--muted)}
+.cables .n.midi{background:var(--muted)}
+#formplay .btn:disabled{opacity:.45;cursor:not-allowed}
+#formplay #flParts .btn{font-size:11px;padding:5px 8px}
+#flSvg{min-width:640px}#flSvg text{user-select:none}
+#flTbl table{min-width:640px;font-size:13.5px}
+#flTbl td,#flTbl th{padding:5px 8px;text-align:center}
+#flTbl td:first-child,#flTbl th:first-child{text-align:left;white-space:nowrap}
+/* Kapitel 10 · Patchkarte und Pegelrechner */
+.pc-head,.pc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.pc-f{display:block}
+.pc-f span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pcard input[type=text],#pcard select{display:block;width:100%;height:auto;margin:2px 0 0;font:inherit;font-size:14px;padding:4px 6px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+#pcard .tbl{margin:6px 0 8px}
+#pcard .tbl table{min-width:560px;font-size:14px}
+#pcard .tbl td{padding:4px 6px}
+#pcard .tbl td:first-child{font-weight:400}
+#pcCab td:first-child{width:58px}
+#pcCab td:nth-child(4){width:104px}
+#pcRec td:first-child{width:72px;font-family:var(--f-mono);font-size:12.5px;vertical-align:middle}
+#pcard td.pc-noprint{width:40px}
+#pcard .mh{margin-top:14px}
+/* ---------- Register (B2-F-03, F-04) ---------- */
+table.reg td a{white-space:nowrap}
+table.reg tr.grp td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);background:var(--surface2);padding-top:10px}
+table.reg tr:target td{background:var(--cv-soft)}
+svg a rect{cursor:pointer}
+svg a:hover rect{stroke-width:2.2}
+
+/* Teil V · Patch-Bibliothek */
+.st{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.st-d{background:var(--gate-soft);color:var(--gate);border:1px solid var(--gate)}
+.st-a{background:var(--cv-soft);color:var(--cv);border:1px solid var(--cv)}
+.st-o{background:var(--surface2);color:var(--muted);border:1px dashed var(--muted)}
+.kwp-sub{font-size:17px;color:var(--muted);margin-top:-4px}
+.kwp-st{font-size:15.5px}
+ul.chg{margin:0;padding-left:18px}ul.chg li{margin:3px 0}
+ul.kwp-var{list-style:none;padding:0;margin:10px 0}ul.kwp-var li{margin:8px 0;font-size:15.5px}
+.kwp-code{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre;max-width:100%}
+
+/* Teil VI · Prüfliste, Modulporträts (2.0) */
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--warn);background:var(--warn-soft);border-radius:2px}
+.pr-bar label{font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.pr-bar .rs{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+h4.pr-h{margin-top:26px}
+h4.pr-h a{font-family:var(--f-mono);margin-right:6px}
+ol.pruef{padding-left:0;list-style:none;margin:6px 0 0}
+ol.pruef li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+ol.pruef li label{display:flex;gap:9px;align-items:flex-start;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ol.pruef li input{margin-top:4px;flex:0 0 auto;accent-color:var(--warn)}
+ol.pruef li.done label span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.pruef .pr-go{flex:0 0 auto;font-family:var(--f-mono);font-size:12px;white-space:nowrap;padding-top:3px}
+:target.tag-p{outline:3px solid var(--warn);outline-offset:3px}
+#prOut{white-space:pre-wrap;max-height:420px;overflow:auto}
+a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
+.modp{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:14px 16px;margin:18px 0}
+.modp h3{margin-top:0}
+.modp .mp-meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.modp .mp-use{font-size:15px;overflow-wrap:anywhere}
+@media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
+code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
+.stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+.ochd-note{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.gam{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:10px 0 12px;font-size:15px;color:var(--muted)}
+.gam a:not(.xref){color:inherit}
+.gam .gam-h{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.gam b{font-weight:600;color:var(--ink)}
+table.fsm tr.grp th{text-align:left;padding-top:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ==================== 3F4-Gestaltung (Fassung 3.0) ====================
+   Schlicht und ruhig: Abschnitt = graue Mono-Versalien + Zeilen mit feinen Trennlinien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine Deko-Symbole. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover,.tl a:hover,.back:hover,.presets button:hover,.btn:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.side .grp,.side summary{font-size:11px}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,table.reg tr.grp td,.mh,.goal dt,.kv dt{color:var(--muted)}
+.part-h .pn,.tg,.sample .sid{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cover{border-bottom:0;padding-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin:32px calc(50% - 50vw) 0}
+@media (min-width:981px){.cover::after{margin-left:0;margin-right:0}}
+.part{margin-top:56px}
+.bands div{border-top:1px solid var(--line)}
+/* Kästen auflösen: Zeilen mit Trennlinien */
+.box-c,.sample,.modp,.play,.tbl,figure,.facts,.tpl,.tocgrid,.refs div,.chap,.fault details,.stp-steig,.reader,.toc-back,.cables li,.pr-bar{background:none;border-radius:0;box-shadow:none}
+.box-c{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.sample{border:0;border-top:1px solid var(--line);padding:28px 0 0;margin:48px 0 0}
+.modp{border:0;border-top:1px solid var(--line);padding:16px 0}
+.play{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+figure{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.tbl{border:0;border-top:1px solid var(--line)}
+.tbl th{background:none;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+.tbl tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:500}
+table.reg tr.grp td{background:none}
+table.reg tr:target td{background:var(--audio-soft)}
+.facts{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{border-right:0}
+.tpl{border:0;border-top:1px solid var(--line)}
+.tpl li:nth-child(odd){border-right:0}
+.tpl li.new b::after{border:0;padding:0;color:var(--muted)}
+.tocgrid{border:0;padding:0}
+.refs div{border:0;border-top:1px solid var(--line);padding:10px 0}
+.chap{border:0;border-bottom:1px solid var(--line);margin:0}
+.chap:first-of-type{border-top:1px solid var(--line)}
+.chap.here{border-width:0 0 1px 0;border-color:var(--line)}.chap.here .ct{color:var(--accent)}
+.chap>summary{padding:12px 0}.chap>summary::after{color:var(--muted)}
+.fault details{border:0;border-bottom:1px solid var(--line)}
+.fault summary{padding:10px 0}.fault summary::before{display:none}
+.fault ol{padding-left:22px}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{border:0;border-bottom:1px solid var(--line);padding:11px 0}
+.kwp-code{border:0;border-radius:0}
+.stp-steig{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stp-steig a{border-right:0}
+.reader{border:0;padding:0}
+.toc-back{border:0;padding:0}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+@media (max-width:980px){.side details{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}}
+/* Hinweise und Warnungen: Absatz mit dünner Linie links */
+.warn{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:2px 0 2px 16px}
+.warn strong:first-child{color:var(--warn);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em}
+.check{border-top:1px solid var(--line)}.check b{color:var(--muted)}
+/* Status-Marker: Mono-Versalien, gedämpft, ohne Hintergrund */
+.tag,.tag-h,.tag-p,.tag-d,.tag-ok,.st,.st-d,.st-a,.st-o{border:0;background:none;padding:0;color:var(--muted);font-size:11px;letter-spacing:.08em;border-radius:0}
+:target.tag-p{outline:1px solid var(--warn);outline-offset:3px}
+/* Bedienelemente flach */
+.stages button,.presets button,.btn,.reader button,.rd-opt summary,.reader select{background:none;border:1px solid var(--line);border-radius:2px}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrls input[type=range],.todo input,.rd-optbox input{accent-color:var(--accent)}
+.jack{background:none;border-color:var(--line)}
+.reading{background:var(--audio-soft);outline-color:var(--audio-soft)}
+/* Diagramme: CV-Wege gestrichelt, Zeiger in Akzent */
+.pp .cab.cv{stroke-dasharray:9 6}
+.knob .kp,.kp2{stroke:var(--accent)}
+.leo-grid .cell.cur{outline-color:var(--accent)}
+/* Umschalter Hell/Dunkel */
+.xof-theme-btn{font:500 11px/1 var(--f-mono)!important;letter-spacing:.12em!important;background:var(--bg)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.xof-theme-btn:hover{color:var(--accent)!important}
+</style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.7: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+
+@media print{.xof-theme-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"Dunkle Ansicht":"Helle Ansicht";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle, E-Book-freundliche Ansicht (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
+<style id="addon-style">
+.addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
+.addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
+.addon-nav a{display:inline-block;margin-right:12px}
+.addon-toc ul{list-style:none;margin:4px 0 18px;padding:0}
+.addon-toc li{margin:3px 0}
+.addon-toc h4{margin:18px 0 4px}
+.shell{grid-template-columns:minmax(0,1fr);max-width:860px;gap:0}
+.addon-bar{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;color:var(--muted);margin:0 0 18px}
+.notes input[type=text]{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;font:inherit;font-size:15px;padding:6px 8px;background:var(--box,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:2px}
+</style>
+<div class="shell" lang="de">
+<main>
+<p class="addon-bar">Add-on · <a href="en/">English</a> · <a href="https://xof-112.github.io/3f4-lab-workbook/" target="_blank" rel="noopener">zum Workbook</a></p><section class="part" id="addon-livewest">
+<div class="part-h"><span class="pn">Add-on A7 · vorläufig</span><h2>Live-Jam und West Coast</h2></div>
+<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>
+<p class="lede">Ein Techno-Gerüst mit Schaltern, eine Trommel aus drei Buchla-Bausteinen und der Akkord-Synth, der in Rings versteckt ist. Dazu die Regeln, mit denen ein Jam tanzbar bleibt.</p>
+<div class="box-c"><dl class="goal">
+<dt>Stand</dt><dd>Add-on A7 vom 24. Dezember 2026, Grundlage Fassung 3.25 und Add-ons A1 bis A6. Die Videos waren von hier nicht abrufbar. Die Konzepte stammen aus xofs Zusammenfassung; Verkabelung, Werte und Rechnungen sind eigene Vorschläge. Noch nichts davon ist gespielt.</dd>
+<dt>Sprung</dt><dd class="addon-nav">
+<a href="#lw-bericht">Prüfbericht</a><a href="#lw-wellen">Einfache Wellen</a><a href="#lw-dichte">Drei Rhythmus-Regeln</a><a href="#lw-kick">Kick</a><a href="#lw-djfilter">DJ-Filter</a><a href="#lw-looper">Echo als Looper</a><a href="#lw-schalter">Vier Schalter</a><a href="#lw-morph">Folgen überblenden</a><a href="#lw-rings">Rings, zweite Engine</a><a href="#lw-jam">Live-Jam-Leitfaden</a><a href="#pw-bb-18">PW-BB-18</a><a href="#pw-kl-08">PW-KL-08</a><a href="#pw-bb-19">PW-BB-19</a><a href="#lw-pruef">Prüfmarken</a><a href="#lw-quellen">Quellen</a></dd>
+</dl></div>
+
+<h3 id="lw-bericht">Schritt A · Prüfbericht</h3>
+<p class="mh">Was die Gegenprüfung ändert</p>
+<ul>
+<li><b>Rings hat keine sechs versteckten Modi, sondern eine zweite Engine.</b> Fat Mono Synth, Dystopian Pads, Drone Machine und Vowel Filter sind Einstellungen desselben Akkord-Synths. So steht es im Quellcode der Mutable-Firmware <span class="tag tag-h">Hersteller</span>. Ob der Tunefish-Nachbau ihn enthält, zeigt nur das Pult.</li>
+<li><b>Der A-138f überblendet Folgen nur von Hand.</b> Er überträgt Gleichspannung, hat aber keinen CV-Eingang für die Blende <span class="tag tag-h">Hersteller</span>. Was im Video der 257t übernimmt, macht mit CV der Crossfader im disting NT <span class="tag tag-h">Hersteller</span>. Und statt des belegten Muxlicer spielt der Leo Leo die zweite Folge.</li>
+<li><b>Der A-151 ist kein Schalter mit Knopf.</b> Er geht nur per Trigger einen Schritt weiter <span class="tag tag-h">Hersteller</span>. Für die Hand brauchst Du also einen Trigger: ein Tippen auf die Ears.</li>
+<li><b>Der DJ-Filter steckt schon im Blck_Noir.</b> THROTTLE ist links Tiefpass, rechts Hochpass, in der Mitte offen, und wirkt auch auf <span class="jack">AUX IN</span> <span class="tag tag-h">Hersteller</span>. Der SEM taugt dafür nicht: Seine Mitte ist eine Kerbe <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>Hall nur auf den Hi-Hats kostet kein Kabel.</b> Am Blck_Noir hat jede Trommelgruppe einen eigenen Kippschalter in den Effekt <span class="tag tag-h">Hersteller</span>.</li>
+<li><b>Ein Echo als Takt-Looper geht am Morphor Echo erst ab 118 BPM.</b> Es reicht bis 2040 ms <span class="tag tag-h">Hersteller</span>. Bei 84 BPM dauert ein Takt 2857 ms; dafür nimmst Du den disting NT.</li>
+<li><b>Zählfehler in der Vorlage.</b> Die Liste enthält 23 Links, nicht 22. Von den 14 Punkten zu den einfachen Wellenformen sind 12 benannt. Die zwei fehlenden sind hier nicht erfunden, sondern offen gelassen.</li>
+</ul>
+<p class="mh">Technik am Pult</p>
+<div class="tbl w"><table>
+<thead><tr><th>Frage</th><th>Urteil</th><th>So geht es</th></tr></thead><tbody>
+<tr><td><b>DPLPG anschlagen</b></td><td>Passt mit dem 281t</td><td>Bis 10 V vom 281t öffnen sicher. Ob 5 V aus Arythmatik oder Pulses reichen, ist offen; sonst geht der Umweg über den 281t.</td></tr>
+<tr><td><b>Länge der Hüllkurve per CV</b></td><td>Passt</td><td><span class="jack">DECAY CV</span> je Kanal am 281t <span class="tag tag-h">Hersteller</span>. Programm <span class="jack">SEQ.1 CV</span> liefert 0 bis 5 V <span class="tag tag-h">Hersteller</span>.</td></tr>
+<tr><td><b>Kick ohne Drum-Modul</b></td><td>Cali vor 258t</td><td><span class="jack">LOG FM</span> am Cali hat einen eigenen Abschwächer <span class="tag tag-h">Hersteller</span>. Am 258t müsste die Tonhöhen-Hüllkurve über <span class="jack">1V/OCT</span> und den A-185-2, sein FM-Eingang ist wechselspannungsgekoppelt <span class="tag tag-h">Hersteller</span>. <a class="xref" href="#lw-kick">B1-07</a></td></tr>
+<tr><td><b>µTuring in DPLPG und Filter</b></td><td>Passt</td><td>Ein Mult hinter dem Oszillator, zwei Wege, zwei Regler. <a class="xref" href="#lw-split">B2-B-02</a></td></tr>
+<tr><td><b>Quantisiert gegen roh</b></td><td>Passt</td><td>A-151 auf zwei Schritte, Weg 1 über den A-156, Weg 2 direkt. <a class="xref" href="#lw-schalter">B2-D-03</a></td></tr>
+<tr><td><b>Ears löst Samples II aus</b></td><td>Wahrscheinlich</td><td>Das Gate der Mutable Ears hat 8 V <span class="tag tag-h">Hersteller</span>. Schaltschwelle am Samples II und Verhalten des Nachbaus sind offen.</td></tr>
+<tr><td><b>Rings in den Granular</b></td><td>Passt</td><td><span class="jack">ODD</span> und <span class="jack">EVEN</span> stereo in Beads oder Skies. Einfrieren per Taster oder Gate <span class="tag tag-h">Hersteller</span>. <a class="xref" href="#pw-bb-19">PW-BB-19</a></td></tr>
+</tbody></table></div>
+<p class="mh">Schon da, darum nur verlinkt</p>
+<ul>
+<li><b>Alle neun Monotrail-Videos</b> stehen in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/alle/#addon-monotrail" target="_blank" rel="noopener">A6</a>: acht Fragen, inverse Modulation, Makro, Noise-FM, duophones Pad, Stereo-Filter, Tape-Flattern, Hochpass vor dem Granular, S&amp;H mit Slew, Ambient in vier Schritten, Frequenz-Triage und die Karte <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/alle/#pw-bb-17" target="_blank" rel="noopener">PW-BB-17</a>.</li>
+<li><b>Dichte und Energie</b> stehen in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k9-energie" target="_blank" rel="noopener">B1-09</a>, <b>Übergänge</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k9-ueber" target="_blank" rel="noopener">B1-09, Abschnitt 7</a>, <b>Mutes und Makros</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k10-mutes" target="_blank" rel="noopener">B1-10</a>, <b>vom Experiment zur Performance</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k10-weg" target="_blank" rel="noopener">B1-10, Abschnitt 9</a>.</li>
+<li><b>Polymetrik 16, 5, 3</b> steht in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k7-poly" target="_blank" rel="noopener">B1-07</a>, das <b>Bongo</b> mit Tonhöhen-Anschlag in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-08" target="_blank" rel="noopener">PW-KL-04</a>, der <b>komplexe Oszillator</b> in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-07" target="_blank" rel="noopener">PW-KL-03</a>.</li>
+</ul>
+<p class="mh">Verortung</p>
+<div class="tbl w"><table>
+<thead><tr><th>Dein Vorschlag</th><th>Stelle</th><th>Inhalt</th></tr></thead><tbody>
+<tr><td>Band 1</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k2" target="_blank" rel="noopener">B1-02</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k7" target="_blank" rel="noopener">B1-07</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k8" target="_blank" rel="noopener">B1-08</a></td><td>Checkliste zu den Oszillatoren nach B1-02. Rhythmus-Regeln und Kick nach <b>B1-07 statt B1-06</b>, denn dort stehen Euklid und Drums. Hall-Disziplin, DJ-Filter und Echo-Looper nach B1-08</td></tr>
+<tr><td>Band 2</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-b02" target="_blank" rel="noopener">B2-B-02</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-b04" target="_blank" rel="noopener">B2-B-04</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-d03" target="_blank" rel="noopener">B2-D-03</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b2-a03" target="_blank" rel="noopener">B2-A-03</a></td><td>West-Coast-Verbund, Parallelweg und Breakdown-Drone; Rings; vier Schalter; Folgen überblenden</td></tr>
+<tr><td>Band 3</td><td><a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-02" target="_blank" rel="noopener">B3-02</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-03" target="_blank" rel="noopener">B3-03</a>, <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#b3-05" target="_blank" rel="noopener">B3-05</a></td><td>Eine Tabelle, vier Hebel, ein Absatz zur krummen Hook, drei Zeilen Berlin School</td></tr>
+<tr><td>Teil V, STP-xx</td><td>Band 4</td><td><a class="xref" href="#pw-bb-18">PW-BB-18</a> Live-Jam-Techno, <a class="xref" href="#pw-kl-08">PW-KL-08</a> Buchla-DFAM, <a class="xref" href="#pw-bb-19">PW-BB-19</a> Rings in den Granular. Zwei Karten statt einer, weil sie kein Modul teilen</td></tr>
+<tr><td>Teil VI</td><td>Anhang B</td><td><a class="xref" href="#lw-pruef">Prüfmarken</a> pr-477 bis pr-493</td></tr>
+</tbody></table></div>
+<h3 id="lw-entwurf">Schritt B · Entwurf für die nächste Fassung</h3>
+
+<div class="addon-ziel" data-ziel="ch02.html · nach #k2-lpg"><p class="addon-label">Ziel: ch02.html, Band 1, nach Abschnitt 5</p>
+<h4 id="lw-wellen">Einfache Wellen lebendig machen</h4>
+<p>Eine nackte Säge klingt nach Werkseinstellung. Such Dir aus der Liste <b>zwei</b> Griffe aus, nicht acht. Einer bewegt den Ton, einer den Raum darum. </p>
+<div class="tbl w"><table>
+<thead><tr><th>Griff</th><th>Am Pult</th><th>Ziel</th></tr></thead><tbody>
+<tr><td><b>Vibrato</b></td><td>øchd → A-185-2 <span class="jack">IN 1</span>, Lev.1 kaum offen</td><td>Lebendig, nicht seekrank</td></tr>
+<tr><td><b>PWM</b></td><td>Cali, Pulsausgang, langsamer LFO an die Pulsbreite</td><td>Klingt nach zwei Oszillatoren</td></tr>
+<tr><td><b>Wavefolding</b></td><td>Sinus → Big-O <span class="jack">F.IN</span>, Hüllkurve an den Fold-CV</td><td>Hell beim Anschlag, rund im Ausklang</td></tr>
+<tr><td><b>Glissando</b></td><td>Tonhöhe → CatSynth Slew → Oszillator</td><td>Nur manche Töne rutschen: Slew mit dem A-151 zuschalten</td></tr>
+<tr><td><b>Hochpass</b></td><td>SURGES <span class="jack">HIGH PASS OUT</span></td><td>Platz für den Bass, der Ton wird dünn und nah</td></tr>
+<tr><td><b>Low Pass Gate</b></td><td>DPLPG, angestoßen vom 281t: <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k2-lpg" target="_blank" rel="noopener">Abschnitt 5</a></td><td>Helligkeit fällt mit der Lautstärke</td></tr>
+<tr><td><b>Sample &amp; Hold</b></td><td>A-118-2 <span class="jack">TH/SH</span> an die Wellenform, Takt vom Gate der Note</td><td>Jede Note hat ihre eigene Farbe</td></tr>
+<tr><td><b>Stereo</b></td><td>Zwei SURGES mit gespiegelter CV: <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/alle/#mt-stereo" target="_blank" rel="noopener">A6</a></td><td>Breit, ohne aus der Mitte zu kippen</td></tr>
+<tr><td><b>AM</b></td><td>Ton → FOUR PLAY, zweiter Oszillator an <span class="jack">CV IN</span></td><td>Rau, aber die Tonhöhe bleibt</td></tr>
+<tr><td><b>Verzerrung</b></td><td>Lyra8-FX <span class="jack">MAIN OUT</span> oder Roboto</td><td>Aus leise wird dicht</td></tr>
+<tr><td><b>FM</b></td><td>258t OSC 2 → FM von OSC 1: <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k2-fm" target="_blank" rel="noopener">B1-02</a></td><td>Metall nur im Anschlag</td></tr>
+<tr><td><b>Effekt</b></td><td>Echo oder Hall zuletzt, nie zuerst</td><td>Der Ton trägt schon ohne</td></tr>
+</tbody></table></div>
+<p>Probe: Zieh das Effektkabel. Klingt der Ton jetzt langweilig, fehlt ein Griff, kein Hall.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch07.html · nach #k7-poly"><p class="addon-label">Ziel: ch07.html, Band 1, nach Abschnitt 5</p>
+<h4 id="lw-dichte">Drei Regeln, damit es tanzbar bleibt</h4>
+<ul>
+<li><b>Nur eine Stimme darf oft kommen.</b> Der häufigste Fehler im Jam sind mehrere Leads, die alle durchlaufen. Zähl bei jeder Stimme die Ereignisse pro Takt: Eine liegt hoch, alle anderen kommen selten. Was selten kommt, darf dafür laut und seltsam sein.</li>
+<li><b>Acht Schritte statt sechzehn.</b> Ein Muster von einem halben Takt schiebt, weil das Ohr es sofort kennt. Am Arythmatik Steps auf 8. Die Abwechslung kommt vom Filter und von den Mutes, nicht vom Muster.</li>
+<li><b>Eine Stimme zählt anders.</b> Gib genau einer Spur fünf Schritte, am besten der Percussion. Gegen acht Schritte trifft sie sich erst nach 40 Sechzehnteln wieder, also nach zweieinhalb Takten.</li>
+</ul>
+<h4 id="lw-pitchclock">Euklid taktet die Tonhöhe</h4>
+<p>Ton und Anschlag müssen nicht denselben Takt haben. Ein Kanal des Arythmatik schaltet den Sequencer weiter, ein anderer schlägt an. So klingt eine kurze Folge jedes Mal anders, obwohl sich keine Note ändert.</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 3</span>, E(3,8) → µTuring <span class="jack">CLOCK</span></div><div class="why">Ebenso gut Leo Leo <span class="jack">RIGHT</span>.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 4</span>, E(2,5) → 281t <span class="jack">TRIG 1</span></div><div class="why">Der Anschlag. Steckfertig in <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</div></div></li>
+</ol>
+<h4 id="lw-einton">Percussion mit nur einem Ton</h4>
+<p>Ein Oszillator, ein Filter, eine kurze Hüllkurve, dahinter ein Echo im Takt. Kein Kabel an der Tonhöhe: Die Stimme ist Trommel, nicht Melodie. Dann die zweite Hüllkurve: 281t <span class="jack">OUT 2</span> → Cali <span class="jack">LOG FM</span>, Abschwächer am Cali ganz zu. Im Jam drehst Du ihn auf, und aus dem Klopfen wird ein Tom. Drehst Du ihn wieder zu, ist nichts kaputt.</p>
+<h4 id="lw-kick">Kick von Grund auf</h4>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 2</span></div><div class="why">Beide Kanäle auf Transient, ATTACK ganz links.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → Cali <span class="jack">LOG FM</span></div><div class="why">Der Sturz der Tonhöhe, das ist der Klick.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <span class="jack">OUT 2</span> → Attenuverter 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → A-130-8 <span class="jack">CV 1</span></div><div class="why">Halbiert 10 V auf 5 V, mehr braucht der A-130-8 nicht <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Cali <span class="jack">OUT</span>, Sinus → A-130-8 <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">A-130-8 <span class="jack">OUT 1</span> → Lyra8-FX <span class="jack">IN</span></div><div class="why">Ohne Schmutz geht es direkt an den Fader.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Lyra8-FX <span class="jack">MAIN OUT</span> → Passivfader → L6</div></div></li>
+</ol>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Der Boden: Du spürst ihn, ohne einen Ton zu nennen</td><td>Cali COARSE</td><td>etwa 50 Hz</td></tr>
+<tr><td>Ein Klick, kein Laser</td><td>281t DECAY 1 · Cali LOG FM</td><td>30 bis 60 ms · zwei bis drei Oktaven</td></tr>
+<tr><td>Aus, bevor die nächste kommt</td><td>281t DECAY 2</td><td>250 bis 400 ms</td></tr>
+<tr><td>Drückt auf kleinen Boxen</td><td>Lyra8-FX, Verzerrung</td><td>erst ganz am Schluss, bis Obertöne kommen</td></tr>
+</tbody></table></div>
+<p>Der Cali läuft frei durch, darum fällt der Klick jedes Mal etwas anders aus <span class="tag tag-p" id="pr-477">am Gerät prüfen</span>. Stört Dich das, pfeif auf den Oszillator: SURGES mit voller Resonanz schwingt selbst <span class="tag tag-h">Hersteller</span> und klingt nach, wenn eine kurze Hüllkurve es an <span class="jack">FREQ CV IN</span> anstößt.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · nach #k8-hall"><p class="addon-label">Ziel: ch08.html, Band 1, nach Abschnitt 3</p>
+<h4 id="lw-hall">Im Techno gehört der Hall den Hi-Hats</h4>
+<p>In Ambient und Berlin School darf alles im Raum stehen. Im Club-Jam ist es umgekehrt: Kick, Bass und Hauptstimme bleiben trocken, nur die Hi-Hats bekommen Hall. So hörst Du Raum, aber der Boden bleibt fest. Am Blck_Noir legst Du nur den Kippschalter der Hi-Hat-Gruppe um und drehst CABIN PRESSURE auf. Ziel: Ohne Hi-Hats klingt es wieder ganz trocken. Richtwert: 10 Uhr. <span class="tag tag-p" id="pr-478">am Gerät prüfen</span></p>
+</div>
+
+<div class="addon-ziel" data-ziel="ch08.html · nach #k8-form"><p class="addon-label">Ziel: ch08.html, Band 1, nach Abschnitt 8</p>
+<h4 id="lw-djfilter">DJ-Filter: ein Regler für den Übergang</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Weg</th><th>Kabel</th><th>Wann</th></tr></thead><tbody>
+<tr><td><b>Blck_Noir THROTTLE</b></td><td>Alle anderen Stimmen über einen 4× Mixer an <span class="jack">AUX IN</span> <span class="tag tag-p" id="pr-479">am Gerät prüfen</span></td><td>Erste Wahl, ein Kabel. Die Stimmen werden dabei mono</td></tr>
+<tr><td><b>disting NT, DJ Filter</b></td><td>Stereosumme in zwei Eingänge, Width 2, Sweep auf einen Regler <span class="tag tag-h">Hersteller</span></td><td>Wenn das ganze Stück stereo bleiben soll</td></tr>
+</tbody></table></div>
+<p>Ziel: Nach rechts gedreht verschwindet der Boden, und alle warten auf ihn. Acht Takte lang drehen, auf der Eins zurück in die Mitte. FLAPS dabei klein halten, hohe Werte pfeifen <span class="tag tag-h">Hersteller</span>.</p>
+<h4 id="lw-looper">Echo als Looper</h4>
+<p>Ein Echo von genau einem Takt mit rund 95 Prozent Feedback wiederholt, was Du spielst, und lässt es über Minuten zerfallen. Du spielst also nicht gegen eine Aufnahme, sondern gegen eine Erinnerung. Zum Leeren Feedback zurückdrehen und warten.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Tempo</th><th>Ein Takt</th><th>Werkzeug</th></tr></thead><tbody>
+<tr><td>128 BPM</td><td>1875 ms</td><td>Morphor Echo, bis 2040 ms <span class="tag tag-h">Hersteller</span>. Jede Runde wird dunkler <span class="tag tag-p" id="pr-480">am Gerät prüfen</span></td></tr>
+<tr><td>112 BPM</td><td>2143 ms</td><td>Morphor Echo mit einem halben Takt, 1071 ms</td></tr>
+<tr><td>84 BPM</td><td>2857 ms</td><td>disting NT: Augustus Loop, bis 44 s, im Takt <span class="tag tag-h">Hersteller</span>. Bleibt klar <span class="tag tag-p" id="pr-481">am Gerät prüfen</span></td></tr>
+</tbody></table></div>
+<p>Vorsicht: Ab 100 Prozent wird es lauter statt leiser. Fader am L6 in der Hand behalten.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-b02, vor „Fehlerbilder“"><p class="addon-label">Ziel: band2.html, B2-B-02, vor „Fehlerbilder“</p>
+<h4 id="lw-west">Vier Bausteine, ein kleiner Buchla</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Rolle</th><th>Im Pult</th><th>Was Du daran drehst</th></tr></thead><tbody>
+<tr><td><b>Klang</b></td><td>258t</td><td>OSC 2 moduliert OSC 1, SHAPE öffnet die Obertöne</td></tr>
+<tr><td><b>Geste</b></td><td>281t</td><td>Länge per <span class="jack">DECAY CV</span>, der nächste Kanal startet aus <span class="jack">PULSE OUT</span></td></tr>
+<tr><td><b>Körper</b></td><td>DPLPG</td><td>Kein Regler. Du spielst es über die Stärke und Länge des Anstoßes</td></tr>
+<tr><td><b>Zufall</b></td><td>Chaos oder A-118-2</td><td>An die Länge, nicht an die Tonhöhe</td></tr>
+</tbody></table></div>
+<p>Zum Ausprobieren: Schick denselben Schlag einmal als kurzen Trigger direkt ans DPLPG, einmal über den 281t <span class="tag tag-p" id="pr-482">am Gerät prüfen</span>. Der Trigger klopft, die Hüllkurve singt. Gebaut in <a class="xref" href="#pw-kl-08">PW-KL-08</a>.</p>
+<h4 id="lw-split">Ein Ton, zwei Wege: DPLPG und Filter</h4>
+<p>Der Oszillator läuft über einen Mult in beide. Das DPLPG gibt den Anschlag, das resonante Filter den Körper, der stehen bleibt. Zwei Regler am Mixer mischen Trommel und Drone, ohne dass sich der Ton ändert. Dreh nur die Filterseite auf und nimm der µTuring den Takt weg: Aus der Percussion wird die <b>Breakdown-Drone</b>. Die Folge friert auf einem Ton ein, das Filter öffnet sich, und es ist noch dieselbe Stimme.</p>
+<p>Mehr Leben: die gelockte µTuring zusätzlich an die Klangfarbe, zum Beispiel an <span class="jack">Wave-Shape CV</span> des Cali über einen Attenuverter. Und ein seltener Akzent: A-160-2 <span class="jack">÷ 32</span> → 281t <span class="jack">TRIG 3</span>, <span class="jack">OUT 3</span> → Big-O Fold-CV. Alle zwei Takte faltet sich ein einziger Ton auf. Gebaut in <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-a03, nach „Rechenbeispiel“ (A4)"><p class="addon-label">Ziel: band2.html, B2-A-03, nach dem Rechenbeispiel aus A4</p>
+<h4 id="lw-morph">Zwei Folgen ineinander blenden</h4>
+<ol class="cables">
+<li><span class="n cv">1</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → A-138f Kanal 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Leo Leo <span class="jack">ROW CV A</span> → A-138f Kanal 1 <span class="jack">IN B</span></div><div class="why">Beide Sequencer an derselben Clock.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-138f <span class="jack">OUT</span> → Penrose, CV-Eingang</div><div class="why">Erst blenden, dann runden. Umgekehrt landest Du zwischen den Tönen.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Penrose, CV-Ausgang → Oszillator</div></div></li>
+</ol>
+<p>Ganz links hörst Du Folge A, in der Mitte Folge B. Dazwischen entstehen Melodien, die in keiner der beiden stehen. Ziel: Dreh so langsam, dass jede Position eine Runde lang bleibt. <span class="tag tag-p" id="pr-483">am Gerät prüfen</span> Die zweite Hand hält Folge B an: Leo Leo ohne Clock steht auf einem Ton, und das Blenden zieht jetzt alles zu diesem Ton hin.</p>
+<p>Mit CV statt Hand: Crossfader im disting NT, 0 bis 5 V blenden von A nach B <span class="tag tag-h">Hersteller</span>. øchd davor, und die Folge wechselt von selbst.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-b04, vor „Fehlerbilder“"><p class="addon-label">Ziel: band2.html, B2-B-04, vor „Fehlerbilder“</p>
+<h4 id="lw-rings">Rings, zweite Engine: der versteckte Akkord-Synth</h4>
+<p>In der Firmware steckt ein kleiner polyphoner Synth mit Effekten; Mutable nennt ihn Disastrous Peace <span class="tag tag-h">Hersteller</span>. Der Handgriff ist mit Absicht umständlich. Er gilt fürs Original; ob er am Tunefish klappt, <span class="tag tag-p" id="pr-484">am Gerät prüfen</span>.</p>
+<div class="tbl w"><table>
+<thead><tr><th></th><th>FREQUENCY</th><th>STRUCTURE</th><th>BRIGHTNESS</th><th>DAMPING</th><th>POSITION</th></tr></thead><tbody>
+<tr><td><b>Großer Regler</b></td><td>7 Uhr</td><td>5 Uhr</td><td>7 Uhr</td><td>12 Uhr</td><td>5 Uhr</td></tr>
+<tr><td><b>Kleiner Regler (CV)</b></td><td>5 Uhr</td><td>5 Uhr</td><td>7 Uhr</td><td>7 Uhr</td><td>7 Uhr</td></tr>
+</tbody></table></div>
+<p>Dann den Resonator-Taster einige Sekunden halten, bis die LEDs laufen. Mit demselben Griff kommst Du zurück. Der Zustand übersteht das Ausschalten <span class="tag tag-h">Hersteller</span>. Fehlen dem Nachbau die kleinen Regler, geht der Griff vermutlich nicht.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Klang</th><th>So stellst Du ihn ein</th></tr></thead><tbody>
+<tr><td><b>Fetter Mono-Synth</b></td><td>Polyphonie-Taster auf 1, STRUCTURE ganz links: Oktaven und Einklang</td></tr>
+<tr><td><b>Akkorde per Regler</b></td><td>STRUCTURE wählt aus elf Akkorden, <span class="jack">V/OCT</span> den Grundton</td></tr>
+<tr><td><b>Zufall pro Anschlag</b></td><td>A-118-2 <span class="jack">TH/SH</span> an die CV von STRUCTURE oder BRIGHTNESS, derselbe Trigger an <span class="jack">STRUM</span></td></tr>
+<tr><td><b>Düstere Pads</b></td><td>DAMPING rechts von der Mitte: Der Ton schwillt an. Effekt auf Chorus oder Hall</td></tr>
+<tr><td><b>Drone</b></td><td>DAMPING ganz rechts: Der Klang hört nicht mehr auf</td></tr>
+<tr><td><b>Vokale</b></td><td>Effekt auf Formant, POSITION spricht. Auch für fremde Signale an <span class="jack">IN</span></td></tr>
+</tbody></table></div>
+<p>BRIGHTNESS mischt die Register wie bei einer Orgel. Der Resonator-Taster schaltet kurz gedrückt zwischen Formant, Chorus und Hall, lang gedrückt auf die zweite Variante <span class="tag tag-h">Hersteller</span>. Gebaut in <a class="xref" href="#pw-bb-19">PW-BB-19</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band2.html · #b2-d03, nach „Rezepte“"><p class="addon-label">Ziel: band2.html, B2-D-03, nach „Rezepte“</p>
+<h4 id="lw-schalter">Vier Schalter für den Jam</h4>
+<p>Ein A-151 auf zwei Schritten ist ein Umschalter. Er steht still, bis ein Trigger kommt: von Hand mit einem Tippen auf die Ears, automatisch von einer Drum-Spur, die alle 16 Takte einmal feuert.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Schalter</th><th>Kabel</th><th>Was passiert</th></tr></thead><tbody>
+<tr><td><b>Hi-Hat zu oder offen</b></td><td>Sechzehntel → <span class="jack">O/I</span> · <span class="jack">I/O 1</span> → Closed · <span class="jack">I/O 2</span> → Open. Euklid-Akzent an die Velocity-CV der Hi-Hats</td><td>Der Groove geht auf, ohne dass ein Schlag dazukommt</td></tr>
+<tr><td><b>Sauber oder schmutzig</b></td><td>Blck_Noir <span class="jack">MONO OUT</span> → <span class="jack">O/I</span> · <span class="jack">I/O 1</span> bleibt leer · <span class="jack">I/O 2</span> → Lyra8-FX oder Roboto <span class="tag tag-p" id="pr-485">am Gerät prüfen</span></td><td>Der trockene Weg bleibt immer, der Schmutz kommt dazu</td></tr>
+<tr><td><b>Zwei Oszillatoren, ein Filter</b></td><td>Cali → <span class="jack">I/O 1</span> · Big-O → <span class="jack">I/O 2</span> · <span class="jack">O/I</span> → SURGES <span class="jack">IN 1</span></td><td>Gleiche Linie, anderer Charakter. Weich statt hart: A-138f von Hand</td></tr>
+<tr><td><b>Quantisiert oder roh</b></td><td>A-156 <span class="jack">Q1 CV OUT</span> → <span class="jack">I/O 1</span> · µTuring <span class="jack">OUT</span> → <span class="jack">I/O 2</span> · <span class="jack">O/I</span> → <span class="jack">V/OCT</span> <span class="tag tag-p" id="pr-486">am Gerät prüfen</span></td><td>Roh für den Druck, quantisiert für den Break</td></tr>
+</tbody></table></div>
+<p>Nimm höchstens zwei davon in einen Patch; Du hast zwei A-151. Leg den Schaltimpuls auf die Eins, sonst hörst Du einen Schnitt statt eines Wechsels.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-02, Abschnitt 4 Arrangement"><p class="addon-label">Ziel: band3.html, B3-02, Abschnitt 4, mit Verweis aus B3-03</p>
+<h4 id="lw-jam">Live-Jam: weniger Stimmen, mehr Hebel</h4>
+<p>Entscheide vor dem ersten Ton, welche vier Rollen das Pult spielt, und lass den Rest aus. Spielen kannst Du nur, was Du blind findest.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Rolle</th><th>Wie oft</th><th>Hall</th></tr></thead><tbody>
+<tr><td><b>Boden:</b> Kick, Bass</td><td>immer, und immer gleich</td><td>keiner</td></tr>
+<tr><td><b>Hauptstimme:</b> genau eine</td><td>oft, sie ist das Stück</td><td>keiner, höchstens ein Echo im Takt</td></tr>
+<tr><td><b>Luft:</b> Hi-Hats</td><td>in den Lücken der Hauptstimme</td><td>ja, nur hier: <a class="xref" href="#lw-hall">B1-08</a></td></tr>
+<tr><td><b>Störung:</b> Geräusch, Sample</td><td>einmal in acht Takten oder seltener</td><td>Dub-Throw, von Hand</td></tr>
+</tbody></table></div>
+<p>Zwischen zwei Zuständen genügt <b>einer</b> dieser Hebel:</p>
+<ol>
+<li><b>Schalter.</b> Roh gegen quantisiert, sauber gegen schmutzig: <a class="xref" href="#lw-schalter">B2-D-03</a>.</li>
+<li><b>DJ-Filter.</b> Acht Takte drehen, auf der Eins loslassen: <a class="xref" href="#lw-djfilter">B1-08</a>.</li>
+<li><b>Breakdown-Drone.</b> Takt weg, Filter auf: <a class="xref" href="#lw-split">B2-B-02</a>.</li>
+<li><b>Ein Tippen.</b> Ears, Gate-Ausgang → Samples II <span class="jack">TRIG 4</span>, ein fremdes Geräusch <span class="tag tag-p" id="pr-487">am Gerät prüfen</span>. Einmal pro Teil, nie zweimal gleich.</li>
+</ol>
+<p>Steckfertig in <a class="xref" href="#pw-bb-18">PW-BB-18</a>. Das Einüben regelt <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#k10-weg" target="_blank" rel="noopener">B1-10, Abschnitt 9</a>.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-03, Abschnitt 6 Eigene Variante"><p class="addon-label">Ziel: band3.html, B3-03, Abschnitt 6</p>
+<h4 id="lw-mikro">Variante: die Hook, die in keiner Tonleiter steht</h4>
+<p>µTuring sperren, LENGTH 4 bis 6, Ausgang ohne Quantizer direkt an die Tonhöhe. Die ersten vier Runden klingt es falsch, danach wie eine Hook: Die Wiederholung gibt ihr recht. SCALE auf 9 Uhr, sonst springt sie zu weit. Leg nichts Gestimmtes daneben; Kick, Rauschen und die Trommel aus <a class="xref" href="#pw-kl-08">PW-KL-08</a> reichen.</p>
+</div>
+
+<div class="addon-ziel" data-ziel="band3.html · #b3-05, Abschnitt 5, nach „Drei Wege zur Hypnose“ (A4)"><p class="addon-label">Ziel: band3.html, B3-05, Abschnitt 5, nach A4</p>
+<h4 id="lw-berlin">Berlin School: drei Kniffe beim Phrasieren</h4>
+<ul>
+<li><b>Löcher lassen.</b> Zwei Takte spielen, zwei Takte still. Eine zweite Folge antwortet in der Lücke.</li>
+<li><b>Treffpunkte prüfen.</b> Bei zwei verschieden langen Folgen zählt, was gleichzeitig klingt. Steht dort ein Halbton, ändere den Ton in der zweiten Folge. 8 gegen 6 Schritte treffen sich alle 24.</li>
+<li><b>Ins Echo hinein aufhören.</b> Letzte Runde ins Takt-Echo spielen, Sequencer aus, zerfallen lassen: <a class="xref" href="#lw-looper">B1-08</a>.</li>
+</ul>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach PW-BB-17"><p class="addon-label">Ziel: werkstatt.html, Reihe Brot und Butter, nach PW-BB-17</p>
+<article class="sample" id="pw-bb-18">
+<span class="sid">PW-BB-18 · Brot und Butter · Live</span>
+<h3>Live-Jam-Techno mit zwei Schaltern</h3>
+<p class="mono muted pw-born">Karte #45 · seit 24.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Nero Di Seppia, Free Tribe (As’teka) und Stazma</p>
+<div class="facts">
+<div><b>26 Kabel</b><span>10 Audio, 7 CV, 9 Trigger</span></div>
+<div><b>4 Stufen</b><span>Stufe 2 ist schon ein Stück</span></div>
+<div><b>128 BPM</b><span>alles trifft sich alle 40 Sechzehntel</span></div>
+</div>
+<p>Vier Rollen, mehr nicht: Kick, Hi-Hats, eine Stimme, ein Störer. Die Stimme läuft doppelt, einmal als Trommel und einmal als Drone. Alles geht durch denselben DJ-Filter. Du spielst keine Noten, Du legst Schalter um.</p>
+<h4 id="lw-plan-t">Patchplan</h4>
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppbb18">
+<button type="button" data-stage="D" aria-pressed="true">1 · Boden und Luft</button>
+<button type="button" data-stage="V" aria-pressed="false">2 · Stimme als Trommel</button>
+<button type="button" data-stage="F" aria-pressed="false">3 · Stimme als Drone</button>
+<button type="button" data-stage="S" aria-pressed="false">4 · Schalter</button>
+</div>
+<figure>
+<div class="sv" id="ppbb18"><svg class="pp" viewBox="0 0 1080 820" role="img" aria-label="Patchplan PW-BB-18 in vier Stufen; alle Kabel stehen in der Liste darunter.">
+<g class="mod" data-st="D V F S">
+<rect class="m" x="20" y="20" width="140" height="194" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">Takt und Kick</text>
+<circle class="jk o" cx="145" cy="88" r="7"/>
+<text class="jl" x="133" y="92" text-anchor="end">CLOCK OUT</text>
+<circle class="jk o" cx="145" cy="121" r="7"/>
+<text class="jl" x="133" y="125" text-anchor="end">RESET OUT</text>
+<circle class="jk o" cx="145" cy="154" r="7"/>
+<text class="jl" x="133" y="158" text-anchor="end">DRUM 1</text>
+<circle class="jk o" cx="145" cy="187" r="7"/>
+<text class="jl" x="133" y="191" text-anchor="end">DRUM 7</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="225" y="20" width="165" height="194" rx="3"/>
+<text class="mt" x="237" y="44">Arythmatik</text>
+<text class="ms" x="237" y="60">Euklid</text>
+<circle class="jk" cx="240" cy="88" r="7"/>
+<text class="jl" x="252" y="92">CLK</text>
+<circle class="jk" cx="240" cy="121" r="7"/>
+<text class="jl" x="252" y="125">RST</text>
+<circle class="jk o" cx="375" cy="88" r="7"/>
+<text class="jl" x="363" y="92" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="375" cy="121" r="7"/>
+<text class="jl" x="363" y="125" text-anchor="end">OUT 2</text>
+<circle class="jk o" cx="375" cy="154" r="7"/>
+<text class="jl" x="363" y="158" text-anchor="end">OUT 3</text>
+<circle class="jk o" cx="375" cy="187" r="7"/>
+<text class="jl" x="363" y="191" text-anchor="end">OUT 4</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="640" y="20" width="185" height="194" rx="3"/>
+<text class="mt" x="652" y="44">Blck_Noir</text>
+<text class="ms" x="652" y="60">DJ-Filter THROTTLE</text>
+<circle class="jk" cx="655" cy="88" r="7"/>
+<text class="jl" x="667" y="92">BD</text>
+<circle class="jk" cx="655" cy="121" r="7"/>
+<text class="jl" x="667" y="125">CH</text>
+<circle class="jk" cx="655" cy="154" r="7"/>
+<text class="jl" x="667" y="158">OH</text>
+<circle class="jk" cx="655" cy="187" r="7"/>
+<text class="jl" x="667" y="191">AUX IN</text>
+<circle class="jk o" cx="810" cy="88" r="7"/>
+<text class="jl" x="798" y="92" text-anchor="end">STEREO</text>
+<circle class="jk o" cx="810" cy="121" r="7"/>
+<text class="jl" x="798" y="125" text-anchor="end">MONO</text>
+</g>
+<g class="mod" data-st="D V F S">
+<rect class="m" x="925" y="20" width="135" height="128" rx="3"/>
+<text class="mt" x="937" y="44">L6</text>
+<text class="ms" x="937" y="60">über Passivfader</text>
+<circle class="jk" cx="940" cy="88" r="7"/>
+<text class="jl" x="952" y="92">K5</text>
+<circle class="jk" cx="940" cy="121" r="7"/>
+<text class="jl" x="952" y="125">K4</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="20" y="275" width="140" height="128" rx="3"/>
+<text class="mt" x="32" y="299">µTuring</text>
+<text class="ms" x="32" y="315">LENGTH 5</text>
+<circle class="jk" cx="35" cy="343" r="7"/>
+<text class="jl" x="47" y="347">CLOCK</text>
+<circle class="jk o" cx="145" cy="376" r="7"/>
+<text class="jl" x="133" y="380" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="225" y="275" width="130" height="128" rx="3"/>
+<text class="mt" x="237" y="299">2×4 Mult B</text>
+<text class="ms" x="237" y="315">Tonhöhe</text>
+<circle class="jk" cx="240" cy="343" r="7"/>
+<text class="jl" x="252" y="347">IN</text>
+<circle class="jk o" cx="340" cy="376" r="7"/>
+<text class="jl" x="328" y="380" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="420" y="222" width="140" height="128" rx="3"/>
+<text class="mt" x="432" y="246">A-156</text>
+<text class="ms" x="432" y="262">Q1</text>
+<circle class="jk" cx="435" cy="290" r="7"/>
+<text class="jl" x="447" y="294">CV IN</text>
+<circle class="jk o" cx="545" cy="323" r="7"/>
+<text class="jl" x="533" y="327" text-anchor="end">CV OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="640" y="275" width="165" height="161" rx="3"/>
+<text class="mt" x="652" y="299">A-151 #1</text>
+<text class="ms" x="652" y="315">quantisiert · roh</text>
+<circle class="jk" cx="655" cy="343" r="7"/>
+<text class="jl" x="667" y="347">I/O 1</text>
+<circle class="jk" cx="655" cy="376" r="7"/>
+<text class="jl" x="667" y="380">I/O 2</text>
+<circle class="jk" cx="655" cy="409" r="7"/>
+<text class="jl" x="667" y="413">TRIG IN</text>
+<circle class="jk o" cx="790" cy="343" r="7"/>
+<text class="jl" x="778" y="347" text-anchor="end">O/I</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="20" y="435" width="140" height="128" rx="3"/>
+<text class="mt" x="32" y="459">281t</text>
+<text class="ms" x="32" y="475">Kanal 1</text>
+<circle class="jk" cx="35" cy="503" r="7"/>
+<text class="jl" x="47" y="507">TRIG 1</text>
+<circle class="jk o" cx="145" cy="536" r="7"/>
+<text class="jl" x="133" y="540" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="225" y="435" width="130" height="128" rx="3"/>
+<text class="mt" x="237" y="459">Cali</text>
+<text class="ms" x="237" y="475">Säge</text>
+<circle class="jk" cx="240" cy="503" r="7"/>
+<text class="jl" x="252" y="507">V/OCT</text>
+<circle class="jk o" cx="340" cy="536" r="7"/>
+<text class="jl" x="328" y="540" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="420" y="435" width="140" height="128" rx="3"/>
+<text class="mt" x="432" y="459">2×4 Mult A</text>
+<text class="ms" x="432" y="475">Split</text>
+<circle class="jk" cx="435" cy="503" r="7"/>
+<text class="jl" x="447" y="507">IN</text>
+<circle class="jk o" cx="545" cy="536" r="7"/>
+<text class="jl" x="533" y="540" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="640" y="470" width="165" height="128" rx="3"/>
+<text class="mt" x="652" y="494">DPLPG</text>
+<text class="ms" x="652" y="510">Trommel</text>
+<circle class="jk" cx="655" cy="538" r="7"/>
+<text class="jl" x="667" y="542">IN 1</text>
+<circle class="jk" cx="655" cy="571" r="7"/>
+<text class="jl" x="667" y="575">TRIG 1</text>
+<circle class="jk o" cx="790" cy="538" r="7"/>
+<text class="jl" x="778" y="542" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod off" data-st="V F S">
+<rect class="m" x="905" y="400" width="155" height="161" rx="3"/>
+<text class="mt" x="917" y="424">4× Mixer</text>
+<text class="ms" x="917" y="440">Trommel · Drone</text>
+<circle class="jk" cx="920" cy="468" r="7"/>
+<text class="jl" x="932" y="472">IN 1</text>
+<circle class="jk" cx="920" cy="501" r="7"/>
+<text class="jl" x="932" y="505">IN 2</text>
+<circle class="jk o" cx="1045" cy="534" r="7"/>
+<text class="jl" x="1033" y="538" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="F S">
+<rect class="m" x="225" y="640" width="130" height="95" rx="3"/>
+<text class="mt" x="237" y="664">øchd</text>
+<text class="ms" x="237" y="680">frei</text>
+<circle class="jk o" cx="340" cy="708" r="7"/>
+<text class="jl" x="328" y="712" text-anchor="end">8</text>
+</g>
+<g class="mod off" data-st="F S">
+<rect class="m" x="640" y="640" width="185" height="128" rx="3"/>
+<text class="mt" x="652" y="664">SURGES</text>
+<text class="ms" x="652" y="680">Drone</text>
+<circle class="jk" cx="655" cy="708" r="7"/>
+<text class="jl" x="667" y="712">IN 1</text>
+<circle class="jk" cx="655" cy="741" r="7"/>
+<text class="jl" x="667" y="745">FREQ CV</text>
+<circle class="jk o" cx="810" cy="708" r="7"/>
+<text class="jl" x="798" y="712" text-anchor="end">LOW PASS</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="20" y="640" width="140" height="95" rx="3"/>
+<text class="mt" x="32" y="664">Ears</text>
+<text class="ms" x="32" y="680">Fingertipp</text>
+<circle class="jk o" cx="145" cy="708" r="7"/>
+<text class="jl" x="133" y="712" text-anchor="end">GATE</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="420" y="640" width="140" height="161" rx="3"/>
+<text class="mt" x="432" y="664">A-151 #2</text>
+<text class="ms" x="432" y="680">sauber · schmutzig</text>
+<circle class="jk" cx="435" cy="708" r="7"/>
+<text class="jl" x="447" y="712">O/I</text>
+<circle class="jk" cx="435" cy="741" r="7"/>
+<text class="jl" x="447" y="745">TRIG IN</text>
+<circle class="jk o" cx="545" cy="774" r="7"/>
+<text class="jl" x="533" y="778" text-anchor="end">I/O 2</text>
+</g>
+<g class="mod off" data-st="S">
+<rect class="m" x="905" y="640" width="155" height="128" rx="3"/>
+<text class="mt" x="917" y="664">Lyra8-FX</text>
+<text class="ms" x="917" y="680">Verzerrung</text>
+<circle class="jk" cx="920" cy="708" r="7"/>
+<text class="jl" x="932" y="712">IN</text>
+<circle class="jk o" cx="1045" cy="741" r="7"/>
+<text class="jl" x="1033" y="745" text-anchor="end">MAIN OUT</text>
+</g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,88 C192.5,88 192.5,88 240,88"/><g class="badge trig"><circle cx="192.5" cy="88" r="11"/><text x="192.5" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,121 C192.5,121 192.5,121 240,121"/><g class="badge trig"><circle cx="209.6" cy="121" r="11"/><text x="209.6" y="125" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M145,154 C400,154 400,88 655,88"/><g class="badge trig"><circle cx="459.1" cy="106.6" r="11"/><text x="459.1" y="110.6" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M375,88 C515,88 515,121 655,121"/><g class="badge trig"><circle cx="559.2" cy="113.9" r="11"/><text x="559.2" y="117.9" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab trig" d="M375,121 C515,121 515,154 655,154"/><g class="badge trig"><circle cx="509.7" cy="136.3" r="11"/><text x="509.7" y="140.3" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="D V F S"><path class="cab audio" d="M810,88 C875,88 875,88 940,88"/><g class="badge audio"><circle cx="875" cy="88" r="11"/><text x="875" y="92" text-anchor="middle">6</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab trig" d="M375,154 C467.7,154 -57.7,343 35,343"/><g class="badge trig"><circle cx="205" cy="248.5" r="11"/><text x="205" y="252.5" text-anchor="middle">7</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M145,376 C192.5,376 192.5,343 240,343"/><g class="badge cv"><circle cx="192.5" cy="359.5" r="11"/><text x="192.5" y="363.5" text-anchor="middle">8</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M340,376 C387.5,376 387.5,290 435,290"/><g class="badge cv"><circle cx="387.5" cy="333" r="11"/><text x="387.5" y="337" text-anchor="middle">9</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M545,323 C600,323 600,343 655,343"/><g class="badge cv"><circle cx="600" cy="333" r="11"/><text x="600" y="337" text-anchor="middle">10</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M790,343 C879.2,343 150.8,503 240,503"/><g class="badge cv"><circle cx="515" cy="423" r="11"/><text x="515" y="427" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M340,536 C387.5,536 387.5,503 435,503"/><g class="badge audio"><circle cx="387.5" cy="519.5" r="11"/><text x="387.5" y="523.5" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M545,536 C600,536 600,538 655,538"/><g class="badge audio"><circle cx="600" cy="537" r="11"/><text x="600" y="541" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab trig" d="M375,187 C482.9,187 -72.9,503 35,503"/><g class="badge trig"><circle cx="301.3" cy="276.0" r="11"/><text x="301.3" y="280.0" text-anchor="middle">14</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab cv" d="M145,536 C400,536 400,571 655,571"/><g class="badge cv"><circle cx="480.6" cy="563.4" r="11"/><text x="480.6" y="567.4" text-anchor="middle">15</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M790,538 C855,538 855,468 920,468"/><g class="badge audio"><circle cx="852.6" cy="505.6" r="11"/><text x="852.6" y="509.6" text-anchor="middle">16</text></g></g>
+<g class="cg off" data-st="V F S"><path class="cab audio" d="M1045,534 C1156.6,534 543.4,187 655,187"/><g class="badge audio"><circle cx="868.8" cy="373.5" r="11"/><text x="868.8" y="377.5" text-anchor="middle">17</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M545,536 C600,536 600,708 655,708"/><g class="badge audio"><circle cx="606.2" cy="641.2" r="11"/><text x="606.2" y="645.2" text-anchor="middle">18</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab cv" d="M340,708 C497.5,708 497.5,741 655,741"/><g class="badge cv"><circle cx="497.5" cy="724.5" r="11"/><text x="497.5" y="728.5" text-anchor="middle">19</text></g></g>
+<g class="cg off" data-st="F S"><path class="cab audio" d="M810,708 C865,708 865,501 920,501"/><g class="badge audio"><circle cx="865" cy="604.5" r="11"/><text x="865" y="608.5" text-anchor="middle">20</text></g></g>
+<g class="cg off" data-st="S"><path class="cab cv" d="M340,376 C497.5,376 497.5,376 655,376"/><g class="badge cv"><circle cx="454.5" cy="376.0" r="11"/><text x="454.5" y="380.0" text-anchor="middle">21</text></g></g>
+<g class="cg off" data-st="S"><path class="cab trig" d="M145,708 C400,708 400,409 655,409"/><g class="badge trig"><circle cx="351.2" cy="613.4" r="11"/><text x="351.2" y="617.4" text-anchor="middle">22</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M810,121 C940,121 305,708 435,708"/><g class="badge audio"><circle cx="731.0" cy="286.4" r="11"/><text x="731.0" y="290.4" text-anchor="middle">23</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M545,774 C732.5,774 732.5,708 920,708"/><g class="badge audio"><circle cx="732.5" cy="741" r="11"/><text x="732.5" y="745" text-anchor="middle">24</text></g></g>
+<g class="cg off" data-st="S"><path class="cab audio" d="M1045,741 C1175,741 810,121 940,121"/><g class="badge audio"><circle cx="992.5" cy="431" r="11"/><text x="992.5" y="435" text-anchor="middle">25</text></g></g>
+<g class="cg off" data-st="S"><path class="cab trig" d="M145,187 C290,187 290,741 435,741"/><g class="badge trig"><circle cx="279.1" cy="422.6" r="11"/><text x="279.1" y="426.6" text-anchor="middle">26</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span></div>
+<figcaption class="ppcap" data-cap-D="Stufe 1: Kick, zwei Hi-Hats, ein Filter (1–6)." data-cap-V="Stufe 2: Die gelockte Folge klopft durch das DPLPG (7–17)." data-cap-F="Stufe 3: Derselbe Ton steht als Drone im Filter (18–20)." data-cap-S="Stufe 4: Schalter für die Tonhöhe und für den Schmutz (21–26).">Stufe 1: Kick, zwei Hi-Hats, ein Filter (1–6).</figcaption>
+</figure>
+<h4 id="p-pwbb18">Aufbau</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Arythmatik</b>: mGrids, Programm · <b>Blck_Noir</b>: Samples II, dann DJ-Filter im disting NT · <b>Cali</b>: 258t, Big-O · <b>SURGES</b>: Wasp · <b>281t</b>: Volcan, NANO SERRA · <b>øchd</b>: Egressus, wenn die Bewegung im Takt atmen soll · <b>Lyra8-FX</b>: Roboto</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm 128 BPM, <span class="jack">CLOCK OUT</span> × 1; DRUM 1 Hits auf 1, 5, 9, 13; DRUM 7 ein Hit alle 16 Takte · Arythmatik: Kanal 1 E(4,8) Offset 1, Kanal 2 E(2,8) Offset 2, Kanal 3 E(3,8), Kanal 4 E(2,5) · µTuring gesperrt, LENGTH 5 · A-156 Q1 Moll, sofern Jumper J1 gesetzt ist, sonst Halbtöne · beide A-151 auf zwei Schritte</div></div></li>
+</ol>
+<p class="mh">Stufe 1 · Boden und Luft</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">CLOCK OUT</span> → Arythmatik <span class="jack">CLK</span></div><div class="why">Sechzehntel.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Programm <span class="jack">RESET OUT</span> → Arythmatik <span class="jack">RST</span></div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → Blck_Noir, Bassdrum-Trigger</div><div class="why">Mit Kabel im Trigger ist der Taster der Kick ein Mute <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 1</span> → Blck_Noir, Closed-Hi-Hat</div><div class="why">Schritte 2, 4, 6, 8.</div></div></li>
+<li><span class="n trig">5</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 2</span> → Blck_Noir, Open-Hi-Hat</div><div class="why">Schritte 3 und 7, genau zwischen den Kicks. Die geschlossene schneidet sie danach ab <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Blck_Noir <span class="jack">STEREO OUT</span> → Passivfader → L6 <span class="jack">K5</span></div><div class="why">Effekt-Schalter nur bei den Hi-Hats an.</div></div></li>
+</ol>
+<p class="mh">Stufe 2 · Die Stimme als Trommel</p>
+<ol class="cables">
+<li><span class="n trig">7</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 3</span> → µTuring <span class="jack">CLOCK</span></div><div class="why">Drei Töne in acht Schritten.</div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">µTuring <span class="jack">OUT</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Mult B → A-156 <span class="jack">Q1 CV IN</span></div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">A-156 <span class="jack">Q1 CV OUT</span> → A-151 #1 <span class="jack">I/O 1</span></div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">A-151 #1 <span class="jack">O/I</span> → Cali <span class="jack">V/OCT</span></div></div></li>
+<li><span class="n audio">12</span><div class="r"><div class="route">Cali <span class="jack">OUT</span> → 2×4 Mult Teil A <span class="jack">IN</span></div></div></li>
+<li><span class="n audio">13</span><div class="r"><div class="route">Mult A → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n trig">14</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 4</span> → 281t <span class="jack">TRIG 1</span></div><div class="why">Zwei Schläge in fünf Schritten: die Stimme, die anders zählt.</div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div><div class="why">Kurz und mit vollen 10 V.</div></div></li>
+<li><span class="n audio">16</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → 4× Mixer <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">17</span><div class="r"><div class="route">4× Mixer <span class="jack">OUT</span> → Blck_Noir <span class="jack">AUX IN</span></div><div class="why">Ab hier läuft die Stimme durch THROTTLE. AUX TRIM erst zu. <span class="tag tag-p" id="pr-488">am Gerät prüfen</span></div></div></li>
+</ol>
+<p class="mh">Stufe 3 · Dieselbe Stimme als Drone</p>
+<ol class="cables">
+<li><span class="n audio">18</span><div class="r"><div class="route">Mult A → SURGES <span class="jack">IN 1</span></div></div></li>
+<li><span class="n cv">19</span><div class="r"><div class="route">øchd Ausgang 8 → SURGES <span class="jack">FREQ CV IN</span></div><div class="why">Sehr langsam, nie im Takt.</div></div></li>
+<li><span class="n audio">20</span><div class="r"><div class="route">SURGES <span class="jack">LOW PASS OUT</span> → 4× Mixer <span class="jack">IN 2</span></div></div></li>
+</ol>
+<p class="mh">Stufe 4 · Die Schalter</p>
+<ol class="cables">
+<li><span class="n cv">21</span><div class="r"><div class="route">Mult B → A-151 #1 <span class="jack">I/O 2</span></div><div class="why">Der rohe Weg, am A-156 vorbei.</div></div></li>
+<li><span class="n trig">22</span><div class="r"><div class="route">Ears, Gate-Ausgang → A-151 #1 <span class="jack">TRIG IN</span></div><div class="why">Einmal tippen: umgeschaltet.</div></div></li>
+<li><span class="n audio">23</span><div class="r"><div class="route">Blck_Noir <span class="jack">MONO OUT</span> → A-151 #2 <span class="jack">O/I</span></div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">A-151 #2 <span class="jack">I/O 2</span> → Lyra8-FX <span class="jack">IN</span></div><div class="why"><span class="jack">I/O 1</span> bleibt leer: Schritt 1 ist sauber.</div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">Lyra8-FX <span class="jack">MAIN OUT</span> → Passivfader → L6 <span class="jack">K4</span></div></div></li>
+<li><span class="n trig">26</span><div class="r"><div class="route">Programm <span class="jack">DRUM 7</span> → A-151 #2 <span class="jack">TRIG IN</span></div><div class="why">Alle 16 Takte kommt der Schmutz oder geht.</div></div></li>
+</ol>
+<p class="mh">Startwerte (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Die Kick trägt allein</td><td>Blck_Noir, Pegel Bassdrum</td><td>1 Uhr, unter 2 Uhr bleibt sie sauber</td></tr>
+<tr><td>Raum nur oben</td><td>CABIN PRESSURE</td><td>10 Uhr</td></tr>
+<tr><td>Alles offen</td><td>THROTTLE · FLAPS</td><td>12 Uhr · 8 Uhr</td></tr>
+<tr><td>Die Hook bleibt in einer Oktave</td><td>µTuring SCALE</td><td>9 bis 10 Uhr</td></tr>
+<tr><td>Ein Klopfen, kein Ton</td><td>281t ATTACK · DECAY 1</td><td>7 Uhr · 120 ms</td></tr>
+<tr><td>Die Drone schwingt, pfeift aber nicht</td><td>SURGES FREQ · RESO</td><td>10 Uhr · 1 Uhr</td></tr>
+<tr><td>Trommel vorn, Drone nur zu ahnen</td><td>4× Mixer 1 · 2</td><td>1 Uhr · 8 Uhr</td></tr>
+<tr><td>Schmutz unter dem Groove, nicht davor</td><td>L6 K4</td><td>halb so laut wie K5</td></tr>
+</tbody></table></div>
+<div class="check"><b>Kontrollpunkt</b> Stufe 1: THROTTLE nach links, und alles wird dumpf; nach rechts, und die Kick verschwindet. Stufe 2: Die Stimme klopft gegen die Kick und liegt nach zweieinhalb Takten wieder gleich. Stufe 3: Mixer 1 zu, 2 auf, und dieselbe Melodie steht als Drone im Raum. Stufe 4: Ein Tippen macht die Linie schief, das nächste wieder gerade.</div>
+<h4 id="lw-form">Eine Form für sechs Minuten</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Takte</th><th>Hand</th><th>Hebel</th></tr></thead><tbody>
+<tr><td>1–32</td><td>Kick und Hi-Hats, die Stimme kommt mit Mixer 1 herein</td><td>keiner</td></tr>
+<tr><td>33–80</td><td>Nur DECAY 1 und die Drone bewegen</td><td>Schmutz kommt und geht von selbst</td></tr>
+<tr><td>81–96</td><td>THROTTLE langsam nach rechts</td><td>DJ-Filter</td></tr>
+<tr><td>97–128</td><td>THROTTLE in die Mitte, Pegel der Kick zu, Kabel 7 ziehen, Mixer 1 zu, 2 auf, SURGES FREQ langsam auf</td><td>Breakdown-Drone</td></tr>
+<tr><td>129–192</td><td>Auf der Eins alles zurück, dazu ein Tippen auf die Ears</td><td>roh statt quantisiert</td></tr>
+</tbody></table></div>
+<h4 id="lw-var-t">Varianten</h4>
+<ol>
+<li><b>Hook ohne Tonleiter.</b> Kabel 9 und 10 weg, Kabel 21 an <span class="jack">I/O 1</span>. An <span class="jack">I/O 2</span> kommt eine feste Spannung vom Attenuverter: Tippen friert die Linie auf einem Ton ein.</li>
+<li><b>Ein Falter vor dem Split.</b> Cali <span class="jack">OUT</span> → Big-O <span class="jack">F.IN</span>, <span class="jack">FOLD</span> → Mult A. Der seltene Akzent aus <a class="xref" href="#lw-split">B2-B-02</a> kommt an den Fold-CV.</li>
+<li><b>Mit Samples II.</b> Dieselben Trigger, eigener Ausgang für die Kick. Den DJ-Filter übernimmt der disting NT.</li>
+<li><b>Eigene Kick.</b> Der Cali ist hier belegt; die Kick aus <a class="xref" href="#lw-kick">B1-07</a> geht dann mit einem selbstschwingenden SURGES.</li>
+</ol>
+<div class="fault">
+<details><summary>Die Stimme bleibt auf einem Ton</summary><ol>
+<li>A-151 #1 steht in Stufe 2 auf dem leeren Schritt. Einmal schalten, oder Kabel 21 schon jetzt stecken.</li>
+<li>µTuring steht rechts gesperrt auf lauter gleichen Bits: kurz öffnen, neu sperren.</li>
+</ol></details>
+<details><summary>Die Trommel kommt kaum durch</summary><ol>
+<li>Das DPLPG ist passiv. Erst Mixer 1, dann AUX TRIM weiter auf, nicht die Resonanz.</li>
+</ol></details>
+<details><summary>Es ist voll, aber es treibt nicht</summary><ol>
+<li>Zwei Stimmen kommen oft: <a class="xref" href="#lw-dichte">B1-07</a>. Drone zu oder Kanal 4 auf einen Hit.</li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#lw-dichte">B1-07</a> · <a class="xref" href="#lw-djfilter">B1-08</a> · <a class="xref" href="#lw-split">B2-B-02</a> · <a class="xref" href="#lw-schalter">B2-D-03</a> · <a class="xref" href="#lw-jam">B3-02</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-uturing" target="_blank" rel="noopener">MOD-µTuring</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-a-151" target="_blank" rel="noopener">MOD-A-151</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-dplpg" target="_blank" rel="noopener">MOD-DPLPG</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-arythmatik" target="_blank" rel="noopener">MOD-Arythmatik</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-klassik, nach PW-KL-07"><p class="addon-label">Ziel: werkstatt.html, Reihe Klassiker, nach PW-KL-07</p>
+<article class="sample" id="pw-kl-08">
+<span class="sid">PW-KL-08 · Klassiker · West Coast</span>
+<h3>Buchla-DFAM: Trommel aus drei Modulen</h3>
+<p class="mono muted pw-born">Karte #46 · seit 24.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Stazma, Having fun with a mini Buchla based eurorack system</p>
+<div class="facts">
+<div><b>14 Kabel</b><span>4 Audio, 7 CV, 3 Gate</span></div>
+<div><b>2 Stufen</b><span>erst Trommel, dann Metall</span></div>
+<div><b>120 BPM</b><span>acht Schritte, ein halber Takt</span></div>
+</div>
+<p>Der Moog DFAM ist acht Schritte, zwei Oszillatoren, etwas FM und eine Hüllkurve. All das hast Du schon. Der Unterschied: Statt eines Filters formt hier ein Low Pass Gate den Ton, und das klingt nach Fell statt nach Maschine. Das Bongo aus <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-08" target="_blank" rel="noopener">PW-KL-04</a> spielt einen Ton; hier hat jeder Schritt eine eigene Höhe und eine eigene Länge.</p>
+<h4 id="lw-plan-b">Patchplan</h4>
+<div class="stages" role="group" aria-label="Stufe anzeigen" data-for="ppkl08">
+<button type="button" data-stage="A" aria-pressed="true">1 · Trommel</button>
+<button type="button" data-stage="M" aria-pressed="false">2 · Metall und Länge</button>
+</div>
+<figure>
+<div class="sv" id="ppkl08"><svg class="pp" viewBox="0 0 1080 470" role="img" aria-label="Patchplan PW-KL-08 in zwei Stufen; alle Kabel stehen in der Liste darunter.">
+<g class="mod" data-st="A M">
+<rect class="m" x="20" y="20" width="150" height="161" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">acht Schritte</text>
+<circle class="jk o" cx="155" cy="88" r="7"/>
+<text class="jl" x="143" y="92" text-anchor="end">SEQ.1 GATE</text>
+<circle class="jk o" cx="155" cy="121" r="7"/>
+<text class="jl" x="143" y="125" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="155" cy="154" r="7"/>
+<text class="jl" x="143" y="158" text-anchor="end">SEQ.1 CV</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="245" y="20" width="130" height="128" rx="3"/>
+<text class="mt" x="257" y="44">2×4 Mult B</text>
+<text class="ms" x="257" y="60">Gate</text>
+<circle class="jk" cx="260" cy="88" r="7"/>
+<text class="jl" x="272" y="92">IN</text>
+<circle class="jk o" cx="360" cy="121" r="7"/>
+<text class="jl" x="348" y="125" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="450" y="20" width="185" height="161" rx="3"/>
+<text class="mt" x="462" y="44">281t</text>
+<text class="ms" x="462" y="60">Schlag · Tonsturz</text>
+<circle class="jk" cx="465" cy="88" r="7"/>
+<text class="jl" x="477" y="92">TRIG 1</text>
+<circle class="jk" cx="465" cy="121" r="7"/>
+<text class="jl" x="477" y="125">TRIG 2</text>
+<circle class="jk" cx="465" cy="154" r="7"/>
+<text class="jl" x="477" y="158">DECAY CV 1</text>
+<circle class="jk o" cx="620" cy="88" r="7"/>
+<text class="jl" x="608" y="92" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="620" cy="121" r="7"/>
+<text class="jl" x="608" y="125" text-anchor="end">OUT 2</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="710" y="20" width="165" height="128" rx="3"/>
+<text class="mt" x="722" y="44">DPLPG</text>
+<text class="ms" x="722" y="60">Fell</text>
+<circle class="jk" cx="725" cy="88" r="7"/>
+<text class="jl" x="737" y="92">TRIG 1</text>
+<circle class="jk" cx="725" cy="121" r="7"/>
+<text class="jl" x="737" y="125">IN 1</text>
+<circle class="jk o" cx="860" cy="88" r="7"/>
+<text class="jl" x="848" y="92" text-anchor="end">OUT 1</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="945" y="20" width="115" height="95" rx="3"/>
+<text class="mt" x="957" y="44">L6</text>
+<text class="ms" x="957" y="60"></text>
+<circle class="jk" cx="960" cy="88" r="7"/>
+<text class="jl" x="972" y="92">K3</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="245" y="232" width="165" height="128" rx="3"/>
+<text class="mt" x="257" y="256">A-185-2</text>
+<text class="ms" x="257" y="272">Folge + Tonsturz</text>
+<circle class="jk" cx="260" cy="300" r="7"/>
+<text class="jl" x="272" y="304">IN 1</text>
+<circle class="jk" cx="260" cy="333" r="7"/>
+<text class="jl" x="272" y="337">IN 2</text>
+<circle class="jk o" cx="395" cy="300" r="7"/>
+<text class="jl" x="383" y="304" text-anchor="end">OUT</text>
+</g>
+<g class="mod" data-st="A M">
+<rect class="m" x="480" y="232" width="185" height="128" rx="3"/>
+<text class="mt" x="492" y="256">258t</text>
+<text class="ms" x="492" y="272">OSC 1 · OSC 2</text>
+<circle class="jk" cx="495" cy="300" r="7"/>
+<text class="jl" x="507" y="304">1V/OCT 1</text>
+<circle class="jk" cx="495" cy="333" r="7"/>
+<text class="jl" x="507" y="337">FM 1</text>
+<circle class="jk o" cx="650" cy="300" r="7"/>
+<text class="jl" x="638" y="304" text-anchor="end">OUT 1</text>
+<circle class="jk o" cx="650" cy="333" r="7"/>
+<text class="jl" x="638" y="337" text-anchor="end">OUT 2</text>
+</g>
+<g class="mod off" data-st="M">
+<rect class="m" x="20" y="300" width="150" height="128" rx="3"/>
+<text class="mt" x="32" y="324">2×4 Mult A</text>
+<text class="ms" x="32" y="340">CV</text>
+<circle class="jk" cx="35" cy="368" r="7"/>
+<text class="jl" x="47" y="372">IN</text>
+<circle class="jk o" cx="155" cy="401" r="7"/>
+<text class="jl" x="143" y="405" text-anchor="end">OUT</text>
+</g>
+<g class="mod off" data-st="M">
+<rect class="m" x="740" y="300" width="185" height="128" rx="3"/>
+<text class="mt" x="752" y="324">FOUR PLAY</text>
+<text class="ms" x="752" y="340">Dosis der FM</text>
+<circle class="jk" cx="755" cy="368" r="7"/>
+<text class="jl" x="767" y="372">IN 1</text>
+<circle class="jk" cx="755" cy="401" r="7"/>
+<text class="jl" x="767" y="405">CV IN 1</text>
+<circle class="jk o" cx="910" cy="368" r="7"/>
+<text class="jl" x="898" y="372" text-anchor="end">OUT 1</text>
+</g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M155,88 C207.5,88 207.5,88 260,88"/><g class="badge gate"><circle cx="207.5" cy="88" r="11"/><text x="207.5" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M360,121 C412.5,121 412.5,88 465,88"/><g class="badge gate"><circle cx="412.5" cy="104.5" r="11"/><text x="412.5" y="108.5" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="A M"><path class="cab gate" d="M360,121 C412.5,121 412.5,121 465,121"/><g class="badge gate"><circle cx="439.0" cy="121" r="11"/><text x="439.0" y="125" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M620,88 C672.5,88 672.5,88 725,88"/><g class="badge cv"><circle cx="672.5" cy="88" r="11"/><text x="672.5" y="92" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M620,121 C711.5,121 168.5,300 260,300"/><g class="badge cv"><circle cx="406.3" cy="223.9" r="11"/><text x="406.3" y="227.9" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M155,121 C207.5,121 207.5,333 260,333"/><g class="badge cv"><circle cx="207.5" cy="227" r="11"/><text x="207.5" y="231" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="A M"><path class="cab cv" d="M395,300 C445,300 445,300 495,300"/><g class="badge cv"><circle cx="445" cy="300" r="11"/><text x="445" y="304" text-anchor="middle">7</text></g></g>
+<g class="cg" data-st="A M"><path class="cab audio" d="M650,300 C695,300 680,121 725,121"/><g class="badge audio"><circle cx="687.5" cy="210.5" r="11"/><text x="687.5" y="214.5" text-anchor="middle">8</text></g></g>
+<g class="cg" data-st="A M"><path class="cab audio" d="M860,88 C910,88 910,88 960,88"/><g class="badge audio"><circle cx="910" cy="88" r="11"/><text x="910" y="92" text-anchor="middle">9</text></g></g>
+<g class="cg off" data-st="M"><path class="cab audio" d="M650,333 C702.5,333 702.5,368 755,368"/><g class="badge audio"><circle cx="702.5" cy="350.5" r="11"/><text x="702.5" y="354.5" text-anchor="middle">10</text></g></g>
+<g class="cg off" data-st="M"><path class="cab audio" d="M910,368 C984.2,368 420.8,333 495,333"/><g class="badge audio"><circle cx="839.1" cy="360.4" r="11"/><text x="839.1" y="364.4" text-anchor="middle">11</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,154 C250.7,154 -60.7,368 35,368"/><g class="badge cv"><circle cx="95" cy="261" r="11"/><text x="95" y="265" text-anchor="middle">12</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,401 C310,401 310,154 465,154"/><g class="badge cv"><circle cx="321.7" cy="259.0" r="11"/><text x="321.7" y="263.0" text-anchor="middle">13</text></g></g>
+<g class="cg off" data-st="M"><path class="cab cv" d="M155,401 C455,401 455,401 755,401"/><g class="badge cv"><circle cx="455" cy="401" r="11"/><text x="455" y="405" text-anchor="middle">14</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span></div>
+<figcaption class="ppcap" data-cap-A="Stufe 1: Ein Oszillator, zwei Hüllkurven, ein Low Pass Gate (1–9)." data-cap-M="Stufe 2: Eine CV-Spur macht Schläge länger und metallischer (10–14).">Stufe 1: Ein Oszillator, zwei Hüllkurven, ein Low Pass Gate (1–9).</figcaption>
+</figure>
+<h4 id="p-pwkl08">Aufbau</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b>: Leo Leo, Reihe A für die Höhe, Reihe B für die Länge · <b>258t</b>: Cali + Big-O · <b>281t</b>: Volcan, NANO SERRA · <b>DPLPG</b>: SEM + FOUR PLAY</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm 120 BPM, SEQ.1 Länge 8, sechs Noten, zwei Pausen, CV-Spur mit zwei hohen Werten · 281t Kanal 1 und 2 auf Transient · A-185-2: IN 1 und IN 2 auf addieren · 258t: SHAPE 1 und 2 ganz links</div></div></li>
+</ol>
+<p class="mh">Stufe 1 · Trommel</p>
+<ol class="cables">
+<li><span class="n gate">1</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 GATE</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n gate">3</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 2</span></div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div><div class="why">Der Schlag, ungeschwächt mit 10 V.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <span class="jack">OUT 2</span> → A-185-2 <span class="jack">IN 1</span></div><div class="why">Lev.1 ist der Abschwächer für den Sturz der Tonhöhe. <span class="tag tag-p" id="pr-489">am Gerät prüfen</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → A-185-2 <span class="jack">IN 2</span></div></div></li>
+<li><span class="n cv">7</span><div class="r"><div class="route">A-185-2 <span class="jack">OUT</span> → 258t OSC 1 <span class="jack">1V/OCT</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">258t OSC 1 <span class="jack">OUT</span> → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → Passivfader → L6 <span class="jack">K3</span></div><div class="why">Trocken. Raum erst, wenn der Groove steht.</div></div></li>
+</ol>
+<p class="mh">Stufe 2 · Metall und Länge</p>
+<ol class="cables">
+<li><span class="n audio">10</span><div class="r"><div class="route">258t OSC 2 <span class="jack">OUT</span> → FOUR PLAY <span class="jack">IN 1</span></div><div class="why">LEVEL 1 ganz zu.</div></div></li>
+<li><span class="n audio">11</span><div class="r"><div class="route">FOUR PLAY <span class="jack">OUT 1</span> → 258t, FM-Eingang von OSC 1</div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 CV</span> → 2×4 Mult Teil A <span class="jack">IN</span></div><div class="why">Eine Spur für zwei Ziele.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Mult A → 281t <span class="jack">DECAY CV 1</span></div><div class="why">Hohe Werte klingen länger. <span class="tag tag-p" id="pr-490">am Gerät prüfen</span></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Mult A → FOUR PLAY <span class="jack">CV IN 1</span></div><div class="why">Dieselben Schritte klingen metallischer.</div></div></li>
+</ol>
+<p class="mh">Startwerte (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Tom, nicht Bass</td><td>258t FREQ 1</td><td>etwa 90 Hz auf der tiefsten Note</td></tr>
+<tr><td>Der Anschlag knallt, ohne zu singen</td><td>281t DECAY 2 · A-185-2 Lev.1</td><td>40 ms · etwa eine Oktave</td></tr>
+<tr><td>Kurz mit einzelnen langen Schlägen</td><td>281t ATTACK · DECAY 1</td><td>7 Uhr · 80 ms</td></tr>
+<tr><td>Blech nur auf den betonten Schritten</td><td>258t FREQ 2 · FM-Regler OSC 1</td><td>krumm, etwa Faktor 1,4 · 2 Uhr (bipolar)</td></tr>
+</tbody></table></div>
+<div class="check"><b>Kontrollpunkt</b> Stufe 1: Sechs Schläge, und jeder wird beim Ausklingen dumpfer statt nur leiser. Stufe 2: Zwei davon stechen als langes Blech heraus. Dreh FREQ 2 im Spiel: Die Trommel bleibt, wo sie ist, nur das Metall wandert.</div>
+<h4 id="lw-var-b">Varianten</h4>
+<ol>
+<li><b>Fell mit Teppich.</b> A-118-2 <span class="jack">C NOISE</span> → DPLPG <span class="jack">IN 2</span> · Mult B → 281t <span class="jack">TRIG 3</span>, <span class="jack">OUT 3</span> → DPLPG <span class="jack">TRIG 2</span> · <span class="jack">OUT 2</span> auf einen eigenen Fader.</li>
+<li><b>Ketten statt Schritte.</b> 281t <span class="jack">PULSE OUT 1</span> → <span class="jack">TRIG 2</span>: Der Tonsturz kommt erst nach dem Schlag, die Trommel fällt um.</li>
+<li><b>Industrial.</b> DPLPG <span class="jack">OUT 1</span> → Roboto oder Lyra8-FX, dann erst zum Fader.</li>
+<li><b>Zufall an der Länge.</b> Chaos <span class="jack">X1</span> über einen Attenuverter statt <span class="jack">SEQ.1 CV</span>.</li>
+</ol>
+<div class="fault">
+<details><summary>Alle Schläge klingen gleich lang</summary><ol>
+<li>DECAY 1 steht schon zu weit auf. Von ganz links kommen, dann wirkt die CV.</li>
+</ol></details>
+<details><summary>Es piept statt zu klopfen</summary><ol>
+<li>Lev.1 zurück und DECAY 2 kürzer. Danach SHAPE 1 ganz nach links.</li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#lw-west">B2-B-02</a> · <a class="xref" href="#lw-kick">B1-07</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-07" target="_blank" rel="noopener">PW-KL-03</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#kwp-08" target="_blank" rel="noopener">PW-KL-04</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-258t" target="_blank" rel="noopener">MOD-258t</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-281t" target="_blank" rel="noopener">MOD-281t</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-dplpg" target="_blank" rel="noopener">MOD-DPLPG</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="werkstatt.html · Ende von #pw-bub, nach PW-BB-18"><p class="addon-label">Ziel: werkstatt.html, Reihe Brot und Butter, nach PW-BB-18</p>
+<article class="sample" id="pw-bb-19">
+<span class="sid">PW-BB-19 · Brot und Butter · Stimmen und Flächen</span>
+<h3>Rings in den Granular, offen und versteckt</h3>
+<p class="mono muted pw-born">Karte #47 · seit 24.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach The Unperson, Rings into Clouds und Exploring the hidden modes</p>
+<div class="facts">
+<div><b>7 Kabel</b><span>4 Audio, 1 CV, 1 Gate, 1 Trigger</span></div>
+<div><b>3 Spielweisen</b><span>Freeze, fremdes Signal, Drone</span></div>
+<div><b>60 BPM</b><span>ein Anschlag alle zwei Takte</span></div>
+</div>
+<p>Rings schlägt an, der Granular-Prozessor hält fest, was davon übrig bleibt. Hier steht der Beads, wie im Buch. Steckt bei Dir der Skies, bleiben die Kabel gleich: POSITION ist dann TIME, TEXTURE ist SHAPE, BLEND ist DRY/WET.</p>
+<h4 id="lw-plan-r">Patchplan</h4>
+<figure>
+<div class="sv" id="ppbb19"><svg class="pp" viewBox="0 0 1080 205" role="img" aria-label="Patchplan PW-BB-19; alle Kabel stehen in der Liste darunter.">
+<g class="mod" data-st="A">
+<rect class="m" x="20" y="20" width="150" height="161" rx="3"/>
+<text class="mt" x="32" y="44">Programm</text>
+<text class="ms" x="32" y="60">Anschlag und Ton</text>
+<circle class="jk o" cx="155" cy="88" r="7"/>
+<text class="jl" x="143" y="92" text-anchor="end">DRUM 1</text>
+<circle class="jk o" cx="155" cy="121" r="7"/>
+<text class="jl" x="143" y="125" text-anchor="end">SEQ.1 PITCH</text>
+<circle class="jk o" cx="155" cy="154" r="7"/>
+<text class="jl" x="143" y="158" text-anchor="end">SEQ.2 GATE</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="300" y="20" width="185" height="128" rx="3"/>
+<text class="mt" x="312" y="44">Rings</text>
+<text class="ms" x="312" y="60">vier Stimmen</text>
+<circle class="jk" cx="315" cy="88" r="7"/>
+<text class="jl" x="327" y="92">STRUM</text>
+<circle class="jk" cx="315" cy="121" r="7"/>
+<text class="jl" x="327" y="125">V/OCT</text>
+<circle class="jk o" cx="470" cy="88" r="7"/>
+<text class="jl" x="458" y="92" text-anchor="end">ODD</text>
+<circle class="jk o" cx="470" cy="121" r="7"/>
+<text class="jl" x="458" y="125" text-anchor="end">EVEN</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="610" y="20" width="185" height="161" rx="3"/>
+<text class="mt" x="622" y="44">Beads</text>
+<text class="ms" x="622" y="60">oder Skies</text>
+<circle class="jk" cx="625" cy="88" r="7"/>
+<text class="jl" x="637" y="92">IN L</text>
+<circle class="jk" cx="625" cy="121" r="7"/>
+<text class="jl" x="637" y="125">IN R</text>
+<circle class="jk" cx="625" cy="154" r="7"/>
+<text class="jl" x="637" y="158">FREEZE</text>
+<circle class="jk o" cx="780" cy="88" r="7"/>
+<text class="jl" x="768" y="92" text-anchor="end">OUT L</text>
+<circle class="jk o" cx="780" cy="121" r="7"/>
+<text class="jl" x="768" y="125" text-anchor="end">OUT R</text>
+</g>
+<g class="mod" data-st="A">
+<rect class="m" x="925" y="20" width="135" height="128" rx="3"/>
+<text class="mt" x="937" y="44">L6</text>
+<text class="ms" x="937" y="60">über Passivfader</text>
+<circle class="jk" cx="940" cy="88" r="7"/>
+<text class="jl" x="952" y="92">K1</text>
+<circle class="jk" cx="940" cy="121" r="7"/>
+<text class="jl" x="952" y="125">K2</text>
+</g>
+<g class="cg" data-st="A"><path class="cab trig" d="M155,88 C235,88 235,88 315,88"/><g class="badge trig"><circle cx="235" cy="88" r="11"/><text x="235" y="92" text-anchor="middle">1</text></g></g>
+<g class="cg" data-st="A"><path class="cab cv" d="M155,121 C235,121 235,121 315,121"/><g class="badge cv"><circle cx="194.7" cy="121.0" r="11"/><text x="194.7" y="125.0" text-anchor="middle">2</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M470,88 C547.5,88 547.5,88 625,88"/><g class="badge audio"><circle cx="547.5" cy="88" r="11"/><text x="547.5" y="92" text-anchor="middle">3</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M470,121 C547.5,121 547.5,121 625,121"/><g class="badge audio"><circle cx="508.4" cy="121.0" r="11"/><text x="508.4" y="125.0" text-anchor="middle">4</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M780,88 C860,88 860,88 940,88"/><g class="badge audio"><circle cx="860" cy="88" r="11"/><text x="860" y="92" text-anchor="middle">5</text></g></g>
+<g class="cg" data-st="A"><path class="cab audio" d="M780,121 C860,121 860,121 940,121"/><g class="badge audio"><circle cx="819.7" cy="121.0" r="11"/><text x="819.7" y="125.0" text-anchor="middle">6</text></g></g>
+<g class="cg" data-st="A"><path class="cab gate" d="M155,154 C390,154 390,154 625,154"/><g class="badge gate"><circle cx="390" cy="154" r="11"/><text x="390" y="158" text-anchor="middle">7</text></g></g>
+</svg></div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span></div>
+<figcaption class="ppcap">Sieben Kabel. Alles andere passiert an den Reglern.</figcaption>
+</figure>
+<h4 id="p-pwbb19">Aufbau</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Rings</b>: Elements · <b>Beads</b>: Skies, disting NT Granulator · <b>Programm</b>: OTF, µYarns</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm 60 BPM, DRUM 1 ein Hit alle zwei Takte, SEQ.1 mit drei Tönen, SEQ.2 ein langes Gate alle acht Takte · Rings: vier Stimmen, Resonator nach Wahl</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → Rings <span class="jack">STRUM</span></div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → Rings <span class="jack">V/OCT</span></div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Rings <span class="jack">ODD</span> → Beads <span class="jack">IN L</span></div><div class="why">Eingangspegel erst klein. Rings kann laut werden. <span class="tag tag-p" id="pr-491">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Rings <span class="jack">EVEN</span> → Beads <span class="jack">IN R</span></div></div></li>
+<li><span class="n audio">5</span><div class="r"><div class="route">Beads <span class="jack">OUT L</span> → Passivfader → L6 <span class="jack">K1</span></div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">Beads <span class="jack">OUT R</span> → Passivfader → L6 <span class="jack">K2</span></div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <span class="jack">SEQ.2 GATE</span> → Beads <span class="jack">FREEZE</span></div><div class="why">Solange das Gate steht, steht die Wolke. Von Hand geht es mit dem Taster.</div></div></li>
+</ol>
+<p class="mh">Drei Spielweisen</p>
+<div class="tbl w"><table>
+<thead><tr><th>Weise</th><th>Umbau</th><th>Ziel</th></tr></thead><tbody>
+<tr><td><b>Freeze</b></td><td>Kabel 1 bis 7. Mitten im Ausklang einfrieren, dann neue Töne darüber spielen</td><td>Ein Akkord steht, der nächste entsteht</td></tr>
+<tr><td><b>Fremdes Signal</b></td><td>Kabel 1 weg, Ears oder Samples II → Rings <span class="jack">IN</span></td><td>Jedes Klopfen bekommt eine Tonhöhe</td></tr>
+<tr><td><b>Drone</b></td><td>Rauschen aus dem A-118-2, sehr leise → Rings <span class="jack">IN</span>, DAMPING weit auf, SIZE groß</td><td>Die Fläche trägt sich selbst, ohne Anschlag</td></tr>
+</tbody></table></div>
+<p class="mh">Die versteckte Engine</p>
+<p>Klappt der Handgriff aus <a class="xref" href="#lw-rings">B2-B-04</a>, bleiben alle Kabel stecken. <span class="jack">STRUM</span> löst jetzt Akkorde aus, STRUCTURE wählt sie. DAMPING ganz rechts, und Du brauchst Kabel 1 nicht mehr. Klappt er nicht, ist die Karte trotzdem vollständig.</p>
+<p class="mh">Startwerte (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Der Ton überlebt bis zum nächsten</td><td>Rings DAMPING</td><td>2 Uhr</td></tr>
+<tr><td>Saite, kein Blech</td><td>Rings STRUCTURE · BRIGHTNESS</td><td>10 Uhr · 11 Uhr</td></tr>
+<tr><td>Eine Wolke, in der Du den Anschlag noch erkennst</td><td>Beads SIZE · DENSITY</td><td>2 Uhr · 2 Uhr</td></tr>
+<tr><td>Anschlag vorn, Wolke dahinter</td><td>Beads DRY/WET · REVERB</td><td>12 Uhr · 10 Uhr</td></tr>
+</tbody></table></div>
+<div class="check"><b>Kontrollpunkt</b> Der Klang ist breit, weil die Töne abwechselnd links und rechts ankommen. Beim Einfrieren hört der letzte Ton nicht auf, und der nächste liegt darüber, trocken und klar. Zieh Kabel 4: Jede zweite Note fehlt.</div>
+<h4 id="lw-var-r">Varianten</h4>
+<ol>
+<li><b>Vokal-Filter.</b> Versteckte Engine, Effekt auf Formant, Blck_Noir <span class="jack">MONO OUT</span> → Rings <span class="jack">IN</span>, øchd → CV von POSITION. Die Drums sprechen. <span class="tag tag-p" id="pr-492">am Gerät prüfen</span></li>
+<li><b>Organisch statt getaktet.</b> øchd Ausgang 7 → Rings <span class="jack">STRUM</span> statt Kabel 1: Ein Anschlag kommt, wenn er kommt. <span class="tag tag-p" id="pr-493">am Gerät prüfen</span></li>
+</ol>
+<div class="fault">
+<details><summary>Die Wolke rauscht oder zerrt</summary><ol>
+<li>Eingangspegel am Granular zurück, bis die LED nur bei Anschlägen aufleuchtet.</li>
+</ol></details>
+<details><summary>Freeze klingt leer</summary><ol>
+<li>Zu spät eingefroren: Der Puffer enthält nur noch den Ausklang. TIME nach rechts greift weiter zurück.</li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#lw-rings">B2-B-04</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#lab-04" target="_blank" rel="noopener">PW-LBE-04</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/alle/#pw-bb-14" target="_blank" rel="noopener">PW-BB-14</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-rings" target="_blank" rel="noopener">MOD-Rings</a> · <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/#mp-beads" target="_blank" rel="noopener">MOD-Beads</a></p>
+</article>
+</div>
+
+<div class="addon-ziel" data-ziel="pruefen.html · nach den Marken aus A6"><p class="addon-label">Ziel: pruefen.html, Anhang B</p>
+<h4 id="lw-pruef" class="pr-h">Live-Jam und West Coast · siebzehn Prüfmarken</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="477"><span>Kick aus dem freilaufenden Cali: Stört der wechselnde Klick, oder macht er die Kick lebendig?</span></label> <a class="pr-go" href="#pr-477" aria-label="zur Stelle 477">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="478"><span>Blck_Noir: Effekt-Schalter nur an den Hi-Hats. Bleibt die Kick wirklich trocken, auch an MONO OUT?</span></label> <a class="pr-go" href="#pr-478" aria-label="zur Stelle 478">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="479"><span>Blck_Noir AUX IN: Läuft das Signal durch THROTTLE, kommt es an beiden Summen an, und wie breit ist die neutrale Mitte?</span></label> <a class="pr-go" href="#pr-479" aria-label="zur Stelle 479">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="480"><span>Morphor Echo, ein Takt bei 128 BPM: Stellung von FEEDBACK kurz vor dem Aufschaukeln, und nach wie vielen Runden ist der Klang nur noch dumpf?</span></label> <a class="pr-go" href="#pr-480" aria-label="zur Stelle 480">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="481"><span>disting NT, Augustus Loop am Takt des Programm: Bleibt der Loop über mehrere Minuten in der Zeit?</span></label> <a class="pr-go" href="#pr-481" aria-label="zur Stelle 481">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="482"><span>DPLPG direkt mit 5 V aus Arythmatik und Pulses, dann über den 281t: Öffnet es genug, und wie groß ist der Unterschied?</span></label> <a class="pr-go" href="#pr-482" aria-label="zur Stelle 482">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="483"><span>A-138f mit zwei Tonhöhen: Flattert der Penrose beim langsamen Blenden, und kommt am Anschlag die Folge ohne Verstimmung an?</span></label> <a class="pr-go" href="#pr-483" aria-label="zur Stelle 483">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="484"><span>Tunefish Rings: Hat er die kleinen CV-Regler, und startet der Handgriff die zweite Engine? Welcher Taster?</span></label> <a class="pr-go" href="#pr-484" aria-label="zur Stelle 484">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="485"><span>A-151 mit Audio: Knackt es beim Umschalten, und ist der leere Schritt wirklich still?</span></label> <a class="pr-go" href="#pr-485" aria-label="zur Stelle 485">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="486"><span>Ears-Gate an A-151 TRIG IN: Schaltet ein Tippen genau einmal, oder prellt es?</span></label> <a class="pr-go" href="#pr-486" aria-label="zur Stelle 486">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="487"><span>Ears-Gate an Samples II: Löst jedes Tippen aus, und wie empfindlich muss die Verstärkung stehen?</span></label> <a class="pr-go" href="#pr-487" aria-label="zur Stelle 487">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="488"><span>PW-BB-18: Stellung von AUX TRIM und Mixer 1, bei der die Trommel neben der Kick steht. Als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-488" aria-label="zur Stelle 488">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="489"><span>A-185-2, Hüllkurve an IN 1: Lev.1 für einen Tonsturz von einer Oktave, als Uhrzeit.</span></label> <a class="pr-go" href="#pr-489" aria-label="zur Stelle 489">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="490"><span>281t DECAY CV 1 mit 0 bis 5 V: Werden hohe Werte länger oder kürzer, und wie weit reicht der Hub ab 80 ms?</span></label> <a class="pr-go" href="#pr-490" aria-label="zur Stelle 490">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="491"><span>Rings in Beads oder Skies: Eingangspegel, bei dem vier Stimmen nicht zerren.</span></label> <a class="pr-go" href="#pr-491" aria-label="zur Stelle 491">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="492"><span>Rings, zweite Engine: Läuft ein fremdes Signal an IN durch Formant, Chorus und Hall?</span></label> <a class="pr-go" href="#pr-492" aria-label="zur Stelle 492">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="493"><span>øchd an Rings STRUM: Löst eine so langsame Flanke sauber aus, oder prellt sie?</span></label> <a class="pr-go" href="#pr-493" aria-label="zur Stelle 493">↗&nbsp;Stelle</a></li>
+</ol>
+</div>
+
+<div class="addon-ziel" data-ziel="anhang.html · Quellen"><p class="addon-label">Ziel: anhang.html, Quellen</p>
+<h4 id="lw-quellen">Quellen</h4>
+<p>Dank an die Urheber der Ideen. Grundlage war jeweils xofs Zusammenfassung; Titel sind übernommen, wo sie genannt oder auf einer zweiten Seite belegt sind.</p>
+<p class="mh">The Unperson</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=dDZ2Ft2WVBs" target="_blank" rel="noopener">Patch Tips &amp; Tricks for Improving Basic Waveforms, Part 1</a>: <a class="xref" href="#lw-wellen">Einfache Wellen</a></li>
+<li><a href="https://www.youtube.com/watch?v=qybDATbuFyU" target="_blank" rel="noopener">Patch Tips &amp; Tricks for Improving Basic Waveforms, Part 2</a>: <a class="xref" href="#lw-wellen">Einfache Wellen</a></li>
+<li><a href="https://www.youtube.com/watch?v=KEWzKNDeiwM" target="_blank" rel="noopener">Exploring the hidden modes of Mutable Instruments Rings!</a>: <a class="xref" href="#lw-rings">B2-B-04</a>, <a class="xref" href="#pw-bb-19">PW-BB-19</a></li>
+<li><a href="https://www.youtube.com/watch?v=sgxERkmKPpM" target="_blank" rel="noopener">Mutable Instruments Rings into Mutable Instruments Clouds!</a>: <a class="xref" href="#pw-bb-19">PW-BB-19</a></li>
+<li><a href="https://www.youtube.com/watch?v=RFmbYWkAV9w" target="_blank" rel="noopener">How to Plan a Eurorack Live-Set!</a>: <a class="xref" href="#lw-jam">B3-02</a></li>
+</ul>
+<p class="mh">Stazma</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=O0TLIwk_5I4" target="_blank" rel="noopener">Having fun with a mini Buchla based eurorack system</a>: <a class="xref" href="#lw-west">B2-B-02</a>, <a class="xref" href="#pw-kl-08">PW-KL-08</a></li>
+<li><a href="https://www.youtube.com/watch?v=zXUYXaW4BE4" target="_blank" rel="noopener">Buchla &amp; Tiptop Essential System 200t Vol. 2</a>: <a class="xref" href="#lw-west">B2-B-02</a>, <a class="xref" href="#pw-kl-08">PW-KL-08</a></li>
+<li><a href="https://www.youtube.com/watch?v=2vIo2zPgzbQ" target="_blank" rel="noopener">Two 245t &amp; the 257t</a>: <a class="xref" href="#lw-morph">B2-A-03</a></li>
+<li><a href="https://www.youtube.com/watch?v=1FGscYDWCTY" target="_blank" rel="noopener">Analog Kick Drum tutorial</a>: <a class="xref" href="#lw-kick">B1-07</a></li>
+<li><a href="https://www.youtube.com/watch?v=Md87A8ug7Uw" target="_blank" rel="noopener">Repeat Eater Live Setup</a>: <a class="xref" href="#lw-jam">B3-02</a>, Reduktion und Dub-Send</li>
+</ul>
+<p class="mh">Nero Di Seppia</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=5SM2VmBqK_s" target="_blank" rel="noopener">Live-Jam-Video 1</a> und <a href="https://www.youtube.com/watch?v=y2ZWAvBs6jI" target="_blank" rel="noopener">Live-Jam-Video 2</a>: <a class="xref" href="#lw-dichte">B1-07</a>, <a class="xref" href="#lw-hall">B1-08</a>, <a class="xref" href="#lw-djfilter">B1-08</a>, <a class="xref" href="#lw-schalter">B2-D-03</a>, <a class="xref" href="#lw-jam">B3-02</a>, <a class="xref" href="#pw-bb-18">PW-BB-18</a>. Die Originaltitel fehlen noch; die Zusammenfassung nennt nur die Links und ordnet die Griffe beiden gemeinsam zu.</li>
+</ul>
+<p class="mh">Free Tribe / As’teka</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=tmdUi3RWfF4" target="_blank" rel="noopener">Tekno Sound Design 101, Part 7</a>: <a class="xref" href="#lw-split">B2-B-02</a>, <a class="xref" href="#lw-mikro">B3-03</a>, <a class="xref" href="#pw-bb-18">PW-BB-18</a></li>
+</ul>
+<p class="mh">Synth Seeker</p>
+<ul>
+<li><a href="https://www.youtube.com/watch?v=Bp0Xp-VKUcU" target="_blank" rel="noopener">A Step By Step Guide to Composing Berlin School Music</a>: <a class="xref" href="#lw-berlin">B3-05</a>, <a class="xref" href="#lw-looper">B1-08</a></li>
+</ul>
+<p>Die neun Videos von <b>Monotrail Tech Talk</b> aus derselben Liste stehen mit Verwendung in <a class="xref" href="https://xof-112.github.io/3f4-lab-workbook/addon/alle/#mt-quellen" target="_blank" rel="noopener">A6</a>. Zusammen sind das alle 23.</p>
+<p>Hersteller und Technik: <a href="https://pichenette.readthedocs.io/en/latest/modules/rings/secrets/" target="_blank" rel="noopener">Mutable Instruments Rings, Secrets</a> · <a href="https://github.com/pichenettes/eurorack" target="_blank" rel="noopener">Mutable-Firmware, Quellcode</a> · <a href="https://modulargrid.net/e/tunefish-modular-urings-rings" target="_blank" rel="noopener">Tunefish µRings</a> · <a href="https://doepfer.de/A138f.htm" target="_blank" rel="noopener">Doepfer A-138f</a> · <a href="https://doepfer.de/a151.htm" target="_blank" rel="noopener">Doepfer A-151</a> · <a href="https://www.analoguehaven.com/endorphindotes/blck_noir/manual.pdf" target="_blank" rel="noopener">Endorphin.es Blck_Noir</a> · <a href="https://schneidersladen.de/en/meng-qi-music-dplpg-dual-passive-low-pass-gate" target="_blank" rel="noopener">Meng Qi DPLPG</a> · disting NT, Handbuch 1.20, S. 118, 131</p>
+</div>
+
+<div class="addon-ziel" data-ziel="body1.html · Was sich geändert hat, Inhaltsverzeichnis, Seitenleiste"><p class="addon-label">Ziel: body1.html, „Was sich geändert hat“, Inhaltsverzeichnis und Seitenleiste</p>
+<h4 id="aend-livewest">Fassung 3.xx · Live-Jam und West Coast</h4>
+<ul>
+<li><b>Drei neue Karten:</b> PW-BB-18 „Live-Jam-Techno mit zwei Schaltern“, PW-KL-08 „Buchla-DFAM“, PW-BB-19 „Rings in den Granular“.</li>
+<li><b>B1-02, B1-07, B1-08:</b> Checkliste für einfache Wellen; drei Rhythmus-Regeln, Euklid als Tonhöhen-Takt, Percussion mit einem Ton, Kick; Hall nur auf Hi-Hats, DJ-Filter, Echo als Looper.</li>
+<li><b>B2-A-03, B2-B-02, B2-B-04, B2-D-03:</b> Folgen überblenden, West-Coast-Verbund und Parallelweg, Rings’ zweite Engine, vier Schalter.</li>
+<li><b>B3-02, B3-03, B3-05:</b> Live-Jam-Leitfaden, Hook ohne Tonleiter, drei Kniffe zur Berlin School.</li>
+<li>Prüfmarken pr-477 bis pr-493, 14 neue Videoquellen.</li>
+</ul>
+<p class="mh">Neue Zeilen für Inhaltsverzeichnis und Seitenleiste</p>
+<ul>
+<li><a href="#lw-wellen">Einfache Wellen lebendig machen</a></li>
+<li><a href="#lw-dichte">Drei Regeln, damit es tanzbar bleibt</a></li>
+<li><a href="#lw-pitchclock">Euklid taktet die Tonhöhe</a></li>
+<li><a href="#lw-einton">Percussion mit nur einem Ton</a></li>
+<li><a href="#lw-kick">Kick von Grund auf</a></li>
+<li><a href="#lw-hall">Hall gehört den Hi-Hats</a></li>
+<li><a href="#lw-djfilter">DJ-Filter</a></li>
+<li><a href="#lw-looper">Echo als Looper</a></li>
+<li><a href="#lw-morph">Zwei Folgen ineinander blenden</a></li>
+<li><a href="#lw-west">Vier Bausteine, ein kleiner Buchla</a></li>
+<li><a href="#lw-split">Ein Ton, zwei Wege</a></li>
+<li><a href="#lw-rings">Rings, zweite Engine</a></li>
+<li><a href="#lw-schalter">Vier Schalter für den Jam</a></li>
+<li><a href="#lw-jam">Live-Jam: weniger Stimmen, mehr Hebel</a></li>
+<li><a href="#pw-bb-18">PW-BB-18 · Live-Jam-Techno</a></li>
+<li><a href="#pw-kl-08">PW-KL-08 · Buchla-DFAM</a></li>
+<li><a href="#pw-bb-19">PW-BB-19 · Rings in den Granular</a></li>
+</ul>
+</div>
+
+
+</section>
+
+</main>
+</div>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  document.querySelectorAll(".stages[data-for]").forEach(grp=>{
+    const box=$(grp.dataset.for), pp=box.querySelector(".pp"), cap=box.closest("figure").querySelector(".ppcap");
+    grp.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      const s=b.dataset.stage;
+      grp.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));
+      pp.querySelectorAll("[data-st]").forEach(g=>g.classList.toggle("off",!g.dataset.st.split(" ").includes(s)));
+      const c=cap&&cap.getAttribute("data-cap-"+s); if(c) cap.innerHTML=c;
+    }));
+  });
+  document.querySelectorAll("input[data-note]").forEach(i=>{const k="wb-addon-"+i.closest("section").id+"-"+i.dataset.note;
+  try{i.value=localStorage.getItem(k)||"";}catch(e){}
+  i.addEventListener("input",()=>{try{localStorage.setItem(k,i.value);}catch(e){}});});
+})();
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+(function(){
+  const pps=[...document.querySelectorAll("svg.pp")];
+  const ends=p=>{const n=(p.getAttribute("d").match(/-?\d+(?:\.\d+)?/g)||[]).map(Number);return n.length<4?[]:[[n[0],n[1]],[n[n.length-2],n[n.length-1]]];};
+  const off=g=>g.classList.contains("off");
+  pps.forEach(pp=>{
+    const mods=[...pp.querySelectorAll("g.mod")].map(g=>{const r=g.querySelector("rect.m");return r?{g,x:+r.getAttribute("x"),y:+r.getAttribute("y"),w:+r.getAttribute("width"),h:+r.getAttribute("height")}:null;}).filter(Boolean);
+    const cgs=[...pp.querySelectorAll("g.cg")].map(g=>{const p=g.querySelector("path.cab"),t=g.querySelector(".badge text");return {g,e:p?ends(p):[],n:t?t.textContent.trim():null,mods:[]};});
+    cgs.forEach(c=>c.e.forEach(([x,y])=>mods.forEach(m=>{if(x>=m.x-12&&x<=m.x+m.w+12&&y>=m.y-12&&y<=m.y+m.h+12&&!c.mods.includes(m))c.mods.push(m);})));
+    const clear=()=>{pp.classList.remove("hl");pp.querySelectorAll(".hl-on").forEach(e=>e.classList.remove("hl-on"));document.querySelectorAll(".cables li.hl-on").forEach(e=>e.classList.remove("hl-on"));};
+    const show=(cs,ms)=>{clear();if(!cs.length&&!ms.length)return;pp.classList.add("hl");cs.forEach(c=>{c.g.classList.add("hl-on");c.mods.forEach(m=>m.g.classList.add("hl-on"));});ms.forEach(m=>m.g.classList.add("hl-on"));};
+    pp._hl={cgs,show,clear};
+    cgs.forEach(c=>{c.g.addEventListener("mouseenter",()=>{if(!off(c.g))show([c],[]);});c.g.addEventListener("mouseleave",clear);});
+    mods.forEach(m=>{m.g.addEventListener("mouseenter",()=>{if(!off(m.g))show(cgs.filter(c=>c.mods.includes(m)&&!off(c.g)),[m]);});m.g.addEventListener("mouseleave",clear);});
+  });
+  document.querySelectorAll("ol.cables").forEach(ol=>{
+    let pp=null;for(const p of pps){if(p.compareDocumentPosition(ol)&Node.DOCUMENT_POSITION_FOLLOWING)pp=p;else break;}
+    if(!pp||!pp._hl)return;
+    ol.querySelectorAll(":scope > li").forEach(li=>{const n=li.querySelector(".n");if(!n)return;const num=n.textContent.trim();const cs=pp._hl.cgs.filter(c=>c.n===num);if(!cs.length)return;
+      li.addEventListener("mouseenter",()=>{pp._hl.show(cs.filter(c=>!off(c.g)),[]);li.classList.add("hl-on");});li.addEventListener("mouseleave",pp._hl.clear);});
+  });
+})();
+</script>
+</html>

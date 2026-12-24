@@ -22,7 +22,7 @@ os.chdir(ROOT)
 import figs, i18n  # noqa: E402
 
 PAGES = {"de": "https://xof-112.github.io/3f4-lab-workbook/", "en": "https://xof-112.github.io/3f4-lab-workbook/en/"}
-ALLE = ["pads", "roboter-drums", "berlin-school", "mondsequenz", "modular-composing", "monotrail"]  # Reihenfolge im Sammeldokument; neue Add-ons hier anhängen
+ALLE = ["bestandteile", "pads", "roboter-drums", "berlin-school", "mondsequenz", "modular-composing", "monotrail", "live-westcoast"]  # Reihenfolge im Sammeldokument; neue Add-ons hier anhängen
 STYLE = """<style id="addon-style">
 .addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
 .addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}
@@ -88,6 +88,11 @@ def body(name, lang, snip):
     return src.replace("{{READER}}", snip["READER"]).replace("{{BACK}}", "")
 
 
+def addon_ids():
+    """Alle ids aus den Quellen der Add-ons in ALLE."""
+    return {i for n in ALLE for i in re.findall(r'\sid="([^"]+)"', open(os.path.join("addon", n, n + ".html"), encoding="utf-8").read())}
+
+
 def page(name, lang):
     head = open("head.html", encoding="utf-8").read()
     if lang != "de":
@@ -108,8 +113,10 @@ def page(name, lang):
     found = re.findall(r'\sid="([^"]+)"', html)
     ids = set(found)
     assert len(ids) == len(found), "doppelte id: " + ", ".join(sorted(i for i in ids if found.count(i) > 1))
+    in_addons = addon_ids() - ids  # Stellen in anderen Add-ons: Ziel ist das Sammeldokument, nicht das Hauptbuch
+    alle = PAGES["de"] + "addon/alle/" + ("" if lang == "de" else "en/")
     html = re.sub(r'href="#([^"]+)"', lambda m: m.group(0) if m.group(1) in ids else
-                  f'href="{PAGES[lang]}#{m.group(1)}" target="_blank" rel="noopener"', html)
+                  f'href="{alle if m.group(1) in in_addons else PAGES[lang]}#{m.group(1)}" target="_blank" rel="noopener"', html)
     other = "en/" if lang == "de" else "../"
     if name == "alle":  # absolut, damit der Sprachwechsel auch aus der heruntergeladenen Datei geht
         other = PAGES["de"] + "addon/alle/" + ("en/" if lang == "de" else "")
