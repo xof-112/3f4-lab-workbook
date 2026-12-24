@@ -22,7 +22,7 @@ os.chdir(ROOT)
 import figs, i18n  # noqa: E402
 
 PAGES = {"de": "https://xof-112.github.io/3f4-lab-workbook/", "en": "https://xof-112.github.io/3f4-lab-workbook/en/"}
-ALLE = ["pads", "roboter-drums", "berlin-school", "mondsequenz", "modular-composing"]  # Reihenfolge im Sammeldokument; neue Add-ons hier anhängen
+ALLE = ["pads", "roboter-drums", "berlin-school", "mondsequenz", "modular-composing", "monotrail"]  # Reihenfolge im Sammeldokument; neue Add-ons hier anhängen
 STYLE = """<style id="addon-style">
 .addon-ziel{border-top:1px dashed var(--line);margin:34px 0 10px;padding-top:6px}
 .addon-label{font-family:var(--f-mono,ui-monospace,monospace);font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--label,var(--muted))}

@@ -10,6 +10,7 @@ Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie ges
 | `berlin-school/` (A3) | Simples Berlin School Sequencing: Karte PW-KL-06 (#40) mit Grundstimme, drei Patches (Transposition, Delay, Ratchet), fünf Ideen, drei Übungen, Notizfeldern und Patchplan in vier Stufen; Hauptweg mit Leo Leo statt Muxlicer; Prüfmarken pr-432–438 | 23.12.2026, Basis Fassung 3.25 |
 | `mondsequenz/` (A4) | 16-Step-Mondsequenz nach Sieni Instruments: Prüfbericht, Karte PW-KL-07 (#41) mit 19 Kabeln in vier Stufen, Einschübe B1-06 (6.9), B2-A-03, B3-05, Quellen, Prüfmarken pr-439–447; Rack-Liste vom 23.12. (Skies statt Beads) | 24.12.2026, Basis Fassung 3.25 |
 | `modular-composing/` (A5) | Modular Composing nach Cinematic Laboratory: Prüfbericht, Karten PW-BB-15 (#42, Chaos-Kontrapunkt, 18 Kabel) und PW-BB-16 (#43, Eine Note, 17 Kabel), Einschübe B1-07, B1-09, B1-10, B2-C-03, B2-C-04, B2-F-01, B3-04, Quellen, Prüfmarken pr-448–461 | 24.12.2026, Basis Fassung 3.25 |
+| `monotrail/` (A6) | Monotrail Tech Talk, neun Videos: Prüfbericht, Karte PW-BB-17 (#44, generativer Zwei-Stimmen-Patch, 38 Kabel in vier Stufen), Einschübe B1-05, B1-08, B2-B-03, B2-C-02, B2-C-03, B2-F-01, B3-04, Quellen, Prüfmarken pr-462–476; bei der Übernahme in B2-B-01 und B2-B-03 „Surges (3×)“ auf 2× berichtigen | 24.12.2026, Basis Fassung 3.25 |
 
 ## Aufbau eines Add-ons
 - `<name>/<name>.html` deutsche Quelle im Markup des Buchs; jeder Einschub steckt in `<div class="addon-ziel" data-ziel="Datei · Stelle">`.
