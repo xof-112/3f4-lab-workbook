@@ -542,3 +542,10 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Kippschalter | toggle switch | 16 |
 | ungespielt, noch nicht gespielt | not played yet | 16 |
 | gegen das Raster | against the grid | 16 |
+| abgehakt / Haken / Haken zurücksetzen | ticked off / tick / Reset ticks | 17 |
+| Offene als Text | Open items as text | 17 |
+| zur Stelle 12 (Vorlesetext) | to item 12 | 17 |
+| Exemplar, eigenes Exemplar | unit, your unit | 17 |
+| Qualitätsstufe (Beads) | quality setting | 17 |
+| Firmware-Stand | firmware version | 17 |
+| ab Werk | by default, factory | 17 |

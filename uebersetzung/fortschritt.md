@@ -23,7 +23,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ✅ 25.12.2026, Commit der Etappe 14 |
 | 15 | `beads`, `stp` | 14.100 | ✅ 25.12.2026, Commit der Etappe 15 |
 | 16 | Add-ons A1–A7 ins Buch eingebaut (deutsch und englisch), `addonregister` neu | 31.200 | ✅ 25.12.2026, Fassung 3.26, be64960 |
-| 17 | `pruefen` (bis 25.12. Nr. 16) | 11.600 | ☐ |
+| 17 | `pruefen` (bis 25.12. Nr. 16) | 11.600 | ✅ 25.12.2026, Commit der Etappe 17 |
 | 18 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung (bis 25.12. Nr. 17) | – | ☐ |
 
 Die Wörter sind mit `python3 tools/i18n.py stats` bzw. `words` gezählt, ohne Doppelungen innerhalb eines Teils, aber mit dem Text in Inline-SVGs, Attributen und Scripts (gesamt rund 207.700). Gleiche Zeilen in mehreren Teilen werden nur einmal übersetzt: Nach jedem `apply` übernimmt `extract` sie in alle anderen Teile, die offene Zahl sinkt dort mit.
@@ -175,6 +175,14 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Die Links im Register auf die ursprünglichen Seiten zeigen im Englischen auf deren `en/`-Fassung (sieben Einträge in `_code.json`).
 - `pp_stp03` in `figs8.py` ist neu gezeichnet; der aria-Text und die Untertitel „Ruhepunkt, Hub“, „am Takt“ gehören in Etappe 18.
 - Offen im Deutschen: PW-BB-01, Kabel 25 und 55, Elements OUT L oder OUT R (entscheidet xof am Pult; steht im Register unter „Noch offen“).
+
+## Etappe 17: Hinweise
+
+- 876 offene Zeilen in `pruefen` übersetzt (rund 11.600 Wörter); damit sind alle HTML-Teile komplett (`stats`: 0 offen). Die `german`-Prüfung meldet in Anhang B nichts; im Dokument bleiben nur Grafiktexte aus `figs*.py` (Etappe 18).
+- Gut zwei Drittel der Einträge zitieren das Buch. Ihr Wortlaut kommt aus den schon übersetzten Teilen (Zuordnung über `id="pr-N"`), damit Eintrag und Stelle gleich klingen. Ändert sich dort eine Übersetzung, den Eintrag hier mitziehen.
+- „[prüfen]“ → “[check]”, „Am Pult zu prüfen“ → “Still to check on the rack”, „zur Stelle 12“ → “to item 12”.
+- In `ch09` vier Seitenangaben berichtigt („S. 20“ → “p. 20”).
+- Im Deutschen aufgefallen: pr-211 in der Prüfliste nennt noch den „geplanten disting NT“ unter den Modulen, die nicht im Pult sind; im Buchtext steht er dort nicht mehr. Im Englischen weggelassen, Deutsch unverändert.
 
 ## Offene Punkte
 
