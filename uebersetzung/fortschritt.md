@@ -15,7 +15,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 6 | `ch10`, `kwp-register`, `anhang` | 14.900 | ✅ 21.12.2026, Commits a98b8ce, 2f1611e, 23a3e56, 6b97615 und der Abschluss-Commit danach |
 | 7 | `band2` Teil 1: `todo band2 --stop b2-c` (Techniken A, B) | 9.500 | ✅ 21.12.2026, Commits der Etappe 7 (Zwischenstände und Abschluss-Commit) |
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ✅ 21.12.2026, Commit der Etappe 8 |
-| 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ☐ |
+| 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ✅ 25.12.2026, Commit der Etappe 9 |
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ☐ |
 | 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ☐ |
 | 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ☐ |
@@ -103,6 +103,13 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Programm“ (Cre8audio) bleibt ohne Artikel („Programm leads“, „Programm’s CHANCE IN“).
 - Die `german`-Prüfung meldet im Abschnitt B2-C bis B2-E nur Grafiktexte aus `figs*.py` (Hüllkurven-Grafik in C-01 „Trigger genügt“, Halbierungs-Grafik in E-04); die kommen in Etappe 17.
 - Roboto (E-05): „am Gerät prüfen“ steht oft mitten im Satz; im Englischen dann mit Doppelpunkt davor („How long the delay is: check on hardware“).
+
+## Etappe 9: Hinweise
+
+- 782 offene Zeilen von B2-F-01 bis MOD-0 „Funktion statt Modul“ übersetzt (rund 9.400 Wörter). Die `german`-Prüfung meldet in diesem Abschnitt nichts.
+- Das Rezeptverzeichnis (B2-F-03) nennt schon die Titel aus Band 3 und Band 4. Etappen 11–14 sollten dieselben Titel nehmen, z. B. B3-01A “pad, breath, space”, B3-04A “rules instead of moves”, PW-KL-03 “Carrier, modulator, folder, LPG”, PW-BB-10 “Four taps, darkened return path, slight wobble”, PW-NB-01D “Morph 4, built properly (note M1)”. Vollständige Liste: `band2.json`, Zeilen mit „Patch B3-“ und „PW-“.
+- MOD-IDs bleiben deutsch (MOD-Passivfader, MOD-Masterkeyboard), der Modulname daneben ist übersetzt (“CatSynth passive faders”, “88-key master keyboard”).
+- Reihenfolge in Verzeichnissen („alphabetisch nach Modulname“) bleibt wie im Deutschen.
 
 ## Offene Punkte
 

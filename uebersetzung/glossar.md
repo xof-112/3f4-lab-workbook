@@ -429,3 +429,22 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Ruhepunkt (CV) | resting point | 8 |
 | Laufzeit (Latenz eines Effekts) | latency | 8 |
 | Umschalten oder Halten (Gate-Verhalten) | toggle or hold | 8 |
+| Übersichtsseite / Registerseite | overview page / index page | 9 |
+| Zutat (Pads und Drones) | ingredient | 9 |
+| Formschema | form template | 9 |
+| versetzte Wechsel | staggered changes | 9 |
+| Lauflicht | running light | 9 |
+| Module laut Aufbau | modules in the build | 9 |
+| kommt vor in / zitiert in | appears in / cited in | 9 |
+| Eigenbau | DIY | 9 |
+| LFO-Fächer | LFO fan | 9 |
+| Zufalls-Schleifen-Sequencer | random loop sequencer | 9 |
+| Wellenformung | waveshaping | 9 |
+| nach Grids / nach Marbles (Vorbild) | modeled on Grids / Marbles | 9 |
+| Taktteiler | clock divider | 9 |
+| taktbarer LFO | clockable LFO | 9 |
+| frei laufend | free-running | 9 |
+| Mischmatrix | matrix mixer | 9 |
+| Rack-Schema | rack plan | 9 |
+| Leiern (Bandecho) | wobble | 9 |
+| Falter (Wavefolder) | folder | 9 |
