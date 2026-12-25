@@ -1837,7 +1837,7 @@ while True:
 <h3>Polyphonie mit dem disting NT</h3>
 {{READER}}
 <p class="kwp-sub">Vier analoge Tonhöhen im Pult, ein Modul, das sie spielt, quantisiert und in Echtzeit nachstimmt</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Der Expert Sleepers disting NT steckt, MIDI und die Ausgänge 7 und 8 kommen über das Tiny MIDI Breakout (TMB) daneben. Die Karten <a class="xref" href="#kwp-21">PW-LNT-01</a> bis <a class="xref" href="#kwp-26">38</a> sind für ihn geschrieben; bis Fassung 2.15 standen sie für den Bastl 1983. Der ist damit vorerst nicht nötig; später kommt er vielleicht als Ersatz für den µYarns. <span class="st st-a">heute mit µYarns</span> Jede Karte behält eine Variante ohne NT.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Der Expert Sleepers disting NT steckt, MIDI und die Ausgänge 7 und 8 kommen über das Tiny MIDI Breakout (TMB) daneben. Die Karten <a class="xref" href="#kwp-21">PW-LNT-01</a> bis <a class="xref" href="#kwp-26">06</a> sind für ihn geschrieben; bis Fassung 2.15 standen sie für den Bastl 1983. Der ist damit vorerst nicht nötig; später kommt er vielleicht als Ersatz für den µYarns. <span class="st st-a">heute mit µYarns</span> Jede Karte behält eine Variante ohne NT.</p>
 <p>Im Pult gibt es genau vier analoge Tonhöhen-Eingänge: Cali, 258t OSC 1, 258t OSC 2 und Big-O. Der µYarns spielt sie vierstimmig, aber jeder Oszillator muss von Hand gestimmt werden und driftet für sich. Der disting NT erledigt dasselbe mit drei Algorithmen, die hintereinander in seinen Slots laufen: <b>Poly CV</b> macht aus MIDI Stimmen mit Gate und Tonhöhe, der <b>Quantizer</b> rundet beliebige Spannungen auf eine Skala, der <b>Auto-calibrator</b> hört jeden VCO ab und biegt dessen Tonhöhen-CV zurecht <span class="tag tag-h">Hersteller</span>. Im Modus Continuous hört er dauernd mit und gleicht Drift aus, während Du spielst: Das ist das Stimmen in Echtzeit, das der 1983 nur auf Knopfdruck konnte.</p>
 <div class="tbl w"><table>
 <thead><tr><th>Aufgabe</th><th>disting NT</th><th>µYarns heute</th></tr></thead><tbody>
@@ -1874,7 +1874,7 @@ while True:
 </div>
 <div class="box-c">
 <h4 id="kwp-nt-joker">Der NT als Joker: ergänzen, wo eine Funktion fehlt oder belegt ist</h4>
-<p>Im Pult fehlt kaum noch etwas. Der NT ersetzt darum kein Modul, das schon steckt. Er springt ein, wo eine Funktion im Pult ganz fehlt oder im laufenden Patch schon belegt ist. Dafür gilt eine Sparregel: Der NT hat acht Ausgänge, sechs vorn und 7 · 8 am TMB, und die vierstimmigen Karten <a class="xref" href="#kwp-21">PW-LNT-01</a> bis <a class="xref" href="#kwp-26">38</a> brauchen alle acht. Ein Joker nimmt einen Algorithmus und einen, höchstens zwei Ausgänge. Was nur ein anderer NT-Algorithmus braucht, etwa das LFO für den Sweep des Phasers, bleibt intern auf einem Aux-Bus (Bus 21 bis 64) und kostet keine Buchse <span class="tag tag-h">Hersteller</span>.</p>
+<p>Im Pult fehlt kaum noch etwas. Der NT ersetzt darum kein Modul, das schon steckt. Er springt ein, wo eine Funktion im Pult ganz fehlt oder im laufenden Patch schon belegt ist. Dafür gilt eine Sparregel: Der NT hat acht Ausgänge, sechs vorn und 7 · 8 am TMB, und die vierstimmigen Karten <a class="xref" href="#kwp-21">PW-LNT-01</a> bis <a class="xref" href="#kwp-26">06</a> brauchen alle acht. Ein Joker nimmt einen Algorithmus und einen, höchstens zwei Ausgänge. Was nur ein anderer NT-Algorithmus braucht, etwa das LFO für den Sweep des Phasers, bleibt intern auf einem Aux-Bus (Bus 21 bis 64) und kostet keine Buchse <span class="tag tag-h">Hersteller</span>.</p>
 <div class="tbl w"><table>
 <thead><tr><th>Lücke im Pult</th><th>NT-Algorithmus</th><th>Ausgänge</th><th>im Buch</th></tr></thead><tbody>
 <tr><td>Phaser: als Modul nicht im Pult</td><td><b>Phaser (Analogue)</b>: Sweep, Stages 1–32, Feedback ±100 %, Mix; Sweep input von einem NT-<b>LFO</b> auf einem Aux-Bus. <b>Phaser (Digital)</b> setzt die Kerben gezielter (Centre, Spread, Notches) <span class="tag tag-h">Hersteller</span></td><td>1 (mono)</td><td><a class="xref" href="#k8-phaser">B1-08</a>, <a class="xref" href="#kwp-17">PW-BB-12</a>, <a class="xref" href="#b2-e01">B2-E-01</a></td></tr>
@@ -1899,7 +1899,7 @@ while True:
 {{READER}}
 <p class="mono muted pw-born">Karte #21 · seit Dezember 2026 · ehemals KWP-21</p>
 <p class="kwp-sub">Vier VCOs, vier Hüllkurven, vier VCAs, ein Filter: der Analog-Poly aus dem Pult</p>
-<p class="kwp-st"><span class="st st-d">mit disting NT</span> Poly CV und Auto-calibrator, vierstimmig; Ausgänge 7 und 8 am TMB (<a href="#kwp-nt-ausg">Exkurs</a>). <span class="st st-a">heute mit µYarns</span> Layout 4P, ohne Kalibrierung (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">PW-LNT-02</a> bis <a class="xref" href="#kwp-26">38</a>.</p>
+<p class="kwp-st"><span class="st st-d">mit disting NT</span> Poly CV und Auto-calibrator, vierstimmig; Ausgänge 7 und 8 am TMB (<a href="#kwp-nt-ausg">Exkurs</a>). <span class="st st-a">heute mit µYarns</span> Layout 4P, ohne Kalibrierung (Variante unten). Grundpatch für <a class="xref" href="#kwp-22">PW-LNT-02</a> bis <a class="xref" href="#kwp-26">06</a>.</p>
 <div class="facts">
 <div><b>31 Kabel</b><span>18 Audio, 8 CV, 4 Gate, 1 MIDI</span></div>
 <div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Hauptseite</span></div>

@@ -12219,7 +12219,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <ul>
 <li>The book deliberately leaves out where a module sits in the rack and how wide it is; the rack plan keeps track of that.</li>
 <li><b>Where it appears</b> is filled in automatically when the page is built, by searching for the module names and their usual short forms. Mentions in alternatives and troubleshooting count too. A module without an entry is in the rack but hasn’t come up in the book yet.</li>
-<li><b>MOD IDs</b> are the names of the module portraits to come. The chapters already use them in their cross-references; until the portraits exist, they lead here.</li>
+<li><b>MOD IDs</b> are the short names of the modules in the cross-references. If a module has a <a href="#modp">module portrait</a>, its MOD ID leads there; otherwise it leads here, to the module overview.</li>
 </ul>
 <h4>Modules in the rack</h4>
 <p class="muted" style="font-size:15px">Module and MOD ID · function · where it appears in Volume 1 (chapter number), Volume 2 (page ID) and Volume 3. Sorted alphabetically by module name; modules I have more than one of are listed once, with the quantity.</p>
@@ -12421,7 +12421,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <li><b>Linked ID:</b> every ID is written out; one click takes you there. MOD IDs with a portrait lead to the <a href="#modp">module portrait</a>, all others to their row in the module overview.</li>
 <li><b>“cited in”</b> is collected from the text of all chapters and pages when the book is built. B1 is listed by chapter number, B2 by page ID. Self-references are not counted, and neither are this page and <a class="xref" href="#b2-f03">B2-F-03</a>.</li>
 <li><b>KWP</b> leads to the patch card in <a href="#teil5">Part V</a>; where Volume 1 has a short version in a box, the box is listed next to it. The arrow opens “Klangwege im Pult” in a new tab.</li>
-<li><b>MOD</b> leads to the row in the <a href="#b2-f03">module overview</a> until there is a portrait for that module.</li>
+<li><b>MOD</b> leads to the <a href="#modp">module portrait</a>; if a module has none, to its row in the <a href="#b2-f03">module overview</a>.</li>
 <li><b>Cross-references are now clickable.</b> In the boxes at the end of each chapter and in the “Cross-references” lines of the B2 pages, every known ID becomes a link when the book is built.</li>
 </ul>
 <h4 id="reg-b1">Volume 1 · Learning path</h4>
@@ -12552,7 +12552,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr><td class="mono"><a href="#mp-programm">MOD-Programm</a></td><td>Cre8audio Programm</td><td>B1 <a href="#k9">09</a> · B2 <a href="#b2-f02">F-02</a> · <a href="#b3-02">B3-02</a> <a href="#b3-05">B3-05</a> · PW <a href="#kwp-02">BB-04</a> <a href="#kwp-05">BB-06</a> <a href="#kwp-08">KL-04</a> <a href="#kwp-10">BB-07</a> <a href="#kwp-11">BB-08</a> <a href="#kwp-13">BB-09</a> <a href="#kwp-16">BB-11</a></td></tr>
 <tr><td class="mono"><a href="#mp-rings">MOD-Rings</a></td><td>Rings (Tunefish)</td><td>B1 <a href="#k4">04</a> <a href="#k9">09</a> · B2 <a href="#b2-b04">B-04</a> <a href="#b2-f01">F-01</a> · <a href="#b3-03">B3-03</a> <a href="#b3-04">B3-04</a> <a href="#b3-05">B3-05</a> · PW <a href="#kwp-03">BB-05</a> <a href="#kwp-05">BB-06</a> <a href="#kwp-19">NE-02</a></td></tr>
 <tr><td class="mono"><a href="#mod-roboto">MOD-Roboto</a></td><td>Synthrotek Roboto</td><td>B1 <a href="#k5">05</a> <a href="#k8">08</a> · <a href="#b2-e05">B2-E-05</a> · <a href="#b3-03">B3-03</a> <a href="#b3-04">B3-04</a> · PW <a href="#stp-03">BB-03</a></td></tr>
-<tr><td class="mono"><a href="#mod-disting-nt">MOD-disting NT</a></td><td>Expert Sleepers disting NT</td><td><a href="#b2-e05">B2-E-05</a> · PW <a href="#kwp-nt">NT</a> <a href="#kwp-21">LNT-01</a>–<a href="#kwp-26">38</a></td></tr>
+<tr><td class="mono"><a href="#mod-disting-nt">MOD-disting NT</a></td><td>Expert Sleepers disting NT</td><td><a href="#b2-e05">B2-E-05</a> · PW <a href="#kwp-nt">NT</a> <a href="#kwp-21">LNT-01</a>–<a href="#kwp-26">06</a></td></tr>
 <tr><td class="mono"><a href="#mp-samples-ii">MOD-Samples-II</a></td><td>SoundForce Samples II</td><td>B1 <a href="#k7">07</a> · B2 <a href="#b2-d04">D-04</a> · PW <a href="#kwp-18">BB-13</a></td></tr>
 <tr><td class="mono"><a href="#mp-serra">MOD-SERRA</a></td><td>NANO SERRA</td><td>B1 <a href="#k3">03</a> · B2 <a href="#b2-c01">C-01</a> · PW <a href="#kwp-04">NE-01</a></td></tr>
 <tr><td class="mono"><a href="#mod-beads">MOD-Beads</a></td><td>Beads (clone, replaces Skies)</td><td>B1 <a href="#k4">04</a> <a href="#k8">08</a> · <a href="#b3-00">B3-00</a> <a href="#b3-04">B3-04</a> · PW <a href="#kwp-18">BB-13</a> <a href="#kwp-19">NE-02</a></td></tr>
@@ -12609,7 +12609,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <tr id="fsm-adsr"><td>Envelope</td><td>2HP ADSR</td><td>NANO SERRA, Volcan, 281t</td><td>any ADSR</td></tr>
 <tr id="fsm-fourlfo"><td>clocked LFO with phase</td><td><a href="#mp-four-lfo">FOUR LFO</a></td><td>EuroPi with Egressus; free-running øchd, 281t in loop mode</td><td>Pamela’s Workout, Batumi, any clockable LFO</td></tr>
 <tr id="fsm-europi"><td>LFO fan, patterns with length</td><td><a href="#mp-europi">EuroPi/Egressus</a></td><td>FOUR LFO, øchd, Muxlicer as a CV sequence</td><td>Pamela’s Workout, Ornament &amp; Crime</td></tr>
-<tr id="fsm-ochd"><td>many free, slow LFOs</td><td><a href="#mp-ochd">øchd</a></td><td>FOUR LFO free-running, 281t in loop mode, Chaos with smooth voltage</td><td>Batumi, Kinks, any slow LFO</td></tr>
+<tr id="fsm-ochd"><td>many free, slow LFOs</td><td><a href="#mp-ochd">øchd</a></td><td>FOUR LFO free-running, 281t in loop mode, Chaos with smooth voltage</td><td>Batumi, any slow LFO</td></tr>
 <tr id="fsm-chaos"><td>random clock and random voltage</td><td><a href="#mp-chaos">Chaos</a></td><td>µTuring, A-118-2 S&amp;H, Arythmatik for gates</td><td>Mutable Marbles, Wogglebug</td></tr>
 <tr id="fsm-a1182"><td>noise, sample &amp; hold</td><td><a href="#mp-a-118-2">A-118-2</a></td><td>XDR for noise, Chaos, µTuring; S&amp;H with signal input: disting NT (Sample and Hold)</td><td>any S&amp;H with a noise source</td></tr>
 <tr id="fsm-slew"><td>smoothing, portamento</td><td><a href="#mp-slew">Slew</a></td><td>Volcan</td><td>Maths, Rampage, Doepfer A-170</td></tr>
@@ -13169,7 +13169,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <dt>Ideas for the rack</dt><dd>Beads TIME, SIZE, PITCH (small amounts) · SEM and Wasp cutoff at two different rates · panning on the L6 through two A-130-8 channels · Rings POSITION · Morphor Echo FEEDBACK CV · DPLPG for volume that breathes. A half-rectified output (expander, not in the rack) would be unipolar; without the expander, an attenuverter with OFFSET does the job.</dd>
 <dt>Confirmed on the rack</dt><dd><span class="muted">nothing yet, the øchd isn’t installed yet</span></dd>
 <dt>Still to check</dt><dd><ul><li>Level at the Beads inputs. <a href="#pr-400">↗&nbsp;see</a></li></ul></dd>
-<dt>Also works with</dt><dd><b>Many free, slow LFOs</b>. Also in my rack: FOUR LFO free-running, 281t in loop mode, Chaos with smooth voltage. In general: Batumi, Kinks, any slow LFO. <a href="#fsm-ochd">Function, not module</a></dd>
+<dt>Also works with</dt><dd><b>Many free, slow LFOs</b>. Also in my rack: FOUR LFO free-running, 281t in loop mode, Chaos with smooth voltage. In general: Batumi, any slow LFO. <a href="#fsm-ochd">Function, not module</a></dd>
 </dl>
 <p class="mono muted">Cross-references: <a href="#mod-ochd">Row in the module overview</a> · <a class="xref" href="#mp-four-lfo">MOD-FOUR LFO</a> · <a class="xref" href="#mp-europi">MOD-EuroPi</a></p>
 <a class="back toc-back" href="#inhalt">↑ Back to contents</a>
@@ -14804,7 +14804,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <dl class="goal">
   <dt>Learning goal</dt><dd>You send signals down paths they weren’t meant for: one oscillator modulates the other at audio rate, a frequency shift mirrors the voice in two directions, and the base patch runs back through itself. The loop has a brake that you pull with a single move. A random generator breaks the flow into shreds. The form puts blocks side by side, with cuts between them.</dd>
   <dt>Style traits</dt><dd>inharmonic partials · ring modulation and frequency shifting · feedback as a sound source · breaks and silence as material · contrast instead of development · every discovery gets written down</dd>
-  <dt>In practice</dt><dd>Patch <a class="xref" href="#p-b303a">B3-03A</a> “unfamiliar paths” · patch <a class="xref" href="#p-b303b">B3-03B</a> “loop and break” · the block form · four variations of your own · 10-minute exercise with teardown</dd>
+  <dt>In practice</dt><dd>Patch <a class="xref" href="#p-b303a">B3-03A</a> “unfamiliar paths” · patch <a class="xref" href="#p-b303b">B3-03B</a> “loop and break” · the block form · five variations of your own · 10-minute exercise with teardown</dd>
   <dt>Check status</dt><dd>258t, Bode 1630, Behringer Chaos, A-130-8 and SEM according to manual, maker’s page or quick start guide <span class="tag tag-h">maker</span>; the A-130-8 closed without CV and the attenuverter offset as a voltage source are confirmed on the rack <span class="tag tag-ok">verified</span>. Still open: whether the Bode can take the full level from mult A, where the loop starts to run away, whether the Chaos puts out the clock on t2 and the coin toss on t1, as on the Marbles it’s modeled on <span class="tag tag-p" id="pr-239">check on hardware</span>.</dd>
 </dl>
 </div>
@@ -15197,7 +15197,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <dl class="goal">
   <dt>Learning goal</dt><dd>You let the patch decide <i>which</i> note sounds when, and keep the decision about <i>how</i> for yourself: a shift-register melody in a fixed scale, strikes by probability, several cycles with no common beat, and a cloud that freezes moments. Your moves change rules, not notes, and only at the boundaries of a fixed frame.</dd>
   <dt>Style traits</dt><dd>no two runs are alike · one scale holds everything together · repetition with deviation · cycles with no common divisor · space as a cloud, frozen moments · the hand sets the rules</dd>
-  <dt>In practice</dt><dd>Patch <a class="xref" href="#p-b304a">B3-04A</a> “rules instead of moves” · patch <a class="xref" href="#p-b304b">B3-04B</a> “cloud, frost and free cycles” · frame and content · harvesting a sequence · four variations of your own · 10-minute exercise with teardown</dd>
+  <dt>In practice</dt><dd>Patch <a class="xref" href="#p-b304a">B3-04A</a> “rules instead of moves” · patch <a class="xref" href="#p-b304b">B3-04B</a> “cloud, frost and free cycles” · frame and content · harvesting a sequence · five variations of your own · 10-minute exercise with teardown</dd>
   <dt>Check status</dt><dd>Behringer Chaos, µTuring Machine (based on the Music Thing original), A-156, A-118-2, Beads and 281t according to manual, maker’s page or dealer data <span class="tag tag-h">maker</span>; the LP position of the SEM, the A-130-8 without CV and the attenuverter offset are confirmed on the rack <span class="tag tag-ok">verified</span>. Still open: whether t2 on the Chaos is the clock and t1 the coin toss, how the big knob behaves on this particular µTuring, whether a gate at FREEZE on the Beads holds or toggles, the range of the Beads CV inputs, the root of the A-156 at 0 V <span class="tag tag-p" id="pr-246">check on hardware</span>.</dd>
 </dl>
 </div>
@@ -19699,7 +19699,7 @@ while True:
 <h3>Polyphony with the disting NT</h3>
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Read aloud</button><button type="button" class="rd-stop">■ Stop</button><label>Speed <select class="rd-rate"><option value="0.85">slow</option><option value="1" selected>normal</option><option value="1.2">faster</option></select></label><span class="rs" aria-live="polite"></span></div>
 <p class="kwp-sub">Four analog pitches in the rack, and one module that plays, quantizes and retunes them in real time</p>
-<p class="kwp-st"><span class="st st-d">with disting NT</span> The Expert Sleepers disting NT is in; MIDI and outputs 7 and 8 come through the Tiny MIDI Breakout (TMB) next to it. Cards <a class="xref" href="#kwp-21">PW-LNT-01</a> to <a class="xref" href="#kwp-26">38</a> are written for it; up to version 2.15 they were written for the Bastl 1983. That one isn’t needed for now, though it may come later as a replacement for the µYarns. <span class="st st-a">today with µYarns</span> Every card keeps a variation without the NT.</p>
+<p class="kwp-st"><span class="st st-d">with disting NT</span> The Expert Sleepers disting NT is in; MIDI and outputs 7 and 8 come through the Tiny MIDI Breakout (TMB) next to it. Cards <a class="xref" href="#kwp-21">PW-LNT-01</a> to <a class="xref" href="#kwp-26">06</a> are written for it; up to version 2.15 they were written for the Bastl 1983. That one isn’t needed for now, though it may come later as a replacement for the µYarns. <span class="st st-a">today with µYarns</span> Every card keeps a variation without the NT.</p>
 <p>The rack has exactly four analog pitch inputs: Cali, 258t OSC 1, 258t OSC 2 and Big-O. The µYarns can play them in four voices, but you have to tune each oscillator by hand, and each one drifts on its own. The disting NT does the same job with three algorithms that run one after another in its slots: <b>Poly CV</b> turns MIDI into voices with gate and pitch, the <b>Quantizer</b> rounds any voltage to a scale, and the <b>Auto-calibrator</b> listens to every VCO and corrects its pitch CV <span class="tag tag-h">Maker</span>. In Continuous mode it keeps listening and evens out drift while you play. That’s real-time tuning, which the 1983 could only do at the push of a button.</p>
 <div class="tbl w"><table>
 <thead><tr><th>Task</th><th>disting NT</th><th>µYarns today</th></tr></thead><tbody>
@@ -19736,7 +19736,7 @@ while True:
 </div>
 <div class="box-c">
 <h4 id="kwp-nt-joker">The NT as a joker: filling in where a function is missing or taken</h4>
-<p>There’s hardly anything missing from the rack anymore. So the NT doesn’t replace a module that’s already in. It steps in where a function is missing altogether or is already taken in the current patch. A thrift rule applies: the NT has eight outputs, six on the front plus 7 · 8 on the TMB, and the four-voice cards <a class="xref" href="#kwp-21">PW-LNT-01</a> to <a class="xref" href="#kwp-26">38</a> need all eight. A joker takes one algorithm and one output, two at most. Anything only another NT algorithm needs, such as the LFO for the phaser’s sweep, stays internal on an aux bus (buses 21 to 64) and doesn’t cost a jack <span class="tag tag-h">Maker</span>.</p>
+<p>There’s hardly anything missing from the rack anymore. So the NT doesn’t replace a module that’s already in. It steps in where a function is missing altogether or is already taken in the current patch. A thrift rule applies: the NT has eight outputs, six on the front plus 7 · 8 on the TMB, and the four-voice cards <a class="xref" href="#kwp-21">PW-LNT-01</a> to <a class="xref" href="#kwp-26">06</a> need all eight. A joker takes one algorithm and one output, two at most. Anything only another NT algorithm needs, such as the LFO for the phaser’s sweep, stays internal on an aux bus (buses 21 to 64) and doesn’t cost a jack <span class="tag tag-h">Maker</span>.</p>
 <div class="tbl w"><table>
 <thead><tr><th>Gap in the rack</th><th>NT algorithm</th><th>Outputs</th><th>in the book</th></tr></thead><tbody>
 <tr><td>Phaser: no such module in the rack</td><td><b>Phaser (Analogue)</b>: Sweep, Stages 1–32, Feedback ±100 %, Mix; Sweep input from an NT <b>LFO</b> on an aux bus. <b>Phaser (Digital)</b> places the notches more precisely (Centre, Spread, Notches) <span class="tag tag-h">Maker</span></td><td>1 (mono)</td><td><a class="xref" href="#k8-phaser">B1-08</a>, <a class="xref" href="#kwp-17">PW-BB-12</a>, <a class="xref" href="#b2-e01">B2-E-01</a></td></tr>
@@ -19761,7 +19761,7 @@ while True:
 <div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Read aloud</button><button type="button" class="rd-stop">■ Stop</button><label>Speed <select class="rd-rate"><option value="0.85">slow</option><option value="1" selected>normal</option><option value="1.2">faster</option></select></label><span class="rs" aria-live="polite"></span></div>
 <p class="mono muted pw-born">Card #21 · since December 2026 · formerly KWP-21</p>
 <p class="kwp-sub">Four VCOs, four envelopes, four VCAs, one filter: an analog poly built from the rack</p>
-<p class="kwp-st"><span class="st st-d">with disting NT</span> Poly CV and Auto-calibrator, four voices; outputs 7 and 8 on the TMB (<a href="#kwp-nt-ausg">side note</a>). <span class="st st-a">today with µYarns</span> Layout 4P, no calibration (variation below). Base patch for <a class="xref" href="#kwp-22">PW-LNT-02</a> to <a class="xref" href="#kwp-26">38</a>.</p>
+<p class="kwp-st"><span class="st st-d">with disting NT</span> Poly CV and Auto-calibrator, four voices; outputs 7 and 8 on the TMB (<a href="#kwp-nt-ausg">side note</a>). <span class="st st-a">today with µYarns</span> Layout 4P, no calibration (variation below). Base patch for <a class="xref" href="#kwp-22">PW-LNT-02</a> to <a class="xref" href="#kwp-26">06</a>.</p>
 <div class="facts">
 <div><b>31 cables</b><span>18 audio, 8 CV, 4 gates, 1 MIDI</span></div>
 <div><b><a class="xref" href="#b2-b04">B2-B-04</a></b><span>Main page</span></div>
