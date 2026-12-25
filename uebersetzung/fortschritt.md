@@ -146,7 +146,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Rings aus dem Pad lösen“ bleibt in PW-BB-06 einmal deutsch: Dort ist es der Titel des externen Detailblatts.
 - Das EuroPi-Skript in PW-NB-01C ist eine einzige Zeile in der Liste; in der Übersetzung müssen die Zeilenumbrüche und Einrückungen erhalten bleiben.
 - Knopfbeschriftungen im Browser auf Überstand geprüft und einige gekürzt („energy up, space down“, „window width“).
-- Im Deutschen aufgefallen: Auf 13 Karten nennt der Kopf zwei verschiedene Kabelzahlen. Auf Wunsch von xof (25.12.2026) steht dort vorerst nur ein Hinweis „offen“ (deutsch und englisch); nachgezählt wird später.
+- Im Deutschen behoben (25.12.2026): Auf 13 Karten nannte der Kopf zwei verschiedene Kabelzahlen. Die Gesamtzahl passte überall zur nummerierten Kabelliste, die Zahl beim Aufbau war veraltet und ist angeglichen (deutsch und englisch).
 
 ## Offene Punkte
 
