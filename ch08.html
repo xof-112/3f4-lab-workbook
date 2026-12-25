@@ -66,6 +66,16 @@
 <p><b>Warum Echos dunkler werden.</b> Das Morphor Echo ist ein analoges Eimerkettendelay (BBD): vier Bausteine mit je 4096 Stufen. <span class="tag tag-h">Hersteller</span> Ein BBD tastet das Signal ab; je länger die Zeit, desto langsamer der Takt und desto tiefer muss ein Filter das Abtastrauschen wegschneiden. Lange Echos klingen darum dunkler, und mit jeder Runde im Feedback noch einmal. Der A/B-Schalter wählt ohne Sync, wann dieser Tiefpass eingreift: früh ist dunkler und rauscht weniger, spät ist voller und rauscht mehr. <span class="tag tag-h">Hersteller</span> Liegt ein eigenes Filter im Rückweg, bestimmst Du den Verlauf selbst; das ist Patch <a class="xref" href="#p-8b">8B</a>.</p>
 <p><b>Taps.</b> Die vier Taps liegen bei ¼, ½, ¾ und der vollen Zeit; bei 2 s also bei 0,5, 1, 1,5 und 2 s (Test Sound On Sound). Jeder hat einen eigenen Ausgang. Über einen Mixer oder eine Matrix pegelst und verteilst Du sie einzeln: Ein Delay wird so zu einer kleinen Rhythmusmaschine aus Kopien (<a class="xref" href="#kwp-16">PW-BB-11</a>) oder zu einem Mehrkopf-Bandecho (<a class="xref" href="#kwp-15">PW-BB-10</a>).</p>
 
+<h4 id="mt-delay">Griffe am Delay</h4>
+<ul>
+<li><b>Betrunkene Trompete.</b> Die Stimme läuft ganz nass durch ein sehr kurzes Delay, und die Zeit schwankt langsam. Stimme → Echo <span class="jack">IN</span>, Echo <span class="jack">TAP 4</span> → Mixer, A-118-2 <span class="jack">RND</span> → <span class="jack">DELAY CV</span>; DELAY TIME ganz links, kein Sync. Das Echo-Kabel ersetzt den trockenen Weg. Ziel: Du hörst ein müdes Band, keinen Chorus. Richtwert: RATE 3 Uhr, Abschwächer kaum offen. <span class="tag tag-p" id="pr-464">am Gerät prüfen</span></li>
+<li><b>Dasselbe mit dem disting NT,</b> wenn das Echo schon spielt: Delay (Tape), mono, Mix 100, Feedback 0, Tape length 30 ms, <span class="jack">RND</span> über einen Attenuverter an den Speed-Eingang. 8 V verdoppeln das Tempo <span class="tag tag-h">Hersteller</span>, 0,1 V macht also 1,25 Prozent, höchstens etwa 22 Cent. Ein Ausgang genügt. <span class="tag tag-p" id="pr-465">am Gerät prüfen</span></li>
+<li><b>Der Ansatz schwankt mit.</b> Zufall zusätzlich an <span class="jack">ATTACK CV</span> und <span class="jack">DECAY CV</span> der Filter-Hüllkurve am 281t, beide klein. Kein Ton spricht gleich an.</li>
+<li><b>Höhen vor dem Delay abzweigen.</b> Stimme → Mult; ein Zweig ins Echo, der andere → SURGES <span class="jack">IN 1</span>, <span class="jack">HIGH PASS OUT</span> → Beads <span class="jack">IN L</span> (oder Skies). Die Körner bekommen nur Obertöne und legen sich über das Echo, statt es zu verkleben. Ziel: Dreh das Granular zu, und es fehlt Glanz, kein Körper. Richtwert: FREQ 12 Uhr.</li>
+<li><b>Bassfahne kürzen.</b> Das Morphor Echo hat keinen Hochpass. In <a class="xref" href="#p-8b">Patch 8B</a> liegt der SURGES schon im Rückweg: Kabel 13 von <span class="jack">LOW PASS OUT</span> auf <span class="jack">HIGH PASS OUT</span> umstecken, FREQ 9 Uhr. Jede Runde verliert Bass statt Höhen. <span class="tag tag-p" id="pr-466">am Gerät prüfen</span></li>
+</ul>
+<p class="aus">Herkunft: Add-on <a href="#ao-a6">„Monotrail: Module ausreizen, Ambient bauen“</a>, nach Monotrail Tech Talk. Aus demselben Zusammenhang: <a href="#pw-bb-17">PW-BB-17</a> · <a href="#mt-acht">B1-05</a> · <a href="#mt-stereo">B2-B-03</a> · <a href="#mt-pluck">B2-C-02</a> · <a href="#mt-phasen">B2-C-03</a> · <a href="#mt-duo">B2-F-01</a> · <a href="#mt-ambient">B3-04</a>.</p>
+
 <h4 id="k8-hall">3 · Hall: tausend Echos, die nicht mehr einzeln hörbar sind</h4>
 <p>Ein Raum wirft den Klang von allen Wänden zurück. Die ersten Reflexionen kommen einzeln (frühe Reflexionen, sie verraten die Größe), danach verdichten sie sich zu einer Fahne, die immer dunkler und leiser wird (Nachhall). Vier Größen beschreiben einen Hall:</p>
 <ul>
@@ -87,6 +97,15 @@
 </tbody></table></div>
 <p class="muted" style="font-size:15px">Alle Angaben nach Handbuch <span class="tag tag-h">Hersteller</span>. TYPE kurz drücken wechselt den Algorithmus, TYPE und TAP zusammen die Bank (AIRWAYS blau, DARKWAVES rot). CABIN PRESSURE ist bei den Hallprogrammen das Verhältnis trocken zu nass. Der Eingang erwartet ±5 V und sättigt ab etwa ±6,5 V; VOLUME über 3 Uhr fährt den Ausgang in die Sättigung. <span class="tag tag-h">Hersteller</span></p>
 <p><b>Beads als Raum, der kein Raum ist.</b> Der Beads zerlegt das Eingangssignal in kurze Körner und setzt sie neu zusammen; mit SIZE auf ∞ wird er zum Delay, ohne Eingang zum Wavetable-Oszillator. TIME, SIZE, SHAPE, PITCH und DENSITY haben je einen CV-Eingang, ein weiterer Eingang lässt sich FEEDBACK, DRY/WET oder REVERB zuweisen; dazu FREEZE- und SEED-Eingang und ein Stereo-Eingang mit automatischer Verstärkung. <span class="tag tag-h">Hersteller</span> Anders als beim Clouds, dem Vorbild des alten Skies, hat jede Funktion ihren eigenen Regler, und der Hall liegt hinter der Granular-Stufe: Er klingt auch, wenn gerade keine Körner entstehen. <span class="tag tag-h">Hersteller</span> Ob der Klon das genauso macht, <span class="tag tag-p" id="pr-97">am Gerät prüfen</span>. Im Pult ist der Beads darum weniger ein Hall als eine <b>Wolke</b>: mit FREEZE ein stehender Klang, mit kleiner DENSITY ein Sprühen einzelner Körner (Vertiefung im <a class="xref" href="#lab">Beads-Labor</a>).</p>
+
+<div class="box-c" id="ad-stapel"><dl class="goal">
+<dt>Effekte stapeln statt Polyphonie</dt><dd>Für eine breite Fläche braucht es kein Poly-Modul. Eine Kette in dieser Reihenfolge macht aus einer Stimme ein Pad: erst ein Hall, der verwischt, dann ein Echo, das wiederholt, zuletzt ein Raum, der alles verbindet. Im Pult: der REVERB des Beads mit DENSITY auf 12 Uhr, also ohne Körner <span class="tag tag-h">Hersteller</span>, dann das Morphor Echo, warm durch die Eimerkette, dann der Milky Way. Leichte Sättigung macht der Milky Way selbst: VOLUME ab 3 Uhr <span class="tag tag-h">Hersteller</span>. Für Breite stehen die beiden SURGES zwischen Echo und Milky Way, links und rechts je einer, jeder mit einem eigenen langsamen øchd-Ausgang. Gleicher Pegel links und rechts <span class="tag tag-p" id="pr-419">am Gerät prüfen</span>. Rezept: <a class="xref" href="#pw-bb-14">PW-BB-14</a>.</dd>
+</dl></div>
+<p class="aus">Herkunft: Add-on <a href="#ao-a1">„Pads nach The Unperson“</a>. Aus demselben Zusammenhang: <a href="#pw-bb-14">PW-BB-14</a> · <a href="#ad-hall">B1-04</a> · <a href="#ad-rezepte">B2-F-01</a> · <a href="#ad-arp">B3-01</a> · <a href="#ad-drone">PW-LBE-04</a> · <a href="#ad-kette">PW-LBE-07</a>.</p>
+
+<h4 id="lw-hall">Im Techno gehört der Hall den Hi-Hats</h4>
+<p>In Ambient und Berlin School darf alles im Raum stehen. Im Club-Jam ist es umgekehrt: Kick, Bass und Hauptstimme bleiben trocken, nur die Hi-Hats bekommen Hall. So hörst Du Raum, aber der Boden bleibt fest. Am Blck_Noir legst Du nur den Kippschalter der Hi-Hat-Gruppe um und drehst CABIN PRESSURE auf. Ziel: Ohne Hi-Hats klingt es wieder ganz trocken. Richtwert: 10 Uhr. <span class="tag tag-p" id="pr-478">am Gerät prüfen</span></p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
 
 <h4 id="k8-phaser">4 · Phaser, Flanger, Chorus: Kerben, die wandern</h4>
 <p>Mischt man ein Signal mit einer leicht verzögerten Kopie, löschen sich manche Frequenzen aus, andere verstärken sich. Wo genau, hängt von der Verzögerung ab. Bewegt ein LFO die Verzögerung, wandern die Auslöschungen durchs Spektrum, und das Ohr hört ein Schweben, Ziehen oder Strömen.</p>
@@ -188,6 +207,24 @@
 <tr><td>Übergang</td><td>ein Effekt schwillt zum Ende einer Phrase an, trägt sie über den Wechsel und gibt den neuen Teil frei</td><td>Throw per Hüllkurve auf den Send; Feedback-Swell auf den Loop-VCA (<a class="xref" href="#kwp-17">PW-BB-12</a>); Reversed Reverb; ein Effekt pro 16 Takte (<a class="xref" href="#kwp-18">PW-BB-13</a>)</td></tr>
 </tbody></table></div>
 <p>Für Übergänge gilt dieselbe Regel wie bei der 8-Takt-Regel in Kapitel <a class="xref" href="#k7">07</a>: Die Bewegung beginnt <i>vor</i> dem Wechsel und endet <i>nach</i> ihm. Ein Throw auf der letzten Note eines Teils lässt dessen Fahne in den neuen Teil hineinklingen; ein Feedback-Swell, der zwei Takte vor dem Wechsel beginnt, verdeckt den harten Schnitt.</p>
+
+<h4 id="lw-djfilter">DJ-Filter: ein Regler für den Übergang</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Weg</th><th>Kabel</th><th>Wann</th></tr></thead><tbody>
+<tr><td><b>Blck_Noir THROTTLE</b></td><td>Alle anderen Stimmen über einen 4× Mixer an <span class="jack">AUX IN</span> <span class="tag tag-p" id="pr-479">am Gerät prüfen</span></td><td>Erste Wahl, ein Kabel. Die Stimmen werden dabei mono</td></tr>
+<tr><td><b>disting NT, DJ Filter</b></td><td>Stereosumme in zwei Eingänge, Width 2, Sweep auf einen Regler <span class="tag tag-h">Hersteller</span></td><td>Wenn das ganze Stück stereo bleiben soll</td></tr>
+</tbody></table></div>
+<p>Ziel: Nach rechts gedreht verschwindet der Boden, und alle warten auf ihn. Acht Takte lang drehen, auf der Eins zurück in die Mitte. FLAPS dabei klein halten, hohe Werte pfeifen <span class="tag tag-h">Hersteller</span>.</p>
+<h4 id="lw-looper">Echo als Looper</h4>
+<p>Ein Echo von genau einem Takt mit rund 95 Prozent Feedback wiederholt, was Du spielst, und lässt es über Minuten zerfallen. Du spielst also nicht gegen eine Aufnahme, sondern gegen eine Erinnerung. Zum Leeren Feedback zurückdrehen und warten.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Tempo</th><th>Ein Takt</th><th>Werkzeug</th></tr></thead><tbody>
+<tr><td>128 BPM</td><td>1875 ms</td><td>Morphor Echo, bis 2040 ms <span class="tag tag-h">Hersteller</span>. Jede Runde wird dunkler <span class="tag tag-p" id="pr-480">am Gerät prüfen</span></td></tr>
+<tr><td>112 BPM</td><td>2143 ms</td><td>Morphor Echo mit einem halben Takt, 1071 ms</td></tr>
+<tr><td>84 BPM</td><td>2857 ms</td><td>disting NT: Augustus Loop, bis 44 s, im Takt <span class="tag tag-h">Hersteller</span>. Bleibt klar <span class="tag tag-p" id="pr-481">am Gerät prüfen</span></td></tr>
+</tbody></table></div>
+<p>Vorsicht: Ab 100 Prozent wird es lauter statt leiser. Fader am L6 in der Hand behalten.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
 
 <!-- ---------- Teil 2 ---------- -->
 <h3 id="k8-praxis">Teil 2 · Praxis am Rack: ein Raum, ein Echo, eine Spirale</h3>

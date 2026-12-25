@@ -492,6 +492,17 @@
 </tbody></table></div>
 <p>Die einfachste Kombination passiert oft am Ziel selbst: Der A-106-5 hat zwei CV-Eingänge, und beide addieren sich zur Reglerstellung. Ein LFO an CV2 und ein Zufall an CV1 ergeben eine Filterbewegung aus zwei Quellen, ohne ein weiteres Modul. Patch <a class="xref" href="#p-5b">5B</a> macht genau das.</p>
 
+<h4 id="mt-mod">Vier Griffe mit einer Quelle</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Kabel</th><th>Darauf achten</th></tr></thead><tbody>
+<tr><td><b>Der Blick wandert</b> von einer Stimme zur anderen</td><td>øchd → Mult → SURGES 1 und SURGES 2, je <span class="jack">FREQ CV IN</span>; am zweiten den Attenuverter links von 12 Uhr</td><td>Wird eine Stimme heller, tritt die andere zurück. Niemand wird lauter</td></tr>
+<tr><td><b>Kurze Ausschläge nach oben und unten</b></td><td>øchd Ausgang 2 → A-130-8 <span class="jack">IN 1</span> · 281t <span class="jack">OUT 1</span> → Attenuverter → <span class="jack">CV 1</span> · <span class="jack">OUT 1</span> → Filter-CV</td><td>Die Hüllkurve lässt den LFO nur kurz durch. Jeder Anschlag klingt anders, weil der LFO woanders steht. Höchstens 5 V an <span class="jack">CV 1</span></td></tr>
+<tr><td><b>Luft im Ton,</b> ohne Rauschen im Mix</td><td>A-118-2 <span class="jack">C NOISE</span> → Attenuverter → 258t, FM-Eingang von OSC 2 <span class="tag tag-p" id="pr-463">am Gerät prüfen</span></td><td>Nur bis die Tonhöhe rau wird, aber noch stimmt. RED auf klingt nach Atem, BLUE nach Zischen</td></tr>
+<tr><td><b>Eine fliegende Quelle</b> zum Umstecken</td><td>Cali, ungestimmt → Attenuverter → freies Kabelende</td><td>ATTEN auf 12 Uhr, umstecken, dann aufdrehen. So knallt nichts</td></tr>
+</tbody></table></div>
+<p>Ein Makro für die Energie baust Du wie in <a class="xref" href="#p-5c">Patch 5C</a>, nur mit anderen Zielen: Filter, Hüllkurven-VCA und LFO-Tempo.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a6">„Monotrail: Module ausreizen, Ambient bauen“</a>, nach Monotrail Tech Talk. Aus demselben Zusammenhang: <a href="#pw-bb-17">PW-BB-17</a> · <a href="#mt-delay">B1-08</a> · <a href="#mt-stereo">B2-B-03</a> · <a href="#mt-pluck">B2-C-02</a> · <a href="#mt-phasen">B2-C-03</a> · <a href="#mt-duo">B2-F-01</a> · <a href="#mt-ambient">B3-04</a>.</p>
+
 <h4 id="k5-makro">7 · Ein Makro, viele Ziele</h4>
 <p>Ein <b>Makro</b> ist eine Spannung, die mehrere Parameter gleichzeitig bewegt, damit eine einzige Geste viel bewirkt: ein Regler, der eine Fläche zugleich heller, schneller und näher macht. Damit das klingt, braucht jedes Ziel seine eigene Dosis. Drei Werkzeuge erledigen das:</p>
 <ul>
@@ -589,6 +600,22 @@
 <tr><td>Typisches Ziel</td><td>Wellenform, Filter, Hall, Pegel einzelner Schichten</td><td>Filter, VCA, Decay-Zeit, Tonhöhe über Quantizer</td></tr>
 </tbody></table></div>
 <p>Die meisten guten Patches mischen beides: ein rhythmisches Muster im Vordergrund, darunter eine langsame Bewegung, die das Muster über Minuten verwandelt. In Patch <a class="xref" href="#p-5c">5C</a> ist die langsame Bewegung das Makro, und Exkurs 5S zeigt die rhythmische Seite.</p>
+
+<h4 id="mt-acht">Acht Fragen, die ein Modul ausreizen</h4>
+<p>Nimm ein einziges Modul und zwanzig Minuten. Stell ihm die Fragen der Reihe nach und schreib jeden Fund sofort auf die <a class="xref" href="#k10-karte">Patchkarte</a>.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Frage</th><th>Zum Ausprobieren</th></tr></thead><tbody>
+<tr><td>1 · <b>Wie klingt es allein,</b> und wie neben seinem Nachbarn?</td><td>Ein Ton durch SEM, Wasp und SURGES: <a class="xref" href="#p-2b">Patch 2B</a></td></tr>
+<tr><td>2 · <b>Wo hört der Regler auf,</b> und was kommt dahinter?</td><td>OFFSET eines Attenuverters an den CV-Eingang. Oder 281t im Loop mit je 1 ms <span class="tag tag-h">Hersteller</span>: rund 500 Hz, ein Oszillator</td></tr>
+<tr><td>3 · <b>Was macht jeder CV-Eingang mit der falschen Quelle?</b></td><td>Ton, Gate, Rauschen, zwei gemischte Rechtecke, immer am selben Eingang</td></tr>
+<tr><td>4 · <b>Kann es etwas anderes steuern?</b></td><td>Samples II an <span class="jack">FREQ CV IN</span> des SURGES. A-115 unter einem Ton als Takt</td></tr>
+<tr><td>5 · <b>Was passiert, wenn es sich selbst steuert?</b></td><td>øchd in seinen eigenen RATE-Eingang <span class="tag tag-h">Hersteller</span>. Immer mit Attenuverter, Start auf 12 Uhr, Fader am L6 unten</td></tr>
+<tr><td>6 · <b>Was macht es mit einem Signal, für das es nicht gebaut ist?</b></td><td>Hallfahne in Big-O <span class="jack">F.IN</span>, Ton durch den Slew, sehr kurzes Echo direkt hinter dem Oszillator. Ton in den Penrose: erst mit OFFSET über 0 V heben, dann rundet er grob wie ein Bitcrusher <span class="tag tag-p" id="pr-462">am Gerät prüfen</span></td></tr>
+<tr><td>7 · <b>Was kann einen Trigger ersetzen?</b></td><td>Ein tiefes Rechteck startet den 281t bei jeder Schwingung. Ist die Hüllkurve kürzer als die Schwingung, wird sie zur Wellenform</td></tr>
+<tr><td>8 · <b>Muss die Reihenfolge so sein?</b></td><td>Einen reinen Sinus erst hinter dem Filter zumischen: Der Bass bleibt stehen, wenn das Filter schließt</td></tr>
+</tbody></table></div>
+<p>Am meisten bringen zwei Funde zusammen. Was bei Frage 6 schön kaputt klang, wird bei Frage 4 zur Quelle für das nächste Modul.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a6">„Monotrail: Module ausreizen, Ambient bauen“</a>, nach Monotrail Tech Talk. Aus demselben Zusammenhang: <a href="#pw-bb-17">PW-BB-17</a> · <a href="#mt-delay">B1-08</a> · <a href="#mt-stereo">B2-B-03</a> · <a href="#mt-pluck">B2-C-02</a> · <a href="#mt-phasen">B2-C-03</a> · <a href="#mt-duo">B2-F-01</a> · <a href="#mt-ambient">B3-04</a>.</p>
 
 <!-- ---------- Teil 2 ---------- -->
 <h3 id="k5-praxis">Teil 2 · Praxis am Rack: das bewegte Pad</h3>

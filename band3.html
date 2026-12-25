@@ -851,13 +851,15 @@
 <p>Am nächsten liegt Kapitel <a class="xref" href="#k4">04</a>: Auch dort steht ein Drone im Raum, und eine Fläche bewegt sich darüber. Der Unterschied ist die Herkunft. In Kapitel <a class="xref" href="#k4">04</a> kommt die Harmonie vom Keyboard und eine zweite Klangschicht dazu, in B3-01 entsteht alles aus dem Grundpatch und einem einzigen Regler. Gegenüber <a class="xref" href="#b3-02">B3-02</a> fehlt der Puls ganz, und gegenüber <a class="xref" href="#b3-04">B3-04</a> entscheidet hier noch die Hand, nicht der Zufall. Variante 4 unten ist die Brücke dorthin.</p>
 
 <p class="bst" id="b301-6">6 · Eigene Variante</p>
-<p>Ändere genau eine Ebene, spiel den Bogen einmal und schreib auf die Patchkarte, was sich geändert hat. Vier Vorschläge:</p>
+<p>Ändere genau eine Ebene, spiel den Bogen einmal und schreib auf die Patchkarte, was sich geändert hat. Fünf Vorschläge:</p>
 <ol>
 <li><b>Wolke statt Fahne.</b> Variante <a class="xref" href="#p-b300v">B3-00V</a>: Beads statt Echo, Milky Way bleibt dahinter. In Teil 5 und 6 FREEZE drücken, während der Ton steht: Der alte Akkord bleibt als Wolke, während OSC 2 schon weitergeht, alte und neue Harmonie liegen kurz übereinander. Andockpunkt D5.</li>
 <li><b>Wasp-Dämmerung.</b> Wasp statt SEM (Kabel 3, 4, 10 wie in der Variante), BP-Ausgang statt LP/HP: eine schmale, nasale Fläche, die bei mehr Lev. leise zu zerren beginnt. Passt zu einem dunkleren, raueren Ambient.</li>
 <li><b>Zweite Schicht.</b> Ein freier Ausgang des 1×8 Mult an Rings V/OCT, Rauschen aus dem A-118-2 in Rings IN, Rings auf K5. Rings singt jeden Ton von OSC 2 mit, hell und flirrend, wie in Patch <a class="xref" href="#p-4c">4C</a>. Andockpunkte D1 und D6.</li>
 <li><b>Harmonie ohne Hand.</b> 281t Kanal 4 im Loop, sehr langsam, in Eingang 1 des A-185-2, Lev.1 klein: Die Hüllkurve wandert durch den Quantizer, und die Harmonie spielt sich selbst. Das ist der erste Schritt zu <a class="xref" href="#b3-04">B3-04</a>; gefällt Dir das Ergebnis, nimm es als Ausgangspunkt dorthin mit.</li>
+<li id="ad-arp"><b>Arp im Hall statt Orgelpunkt.</b> Statt der zweiten Schicht, die alle 8 bis 16 Sekunden die Note wechselt, ein eingerastetes Arpeggio aus dem µYarns in den Raum-Bus, Milky Way fast ganz nass. Der Orgelpunkt aus B3-01A bleibt trocken darunter. Aufbau in <a class="xref" href="#pw-bb-14">PW-BB-14</a>, Stufen G und F.</li>
 </ol>
+<p class="aus">Herkunft: Add-on <a href="#ao-a1">„Pads nach The Unperson“</a>. Aus demselben Zusammenhang: <a href="#pw-bb-14">PW-BB-14</a> · <a href="#ad-hall">B1-04</a> · <a href="#ad-stapel">B1-08</a> · <a href="#ad-rezepte">B2-F-01</a> · <a href="#ad-drone">PW-LBE-04</a> · <a href="#ad-kette">PW-LBE-07</a>.</p>
 
 <p class="bst" id="b301-7">7 · 10-Minuten-Übung: hin und zurück</p>
 <p>Die Übung prüft, ob die Transformation sitzt und ob der Grundpatch sie übersteht. Stell eine Uhr auf zehn Minuten, starte die Aufnahme am L6 und lass sie bis zum Ende laufen.</p>
@@ -1260,6 +1262,25 @@
 <h4>Mit dem Songpult statt von Hand</h4>
 <p>Wiederholbar wird die Form mit dem Songpult aus Patch <a class="xref" href="#p-9b">9B</a>: Muxlicer mit der PHRASE-Spur, die 8×8 mit der Vorlage „Techno/Dub“. Spalte 3 (Hi-Hat) geht an den FILL-HH-Eingang des mGrids, der 0–5 V zum Regler addiert <span class="tag tag-h">Hersteller</span>; Spalte 7 (Helligkeit) über einen Attenuverter an SEM CV1 (D4), Spalte 6 an Echo FEEDBACK CV (D5). Die Kick bleibt beim Programm. Die Hand bleibt am SEM FREQ; sie ist, was einen Durchlauf vom nächsten unterscheidet.</p>
 </div>
+
+<h4 id="lw-jam">Live-Jam: weniger Stimmen, mehr Hebel</h4>
+<p>Entscheide vor dem ersten Ton, welche vier Rollen das Pult spielt, und lass den Rest aus. Spielen kannst Du nur, was Du blind findest.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Rolle</th><th>Wie oft</th><th>Hall</th></tr></thead><tbody>
+<tr><td><b>Boden:</b> Kick, Bass</td><td>immer, und immer gleich</td><td>keiner</td></tr>
+<tr><td><b>Hauptstimme:</b> genau eine</td><td>oft, sie ist das Stück</td><td>keiner, höchstens ein Echo im Takt</td></tr>
+<tr><td><b>Luft:</b> Hi-Hats</td><td>in den Lücken der Hauptstimme</td><td>ja, nur hier: <a class="xref" href="#lw-hall">B1-08</a></td></tr>
+<tr><td><b>Störung:</b> Geräusch, Sample</td><td>einmal in acht Takten oder seltener</td><td>Dub-Throw, von Hand</td></tr>
+</tbody></table></div>
+<p>Zwischen zwei Zuständen genügt <b>einer</b> dieser Hebel:</p>
+<ol>
+<li><b>Schalter.</b> Roh gegen quantisiert, sauber gegen schmutzig: <a class="xref" href="#lw-schalter">B2-D-03</a>.</li>
+<li><b>DJ-Filter.</b> Acht Takte drehen, auf der Eins loslassen: <a class="xref" href="#lw-djfilter">B1-08</a>.</li>
+<li><b>Breakdown-Drone.</b> Takt weg, Filter auf: <a class="xref" href="#lw-split">B2-B-02</a>.</li>
+<li><b>Ein Tippen.</b> Ears, Gate-Ausgang → Samples II <span class="jack">TRIG 4</span>, ein fremdes Geräusch <span class="tag tag-p" id="pr-487">am Gerät prüfen</span>. Einmal pro Teil, nie zweimal gleich.</li>
+</ol>
+<p>Steckfertig in <a class="xref" href="#pw-bb-18">PW-BB-18</a>. Das Einüben regelt <a class="xref" href="#k10-weg">B1-10, Abschnitt 9</a>.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
 
 <p class="bst" id="b302-5">5 · Vergleich</p>
 <div class="tbl w"><table>
@@ -1677,6 +1698,10 @@
 <li><b>Das Pult spricht.</b> Ears <span class="jack">OUT</span> in den Roboto statt direkt in den Mixer, Robot-Modus, MIX ganz rechts, dann erst in Mixer IN 4. Das Ears-Gate an <span class="jack">ROBOT</span> oder <span class="jack">VIBRATO</span>: Fester Kratzen schaltet um. → <a class="xref" href="#b2-e05">B2-E-05</a>, Idee 3</li>
 </ol>
 
+<h4 id="lw-mikro">Variante: die Hook, die in keiner Tonleiter steht</h4>
+<p>µTuring sperren, LENGTH 4 bis 6, Ausgang ohne Quantizer direkt an die Tonhöhe. Die ersten vier Runden klingt es falsch, danach wie eine Hook: Die Wiederholung gibt ihr recht. SCALE auf 9 Uhr, sonst springt sie zu weit. Leg nichts Gestimmtes daneben; Kick, Rauschen und die Trommel aus <a class="xref" href="#pw-kl-08">PW-KL-08</a> reichen.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-berlin">B3-05</a>.</p>
+
 <p class="bst" id="b303-7">7 · 10-Minuten-Übung: hin und zurück</p>
 <p>Uhr auf zehn Minuten, Aufnahme am L6 starten und durchlaufen lassen. Lautstärke am L6 niedrig, bevor die Schleife aufgeht.</p>
 <ol>
@@ -1994,6 +2019,40 @@
 <p>Irgendwann spielt die Turing eine Folge, die Dir gefällt. Dann dreh den großen Regler an den Rechtsanschlag: Die Folge rastet ein und wiederholt sich ab jetzt unverändert. Notier LENGTH, SCALE und, wenn Du sie herausfinden kannst, die Töne, und mach ein Foto der LEDs. Eine geerntete Folge ist der Übergang zu <a class="xref" href="#b3-05">B3-05</a>: Dort wird ein festes Motiv zum Material, das sich nur noch in der Phase verschiebt.</p>
 </div>
 
+<h4 id="mc-frei">Ohne Sequencer: sieben Regeln</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Regel</th><th>Was sie meint</th><th>Im Pult</th></tr></thead><tbody>
+<tr><td>1 · <b>Avoid overthinking</b></td><td>Spielen, nicht den Patch verwalten</td><td>Nur Module, die Du blind bedienst. Lieber B3-00 als ein neuer Patch</td></tr>
+<tr><td>2 · <b>Find a backbone</b></td><td>Ein Bild, eine Szene, eine Stimmung vor dem ersten Ton</td><td>Ein Satz oben auf die Patchkarte: „Nachtzug, Regen“</td></tr>
+<tr><td>3 · <b>Good enough is fine</b></td><td>Der Startklang entwickelt sich ohnehin</td><td>Drei Minuten am Klang, dann läuft die Aufnahme</td></tr>
+<tr><td>4 · <b>Review small changes</b></td><td>Ein Regler, ein paar Minuten hören, behalten oder zurück</td><td>„Eine Regel pro Grenze“, siehe oben. Neu ist das Zurückdrehen: Klebepunkt an die alte Stellung</td></tr>
+<tr><td>5 · <b>Change your angle</b></td><td>Sackgasse? Zweiter Take statt Reparatur</td><td>Gleiche Stimmung, gleicher Grundton, am L6 neu aufnehmen. Beide Takes lassen sich oft schichten</td></tr>
+<tr><td>6 · <b>Cut the crap</b></td><td>Entgleistes ist Material</td><td>Nicht löschen: rückwärts als Riser oder als harter Kontrast</td></tr>
+<tr><td>7 · <b>Enjoy the silence</b></td><td>Aufhören, bevor es voll ist</td><td>Quelle am Fader zu, Echo und Hall offen lassen und ausklingen hören</td></tr>
+</tbody></table></div>
+<p class="aus">Herkunft: Add-on <a href="#ao-a5">„Modular Composing“</a>, nach Cinematic Laboratory. Aus demselben Zusammenhang: <a href="#pw-bb-15">PW-BB-15</a> · <a href="#pw-bb-16">PW-BB-16</a> · <a href="#mc-takt">B1-07</a> · <a href="#mc-ged">B1-09</a> · <a href="#mc-note">B1-10</a> · <a href="#mc-chance">B2-C-03</a> · <a href="#mc-rings">B2-C-04</a> · <a href="#mc-mono">B2-F-01</a>.</p>
+
+<h4 id="mt-ambient">Mit Plan: Ambient in vier Schritten</h4>
+<p>Das Gegenstück zu den <a class="xref" href="#mc-frei">sieben Regeln</a>: Dort führt das Ohr, hier ein Gerüst.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Schritt</th><th>Was Du tust</th></tr></thead><tbody>
+<tr><td>1 · <b>Kern und Variationen</b></td><td>Noch ohne Hall. Pro Stimme zwei oder drei Zustände suchen und als Uhrzeit notieren: Filter, FM-Tiefe, Mischung mit dem Sub</td></tr>
+<tr><td>2 · <b>Entwickeln</b></td><td>Von Hand von Zustand zu Zustand gehen, das ist der große Bogen. LFOs beleben nur und ändern nie die Rolle einer Stimme</td></tr>
+<tr><td>3 · <b>Präsenz verteilen</b></td><td>Textur, Pad und Melodie wechseln sich vorn ab. Vorn heißt heller, trockener oder bewegter, nicht lauter</td></tr>
+<tr><td>4 · <b>Aufräumen</b></td><td>Die Triage unten, bei jedem Wechsel neu</td></tr>
+</tbody></table></div>
+<h4 id="mt-triage">Frequenz-Triage</h4>
+<div class="tbl w"><table>
+<thead><tr><th>Band</th><th>Wer hier wohnt</th><th>Platz schaffen</th></tr></thead><tbody>
+<tr><td><b>tief,</b> bis etwa 200 Hz</td><td>genau eine Stimme</td><td>Kommt das tiefe Pad, verliert die Textur ihren Bass: SEM MIX ganz rechts, FREQ langsam auf</td></tr>
+<tr><td><b>mittel,</b> bis etwa 2 kHz</td><td>Pad oder Melodie, wer gerade vorn ist</td><td>Die hintere Stimme in ein schmales Band: SURGES <span class="jack">HIGH PASS OUT</span> → Wasp, MIX 7 Uhr</td></tr>
+<tr><td><b>hoch</b></td><td>Textur, Körner, Luft</td><td>Hochpass, FREQ ab 12 Uhr</td></tr>
+</tbody></table></div>
+<p>Streiten zwei schöne Zustände um dasselbe Band, erzwing nichts. Nimm bei einer Stimme den anderen Zustand aus Schritt 1.</p>
+<p><b>Zwei-Stimmen-Übung, zehn Minuten.</b> Stimme A steht still. Beweg nur Stimme B darum herum, bis beide sich an einer Stelle berühren. Stellung notieren, weitersuchen.</p>
+<p><b>Drei Noten als Anker.</b> Alle Begleitschleifen dürfen nur drei Töne spielen, am Penrose drei Tasten, und sind einen Schritt verschieden lang. 7 gegen 8 trifft sich erst nach 56 Schritten, fünf Arpeggio-Akkorde über vier Bassnoten nach 20 Wechseln. Darüber darf der Lead alles.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a6">„Monotrail: Module ausreizen, Ambient bauen“</a>, nach Monotrail Tech Talk. Aus demselben Zusammenhang: <a href="#pw-bb-17">PW-BB-17</a> · <a href="#mt-acht">B1-05</a> · <a href="#mt-delay">B1-08</a> · <a href="#mt-stereo">B2-B-03</a> · <a href="#mt-pluck">B2-C-02</a> · <a href="#mt-phasen">B2-C-03</a> · <a href="#mt-duo">B2-F-01</a>.</p>
+
 <p class="bst" id="b304-4">4 · Arrangement</p>
 <p>Rahmen und Inhalt: Die Form steht fest, der Inhalt entsteht von selbst. Acht Abschnitte zu je einer Minute; die Laufzeit am L6 ist der Rahmen. An jeder Grenze ändert sich genau eine Regel, und dazwischen hörst Du zu.</p>
 <figure>
@@ -2124,6 +2183,18 @@
 <li><b>Ernte als Motiv.</b> Die geerntete Folge in eine Sequenz des Programms übertragen und als Motiv in <a class="xref" href="#b3-05">B3-05</a> verwenden.</li>
 <li><b>Zufallsschüsse.</b> Ein Ausgang des 1×8 Mult zusätzlich in den Roboto, sein Ausgang auf einen freien L6-Kanal; A-118-2 <span class="jack">TH/SH</span> über einen Attenuverter an <span class="jack">RATE CV</span>, Clk am Takt. Jede Note bekommt ihre eigene Körnung. Die Gegenrichtung, Roboto in ein S&amp;H, braucht ein S&amp;H mit Eingang. → <a class="xref" href="#b2-e05">B2-E-05</a>, Idee 5</li>
 </ol>
+
+<h4 id="mc-skala">Variante: Sechs Töne, und der Grundton fehlt</h4>
+<p>Die Skala aus dem Video: C-Moll mit Cis statt C und ohne D. Übrig bleiben Des, Es, F, G, As, B. Das ist C-Phrygisch, dem der eigene Grundton fehlt. Den spielt nur der Drone, und genau daher kommt die Spannung: Die Melodie kann nie nach Hause.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Grundpatch auf A</th><th>Einstellung</th></tr></thead><tbody>
+<tr><td>Drone</td><td>OSC 1 bleibt auf A (Variante „Orgelpunkt“: Kabel 13 ziehen)</td></tr>
+<tr><td>Penrose statt A-156</td><td>Sechs Tasten an: <b>B, C, D, E, F, G</b>. A, H und alle übrigen aus</td></tr>
+<tr><td>Reibung</td><td>B gegen den Drone: ein Halbton, der engste Abstand. Kommt es oft, wird es Horror; selten, wird es Film</td></tr>
+<tr><td>Ruhe</td><td>E, die Quinte über A. Dort darf ein Teil enden</td></tr>
+</tbody></table></div>
+<p>Willst Du auflösen, schalte am Ende die Taste A dazu. Die Farben der übrigen Töne über dem Grundton stehen in <a class="xref" href="#k4-harmonie">B1-04</a>, Abschnitt 7.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a5">„Modular Composing“</a>, nach Cinematic Laboratory. Aus demselben Zusammenhang: <a href="#pw-bb-15">PW-BB-15</a> · <a href="#pw-bb-16">PW-BB-16</a> · <a href="#mc-takt">B1-07</a> · <a href="#mc-ged">B1-09</a> · <a href="#mc-note">B1-10</a> · <a href="#mc-chance">B2-C-03</a> · <a href="#mc-rings">B2-C-04</a> · <a href="#mc-mono">B2-F-01</a>.</p>
 
 <p class="bst" id="b304-7">7 · 10-Minuten-Übung: hin und zurück</p>
 <p>Uhr auf zehn Minuten, Aufnahme am L6 starten und durchlaufen lassen.</p>
@@ -2656,6 +2727,25 @@
 <tr><td>Wer entscheidet</td><td>niemand</td><td>Teiler und Hand, minimal</td><td>Sequenz, Hand am Filter</td><td>Regeln und Zufall</td><td>Arythmatik und Teiler</td></tr>
 </tbody></table></div>
 <p>Am nächsten liegt <a class="xref" href="#b3-02">B3-02</a>: derselbe Takt, dieselbe Kick, dasselbe Echo im Takt. Dort bleibt das Muster deckungsgleich mit dem Takt, und die Entwicklung kommt vom Filter; hier passt das Motiv nicht in den Takt, und die Entwicklung kommt aus der Verschiebung. Gegenüber <a class="xref" href="#b3-04">B3-04</a> ist der Wandel nicht zufällig, sondern rechnerisch: Nach 60 Sechzehnteln ist alles wieder da, wo es begann.</p>
+
+<h4 id="ms-vgl">Drei Wege zur Hypnose</h4>
+<div class="tbl w"><table>
+<thead><tr><th></th><th>3 Schritte · <a class="xref" href="#pw-kl-06">PW-KL-06</a></th><th>5 Schritte · B3-05A</th><th>16 Schritte · <a class="xref" href="#pw-kl-07">PW-KL-07</a></th></tr></thead><tbody>
+<tr><td><b>Was zieht</b></td><td>Verschiebung gegen den Takt</td><td>Verschiebung gegen Kick und Akzent</td><td>Vorhersehbarkeit und eine kleine Belohnung (+3 auf Schritt 12)</td></tr>
+<tr><td><b>Die Eins</b></td><td>jeden Takt ein anderer Ton</td><td>wandert</td><td>immer der Grundton</td></tr>
+<tr><td><b>Punktiertes Echo</b></td><td>trifft denselben Ton, also Viertel nehmen</td><td>zieht mit dem Akzent mit</td><td>trifft auf jedem Anschlag einen anderen Ton: Gegenstimme</td></tr>
+<tr><td><b>Was sich ändert</b></td><td>Grundton in der Skala, Filter, Decay</td><td>Besetzung, Versatz</td><td>nur der Grundton, starr verschoben</td></tr>
+</tbody></table></div>
+<p>Lange Folgen nutzen sich ab, wenn sie Melodien sein wollen. Mit fünf Intervallen und festem Grundton auf den Schlägen bleibt auch eine 16er-Folge ein Puls.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a4">„16-Step-Mondsequenz“</a>, nach Sieni Instruments. Aus demselben Zusammenhang: <a href="#pw-kl-07">PW-KL-07</a> · <a href="#ms-rhythmus">B1-06</a> · <a href="#ms-quant">B2-A-03</a>.</p>
+
+<h4 id="lw-berlin">Berlin School: drei Kniffe beim Phrasieren</h4>
+<ul>
+<li><b>Löcher lassen.</b> Zwei Takte spielen, zwei Takte still. Eine zweite Folge antwortet in der Lücke.</li>
+<li><b>Treffpunkte prüfen.</b> Bei zwei verschieden langen Folgen zählt, was gleichzeitig klingt. Steht dort ein Halbton, ändere den Ton in der zweiten Folge. 8 gegen 6 Schritte treffen sich alle 24.</li>
+<li><b>Ins Echo hinein aufhören.</b> Letzte Runde ins Takt-Echo spielen, Sequencer aus, zerfallen lassen: <a class="xref" href="#lw-looper">B1-08</a>.</li>
+</ul>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a>.</p>
 
 <p class="bst" id="b305-6">6 · Eigene Variante</p>
 <p>Ändere genau eine Ebene, spiel die Form einmal und schreib auf die Patchkarte, was sich geändert hat. Vier Vorschläge:</p>

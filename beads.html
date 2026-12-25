@@ -197,6 +197,15 @@
 <li>SIZE weit offen, SHAPE weich, DRY/WET 100 %: das Pad prüfen.</li>
 <li><b>Performance-Split:</b> DRY/WET auf 50 %. Die eingefrorene Stimme spielt über SEED und PITCH, durch den trockenen Pfad spielst Du live eine zweite Stimme.</li>
 </ol>
+<h4 id="ad-drone">Variante · Drone statt Fahne</h4>
+<p>Statt einer verklingenden Fahne ein stehender Drone: Das Delay bekommt so viel Feedback, dass der Klang nicht mehr verklingt, und erst der fertige Drone wandert in den Puffer.</p>
+<ol>
+<li>Arp-Stimme aus <a class="xref" href="#pw-bb-14">PW-BB-14</a> → Lyra8-FX: Delay lang, Feedback hoch, Drive wenig. Ab welchem Feedback der Drone steht, ohne wegzulaufen, <span class="tag tag-p" id="pr-415">am Gerät prüfen</span>.</li>
+<li>Lyra8-FX <span class="jack">MAIN OUT</span> → Beads <span class="jack">IN L</span>, erst wenn der Drone steht: Die Eingangsautomatik misst die ersten fünf Sekunden. <span class="tag tag-h">Hersteller</span></li>
+<li>Der Lyra8-FX ist mono. Ob der Klon mit nur <span class="jack">IN L</span> mono arbeitet und dann den längeren Puffer hat, <span class="tag tag-p" id="pr-416">am Gerät prüfen</span>. Breite kommt vom REVERB des Beads und vom Milky Way.</li>
+<li>FREEZE. Der zweite Sequencer spielt den Drone: OTF oder Programm SEQ.1 an <span class="jack">PITCH CV</span>, das Gate über die Gate-Verzögerung aus <a class="xref" href="#lab-01">PW-LBE-01</a> an <span class="jack">SEED</span>.</li>
+</ol>
+<p class="aus">Herkunft: Add-on <a href="#ao-a1">„Pads nach The Unperson“</a>. Aus demselben Zusammenhang: <a href="#pw-bb-14">PW-BB-14</a> · <a href="#ad-hall">B1-04</a> · <a href="#ad-stapel">B1-08</a> · <a href="#ad-rezepte">B2-F-01</a> · <a href="#ad-arp">B3-01</a> · <a href="#ad-kette">PW-LBE-07</a>.</p>
 <h4>Workbook-Aufgaben</h4>
 <ul class="todo">
 <li><input type="checkbox" id="lab04a"><label for="lab04a">Welche Kette vor dem Beads ergibt die musikalischsten Reste: Delay-Fahnen, Rings-Ausklänge, Feedback-Reste der Lyra?</label></li>
@@ -277,7 +286,7 @@
 <dt>Kern-Idee</dt><dd>Der Clouds klingt texturierter und spektraler, der Beads sauberer, mit unabhängigem Hall. Statt eines Siegers eine Rollenverteilung: Der Beads als präziser Pitch-Shifter oder Wavetable vorne, ein Clouds-artiger Prozessor dahinter als verschwommene Wolke oder Dub-Delay.</dd>
 </dl></div>
 <div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
-<tr><td>Zweiter Granular-Prozessor</td><td>Skies (ausgebaut, zum Vergleich kurz zurückstecken)</td><td>disting NT mit einem Granular-Algorithmus <span class="tag tag-p" id="pr-399">am Gerät prüfen</span>, Clouds-Klone</td></tr>
+<tr><td>Zweiter Granular-Prozessor</td><td>disting NT Granulator</td><td>Clouds-Klone, Morphor Echo mit kurzen, bewegten Taps (verwischt, aber nicht granular)</td></tr>
 <tr><td>Routing</td><td>A-138m</td><td>8×8 Matrix, Mixer</td></tr>
 </tbody></table></div>
 <h4>Ablauf</h4>
@@ -285,6 +294,15 @@
 <li>Dieselbe Quelle nacheinander durch beide: als Wolke, als Dub-Delay mit Feedback, nur mit Hall.</li>
 <li>Dann in Reihe: Beads (+2 Oktaven, sauber) → zweiter Prozessor (Wolke, spektral).</li>
 </ol>
+<h4 id="ad-kette">Kette · Wavetable → Granulator → Raum</h4>
+<p>Der Beads spielt ohne Eingang als Wavetable-Oszillator, wie in <a class="xref" href="#lab-01">PW-LBE-01</a>. Der Granulator des disting NT nimmt ihn auf und verwischt ihn zu einer streicherartigen Fläche; der Milky Way kommt zuletzt. Der NT braucht dafür zwei Ausgänge.</p>
+<ol>
+<li>Beads <span class="jack">OUT L</span> → NT-Eingang 1. Granulator: Record an, Drone 1 an, Körner um 200 ms, weiche Hüllkurve. Puffer bis 32 s <span class="tag tag-h">Hersteller</span>.</li>
+<li>Beads: DRY/WET ganz nass, REVERB fast zu, sonst klingt die Kette doppelt verhallt <span class="tag tag-p" id="pr-418">am Gerät prüfen</span>.</li>
+<li>NT-Ausgänge 1 und 2 → Mixer → Milky Way <span class="jack">IN 1</span> und <span class="jack">IN 2</span>, Spitzen um ±4 V. Pegel am NT-Eingang und ob aus dem Mono-Eingang ein Stereo-Bild wird, <span class="tag tag-p" id="pr-417">am Gerät prüfen</span>.</li>
+<li>Gespielt wird weiter der Beads: OTF an <span class="jack">PITCH CV</span>, Gate-Verzögerung an <span class="jack">SEED</span>. Der Granulator folgt, weil er laufend aufnimmt.</li>
+</ol>
+<p class="aus">Herkunft: Add-on <a href="#ao-a1">„Pads nach The Unperson“</a>. Aus demselben Zusammenhang: <a href="#pw-bb-14">PW-BB-14</a> · <a href="#ad-hall">B1-04</a> · <a href="#ad-stapel">B1-08</a> · <a href="#ad-rezepte">B2-F-01</a> · <a href="#ad-arp">B3-01</a> · <a href="#ad-drone">PW-LBE-04</a>.</p>
 <h4>Workbook-Aufgaben</h4>
 <ul class="todo">
 <li><input type="checkbox" id="lab07a"><label for="lab07a">Wo liegt für Dein Ohr der größte Unterschied: präzise gegen diffus?</label></li>

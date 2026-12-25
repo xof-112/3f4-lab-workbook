@@ -12,7 +12,7 @@ Stand: 21.12.2026, auf Basis von Fassung 3.15 (Repo xof-112/3f4-lab-workbook, Co
 
 ## Kürzel und IDs bleiben deutsch
 
-Alle Kürzel bleiben in der englischen Fassung genau so wie im Deutschen: B1-04, B2-F-03, MOD-øchd und ab Fassung 3.17 auch die neuen Kartenkürzel in Band 4 (PW-BB-04, PW-KL-02, PW-NE-01, PW-NB-01, PW-LBE-03, PW-LMO-01, PW-LNT-02) samt laufender Nummer #1–38. So zeigen Links, Videos und Notizen in beiden Sprachen auf dieselbe Karte. Das Glossar erklärt jedes Kürzel einmal auf Englisch (z. B. „PW = Patch Workshop, the card library“), und in der englischen Einleitung zu Band 4 steht ein Satz dazu. Übersetzt wird nur die Zeile unter der Kartenüberschrift, etwa „Card #12 · since November 2026 · formerly KWP-12“.
+Alle Kürzel bleiben in der englischen Fassung genau so wie im Deutschen: B1-04, B2-F-03, MOD-øchd und ab Fassung 3.17 auch die neuen Kartenkürzel in Band 4 (PW-BB-04, PW-KL-02, PW-NE-01, PW-NB-01, PW-LBE-03, PW-LMO-01, PW-LNT-02) samt laufender Nummer #1–47. So zeigen Links, Videos und Notizen in beiden Sprachen auf dieselbe Karte. Das Glossar erklärt jedes Kürzel einmal auf Englisch (z. B. „PW = Patch Workshop, the card library“), und in der englischen Einleitung zu Band 4 steht ein Satz dazu. Übersetzt wird nur die Zeile unter der Kartenüberschrift, etwa „Card #12 · since November 2026 · formerly KWP-12“.
 
 ## Ablauf pro Etappe
 
@@ -59,8 +59,11 @@ Etappe:
 | 13 | werkstatt.html, Teil 1 (erste Hälfte der Karten in Band 4) | ca. 15.000 |
 | 14 | werkstatt.html, Teil 2 (Rest der Karten in Band 4, NT-Exkurs) | ca. 14.800 |
 | 15 | beads.html, stp.html | 14.000 |
-| 16 | pruefen.html (Teil VI, Prüfliste) | 11.200 |
-| 17 | Grafikbeschriftungen in figs*.py (über eine Wörterliste, nicht im Code übersetzen), Sprachumschalter DE/EN in beiden Fassungen, Endprüfung | – |
+| 16 | Add-ons A1 bis A7 (`alle-add-ons.html`) ins Buch einbauen, deutsch und englisch: Register ganz am Ende (Anhang D), Herkunftshinweis unter jedem verteilten Teil | 31.200, davon das meiste schon in `addon/*/i18n/en.json` übersetzt |
+| 17 | pruefen.html (Anhang B, Prüfliste) | 11.600 offen |
+| 18 | Grafikbeschriftungen in figs*.py (über eine Wörterliste, nicht im Code übersetzen), Sprachumschalter DE/EN in beiden Fassungen, Endprüfung | – |
+
+Neue Nummern seit 25.12.2026 (xof): Etappe 16 ist neu, die frühere 16 heißt jetzt 17 und die frühere 17 heißt 18.
 
 Die Wortzahlen sind grob und ohne Grafiken gezählt. Hängt eine Etappe, teilt der Thread sie selbst und hält das in `fortschritt.md` fest.
 

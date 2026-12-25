@@ -5,5 +5,12 @@
 {"file": "script.html", "de": "d===1?'Schwebung':'Schwebungen'", "en": "d===1?'beat':'beats'", "count": 1, "why": "Einzahl/Mehrzahl im Platzhalter (Etappe 1)"},
 {"file": "script.html", "de": "\" „\"+", "en": "\" “\"+", "count": 2, "why": "öffnendes Anführungszeichen englisch (Etappe 1)"},
 {"file": "script.html", "de": "/↗\\s?Stelle/g", "en": "/↗\\s?(Stelle|see)/g", "count": 1, "why": "Vorlesen überspringt auch „↗ see“ (Etappe 1)"},
-{"file": "script.html", "de": "(p+\". und \"+q+\". Teilton\")", "en": "(\"partials \"+p+\" and \"+q)", "count": 1, "why": "Wortstellung „2. und 3. Teilton“ (Etappe 1)"}
+{"file": "script.html", "de": "(p+\". und \"+q+\". Teilton\")", "en": "(\"partials \"+p+\" and \"+q)", "count": 1, "why": "Wortstellung „2. und 3. Teilton“ (Etappe 1)"},
+{"file": "addonregister.html", "de": "/addon/pads/\"", "en": "/addon/pads/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/roboter-drums/\"", "en": "/addon/roboter-drums/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/berlin-school/\"", "en": "/addon/berlin-school/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/mondsequenz/\"", "en": "/addon/mondsequenz/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/modular-composing/\"", "en": "/addon/modular-composing/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/monotrail/\"", "en": "/addon/monotrail/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "addonregister.html", "de": "/addon/live-westcoast/\"", "en": "/addon/live-westcoast/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"}
 ]

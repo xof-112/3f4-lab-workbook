@@ -535,3 +535,10 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Organisches Leben | organic life | 15 |
 | Gate-Verzögerung | gate delay | 15 |
 | rastet (Taster) / Rastpunkte | latches / detents | 15 |
+| Add-on-Register | add-on register | 16 |
+| Herkunft (Zeile unter einem Add-on-Teil) | Origin | 16 |
+| Aus demselben Zusammenhang | From the same context | 16 |
+| Fehlerbild (einzeln) | troubleshooting entry | 16 |
+| Kippschalter | toggle switch | 16 |
+| ungespielt, noch nicht gespielt | not played yet | 16 |
+| gegen das Raster | against the grid | 16 |

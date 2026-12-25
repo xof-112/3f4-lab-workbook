@@ -229,40 +229,31 @@ def pp_stp03():
     def mod(i, x, y, w, h, t, s, st, jacks):
         M[i] = dict(x=x, y=y, w=w, h=h, title=t, sub=s, st=st, jacks=jacks)
     ALL = "G M P V"
-    mod("bn", 20, 20, 150, 120, "Blck_Noir", "Drums · oder Samples II", ALL,
-        {"o": ("MONO OUT", 155, 95, "o", "l")})
-    mod("mult", 220, 20, 150, 130, "2×4 Mult", "Teil A · aktiv", ALL,
-        {"i": ("IN", 235, 70, "i", "r"), "a": ("OUT", 355, 95, "o", "l"), "b": ("OUT", 355, 130, "o", "l")})
-    mod("rob", 640, 20, 190, 210, "Roboto", "Buchsen vorläufig", ALL,
-        {"i": ("IN", 655, 70, "i", "r"), "p": ("PITCH CV", 655, 110, "i", "r"),
-         "r": ("ROBOT", 655, 150, "i", "r"), "v": ("VIBRATO", 655, 190, "i", "r"),
-         "o": ("OUT", 815, 70, "o", "l")})
-    mod("l6", 880, 250, 130, 120, "Fader·L6", "", ALL,
-        {"k5": ("KANAL 5", 895, 290, "i", "r"), "k6": ("KANAL 6", 895, 330, "i", "r")})
-    mod("div", 20, 220, 150, 90, "A-160-2", "1 Puls pro Takt", "M P V",
-        {"o": ("÷ n", 155, 280, "o", "l")})
-    mod("att", 220, 200, 150, 200, "Attenuverter", "Reihe 4", "M P V",
-        {"ob": ("OUT B", 355, 290, "o", "l"), "ia": ("IN A", 235, 370, "i", "r"), "oa": ("OUT A", 355, 370, "o", "l")})
-    mod("a151", 440, 270, 160, 145, "A-151", "4 Schritte", "M P V",
-        {"t": ("TRIG IN", 455, 335, "i", "r"), "c": ("O/I", 455, 380, "i", "r"), "o": ("I/O 4", 585, 358, "o", "l")})
-    mod("prog", 20, 330, 150, 90, "Programm", "", "P V",
-        {"p": ("SEQ.2 PITCH", 155, 370, "o", "l"), "d": ("DRUM 8", 155, 405, "o", "l")})
+    mod("bn", 20, 20, 160, 140, "Blck_Noir", "Drums", ALL,
+        {"s": ("STEREO OUT", 165, 85, "o", "l"), "m": ("MONO OUT", 165, 130, "o", "l")})
+    mod("prog", 20, 210, 160, 180, "Programm", "am Takt", "M P V",
+        {"d7": ("DRUM 7", 165, 262, "o", "l"), "p": ("SEQ.2 PITCH", 165, 315, "o", "l"), "d8": ("DRUM 8", 165, 375, "o", "l")})
+    mod("att", 290, 256, 170, 84, "Attenuverter 2", "Ruhepunkt, Hub", "P V",
+        {"ia": ("IN A", 305, 316, "i", "r"), "oa": ("OUT A", 445, 316, "o", "l")})
+    mod("rob", 580, 100, 190, 285, "Roboto", "Buchsen vorläufig", ALL,
+        {"i": ("IN", 595, 165, "i", "r"), "r": ("ROBOT", 595, 205, "i", "r"),
+         "p": ("PITCH CV", 595, 260, "i", "r"), "v": ("VIBRATO", 595, 348, "i", "r"),
+         "o": ("OUT", 755, 165, "o", "l")})
+    mod("l6", 860, 20, 140, 180, "Fader·L6", "", ALL,
+        {"k5": ("KANAL 5", 875, 85, "i", "r"), "k6": ("KANAL 6", 875, 165, "i", "r")})
     C = [
-        (1, "audio", ("bn", "o"), ("mult", "i"), ALL),
-        (2, "audio", ("mult", "b"), ("l6", "k5"), ALL),
-        (3, "audio", ("mult", "a"), ("rob", "i"), ALL),
-        (4, "audio", ("rob", "o"), ("l6", "k6"), ALL),
-        (5, "cv", ("att", "ob"), ("a151", "c"), "M P V"),
-        (6, "trig", ("div", "o"), ("a151", "t"), "M P V"),
-        (7, "gate", ("a151", "o"), ("rob", "r"), "M P V"),
-        (8, "cv", ("prog", "p"), ("att", "ia"), "P V"),
-        (9, "cv", ("att", "oa"), ("rob", "p"), "P V"),
-        (10, "gate", ("prog", "d"), ("rob", "v"), "V"),
+        (1, "audio", ("bn", "s"), ("l6", "k5"), ALL),
+        (2, "audio", ("bn", "m"), ("rob", "i"), ALL),
+        (3, "audio", ("rob", "o"), ("l6", "k6"), ALL),
+        (4, "gate", ("prog", "d7"), ("rob", "r"), "M P V"),
+        (5, "cv", ("prog", "p"), ("att", "ia"), "P V"),
+        (6, "cv", ("att", "oa"), ("rob", "p"), "P V"),
+        (7, "gate", ("prog", "d8"), ("rob", "v"), "V"),
     ]
-    return patchplan(1030, 430, M, C, "G",
-                     "Patchplan STP-03 Roboter-Drums: Die Drums gehen über einen Mult trocken auf den L6 und in den Roboto, dessen "
-                     "Ausgang auf einen zweiten L6-Kanal. Der A-151 gibt mit einer festen Spannung aus dem Attenuverter im vierten Takt "
-                     "ein Gate an ROBOT. Das Programm schiebt über den Attenuverter die Tonhöhe und schaltet mit einem Drum-Gate das Vibrato.")
+    return patchplan(1020, 430, M, C, "G",
+                     "Patchplan PW-BB-03 Roboter-Drums: Der Blck_Noir geht stereo trocken auf den L6 und mono in den Roboto, dessen "
+                     "Ausgang auf einen zweiten L6-Kanal. Zwei kurze Hits einer Drum-Spur des Programm öffnen und schließen an ROBOT "
+                     "den vierten Takt. Das Programm schiebt über den Attenuverter die Tonhöhe und schaltet mit einem Drum-Gate das Vibrato.")
 
 
 def pp_stp01_drywet():

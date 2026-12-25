@@ -22,8 +22,9 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ✅ 25.12.2026, Commit der Etappe 13 |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ✅ 25.12.2026, Commit der Etappe 14 |
 | 15 | `beads`, `stp` | 14.100 | ✅ 25.12.2026, Commit der Etappe 15 |
-| 16 | `pruefen` | 11.600 | ☐ |
-| 17 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung | – | ☐ |
+| 16 | Add-ons A1–A7 ins Buch eingebaut (deutsch und englisch), `addonregister` neu | 31.200 | ✅ 25.12.2026, Fassung 3.26, Commit der Etappe 16 |
+| 17 | `pruefen` (bis 25.12. Nr. 16) | 11.600 | ☐ |
+| 18 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung (bis 25.12. Nr. 17) | – | ☐ |
 
 Die Wörter sind mit `python3 tools/i18n.py stats` bzw. `words` gezählt, ohne Doppelungen innerhalb eines Teils, aber mit dem Text in Inline-SVGs, Attributen und Scripts (gesamt rund 207.700). Gleiche Zeilen in mehreren Teilen werden nur einmal übersetzt: Nach jedem `apply` übernimmt `extract` sie in alle anderen Teile, die offene Zahl sinkt dort mit.
 
@@ -39,7 +40,7 @@ python3 tools/i18n.py extract                     # Übersetzungen in andere Tei
 python3 tools/i18n.py check                       # alle en-Zeilen prüfen
 python3 build.py --lang en                        # → docs/en/index.html
 python3 tools/i18n.py links docs/en/index.html    # tote #-Links, doppelte IDs
-python3 tools/i18n.py german docs/en/index.html   # deutsche Reste (bis Etappe 17 auch aus figs*.py)
+python3 tools/i18n.py german docs/en/index.html   # deutsche Reste (bis Etappe 18 auch aus figs*.py)
 ```
 
 Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Bedarf committen. Eine halbe Datei ist kein Problem: Offene Zeilen bleiben im Build deutsch.
@@ -165,8 +166,18 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Vier Reglertexte gekürzt, damit sie nicht über die Grafik hinausragen (z. B. “12:00 · 12:30 fat”, “until VCA is open”).
 - Im Deutschen aufgefallen: Das Learning zur Melodie in PW-BB-01 sagt „Ein Schieberegister, drei Rollen“, nennt aber nur zwei (Pulses: Rhythmus, Volts: Tonhöhe). Englisch steht “two roles”; der deutsche Text ist unverändert.
 
+## Etappe 16: Hinweise
+
+- Neu in der Liste, deshalb verschieben sich die Nummern: `pruefen` ist jetzt Etappe 17, Grafiktexte, Umschalter und Endprüfung sind Etappe 18. In den Hinweisen der Etappen 1 bis 15 meint „Etappe 17“ noch die Grafiktexte.
+- Die sieben Add-ons stehen jetzt im Buch: neun Karten (PW-BB-14 bis 19, PW-KL-06 bis 08), rund 40 Abschnitte und der Umbau von PW-BB-03. Jeder Teil endet mit einer Zeile „Herkunft“ (Klasse `aus`), das Register dazu ist `addonregister.html` (Anhang D, per INC in `anhang.html`).
+- Rund 31.200 Wörter in 17 Teilen. Die Add-ons brachten ihre Übersetzung mit; neu übersetzt sind Register, Herkunftszeilen, Übersichten, Bildunterschriften und Versionseintrag. Offen ist nur noch `pruefen`, davon 173 Zeilen aus den Add-ons schon übersetzt.
+- „Herkunft“ → “Origin”, „Aus demselben Zusammenhang“ → “From the same context”, „Add-on-Register“ → “add-on register”.
+- Die Links im Register auf die ursprünglichen Seiten zeigen im Englischen auf deren `en/`-Fassung (sieben Einträge in `_code.json`).
+- `pp_stp03` in `figs8.py` ist neu gezeichnet; der aria-Text und die Untertitel „Ruhepunkt, Hub“, „am Takt“ gehören in Etappe 18.
+- Offen im Deutschen: PW-BB-01, Kabel 25 und 55, Elements OUT L oder OUT R (entscheidet xof am Pult; steht im Register unter „Noch offen“).
+
 ## Offene Punkte
 
 - Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
-- Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) erfasst das Werkzeug nicht; sie kommen in Etappe 17. Inline-SVGs im HTML und Regler-Texte (`{{KNOB}}`) dagegen werden mit ihrer Datei übersetzt.
+- Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) erfasst das Werkzeug nicht; sie kommen in Etappe 18 (bis 25.12.2026 als 17 geführt). Inline-SVGs im HTML und Regler-Texte (`{{KNOB}}`) dagegen werden mit ihrer Datei übersetzt.
 - Drei JS-Strings mit angeschnittenem Tag sind als `jsfrag` erfasst (z. B. „ halten (PLAY STEP)">“): beim Übersetzen nur die Wörter ändern.

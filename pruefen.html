@@ -1,8 +1,8 @@
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Anhang B</span><h2>Prüfliste · alle offenen Marken am Pult</h2></div>
 {{READER}}
-<p>Hier stehen alle 402 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 402 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 482 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 482 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -81,6 +81,8 @@
 <li><label><input type="checkbox" data-pr="67"><span>A-138m: Jumper für den Offset der obersten Reihe; Bezeichnung der Ausgänge.</span></label> <a class="pr-go" href="#pr-67" aria-label="zur Stelle 67">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="68"><span>CatSynth Attenuverter: Bereich des Offsets. A-156: Bezugston der Tonleitern.</span></label> <a class="pr-go" href="#pr-68" aria-label="zur Stelle 68">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="69"><span>EuroPi mit Egressus: Reichen die Impulse von µYarns GATE 4 (mindestens 16 ms)? Laufen die Formen in Sechzehnteln noch sauber oder erst in Vierteln?</span></label> <a class="pr-go" href="#pr-69" aria-label="zur Stelle 69">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="462"><span>Penrose mit Audio, per OFFSET über 0 V gehoben: Folgt er schnell genug für einen Bitcrusher, und ab welcher Tonhöhe setzt er aus?</span></label> <a class="pr-go" href="#pr-462" aria-label="zur Stelle 462">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="463"><span>Rauschen an der FM von 258t OSC 2: ATTEN-Stellung, bei der es nach Atem klingt und noch stimmt.</span></label> <a class="pr-go" href="#pr-463" aria-label="zur Stelle 463">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#k6">B1-06</a> Sequencing, Leo Leo und generative Musik</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="70"><span>Funktionen nach der Bauanleitung von Voxmachina. Wie STOP sich genau verhält und welche Schalterreihe welche Richtung regelt, ist am Pult noch zu prüfen [prüfen].</span></label> <a class="pr-go" href="#pr-70" aria-label="zur Stelle 70">↗&nbsp;Stelle</a></li>
@@ -110,6 +112,8 @@
 <li><label><input type="checkbox" data-pr="92"><span>Metal Beat und Becken teilen sich Velocity, Lautstärke und Einzelausgang. Welcher der beiden Klänge auf welchem Eingang liegt:</span></label> <a class="pr-go" href="#pr-92" aria-label="zur Stelle 92">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="93"><span>… Weil Rechteck mal Rechteck sehr viele unharmonische Teiltöne ergibt, ist das die klassische Bauart der analogen Becken. Wie das Rauschen in den XOR-Zweig eingeht, ist noch offen. [prüfen] → <a class="xref" href="#b2-b06">B2-B-06</a></span></label> <a class="pr-go" href="#pr-93" aria-label="zur Stelle 93">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="94"><span>Swarm als Perkussion. Seine Perkussionsstimme (Regler perc für den Ausklang, perc vol im Mixer) spielt auf jedem Gate an TRIG. Mit dem Federhall dahinter ein Dub-Schlag, der nicht aus dem Blck_Noir kommt. → <a class="xref" href="#b2-b05">B2-B-05</a></span></label> <a class="pr-go" href="#pr-94" aria-label="zur Stelle 94">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="458"><span>281t als Verzögerung: DECAY für die Mitte zwischen zwei Kicks, und ATTEN A, ab dem die Hi-Hat stolpert.</span></label> <a class="pr-go" href="#pr-458" aria-label="zur Stelle 458">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="477"><span>Kick aus dem freilaufenden Cali: Stört der wechselnde Klick, oder macht er die Kick lebendig?</span></label> <a class="pr-go" href="#pr-477" aria-label="zur Stelle 477">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#k8">B1-08</a> FX, Feedback und räumlicher Klang</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="95"><span>… Ob der FEEDBACK-Regler des Echos auch den externen Rückweg dosiert, die längste Lyra-Delayzeit, die CV-Wirkung am Bode in den linearen SCALE-Stellungen, die DRY/WET-Stellung am Beads und der Mono-Betrieb von K3/K4 am L6 sind am Pult zu prüfen [prüfen].</span></label> <a class="pr-go" href="#pr-95" aria-label="zur Stelle 95">↗&nbsp;Stelle</a></li>
@@ -127,6 +131,14 @@
 <li><label><input type="checkbox" data-pr="107"><span>Am Pult zu prüfen Morphor Echo: ob der FEEDBACK-Regler bei gestecktem FEEDBACK IN noch wirkt; Jumper-Stellung (A = 1 PPQN); welche Seite von DELAY TIME im Sync verlängert. [prüfen] Lyra8-FX: längste Delayzeit, verträglicher Eingangspegel. …</span></label> <a class="pr-go" href="#pr-107" aria-label="zur Stelle 107">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="108"><span>L6: ob ein einzelner Stecker in K3 L ohne MONO-Taste beidseitig ankommt; welchen Pegel die AUX-Sends (6,3 mm TRS) liefern, bevor sie ins Rack gehen.</span></label> <a class="pr-go" href="#pr-108" aria-label="zur Stelle 108">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="403"><span>disting NT, Phaser (Analogue) als Joker: Sweep-Stellung und LFO-Tempo, die musikalisch passen.</span></label> <a class="pr-go" href="#pr-403" aria-label="zur Stelle 403">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="419"><span>Zwei SURGES als Stereo-Swell zwischen Morphor Echo und Milky Way: gleicher Pegel links und rechts.</span></label> <a class="pr-go" href="#pr-419" aria-label="zur Stelle 419">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="464"><span>Morphor Echo, kürzeste Zeit ohne Sync, nur TAP 4: Läuft DELAY CV stufenlos, und wie weit darf der Abschwächer auf, bevor es nach Chorus klingt?</span></label> <a class="pr-go" href="#pr-464" aria-label="zur Stelle 464">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="465"><span>disting NT Delay (Tape) bei 30 ms: Knackt es bei langsamer Speed-CV, und wie viel Volt klingt nach müdem Band?</span></label> <a class="pr-go" href="#pr-465" aria-label="zur Stelle 465">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="466"><span>Patch 8B mit SURGES HIGH PASS OUT im Rückweg: Wird die Bassfahne kürzer, und bleibt das Feedback stabil? Der Hochpass hat keinen VCA.</span></label> <a class="pr-go" href="#pr-466" aria-label="zur Stelle 466">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="478"><span>Blck_Noir: Effekt-Schalter nur an den Hi-Hats. Bleibt die Kick wirklich trocken, auch an MONO OUT?</span></label> <a class="pr-go" href="#pr-478" aria-label="zur Stelle 478">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="479"><span>Blck_Noir AUX IN: Läuft das Signal durch THROTTLE, kommt es an beiden Summen an, und wie breit ist die neutrale Mitte?</span></label> <a class="pr-go" href="#pr-479" aria-label="zur Stelle 479">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="480"><span>Morphor Echo, ein Takt bei 128 BPM: Stellung von FEEDBACK kurz vor dem Aufschaukeln, und nach wie vielen Runden ist der Klang nur noch dumpf?</span></label> <a class="pr-go" href="#pr-480" aria-label="zur Stelle 480">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="481"><span>disting NT, Augustus Loop am Takt des Programm: Bleibt der Loop über mehrere Minuten in der Zeit?</span></label> <a class="pr-go" href="#pr-481" aria-label="zur Stelle 481">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#k9">B1-09</a> Arrangement und Songform</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="109"><span>… Ob die Programm-Transposition auch per MIDI oder pro Song-Schritt geht, wie der Exquis-Ausgang verdrahtet ist (TRS Typ A oder B), welche Achse die MOD-CV des Exquis steuert und wie die Eingänge am Elements-Nachbau beschriftet sind, ist offen [prüfen].</span></label> <a class="pr-go" href="#pr-109" aria-label="zur Stelle 109">↗&nbsp;Stelle</a></li>
@@ -153,6 +165,7 @@
 <li><label><input type="checkbox" data-pr="130"><span>Exquis: TRS Typ A oder B am MIDI-Ausgang; welche Achse an MOD liegt und welcher Spannungsbereich. Nachtrag aus Kapitel <a class="xref" href="#k10">10</a>: laut Händler Typ A, MOD folgt laut Produktbeschreibung dem Druck, die CV-Ausgänge liefern 0–5 V.</span></label> <a class="pr-go" href="#pr-130" aria-label="zur Stelle 130">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="131"><span>FOUR PLAY: CV bis zur vollen Öffnung bei LEVEL zu (wie in Kapitel <a class="xref" href="#k3">03</a> und <a class="xref" href="#k8">08</a>).</span></label> <a class="pr-go" href="#pr-131" aria-label="zur Stelle 131">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="406"><span>Collagé: erster Lauf auf dem NT im Pult, Ausgänge am NTX-8CV (Aux 21–28), Clock aus dem Pult.</span></label> <a class="pr-go" href="#pr-406" aria-label="zur Stelle 406">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="459"><span>Offsets → A-151 → A-156 Q1: Bleibt der Grundton beim Umschalten sauber, ohne Zwischenton?</span></label> <a class="pr-go" href="#pr-459" aria-label="zur Stelle 459">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#k10">B1-10</a> Komposition, Performance, Aufnahme und Dokumentation</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="132"><span>… Ob der L6 die Kanalspuren vor oder nach LEVEL und EQ aufnimmt, welche CC- und Program-Change-Nummern er für Mutes und Szenen erwartet, welche Kennlinie die Passivfader haben und welchen Spannungsbereich der µYarns an CV 3 und CV 4 ausgibt, ist offen [prüfen].</span></label> <a class="pr-go" href="#pr-132" aria-label="zur Stelle 132">↗&nbsp;Stelle</a></li>
@@ -197,6 +210,7 @@
 <li><label><input type="checkbox" data-pr="164"><span>Tiptop 258t · Oszillator · folgt 1 V/Oct (das Buchla-Original arbeitete mit 1,2 V/Oct) · Stimmgenauigkeit über mehrere Oktaven · · Tracking</span></label> <a class="pr-go" href="#pr-164" aria-label="zur Stelle 164">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="165"><span>µYarns, Programm, Leo Leo, µTuring · Tonhöhenquellen · liefern 1 V/Oct oder frei skalierte Spannungen · Ausgangsbereiche je Modul ·</span></label> <a class="pr-go" href="#pr-165" aria-label="zur Stelle 165">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="166"><span>Programm · Transposition · Transpose gehalten? Bezug der Transpose-Tastatur, Pitch-Regler chromatisch oder diatonisch (offen aus Kapitel <a class="xref" href="#k9">09</a>) ·</span></label> <a class="pr-go" href="#pr-166" aria-label="zur Stelle 166">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="483"><span>A-138f mit zwei Tonhöhen: Flattert der Penrose beim langsamen Blenden, und kommt am Anschlag die Folge ohne Verstimmung an?</span></label> <a class="pr-go" href="#pr-483" aria-label="zur Stelle 483">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-a04">B2-A-04</a> Mults, Mixer, Attenuverter, Offset, Skalierung</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="167"><span>2×4 Mults · zwei Mults · je zwei Gruppen mit einem Eingang und drei Ausgängen; in Kapitel <a class="xref" href="#k2">02</a> als aktiver Mult für Audio genutzt · Bauart des zweiten [prüfen] ·</span></label> <a class="pr-go" href="#pr-167" aria-label="zur Stelle 167">↗&nbsp;Stelle</a></li>
@@ -209,6 +223,15 @@
 <li><label><input type="checkbox" data-pr="172"><span>CatSynth Slimline Slew Limiter · Slew · Rise und Fall getrennt, je mit CV · SHAPE-Schieber von exponentiell über linear bis logarithmisch · Zeitbereich von fast sofort bis langsam, ohne Zahlen · Buchsennamen nicht angegeben · · Buchsen, Zeiten</span></label> <a class="pr-go" href="#pr-172" aria-label="zur Stelle 172">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="173"><span>… gehaltene Spannung driftet leicht · kein eigener Signaleingang: das S&amp;H tastet den stetigen Zufall RND ab · · Pegel</span></label> <a class="pr-go" href="#pr-173" aria-label="zur Stelle 173">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="174"><span>… Ausgang „1“ ≈ +12 V (mindestens +10 V), „0“ unter +1 V · Schaltschwelle nicht angegeben · · Schwelle</span></label> <a class="pr-go" href="#pr-174" aria-label="zur Stelle 174">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#b2-b02">B2-B-02</a> West Coast: FM, Wavefolding und Low Pass Gate</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="482"><span>DPLPG direkt mit 5 V aus Arythmatik und Pulses, dann über den 281t: Öffnet es genug, und wie groß ist der Unterschied?</span></label> <a class="pr-go" href="#pr-482" aria-label="zur Stelle 482">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#b2-b03">B2-B-03</a> Filterprinzipien und Filterkombinationen</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="467"><span>Zwei SURGES mit gespiegelter CV: Ist die Mitte des Attenuverters wirklich null, und sind 2 Uhr und 10 Uhr gleich stark?</span></label> <a class="pr-go" href="#pr-467" aria-label="zur Stelle 467">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#b2-b04">B2-B-04</a> Mehrstimmigkeit, Layering und Klangquellen</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="484"><span>Tunefish Rings: Hat er die kleinen CV-Regler, und startet der Handgriff die zweite Engine? Welcher Taster?</span></label> <a class="pr-go" href="#pr-484" aria-label="zur Stelle 484">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-b05">B2-B-05</a> Quadrantid Swarm</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="175"><span>… Wie MIDI-Noten im Poly-Modus auf die acht Oszillatoren verteilt werden, beschreibt das Handbuch nicht, und die Nutzerberichte widersprechen sich: Einer schreibt, MIDI löse nur aus und die Tonhöhen kämen vom Swarm; ein anderer beschreibt, dass die Tasten mit jeder Note weiterschalten; ein dritter, dass die gespielte Note mitzählt. …</span></label> <a class="pr-go" href="#pr-175" aria-label="zur Stelle 175">↗&nbsp;Stelle</a></li>
@@ -227,6 +250,7 @@
 <h4 class="pr-h"><a href="#b2-c02">B2-C-02</a> VCA-Typen, VCA-Matrix und Makros</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="183"><span>… CV-Bereich nicht angegeben; beim Veils-2020-Vorbild +5 V = Verstärkung 1 bei vollem CV-Regler · · CV-Bereich</span></label> <a class="pr-go" href="#pr-183" aria-label="zur Stelle 183">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="184"><span>… Acht Steuerspannungen verteilen vier Quellen auf zwei Ziele, zum Beispiel vier Modulationen auf zwei Filter. Ob ein gesteckter Einzelausgang seinen Kanal aus der Summe nimmt, [prüfen].</span></label> <a class="pr-go" href="#pr-184" aria-label="zur Stelle 184">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="468"><span>A-138f mit Hüllkurve: Bleibt am jeweils anderen Anschlag wirklich 0 V übrig, und ist die Mitte still?</span></label> <a class="pr-go" href="#pr-468" aria-label="zur Stelle 468">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-c03">B2-C-03</a> LFO, Zufall, komplexe Modulation, Slew</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="185"><span>… FREQ und die drei Modus-Eingänge ±5 V · Präzisionsmodus per Taster halten · Ausgangspegel nicht angegeben · · Pegel, SYNC-Verhältnis</span></label> <a class="pr-go" href="#pr-185" aria-label="zur Stelle 185">↗&nbsp;Stelle</a></li>
@@ -236,10 +260,17 @@
 <li><label><input type="checkbox" data-pr="189"><span>Quelle · Trigger im Loop · Sync zum Takt · FOUR LFO · RESET setzt zurück · SYNC · Verhältnis [prüfen] · 281t · [prüfen] · nur über Neustart oder Attack/Decay · Volcan · [prüfen] · nur über Neustart oder Loop aus · EuroPi · Egressus · kein Reset-Eingang; eine Pause über 3,75 s setzt auf Schritt 1 zurück · folgt dem Takt an DIN und …</span></label> <a class="pr-go" href="#pr-189" aria-label="zur Stelle 189">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="190"><span>Quelle · Trigger im Loop · Sync zum Takt · FOUR LFO · RESET setzt zurück · SYNC · Verhältnis [prüfen] · 281t · [prüfen] · nur über Neustart oder Attack/Decay · Volcan · [prüfen] · nur über Neustart oder Loop aus · EuroPi · Egressus · kein Reset-Eingang; eine Pause über 3,75 s setzt auf Schritt 1 zurück · folgt dem Takt an DIN und …</span></label> <a class="pr-go" href="#pr-190" aria-label="zur Stelle 190">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="191"><span>Ringmodulieren. Zwei LFOs mit verschiedenen Tempi an X und Y des XDR, MIX OUT als neue Kurve: mal kräftig, mal fast still, lange ohne Wiederholung. Anders als im VCA zählen auch negative Werte. Siehe <a class="xref" href="#b2-b06">B2-B-06</a>.</span></label> <a class="pr-go" href="#pr-191" aria-label="zur Stelle 191">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="448"><span>Chaos, BIAS TYPE: jede Farbe lang drücken. Blinkt die LED, und liefert Rot dann ein festes Verhältnis ohne Zufall?</span></label> <a class="pr-go" href="#pr-448" aria-label="zur Stelle 448">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="449"><span>Chaos auf Rot: In welche Richtung macht t-BIAS t3 seltener, und wird t1 dabei dichter?</span></label> <a class="pr-go" href="#pr-449" aria-label="zur Stelle 449">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="451"><span>Chaos RATE CV: Wie viel Tempo macht 1 V? ATTEN B als Uhrzeit notieren, bei der es atmet statt rast.</span></label> <a class="pr-go" href="#pr-451" aria-label="zur Stelle 451">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="452"><span>Chaos, X-Loop fest: Verschiebt CV an X-BIAS die Folge in der Skala, und welche Intervalle ändern sich?</span></label> <a class="pr-go" href="#pr-452" aria-label="zur Stelle 452">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="469"><span>A-118-2 TH/SH: Spannungsbereich mit LEVEL auf 12 Uhr, und wie weit driftet eine Stufe in 34 Sekunden?</span></label> <a class="pr-go" href="#pr-469" aria-label="zur Stelle 469">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="470"><span>CatSynth Slew: längste Zeit für RISE und FALL. Reicht sie für einen Übergang von mehreren Sekunden?</span></label> <a class="pr-go" href="#pr-470" aria-label="zur Stelle 470">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-c04">B2-C-04</a> Ein Modulator, viele Ziele</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="192"><span>umdrehen, verschieben · CatSynth Slimline Dual Attenuverter (zwei Stück) · invertierter Ausgang der A-185-2 · Offset-Bereich</span></label> <a class="pr-go" href="#pr-192" aria-label="zur Stelle 192">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="193"><span>alles zugleich · A-138m: vier Quellen auf vier Ziele, Spalten bipolar · CatSynth 8×8: acht auf acht · 8×8-Polarität</span></label> <a class="pr-go" href="#pr-193" aria-label="zur Stelle 193">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="460"><span>Volcan als Bogen an Rings: Öffnet sein Pegel den FOUR PLAY weit genug, und spricht Rings ohne STRUM an?</span></label> <a class="pr-go" href="#pr-460" aria-label="zur Stelle 460">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-d01">B2-D-01</a> Sequencer und Matrix-Sequencing</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="194"><span>Voxmachina Leo Leo · Matrix 4 × 4 · keine eigene Clock · RIGHT, LEFT, DOWN · 4 × 4, 2 × 8, 1 × 16 · PLAY/SKIP/STOP pro Stufe und Richtung · siehe <a class="xref" href="#b2-d02">B2-D-02</a> · Gate-Länge</span></label> <a class="pr-go" href="#pr-194" aria-label="zur Stelle 194">↗&nbsp;Stelle</a></li>
@@ -251,6 +282,8 @@
 <li><label><input type="checkbox" data-pr="198"><span>Doepfer A-166 · Dual Logic · 2 Einheiten à 3 Eingänge, AND, OR, XOR gleichzeitig, 2 Inverter · Eingang 2 auf 1, 3 auf 2 normalisiert · LED je Ausgang · Ausgang „1“ ≈ +12 V, „0“ unter +1 V · Schwelle</span></label> <a class="pr-go" href="#pr-198" aria-label="zur Stelle 198">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="199"><span>CatSynth Logic Gate · Slimline · Schiebeschalter OR/AND/XOR · Inverter-Stufe auf den Ausgang der ersten Stufe normalisiert · LED je Stufe · 30 mA an +12 V, 15 mA an −12 V · Buchsen, Schwelle</span></label> <a class="pr-go" href="#pr-199" aria-label="zur Stelle 199">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="200"><span>Doepfer A-151 · Quad Sequential Switch · TRIG IN und RES IN auf steigender Flanke · O/I und I/O 1–4 in beide Richtungen · LED je Schritt · Version 2: Schalter 2/3/4 Schritte, ±12 V; Version 1 nur bis ±8 V · Version</span></label> <a class="pr-go" href="#pr-200" aria-label="zur Stelle 200">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="485"><span>A-151 mit Audio: Knackt es beim Umschalten, und ist der leere Schritt wirklich still?</span></label> <a class="pr-go" href="#pr-485" aria-label="zur Stelle 485">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="486"><span>Ears-Gate an A-151 TRIG IN: Schaltet ein Tippen genau einmal, oder prellt es?</span></label> <a class="pr-go" href="#pr-486" aria-label="zur Stelle 486">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-d04">B2-D-04</a> Euclid, Polyrhythmik, generativ</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="201"><span>… CV-Eingänge in dieser Firmware ohne Funktion, kein Zufall · Firmware per Browser flashbar · Triggerlänge</span></label> <a class="pr-go" href="#pr-201" aria-label="zur Stelle 201">↗&nbsp;Stelle</a></li>
@@ -276,7 +309,6 @@
 <li><label><input type="checkbox" data-pr="366"><span>Roboto OUT: Pegel und Kopplung (AC oder DC) mit dem ZeroScope, MIX rechts, Drumloop hinein.</span></label> <a class="pr-go" href="#pr-366" aria-label="zur Stelle 366">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="367"><span>Roboto PITCH CV: Größe der Stufen (Halbton, Quinte, Oktave) und wo die sieben Zonen am eigenen Exemplar liegen.</span></label> <a class="pr-go" href="#pr-367" aria-label="zur Stelle 367">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="368"><span>Roboto: Trimmer für die Chip-Geschwindigkeit auf der Rückseite; Lage und Werkstellung notieren, bevor er gedreht wird.</span></label> <a class="pr-go" href="#pr-368" aria-label="zur Stelle 368">↗&nbsp;Stelle</a></li>
-<li><label><input type="checkbox" data-pr="369"><span>Roboto ROBOT-Buchse: schaltet ein Puls um wie der Taster, oder hält ein stehendes Gate den Robot-Modus?</span></label> <a class="pr-go" href="#pr-369" aria-label="zur Stelle 369">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="370"><span>Roboto VIBRATO-Buchse: schaltet ein langes Gate einmal oder zweimal (Flanke oder Pegel)?</span></label> <a class="pr-go" href="#pr-370" aria-label="zur Stelle 370">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="371"><span>Roboto Robot-Modus: IN-LVL-Sweetspot für Drums, Stimme und Synth als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-371" aria-label="zur Stelle 371">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="372"><span>Roboto: Laufzeit gegen das trockene Signal (Kammfilter beim Mischen?).</span></label> <a class="pr-go" href="#pr-372" aria-label="zur Stelle 372">↗&nbsp;Stelle</a></li>
@@ -284,9 +316,13 @@
 <li><label><input type="checkbox" data-pr="374"><span>Morphor Echo DELAY CV mit Roboto-Audio: Stellung von Attenuverter und Abschwächer am Echo für Zittern ohne Leiern.</span></label> <a class="pr-go" href="#pr-374" aria-label="zur Stelle 374">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="375"><span>Lyra8-FX Zeit-CV mit Roboto-Audio: wie stark sie anspricht, welche Abschwächung nötig ist.</span></label> <a class="pr-go" href="#pr-375" aria-label="zur Stelle 375">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="376"><span>disting NT Quantizer mit Gate als S&amp;H für Roboto-Audio: welche Tonstufen dabei herauskommen.</span></label> <a class="pr-go" href="#pr-376" aria-label="zur Stelle 376">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="427"><span>Roboto ROBOT-Buchse: schaltet sie mit +5 V beim Kommen oder beim Gehen der Spannung um? Zum Vergleich: mit OFFSET ganz links kam der Wechsel beim Verlassen von I/O 4.</span></label> <a class="pr-go" href="#pr-427" aria-label="zur Stelle 427">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-f01">B2-F-01</a> Pad- und Drone-Techniken</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="208"><span>Beads-Klon; FREEZE rastet am Taster, die Buchse nimmt ein Gate; DRY/WET, FEEDBACK und REVERB haben eigene Regler; Bedienung am Klon</span></label> <a class="pr-go" href="#pr-208" aria-label="zur Stelle 208">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="461"><span>Beads PITCH: Lässt er sich 3 bis 5 Cent neben Quinte und Oktave stellen, oder zieht der Rastpunkt zurück?</span></label> <a class="pr-go" href="#pr-461" aria-label="zur Stelle 461">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="471"><span>SURGES mit 258t an IN 1 und IN 2: INPUT 1 GAIN, bei dem beide Oszillatoren gleich laut sind.</span></label> <a class="pr-go" href="#pr-471" aria-label="zur Stelle 471">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="472"><span>A-185-2, Hüllkurve an IN 1 auf abziehen: Lässt sich Lev.1 fein genug auf 30 bis 40 Cent stellen?</span></label> <a class="pr-go" href="#pr-472" aria-label="zur Stelle 472">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b2-f02">B2-F-02</a> Arrangement- und Songform-Bausteine</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="209"><span>Programm Transpose · pro Seq-Spur über die Transpose-Tastatur (Kap. 19.02); Pitch-Regler Mono ±12; Oktave pro Keyboard, Sequenz, Step ±5; Tonart global, Skala pro Spur. Per CV, MIDI oder Song-Schritt nicht beschrieben</span></label> <a class="pr-go" href="#pr-209" aria-label="zur Stelle 209">↗&nbsp;Stelle</a></li>
@@ -326,6 +362,7 @@
 <li><label><input type="checkbox" data-pr="236"><span>mGrids: wie die Clock-Auflösung eingestellt wird und ob TEMPO am Linksanschlag wie beim Grids auf externe Clock schaltet.</span></label> <a class="pr-go" href="#pr-236" aria-label="zur Stelle 236">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="237"><span>Blck_Noir: Beschriftung der Trigger-Eingänge, ob die Hi-Hat einen Eingang für offen und einen für geschlossen hat.</span></label> <a class="pr-go" href="#pr-237" aria-label="zur Stelle 237">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="238"><span>Programm: ob ein Mute auf Drum 1 sofort oder erst auf der nächsten Eins greift.</span></label> <a class="pr-go" href="#pr-238" aria-label="zur Stelle 238">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="487"><span>Ears-Gate an Samples II: Löst jedes Tippen aus, und wie empfindlich muss die Verstärkung stehen?</span></label> <a class="pr-go" href="#pr-487" aria-label="zur Stelle 487">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#b3-03">B3-03</a> Experimental</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="239"><span>… Offen: ob der Bode den vollen Pegel aus Mult A verträgt, wo die Schleife kippt, ob das Chaos wie beim Marbles-Vorbild t2 als Takt und t1 als Münzwurf ausgibt [prüfen].</span></label> <a class="pr-go" href="#pr-239" aria-label="zur Stelle 239">↗&nbsp;Stelle</a></li>
@@ -399,6 +436,30 @@
 <li><label><input type="checkbox" data-pr="284"><span>Vorbereitung · Muxlicer: Address-Regler aus der Run-Stellung [prüfen] · Blck_Noir MONO OUT frei</span></label> <a class="pr-go" href="#pr-284" aria-label="zur Stelle 284">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="285"><span>20 Muxlicer GATE OUT 1 → Blck_Noir, Bassdrum-Trigger Beschriftung der Trigger-Eingänge [prüfen].</span></label> <a class="pr-go" href="#pr-285" aria-label="zur Stelle 285">↗&nbsp;Stelle</a></li>
 </ol>
+<h4 class="pr-h"><a href="#pw-kl-06">PW-KL-06</a> Drei Töne, zwei Uhren</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="432"><span>Leo Leo mit Stufe 4 auf SKIP: laufen drei Stufen gleichmäßig, ohne Lücke?</span></label> <a class="pr-go" href="#pr-432" aria-label="zur Stelle 432">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="433"><span>øchd an DECAY CV 1: ATTEN A als Uhrzeit notieren, bei der die Töne kurz bleiben.</span></label> <a class="pr-go" href="#pr-433" aria-label="zur Stelle 433">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="434"><span>A-156 in Moll: rundet eine knapp zu hohe Terz auf jedem Grundton nach oben?</span></label> <a class="pr-go" href="#pr-434" aria-label="zur Stelle 434">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="435"><span>Muxlicer GATE OUT 4 an RESET: blitzt Gate 4 hörbar auf?</span></label> <a class="pr-go" href="#pr-435" aria-label="zur Stelle 435">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="436"><span>Beads im Delay-Modus mit einem Impuls alle fünf Sechzehntel: Stellungen von TIME und DENSITY notieren.</span></label> <a class="pr-go" href="#pr-436" aria-label="zur Stelle 436">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="437"><span>Programm DRUM 2 mit Ratchet: welche Vielfachen gibt es, und nimmt der 281t jeden Schlag?</span></label> <a class="pr-go" href="#pr-437" aria-label="zur Stelle 437">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="438"><span>A-151 mit A-160-2: entstehen beim Weiterschalten Doppelschläge?</span></label> <a class="pr-go" href="#pr-438" aria-label="zur Stelle 438">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-kl-07">PW-KL-07</a> 16-Step-Mondsequenz</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="439"><span>Programm SEQ.1: Bei welchem LENGTH-Wert sind Ton und Lücke gleich lang (Ziel rund 60 ms bei 112 BPM)?</span></label> <a class="pr-go" href="#pr-439" aria-label="zur Stelle 439">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="440"><span>Programm SEQ.1: Hält das Gate bei LENGTH-Maximum über den nächsten, leeren Schritt? Sonst: Klingt der OR-Weg ohne Lücke?</span></label> <a class="pr-go" href="#pr-440" aria-label="zur Stelle 440">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="441"><span>Ratchet auf Schritt 14: Welche Stellung gibt genau zwei Schläge, und trennt der 281t sie?</span></label> <a class="pr-go" href="#pr-441" aria-label="zur Stelle 441">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="442"><span>SEQ.1 CV: Steht der Wert über den ganzen Schritt, auch auf der Pause? ATTEN B als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-442" aria-label="zur Stelle 442">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="443"><span>SEQ.2 mit Länge 32 und Clock Division 16: Wechselt der Grundton genau auf der Eins von Takt 9?</span></label> <a class="pr-go" href="#pr-443" aria-label="zur Stelle 443">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="444"><span>A-185-2, IN 2 + IN 3: Stimmen 0 und +12 auf A, F und G am 258t?</span></label> <a class="pr-go" href="#pr-444" aria-label="zur Stelle 444">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="445"><span>Morphor Echo TAP 4: rein nass, und genau drei Schritte später?</span></label> <a class="pr-go" href="#pr-445" aria-label="zur Stelle 445">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="446"><span>MESA: Beschriftung der Buchsen; reicht ein Kabel links für beide Seiten?</span></label> <a class="pr-go" href="#pr-446" aria-label="zur Stelle 446">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="447"><span>A-160-2 ÷ 32 an Leo Leo RIGHT: Kommt der erste Wechsel nach 8 Takten, und braucht der Teiler einen Reset beim Start?</span></label> <a class="pr-go" href="#pr-447" aria-label="zur Stelle 447">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-kl-08">PW-KL-08</a> Buchla-DFAM: Trommel aus drei Modulen</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="489"><span>A-185-2, Hüllkurve an IN 1: Lev.1 für einen Tonsturz von einer Oktave, als Uhrzeit.</span></label> <a class="pr-go" href="#pr-489" aria-label="zur Stelle 489">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="490"><span>281t DECAY CV 1 mit 0 bis 5 V: Werden hohe Werte länger oder kürzer, und wie weit reicht der Hub ab 80 ms?</span></label> <a class="pr-go" href="#pr-490" aria-label="zur Stelle 490">↗&nbsp;Stelle</a></li>
+</ol>
 <h4 class="pr-h"><a href="#kwp-10">PW-BB-07</a> Die 8-Takt-Regel · Melodie</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="286"><span>… Ob die µTuring Machine einen CV-Eingang für den großen Regler hat und ob „links gesperrt“ wie beim Turing-Original funktioniert [prüfen]. …</span></label> <a class="pr-go" href="#pr-286" aria-label="zur Stelle 286">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="287"><span>Links gesperrt schiebt eine positive Spannung den Regler Richtung Mitte, in den Zufall [prüfen].</span></label> <a class="pr-go" href="#pr-287" aria-label="zur Stelle 287">↗&nbsp;Stelle</a></li>
@@ -451,6 +512,39 @@
 <h4 class="pr-h"><a href="#kwp-18">PW-BB-13</a> Die Hi-Hat wandert durch vier Effekte</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="317"><span>… Der Lyra8-FX hat CV-Eingänge für Delay-Zeit, Feedback und Drive. Welchen Bereich die Beads-Eingänge erwarten [prüfen]. …</span></label> <a class="pr-go" href="#pr-317" aria-label="zur Stelle 317">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="318"><span>DENSITY ist beim Original ein 1-V/Okt.-Eingang (exponentiell); Bereich am Beads</span></label> <a class="pr-go" href="#pr-318" aria-label="zur Stelle 318">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-14">PW-BB-14</a> Arp im Hall, Grundton zwei Oktaven tiefer</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="408"><span>µYarns-Arpeggio mit weiter Lage: Läuft der Grundton zwei Oktaven unter dem Akkord im Latch mit, und führt er bei UP jede Runde an?</span></label> <a class="pr-go" href="#pr-408" aria-label="zur Stelle 408">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="409"><span>Cali: sauberes Tracking über drei Oktaven (etwa A1 bis E4) für die Arp-Stimme.</span></label> <a class="pr-go" href="#pr-409" aria-label="zur Stelle 409">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="410"><span>Milky Way: Hochpass im Hall zuschalten, Einsatzfrequenz; wie nass darf CABIN PRESSURE werden, bis der Grundton fehlt?</span></label> <a class="pr-go" href="#pr-410" aria-label="zur Stelle 410">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="411"><span>258t OSC 1 als trockener Grundton: zwei Oktaven unter dem Akkord stimmen, Schwebung gegen die Hallreste.</span></label> <a class="pr-go" href="#pr-411" aria-label="zur Stelle 411">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="412"><span>SURGES: Name und Lage des Bandpass-Ausgangs und des Cutoff-CV-Eingangs für den Rausch-Sweep.</span></label> <a class="pr-go" href="#pr-412" aria-label="zur Stelle 412">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="413"><span>Beads, gröbste Qualitätsstufe auf der Arp-Schicht: Grundrauschen im Mix?</span></label> <a class="pr-go" href="#pr-413" aria-label="zur Stelle 413">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="414"><span>disting NT Poly Wavetable: Umkehrung (0–3) auf einen CV-Eingang gelegt; springt sie bei langsamer CV sauber um?</span></label> <a class="pr-go" href="#pr-414" aria-label="zur Stelle 414">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-15">PW-BB-15</a> Chaos-Kontrapunkt für zwei Stimmen</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="450"><span>t3 → X-CLOCK IN: Wechseln X1 und X2 wirklich nur noch gemeinsam mit t3?</span></label> <a class="pr-go" href="#pr-450" aria-label="zur Stelle 450">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="453"><span>Chaos STEPS rechts: Welche Skala ist ab Werk aktiv, und stimmen X1 und X2 über zwei Oktaven an 258t und Cali?</span></label> <a class="pr-go" href="#pr-453" aria-label="zur Stelle 453">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="454"><span>Chaos t1 direkt an DPLPG TRIG 1: Öffnen +8 V das LPG ganz, und wie ändert die Pulslänge den Klang?</span></label> <a class="pr-go" href="#pr-454" aria-label="zur Stelle 454">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="455"><span>Morphor Echo mit SYNC von t1: Trifft TAP 4 den nächsten Ton, und wie lange braucht das Echo zum Einrasten?</span></label> <a class="pr-go" href="#pr-455" aria-label="zur Stelle 455">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-16">PW-BB-16</a> Eine Note, dann alles</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="456"><span>A-160-2 nach RESET: Beginnen ÷ 2, ÷ 16 und ÷ 32 auf derselben Eins?</span></label> <a class="pr-go" href="#pr-456" aria-label="zur Stelle 456">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="457"><span>A-185-2, Schalter 2: gleiche Tonhöhe bei „aus“ und beim tiefsten Ton von SEQ.1? Knackt das Umlegen?</span></label> <a class="pr-go" href="#pr-457" aria-label="zur Stelle 457">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-17">PW-BB-17</a> Generativer Zwei-Stimmen-Patch aus Grundbausteinen</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="473"><span>Programm GATE und PITCH am Penrose: Kommt der Ton richtig oder einen Schritt zu spät? Bleibt GATE OUT bei Tonwiederholung still?</span></label> <a class="pr-go" href="#pr-473" aria-label="zur Stelle 473">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="474"><span>Attenuverter 2 am A-130-8: Uhrzeiten für 0 bis 5 V mit Mitte 2,5 V, gerade und gespiegelt.</span></label> <a class="pr-go" href="#pr-474" aria-label="zur Stelle 474">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="475"><span>SURGES V/OCT mit Audio-Sinus: Nimmt der Eingang schnelle FM an, und wo kippt sie von Farbe in Lärm?</span></label> <a class="pr-go" href="#pr-475" aria-label="zur Stelle 475">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="476"><span>PW-BB-17: FREQ und Zeile 3, bei denen etwa ein Drittel der Zeit fast still ist. Als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-476" aria-label="zur Stelle 476">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-18">PW-BB-18</a> Live-Jam-Techno mit zwei Schaltern</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="488"><span>PW-BB-18: Stellung von AUX TRIM und Mixer 1, bei der die Trommel neben der Kick steht. Als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-488" aria-label="zur Stelle 488">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#pw-bb-19">PW-BB-19</a> Rings in den Granular, offen und versteckt</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="491"><span>Rings in Beads oder Skies: Eingangspegel, bei dem vier Stimmen nicht zerren.</span></label> <a class="pr-go" href="#pr-491" aria-label="zur Stelle 491">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="492"><span>Rings, zweite Engine: Läuft ein fremdes Signal an IN durch Formant, Chorus und Hall?</span></label> <a class="pr-go" href="#pr-492" aria-label="zur Stelle 492">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="493"><span>øchd an Rings STRUM: Löst eine so langsame Flanke sauber aus, oder prellt sie?</span></label> <a class="pr-go" href="#pr-493" aria-label="zur Stelle 493">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#kwp-19">PW-NE-02</a> Ottes Buch der Klänge</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="319"><span>„8× Mult“ für die Master-Clock → 2×4 Mult Teil B. Der 1×8 Mult verteilt t1, die Mitch (passiv) t3; für Trigger reicht ein passiver Mult [prüfen].</span></label> <a class="pr-go" href="#pr-319" aria-label="zur Stelle 319">↗&nbsp;Stelle</a></li>
@@ -521,8 +615,15 @@
 <li><label><input type="checkbox" data-pr="364"><span>Samples II: welche Buchse triggert und wo die 909-Kick liegt.</span></label> <a class="pr-go" href="#pr-364" aria-label="zur Stelle 364">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#stp-03">PW-BB-03</a> Roboter-Drums</h4><ol class="pruef">
-<li><label><input type="checkbox" data-pr="377"><span>A-151 auf vier Schritte: ob I/O 4 mit fester Spannung an O/I einen ganzen Takt lang als Gate steht.</span></label> <a class="pr-go" href="#pr-377" aria-label="zur Stelle 377">↗&nbsp;Stelle</a></li>
-<li><label><input type="checkbox" data-pr="378"><span>A-160-2: welcher Ausgang im Pult einen Puls pro Takt liefert.</span></label> <a class="pr-go" href="#pr-378" aria-label="zur Stelle 378">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="422"><span>Zwei Hits von DRUM 7 an ROBOT: steht das Robot-Fenster über viele Runden richtig?</span></label> <a class="pr-go" href="#pr-422" aria-label="zur Stelle 422">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="423"><span>A-138m vor dem Roboto: Reglerstellungen der Quellen und IN LVL als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-423" aria-label="zur Stelle 423">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="424"><span>Roboto-Feedback über A-138m IN 4: ab welcher Stellung pfeift es?</span></label> <a class="pr-go" href="#pr-424" aria-label="zur Stelle 424">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="425"><span>A-160-2 ÷ 4 am A-151: fallen die Schrittwechsel auf Step 1, 5, 9 und 13 des Programm?</span></label> <a class="pr-go" href="#pr-425" aria-label="zur Stelle 425">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="426"><span>Glitch-Variante: gute Sprungweite für PITCH und RATE als Uhrzeit notieren.</span></label> <a class="pr-go" href="#pr-426" aria-label="zur Stelle 426">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="428"><span>A-118-2 TH/SH am Roboto PITCH CV: Pegel am ZeroScope und gute Sprungweite an ATTEN A notieren.</span></label> <a class="pr-go" href="#pr-428" aria-label="zur Stelle 428">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="429"><span>FOUR LFO an RATE CV: Hub und Tempo notieren, bei denen der Groove noch trägt.</span></label> <a class="pr-go" href="#pr-429" aria-label="zur Stelle 429">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="430"><span>A-151 rückwärts: fällt PITCH auf den leeren Schritten 1 und 4 sofort auf die Originalstufe zurück?</span></label> <a class="pr-go" href="#pr-430" aria-label="zur Stelle 430">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="431"><span>Beide A-151, 3 gegen 4: beginnt das Muster nach einem Neustart wieder bei Takt 1?</span></label> <a class="pr-go" href="#pr-431" aria-label="zur Stelle 431">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#lab">LAB</a> Beads-Labor</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="390"><span>Beads, Qualitätsstufen: Länge des Puffers in der 12-Bit-Stufe (laut Video 10 s stereo, 20 s mono).</span></label> <a class="pr-go" href="#pr-390" aria-label="zur Stelle 390">↗&nbsp;Stelle</a></li>
@@ -534,9 +635,12 @@
 <li><label><input type="checkbox" data-pr="396"><span>Beads Delay-Modus: ergibt DENSITY rechts von 12 Uhr Multi-Tap (laut Video)?</span></label> <a class="pr-go" href="#pr-396" aria-label="zur Stelle 396">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="397"><span>Beads: wie der Klon Reverse-Delay ausgibt (SIZE links bei SIZE ∞?).</span></label> <a class="pr-go" href="#pr-397" aria-label="zur Stelle 397">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="398"><span>Beads Karplus-Strong: Genauigkeit von 1 V/Okt. an DENSITY CV.</span></label> <a class="pr-go" href="#pr-398" aria-label="zur Stelle 398">↗&nbsp;Stelle</a></li>
-<li><label><input type="checkbox" data-pr="399"><span>disting NT: welcher Algorithmus als zweiter Granular-Prozessor taugt.</span></label> <a class="pr-go" href="#pr-399" aria-label="zur Stelle 399">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="400"><span>øchd → Beads: übersteuern ±5 V die CV-Eingänge des Klons?</span></label> <a class="pr-go" href="#pr-400" aria-label="zur Stelle 400">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="401"><span>Egressus: größter Teiler je Ausgang (im Skript 8).</span></label> <a class="pr-go" href="#pr-401" aria-label="zur Stelle 401">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="415"><span>Lyra8-FX als Drone-Delay: ab welchem Feedback steht der Drone, ohne wegzulaufen?</span></label> <a class="pr-go" href="#pr-415" aria-label="zur Stelle 415">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="416"><span>Beads mit nur IN L: mono oder stereo, und gilt dann der längere Puffer?</span></label> <a class="pr-go" href="#pr-416" aria-label="zur Stelle 416">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="417"><span>disting NT Granulator: Pegel von Beads OUT L am NT-Eingang; wird aus dem Mono-Eingang ein Stereo-Bild?</span></label> <a class="pr-go" href="#pr-417" aria-label="zur Stelle 417">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="418"><span>Kette Beads → Granulator → Milky Way: klingt sie mit wenig Beads-REVERB noch doppelt verhallt?</span></label> <a class="pr-go" href="#pr-418" aria-label="zur Stelle 418">↗&nbsp;Stelle</a></li>
 </ol>
 {{BACK}}
 </section>

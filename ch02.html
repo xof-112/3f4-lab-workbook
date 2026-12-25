@@ -96,6 +96,26 @@
 <p>Ein angeschlagener Gegenstand wird beim Ausklingen nicht nur leiser, sondern auch dunkler: Die hohen Teiltöne verlieren ihre Energie zuerst. Ein VCA allein kann das nicht, die Klangfarbe bleibt beim Ausblenden gleich. Das Low Pass Gate ist Tiefpass und VCA in einem, gesteuert über einen <b>Vaktrol</b>, eine Leuchtdiode mit lichtempfindlichem Widerstand. Je heller die LED, desto offener und lauter. Weil der Widerstand träge auf das Licht reagiert, klingt das Gate nach einem kurzen Impuls von selbst natürlich aus.</p>
 <p>Dein <b>DPLPG</b> von Meng Qi ist ein passives Doppel-LPG ohne Regler: pro Kanal ein Audio-Eingang, ein Steuereingang und ein Ausgang. Ein Trigger öffnet das Gate, und es klingt über die Kurve des Vaktrols aus; eine Gleichspannung hält es offen. <span class="tag tag-h">Hersteller</span> Passiv heißt: Es verstärkt nicht und braucht eine kräftige Steuerspannung. Die 10 V aus dem 281t passen.</p>
 
+<h4 id="lw-wellen">Einfache Wellen lebendig machen</h4>
+<p>Eine nackte Säge klingt nach Werkseinstellung. Such Dir aus der Liste <b>zwei</b> Griffe aus, nicht acht. Einer bewegt den Ton, einer den Raum darum.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Griff</th><th>Am Pult</th><th>Ziel</th></tr></thead><tbody>
+<tr><td><b>Vibrato</b></td><td>øchd → A-185-2 <span class="jack">IN 1</span>, Lev.1 kaum offen</td><td>Lebendig, nicht seekrank</td></tr>
+<tr><td><b>PWM</b></td><td>Cali, Pulsausgang, langsamer LFO an die Pulsbreite</td><td>Klingt nach zwei Oszillatoren</td></tr>
+<tr><td><b>Wavefolding</b></td><td>Sinus → Big-O <span class="jack">F.IN</span>, Hüllkurve an den Fold-CV</td><td>Hell beim Anschlag, rund im Ausklang</td></tr>
+<tr><td><b>Glissando</b></td><td>Tonhöhe → CatSynth Slew → Oszillator</td><td>Nur manche Töne rutschen: Slew mit dem A-151 zuschalten</td></tr>
+<tr><td><b>Hochpass</b></td><td>SURGES <span class="jack">HIGH PASS OUT</span></td><td>Platz für den Bass, der Ton wird dünn und nah</td></tr>
+<tr><td><b>Low Pass Gate</b></td><td>DPLPG, angestoßen vom 281t: <a class="xref" href="#k2-lpg">Abschnitt 5</a></td><td>Helligkeit fällt mit der Lautstärke</td></tr>
+<tr><td><b>Sample &amp; Hold</b></td><td>A-118-2 <span class="jack">TH/SH</span> an die Wellenform, Takt vom Gate der Note</td><td>Jede Note hat ihre eigene Farbe</td></tr>
+<tr><td><b>Stereo</b></td><td>Zwei SURGES mit gespiegelter CV: <a class="xref" href="#mt-stereo">B2-B-03</a></td><td>Breit, ohne aus der Mitte zu kippen</td></tr>
+<tr><td><b>AM</b></td><td>Ton → FOUR PLAY, zweiter Oszillator an <span class="jack">CV IN</span></td><td>Rau, aber die Tonhöhe bleibt</td></tr>
+<tr><td><b>Verzerrung</b></td><td>Lyra8-FX <span class="jack">MAIN OUT</span> oder Roboto</td><td>Aus leise wird dicht</td></tr>
+<tr><td><b>FM</b></td><td>258t OSC 2 → FM von OSC 1: <a class="xref" href="#k2-fm">B1-02</a></td><td>Metall nur im Anschlag</td></tr>
+<tr><td><b>Effekt</b></td><td>Echo oder Hall zuletzt, nie zuerst</td><td>Der Ton trägt schon ohne</td></tr>
+</tbody></table></div>
+<p>Probe: Zieh das Effektkabel. Klingt der Ton jetzt langweilig, fehlt ein Griff, kein Hall.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
+
 <h4 id="k2-schichten">6 · Stimmen schichten und vervielfachen</h4>
 <p>Zwei Stimmen klingen nach mehr als einer, wenn sie sich unterscheiden: andere Filter, andere Hüllkurven, leicht andere Stimmung. Gleiche Schaltungen verschmelzen zu einer breiten Stimme; verschiedene Schaltungen bleiben als zwei hörbar. Das ist der Grundsatz hinter <a class="xref" href="#kwp-01">PW-KL-01</a> „Zwei Stimmen nach Oberheim“ und <a class="xref" href="#kwp-02">PW-BB-04</a> „Drei Stimmen, eine löst sich“. Mehrstimmig spielbar wird es im Pult über den µYarns, der eingehende Noten auf mehrere CV/Gate-Paare verteilen kann, und über Rings, der selbst bis zu vierstimmig arbeitet. <span class="tag tag-h">Hersteller</span></p>
 

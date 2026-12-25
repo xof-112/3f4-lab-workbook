@@ -15,7 +15,7 @@
 <tr class="grp"><td colspan="4">Bausteine</td></tr>
 <tr><td class="mono"><a href="#stp-02">PW-BB-02</a></td><td>Sanfter Sidechain</td><td>Platz in der Zeit statt im Spektrum: Eine umgedrehte Hüllkurve duckt den A-130-8-Bus bei jeder Kick um ein paar dB. Fest vorgepatcht, mit Varianten 909, pumpend und nur nass.</td><td class="mono"><a class="xref" href="#b2-a04">B2-A-04</a>, <a class="xref" href="#b2-c02">B2-C-02</a></td></tr>
 <tr class="grp"><td colspan="4">Effekte und Texturen</td></tr>
-<tr><td class="mono"><a href="#stp-03">PW-BB-03</a></td><td>Roboter-Drums</td><td>Ein Modus sperrt den anderen: Im Robot-Takt pausiert die Pitch-Folge, und aus Gate und Folge wird Form. Trocken und nass getrennt auf den L6, Varianten Sub-Stimme und 909.</td><td class="mono"><a class="xref" href="#b2-e05">B2-E-05</a>, <a class="xref" href="#k9">B1-09</a></td></tr>
+<tr><td class="mono"><a href="#stp-03">PW-BB-03</a></td><td>Roboter-Drums</td><td>Ein Modus sperrt den anderen: Im Robot-Takt pausiert die Pitch-Folge, und aus Gate und Folge wird Form. Trocken und nass getrennt auf den L6, Varianten Sub-Stimme, 909, Matrixmixer, Glitch und Zufall.</td><td class="mono"><a class="xref" href="#b2-e05">B2-E-05</a>, <a class="xref" href="#k9">B1-09</a></td></tr>
 </tbody></table></div>
 {{BACK}}
 
@@ -548,15 +548,15 @@
 <p class="kwp-sub">Der Groove bleibt trocken, daneben zerbricht er im Roboto, und jeder vierte Takt kippt in den Robot-Modus</p>
 <p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> Festgelegt am 16. Dezember 2026 aus dem Synthrotek-Video „Roboto · Overview &amp; Patch Examples“, Idee 1, gegen das Pult geprüft. Die Werte sind Startwerte des Buchs <i>(Vorschlag)</i>, bis sie am Pult gespielt sind. Technik und Kennwerte: <a class="xref" href="#b2-e05">B2-E-05</a>.</p>
 <div class="facts">
-<div><b>10 Kabel</b><span>4 Audio, 3 CV, 2 Gate, 1 Trigger</span></div>
+<div><b>7 Kabel</b><span>3 Audio, 2 CV, 2 Gate</span></div>
 <div><b><a class="xref" href="#b2-e05">B2-E-05</a></b><span>Roboto im Pult</span></div>
 <div><b>≈ 15 min</b><span>Aufbau mit Einpegeln</span></div>
-<div><b>neu · 2.16</b><span>Standard-Patches</span></div>
+<div><b>+ Matrix · + Glitch</b><span>Varianten 3 bis 5</span></div>
 </div>
 <div class="box-c"><dl class="goal">
-<dt>Kern-Idee</dt><dd>Die Drums laufen über einen Mult zweimal auf den L6: einmal trocken, einmal durch den Roboto. Der trockene Weg hält den Groove, der nasse ist eine Schicht, die Du mit einem Fader dazu nimmst. Der A-151 macht aus dem Takt ein Gate, das nur auf jedem vierten Schritt oben ist; es schaltet den Roboto in den Robot-Modus. Eine Pitch-Folge aus dem Programm wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft. So bekommt ein einfacher Loop ohne weiteres Zutun eine Form.</dd>
-<dt>Module</dt><dd>Endorphin.es Blck_Noir (oder SoundForce Samples II) · CatSynth 2×4 Mult · Synthrotek Roboto · Doepfer A-151 · Doepfer A-160-2 · CatSynth Attenuverter 2 · Cre8audio Programm · Passivfader · L6</dd>
-<dt>Prüfstatus</dt><dd>Roboto nach Herstellerbeschreibung <span class="tag tag-h">Hersteller</span>; Buchsennamen, Ausgangspegel und ob die ROBOT-Buchse umschaltet oder hält, stehen in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Attenuverter-OFFSET ohne Eingang als Spannungsquelle <span class="tag tag-ok">verifiziert</span>. Neu offen: A-151 auf vier Schritte und I/O 4 als Gate für einen ganzen Takt <span class="tag tag-p" id="pr-377">am Gerät prüfen</span>; welcher A-160-2-Ausgang einen Puls pro Takt liefert <span class="tag tag-p" id="pr-378">am Gerät prüfen</span>.</dd>
+<dt>Kern-Idee</dt><dd>Der Blck_Noir hat zwei Summenausgänge, und beide arbeiten zugleich: Der Stereo-Ausgang hält den trockenen Groove, der Mono-Ausgang speist den Roboto. Der nasse Weg ist eine Schicht, die Du mit einem Fader dazu nimmst. Eine Drum-Spur des Programm schaltet den Robot-Modus im vierten Takt ein und auf der nächsten Eins wieder aus. Eine Pitch-Folge wirkt nur im Pitch-Modus <span class="tag tag-h">Hersteller</span> und pausiert deshalb von selbst, solange der Robot-Modus läuft.</dd>
+<dt>Module</dt><dd>Endorphin.es Blck_Noir · Synthrotek Roboto · Cre8audio Programm · CatSynth Attenuverter 2 · Passivfader · L6; Variante 3: Doepfer A-138m, CatSynth 2×4 Mult; Variante 4: Doepfer A-160-2, Doepfer A-151, CatSynth Attenuverter 1; Variante 5: Behringer FOUR LFO, Doepfer A-118-2, Doepfer A-160-2, CatSynth Attenuverter 1, mit Schalter auch ein oder zwei Doepfer A-151</dd>
+<dt>Prüfstatus</dt><dd>Blck_Noir Stereo trocken und Mono in den Roboto sowie das Umschalten an ROBOT <span class="tag tag-ok">verifiziert</span>. Offen ist, ob zwei Impulse das Fenster sauber öffnen und schließen; siehe Stufe 2.</dd>
 </dl></div>
 
 <div class="stp-steig" role="navigation" aria-label="Stufen von PW-BB-03">
@@ -575,17 +575,16 @@
 <figure>
 <div class="sv" id="ppstp03">{{FIG:pp_stp03}}</div>
 <div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span><span>Zahl = Kabel im Aufbau</span></div>
-<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, glitch.&lt;/b&gt; Drums über den Mult (1) trocken auf K5 (2) und in den Roboto (3), dessen Ausgang auf K6 (4)." data-cap-M="&lt;b&gt;Stufe 2, Bruch.&lt;/b&gt; OFFSET B als feste Spannung in den A-151 (5), der Takt schaltet ihn weiter (6), I/O 4 gibt im vierten Takt ein Gate an ROBOT (7)." data-cap-P="&lt;b&gt;Stufe 3, Pitch-Folge.&lt;/b&gt; Programm SEQ.2 über den Attenuverter an PITCH CV (8, 9). Im Robot-Takt pausiert die Folge." data-cap-V="&lt;b&gt;Stufe 4, Vibrato.&lt;/b&gt; Ein Drum-Gate des Programm schaltet das Vibrato an und wieder aus (10)."><b>Grundpatch, glitch.</b> Drums über den Mult (1) trocken auf K5 (2) und in den Roboto (3), dessen Ausgang auf K6 (4).</figcaption>
+<figcaption class="ppcap" data-cap-G="&lt;b&gt;Grundpatch, glitch.&lt;/b&gt; Blck_Noir stereo trocken auf K5 (1), mono in den Roboto (2), dessen Ausgang auf K6 (3)." data-cap-M="&lt;b&gt;Stufe 2, Bruch.&lt;/b&gt; Zwei kurze Hits von DRUM 7 an ROBOT (4) schalten den vierten Takt in den Robot-Modus und wieder zurück." data-cap-P="&lt;b&gt;Stufe 3, Pitch-Folge.&lt;/b&gt; Programm SEQ.2 über den Attenuverter an PITCH CV (5, 6). Im Robot-Takt pausiert die Folge." data-cap-V="&lt;b&gt;Stufe 4, Vibrato.&lt;/b&gt; Ein Drum-Gate des Programm schaltet das Vibrato an und wieder aus (7)."><b>Grundpatch, glitch.</b> Blck_Noir stereo trocken auf K5 (1), mono in den Roboto (2), dessen Ausgang auf K6 (3).</figcaption>
 </figure>
 
 <h4 id="stp03-grund">PW-BB-03 · Grundpatch: glitch</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Blck_Noir</b> (<a href="#fsm-blck">Drums mit Effekt</a>): Samples II, Roboto <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
 <li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Roboto im Pitch-Modus (LED), VIBRATO aus · Blck_Noir spielt ein Muster mit Kick, Snare und Hi-Hat · L6 K5 und K6 zu</div><div class="why">Pitch-Modus zuerst: Mit PITCH auf 12 Uhr klingt der nasse Weg wie die Drums, nur gröber. So hörst Du, was die Clock allein macht.</div></div></li>
-<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → 2×4 Mult Teil A <b>IN</b></div><div class="why">Aktiver Mult: ein Ausgang, zwei Wege, ohne dass sich die Wege gegenseitig belasten.</div></div></li>
-<li><span class="n audio">2</span><div class="r"><div class="route">Mult A → Passivfader → L6 <b>K5</b></div><div class="why">Der trockene Groove, unverändert.</div></div></li>
-<li><span class="n audio">3</span><div class="r"><div class="route">Mult A → Roboto <span class="jack">IN</span></div><div class="why">Buchsenname vorläufig, siehe <a class="xref" href="#b2-e05">B2-E-05</a>.</div></div></li>
-<li><span class="n audio">4</span><div class="r"><div class="route">Roboto <span class="jack">OUT</span> → Passivfader → L6 <b>K6</b></div><div class="why">MIX ganz rechts: Auf K6 liegt nur das Bearbeitete. Gemischt wird am L6, nicht im Roboto; so gibt es keine Kammfilter aus der Laufzeit.</div></div></li>
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <b>Stereo OUT</b> → Passivfader → L6 <b>K5</b></div><div class="why">Der trockene Groove, stereo und unverändert. Kein Mult nötig.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → Roboto <span class="jack">IN</span></div><div class="why">Dieselbe Summe, mono. Der Roboto ist ohnehin mono.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Roboto <span class="jack">OUT</span> → Passivfader → L6 <b>K6</b></div><div class="why">MIX ganz rechts: Auf K6 liegt nur das Bearbeitete. Gemischt wird am L6, nicht im Roboto; so gibt es keine Kammfilter aus der Laufzeit.</div></div></li>
 </ol>
 <p class="mh">Startwerte PW-BB-03 · Grundpatch (Vorschlag)</p>
 <div class="knobs">
@@ -602,23 +601,23 @@
 <div class="check"><b>Kontrollpunkt PW-BB-03</b> K5 allein: der Groove wie immer. K6 dazu: dieselben Schläge, körnig und blechern, im selben Takt. RATE nach links: Die Körnung wird gröber. PITCH eine Stufe hinauf und zurück: Die nasse Schicht springt mit, die trockene bleibt.</div>
 
 <h4 id="stp03-bruch">Stufe 2 · Bruch: jeder vierte Takt im Robot-Modus</h4>
-<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m · <b>A-151</b> (<a href="#fsm-a151">Sequential Switch</a>): Muxlicer · <b>A-160-2</b> (<a href="#fsm-a1602">Taktteiler</a>): Programm, Arythmatik, EuroPi <a class="xref" href="#fsm">Funktion statt Modul</a></p>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n cv">5</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang gibt der Attenuverter nur OFFSET B aus <span class="tag tag-ok">verifiziert</span>: eine feste Spannung. Ziel: sicher über der Schwelle von etwa 2,3 V <span class="tag tag-h">Hersteller</span>; Richtwert OFFSET B auf etwa 5 V, am ZeroScope.</div></div></li>
-<li><span class="n trig">6</span><div class="r"><div class="route">A-160-2 <b>÷ n</b> → A-151 <b>TRIG IN</b></div><div class="why">Den Ausgang wählen, der einen Puls pro Takt gibt; bei Sechzehnteln am Eingang ist das ÷ 16. A-151 auf vier Schritte.</div></div></li>
-<li><span class="n gate">7</span><div class="r"><div class="route">A-151 <b>I/O 4</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Die feste Spannung liegt nur im vierten Schritt an I/O 4: ein Gate, einen Takt lang.</div></div></li>
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Programm am gemeinsamen Takt, Spur DRUM 7 auf 64 Schritte (vier Takte Sechzehntel), Hits auf <b>Step 49</b> und <b>Step 1</b>, Gate-Länge kurz · Roboto vor dem Start in den <b>Robot-Modus</b> stellen</div><div class="why">Der erste Impuls kommt gleich auf Step 1 und schaltet um. Startest Du im Robot-Modus, bist Du ab der Eins im Pitch-Modus, und das Fenster liegt richtig.</div></div></li>
+<li><span class="n gate">4</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Step 49 ist die Eins des vierten Takts: Robot an. Step 1 der nächsten Runde: Robot aus.</div></div></li>
 </ol>
 <ul>
-<li><b>Hält das Gate den Modus</b>, ist jeder vierte Takt ein Robot-Takt: ein Fill, der sich selbst spielt.</li>
-<li><b>Schaltet jede Flanke um</b> (wie der Taster), wechselt der Roboto bei jedem vierten Takt den Modus: vier Takte Pitch, vier Takte Robot. Welches Verhalten er hat, steht in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Beides ist brauchbar; die Karte nennt die erste Lesart.</li>
-<li>Steht der Roboto nach dem Start falsch herum, einmal den Taster drücken.</li>
+<li><b>Läuft es verkehrt herum</b>, also drei Takte Robot und einer Pitch, einmal den Taster <span class="jack">ROBOT</span> drücken. Das passiert auch, wenn Du mitten in der Runde stoppst.</li>
+<li><b>Kürzerer Bruch.</b> Die zwei Hits zusammenschieben: Step 61 und Step 1 geben nur das letzte Viertel als Fill.</li>
+<li><b>Langer Wechsel.</b> Nur ein Hit pro Runde: vier Takte Pitch, vier Takte Robot.</li>
+<li>Ob beide Impulse zuverlässig zählen und das Fenster über viele Runden stehen bleibt, <span class="tag tag-p" id="pr-422">am Gerät prüfen</span>.</li>
 </ul>
 
 <h4 id="stp03-pitch">Stufe 3 · Pitch-Folge</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer · <b>Attenuverter</b> (<a href="#fsm-att">Abschwächen, Umdrehen, Offset</a>): A-185-2 für Offset, A-138m <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n cv">8</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
-<li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Der Stecker schaltet den PITCH-Regler ab <span class="tag tag-h">Hersteller</span>; OFFSET A übernimmt den Ruhepunkt.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">Programm <b>SEQ.2 PITCH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">SEQ.2 gibt quantisierte 0–10 V aus <span class="tag tag-h">Hersteller</span>. Die Folge in Oktaven programmieren (Grundton, +1, +2 Oktaven, Pausen auf dem Grundton): Erst Volt-Schritte wechseln die Zone des Roboto.</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Der Stecker schaltet den PITCH-Regler ab <span class="tag tag-h">Hersteller</span>; OFFSET A übernimmt den Ruhepunkt.</div></div></li>
 </ol>
 <div class="knobs">
 {{KNOB:15|ATTENUVERTER A|fast voll · Oktaven|b}}
@@ -632,7 +631,7 @@
 <h4 id="stp03-vib">Stufe 4 · Vibrato</h4>
 <p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b> (<a href="#fsm-prog">Sequencer, Takt</a>): OTF, Leo Leo, Muxlicer <a class="xref" href="#fsm">Funktion statt Modul</a></p>
 <ol class="cables">
-<li><span class="n gate">10</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Ein Hit auf Step 13 des Taktes, Gate-Länge kurz: Ein Puls schaltet das Vibrato an, der nächste wieder aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Ein Hit auf Step 13 des Taktes, Gate-Länge kurz: Ein Puls schaltet das Vibrato an, der nächste wieder aus <span class="tag tag-h">Hersteller</span>.</div></div></li>
 </ol>
 <p>Weil jeder Puls umschaltet, zählt die Anzahl der Hits: Ein Hit pro Takt gibt einen Takt mit, einen ohne Vibrato. Zwei Hits im selben Takt geben ein kurzes Vibrato-Fenster.</p>
 
@@ -645,13 +644,132 @@
 
 <div class="stp-var v1">
 <h4 id="stp03-v1">Variante 1 · Sub-Stimme</h4>
-<p><b>Statt der Drums eine Stimme.</b> Kabel 1 kommt vom SEM <b>MIX-OUT</b> (etwa aus <a class="xref" href="#stp-01">PW-BB-01</a>) statt vom Blck_Noir, Stufe 2 bis 4 bleiben weg. Roboto im Pitch-Modus, PITCH drei Stufen hinab (etwa 8 Uhr), K6 leise unter K5.</p>
+<p><b>Statt der Drums eine Stimme.</b> Sie hat nur einen Ausgang, darum braucht es hier den Mult: SEM <b>MIX-OUT</b> (etwa aus <a class="xref" href="#stp-01">PW-BB-01</a>) → 2×4 Mult, ein Zweig trocken auf K5, einer in den Roboto <span class="jack">IN</span>. Stufe 2 bis 4 bleiben weg. Roboto im Pitch-Modus, PITCH drei Stufen hinab (etwa 8 Uhr), K6 leise unter K5.</p>
 <p><b>Learning.</b> Das ist Idee 2 aus dem Video: ein aggressiver, körniger Unterbau. Ein sauberer Suboszillator ist es nicht; ob drei Stufen eine Oktave sind, steht in <a class="xref" href="#b2-e05">B2-E-05</a> als offen. Für eine saubere Suboktave bleibt der A-115 (<a class="xref" href="#kwp-03">PW-BB-05</a>).</p>
 </div>
 
 <div class="stp-var v2">
 <h4 id="stp03-v2">Variante 2 · 909</h4>
-<p><b>Samples II statt Blck_Noir.</b> Kabel 1 vom Ausgang des Samples II. Eine trockene 909 zerbricht im Roboto anders als der Blck_Noir mit seinen Effekten: Die kurzen Anschläge werden zu Klicks, die Snare zu einem knisternden Wort.</p>
+<p><b>Samples II statt Blck_Noir.</b> Auch hier über den Mult: Summenausgang → 2×4 Mult → K5 und Roboto <span class="jack">IN</span>. Eine trockene 909 zerbricht im Roboto anders als der Blck_Noir mit seinen Effekten: Die kurzen Anschläge werden zu Klicks, die Snare zu einem knisternden Wort.</p>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp03-v3">Variante 3 · Matrixmixer vor dem Roboto</h4>
+<p>Für die Drums allein bringt der Matrixmixer wenig, denn den Pegel regelt schon IN LVL. Er lohnt sich, sobald <b>mehrere Quellen</b> in den Roboto gehen. Du dosierst jede einzeln, und auf den trockenen Kanälen ändert sich nichts. Weil alle durch denselben Chip laufen, verschmelzen sie zu einer Schicht und kippen gemeinsam in den Robot-Modus.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · A-138m Spalte A auf <b>unipolar</b>, alle Regler der Spalte zu · Kabel 2 ziehen</div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">Blck_Noir <b>MONO OUT</b> → A-138m <b>IN 1</b></div><div class="why">Ersetzt Kabel 2.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Zusatzquelle → A-138m <b>IN 2</b>, eine weitere → <b>IN 3</b></div><div class="why">Soll eine Quelle trocken weiterlaufen und hat nur einen Ausgang, zweigt der 2×4 Mult sie ab.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">A-138m <b>OUT A</b> → Roboto <span class="jack">IN</span></div></div></li>
+</ol>
+<p class="mh">Dosierung · Startwerte Variante 3 (Vorschlag)</p>
+<div class="tbl w"><table>
+<thead><tr><th>Quelle</th><th>Regler in Spalte A</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td>Drums</td><td>1 bis 2 Uhr</td><td>führen und geben den Rhythmus</td></tr>
+<tr><td>Rings oder Elements, kurz gezupft</td><td>9 bis 10 Uhr</td><td>Tonhöhe zwischen den Schlägen; der beste Anfang</td></tr>
+<tr><td>258-Bass</td><td>8 bis 9 Uhr</td><td>knurrt, macht aber schnell Matsch</td></tr>
+<tr><td>Rauschen oder Swarm</td><td>knapp auf</td><td>füllt Lücken, zischelt im Robot-Modus</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Reihenfolge.</b> Zuerst die Drums allein mit IN LVL um 9 Uhr einstellen, dann <b>eine</b> Quelle dazudrehen. Jede weitere macht den Eingang lauter: IN LVL etwas zurück, denn der Robot-Modus hängt stark am Pegel. Die Werte der Tabelle <span class="tag tag-p" id="pr-423">am Gerät prüfen</span>.</li>
+<li><b>Grenze.</b> Ist die Snare nicht mehr herauszuhören, ist es zu viel. Kurze Klänge funktionieren besser als Pads und Drones, die den Groove verdecken.</li>
+<li><b>Feedback, wenn Du magst.</b> Roboto <span class="jack">OUT</span> → 2×4 Mult, ein Zweig wie bisher auf K6, einer in A-138m <b>IN 4</b>. Bei null anfangen, nur minimal öffnen und K6 leise halten: Es kann plötzlich pfeifen. Ab welcher Stellung, <span class="tag tag-p" id="pr-424">am Gerät prüfen</span>.</li>
+</ul>
+</div>
+
+<div class="stp-var v2">
+<h4 id="stp03-v4">Variante 4 · Glitch mit A-160-2 und A-151</h4>
+<p>Statt alles gleichzeitig zu bewegen, bekommt jeder Schritt des A-151 eine eigene Aufgabe. Gleichzeitig brächte auch wenig: Im Robot-Modus ist PITCH wirkungslos. <span class="tag tag-h">Hersteller</span> Die Variante ersetzt die Stufen 2 bis 4.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Schritt</th><th>Ziel</th><th>kommt von</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td>1</td><td>frei</td><td>–</td><td>normal, damit der Bruch auffällt</td></tr>
+<tr><td>2</td><td><span class="jack">PITCH CV</span></td><td>A-151 I/O 2</td><td>die Drums springen hoch</td></tr>
+<tr><td>3</td><td><span class="jack">RATE CV</span> und <span class="jack">VIBRATO</span></td><td>A-151 I/O 3 und DRUM 8</td><td>der Klang zerbröselt und eiert</td></tr>
+<tr><td>4</td><td><span class="jack">ROBOT</span></td><td>DRUM 7</td><td>Roboterstimme als Fill</td></tr>
+</tbody></table></div>
+<p>PITCH CV und RATE CV folgen der Spannung, solange sie anliegt; dafür ist der A-151 richtig. ROBOT und VIBRATO schalten bei jedem Impuls um und bekommen darum je zwei kurze Hits vom Programm.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Kabel 4 bis 7 ziehen · A-160-2 auf Zweierpotenzen, Sechzehntel an <b>CLOCK</b>, derselbe Takt wie im Programm · A-151 auf vier Schritte · Roboto vor dem Start im <b>Robot-Modus</b>, VIBRATO aus</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Attenuverter 2 <b>OUT B</b> → A-151 <b>O/I</b></div><div class="why">Ohne Eingang, OFFSET B auf etwa +5 V am ZeroScope.</div></div></li>
+<li><span class="n trig">12</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → A-151 <b>TRIG IN</b></div><div class="why">Ein Schritt pro Viertel, ein Durchlauf pro Takt.</div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">A-151 <b>I/O 2</b> → Attenuverter 2 <b>IN A</b></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">OFFSET A auf etwa 2,5 V (Originaltonhöhe), ATTEN A bestimmt den Sprung. Links von der Mitte geht er nach unten.</div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">A-151 <b>I/O 3</b> → Attenuverter 1 <b>IN A</b></div></div></li>
+<li><span class="n cv">16</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → Roboto <span class="jack">RATE CV</span></div><div class="why">CV und Regler werden addiert. <span class="tag tag-h">Hersteller</span> OFFSET A auf 0 V, ATTEN A klein anfangen.</div></div></li>
+<li><span class="n gate">17</span><div class="r"><div class="route">Programm <b>DRUM 8</b> → Roboto <span class="jack">VIBRATO</span></div><div class="why">Hits auf Step 9 (an) und Step 13 (aus).</div></div></li>
+<li><span class="n gate">18</span><div class="r"><div class="route">Programm <b>DRUM 7</b> → Roboto <span class="jack">ROBOT</span></div><div class="why">Hits auf Step 13 (an) und Step 1 (aus).</div></div></li>
+<li><span class="n trig">19</span><div class="r"><div class="route">Programm <b>RESET OUT</b> → Mult → A-160-2 <b>RESET</b> und A-151 <b>RES IN</b></div><div class="why">Beim Start stehen alle auf Schritt 1. Ohne Reset kann der Bruch gegen den Takt verschoben sein; auch das kann gut klingen.</div></div></li>
+</ol>
+<p class="mh">Startwerte Variante 4 (Vorschlag)</p>
+<div class="knobs">
+{{KNOB:14|ATTEN A #2|Sprung nach oben|b}}
+{{KNOB:13|ATTEN A #1|ein wenig · RATE|b}}
+{{KNOB:9|ROBOTO IN LVL|wenig · Modulpegel}}
+{{KNOB:17|ROBOTO MIX|nur bearbeitet}}
+</div>
+<p><b>Das Tempo macht den Charakter.</b> Mit dem Teiler am A-151 wandern auch die Hits im Programm:</p>
+<div class="tbl w"><table>
+<thead><tr><th>Teiler</th><th>ein Schritt dauert</th><th>Spurlänge</th><th>DRUM 8 · VIBRATO</th><th>DRUM 7 · ROBOT</th><th>Charakter</th></tr></thead><tbody>
+<tr><td>÷ 16</td><td>einen Takt</td><td>64</td><td>33 und 49</td><td>49 und 1</td><td>eher Songform</td></tr>
+<tr><td>÷ 4</td><td>ein Viertel</td><td>16</td><td>9 und 13</td><td>13 und 1</td><td>guter Start</td></tr>
+<tr><td>÷ 2</td><td>ein Achtel</td><td>8</td><td>5 und 7</td><td>7 und 1</td><td>richtig glitchig</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Aufbau in vier Schritten.</b> Erst ROBOT, dann PITCH, dann RATE, zuletzt VIBRATO. So hörst Du jeden Bruch einmal allein.</li>
+<li><b>Schritt und Hit zusammenbringen.</b> Ob der A-151 genau auf Step 1, 5, 9 und 13 weiterschaltet oder um einige Sechzehntel versetzt, weil der Teiler erst zählen muss, <span class="tag tag-p" id="pr-425">am Gerät prüfen</span>. Liegt er daneben, die Hits im Programm mitschieben oder den A-151 ganz vom Programm takten: DRUM 6 mit Hits auf 1, 5, 9 und 13 → <b>TRIG IN</b>; der A-160-2 entfällt dann. Zur Kontrolle: Beim Robot-Schlag muss die vierte LED am A-151 leuchten.</li>
+<li><b>RATE auch im Robot-Schlag.</b> I/O 3 und I/O 4 über einen passiven Mult zusammen auf Attenuverter 1: Die Körnung bleibt dann bis zum Taktende verbogen, denn RATE wirkt in beiden Modi. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Werte.</b> Wie weit PITCH und RATE springen dürfen, ohne dass der Groove reißt, <span class="tag tag-p" id="pr-426">am Gerät prüfen</span>.</li>
+<li><b>Längeres Muster.</b> Nur einen Hit auf DRUM 8 setzen: Das Vibrato ist dann einen ganzen Durchlauf an und einen aus, und das Muster wiederholt sich erst nach acht Schritten.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt Variante 4</b> K6 allein, ÷ 4: Auf dem ersten Viertel klingen die Drums normal, auf dem zweiten höher, auf dem dritten grob und eiernd, auf dem vierten spricht der Roboter. Die LED für den Robot-Modus leuchtet nur im letzten Viertel, in jedem Takt.</div>
+</div>
+
+<div class="stp-var v1">
+<h4 id="stp03-v5">Variante 5 · RATE atmet, PITCH würfelt</h4>
+<p>Eine Idee von xof: Statt fester Schritte bewegt ein LFO die Körnung, und der A-118-2 gibt der Tonhöhe Zufallswerte. Der Robot-Schlag vom Programm bleibt der feste Anker. Verkabelung und Werte sind ein <i>Vorschlag</i> und noch nicht gespielt. Die Variante ersetzt die Stufen 3 und 4 und kommt ohne den A-151 aus.</p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route"><b>Vorbereitung</b> · Kabel 1 bis 4 stecken, alle anderen ziehen · DRUM 7 auf 16 Schritte, Hits auf Step 13 und Step 1 · FOUR LFO auf <b>FREE</b> · A-118-2: Schalter auf <b>SH</b>, <b>RATE</b> nach links</div><div class="why">RATE am A-118-2 läuft gegen die übliche Richtung: links ist schnell. <span class="tag tag-h">Hersteller</span> Steht er rechts, wandert der Zufall so langsam, dass aufeinanderfolgende Stufen fast gleich sind.</div></div></li>
+<li><span class="n cv">20</span><div class="r"><div class="route">FOUR LFO <b>1 SINE</b> → Attenuverter 1 <b>IN A</b></div><div class="why">Langsam anfangen: ein Durchlauf über vier bis acht Takte.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">Attenuverter 1 <b>OUT A</b> → Roboto <span class="jack">RATE CV</span></div><div class="why">OFFSET A auf 0 V, ATTEN A wenig aufdrehen. Der RATE-Regler am Roboto legt die Mitte fest.</div></div></li>
+<li><span class="n trig">22</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → A-118-2 <b>Clk</b></div><div class="why">Sechzehntel am Teiler: jedes Viertel ein neuer Wert. Clk braucht ein sauberes Gate. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → Attenuverter 2 <b>IN A</b></div><div class="why">Das S&amp;H hält Werte seines eigenen stetigen Zufalls; ein Signaleingang fehlt und wird hier nicht gebraucht.</div></div></li>
+<li><span class="n cv">24</span><div class="r"><div class="route">Attenuverter 2 <b>OUT A</b> → Roboto <span class="jack">PITCH CV</span></div><div class="why">Erst ATTEN A auf 12 Uhr und OFFSET A drehen, bis die Drums normal klingen (etwa 2,5 V). Dann ATTEN A öffnen.</div></div></li>
+</ol>
+<ul>
+<li><b>PITCH.</b> Wenig ATTEN gibt Nachbarstufen, viel das ganze Chaos. ÷ 2 statt ÷ 4 an Clk würfelt in Achteln und klingt deutlich glitchiger. Pegel des Zufalls und gute Sprungweite <span class="tag tag-p" id="pr-428">am Gerät prüfen</span>.</li>
+<li><b>RATE.</b> Zu viel Hub, und der Groove ist die halbe Zeit weg. Etwa ein Durchlauf pro Viertel macht aus dem Atmen ein Leiern. Hub und Tempo <span class="tag tag-p" id="pr-429">am Gerät prüfen</span>.</li>
+<li><b>Im Robot-Schlag</b> würfelt PITCH unhörbar weiter, RATE wirkt in beiden Modi. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Statt FOUR LFO:</b> der øchd, wenn die Körnung frei und organisch wandern soll, oder Egressus, wenn sie im Takt bleiben soll.</li>
+</ul>
+<p><b>Mit dem A-151 bleibt die Eins sauber.</b> Der Switch lässt den Zufall nur auf den Schlägen 2 und 3 durch. Der Bruch wirkt stärker, wenn Schlag 1 normal klingt; auf Schlag 4 kommt der Robot. Der A-151 läuft dabei rückwärts, vier Anschlüsse auf einen, und die feste Spannung aus Variante 4 entfällt.</p>
+<ol class="cables">
+<li><span class="n cv">25</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → passiver Mult → A-151 <b>I/O 2</b> und <b>I/O 3</b></div><div class="why">Ersetzt Kabel 23. Passiv genügt, weil immer nur ein Weg offen ist.</div></div></li>
+<li><span class="n cv">26</span><div class="r"><div class="route">A-151 <b>O/I</b> → Attenuverter 2 <b>IN A</b></div><div class="why">I/O 1 und I/O 4 bleiben leer: Dort liegt nur OFFSET A an, also die Originaltonhöhe.</div></div></li>
+<li><span class="n trig">27</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → Mult → A-118-2 <b>Clk</b> und A-151 <b>TRIG IN</b></div><div class="why">Ersetzt Kabel 22; Reset wie Kabel 19. Für Achtel-Würfel nur Clk auf ÷ 2 legen, der A-151 bleibt auf ÷ 4.</div></div></li>
+</ol>
+<p>Ob die Tonhöhe auf den leeren Schritten sofort auf die Originalstufe zurückfällt, <span class="tag tag-p" id="pr-430">am Gerät prüfen</span>. Wenn nicht, einen Stecker mit 0 V in I/O 1 geben, etwa einen Attenuverter-Ausgang mit OFFSET auf null.</p>
+<h4 id="stp03-v5b">Variante 5 · Ausbau: beide A-151, 3 gegen 4</h4>
+<p>So steckt es xof am 22. Dezember 2026 am Pult: Ein A-151 läuft über <b>drei</b> Schritte und schaltet RATE auf Schritt 3, der andere über <b>vier</b> und schaltet PITCH auf Schritt 2. Weil 3 und 4 sich erst nach zwölf Schritten wieder treffen, klingt jeder von drei Takten anders, und der Robot-Schlag sitzt trotzdem immer auf der Vier. Die Kabelwege unten sind ein <i>Vorschlag</i> dafür; ob Schritt 2 oder zwei Schritte für PITCH gemeint sind, ist noch offen.</p>
+<ol class="cables">
+<li><span class="n trig">28</span><div class="r"><div class="route">A-160-2 <b>÷ 4</b> → Mult → <b>TRIG IN</b> an beiden A-151 und A-118-2 <b>Clk</b></div><div class="why">Ersetzt Kabel 27. Ein A-151 auf drei Schritte, der andere auf vier.</div></div></li>
+<li><span class="n cv">29</span><div class="r"><div class="route">FOUR LFO <b>1 SINE</b> → A-151 (3 Schritte) <b>I/O 3</b></div><div class="why">Ersetzt Kabel 20.</div></div></li>
+<li><span class="n cv">30</span><div class="r"><div class="route">A-151 (3 Schritte) <b>O/I</b> → Attenuverter 1 <b>IN A</b></div><div class="why">Weiter wie Kabel 21 an RATE CV.</div></div></li>
+<li><span class="n cv">31</span><div class="r"><div class="route">A-118-2 <b>TH/SH</b> → A-151 (4 Schritte) <b>I/O 2</b></div><div class="why">Ersetzt Kabel 25; der passive Mult entfällt. Weiter wie Kabel 26 und 24 an PITCH CV.</div></div></li>
+</ol>
+<div class="tbl w"><table>
+<thead><tr><th>Takt</th><th>Schlag 1</th><th>Schlag 2</th><th>Schlag 3</th><th>Schlag 4</th></tr></thead><tbody>
+<tr><td>1</td><td>normal</td><td>PITCH</td><td>RATE</td><td>ROBOT</td></tr>
+<tr><td>2</td><td>normal</td><td>PITCH + RATE</td><td>normal</td><td>ROBOT</td></tr>
+<tr><td>3</td><td>RATE</td><td>PITCH</td><td>normal</td><td>ROBOT + RATE</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Reset.</b> Den 3er nicht in jedem Takt zurücksetzen, sonst ist die Verschiebung weg. RESET OUT des Programm (Kabel 19) passt: Er kommt nur bei Start, Stopp und empfangenem Reset. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Mehr Bewegung.</b> Nur den 3er mit ÷ 2 takten: RATE huscht in Achteln durch, PITCH bleibt ruhig in Vierteln.</li>
+<li><b>PITCH auf zwei Schritten.</b> I/O 2 und I/O 3 nehmen, wie in Kabel 25; dann bleibt Schlag 1 in Originaltonhöhe.</li>
+<li><b>Feste Bruchstellen statt LFO und Zufall.</b> Dieselbe Aufteilung geht mit der festen Spannung aus Variante 4: 5 V an <b>O/I</b> beider Switches, dann führt I/O 3 zu RATE und I/O 2 zu PITCH.</li>
+<li>Ob das Muster nach einem Neustart wieder genau bei Takt 1 der Tabelle beginnt, <span class="tag tag-p" id="pr-431">am Gerät prüfen</span>.</li>
+</ul>
+<div class="check"><b>Kontrollpunkt Variante 5</b> K6 allein: Die Körnung wird über mehrere Takte langsam gröber und wieder feiner. Jedes Viertel springt in eine andere Tonhöhe, mit dem A-151 nur Schlag 2 und 3. Auf Schlag 4 spricht in jedem Takt der Roboter.</div>
 </div>
 
 <p class="bst">Wenn es nicht klingt</p>
@@ -659,8 +777,10 @@
 <thead><tr><th>Symptom</th><th>häufige Ursache</th><th>Griff</th></tr></thead><tbody>
 <tr><td>K6 bleibt leer</td><td>MIX links oder IN LVL zu</td><td>MIX ganz rechts, IN LVL auf</td></tr>
 <tr><td>Nasse Schicht nur Rauschen</td><td>IN LVL zu hoch</td><td>IN LVL zurück, Sweetspot suchen</td></tr>
-<tr><td>Kein Wechsel im vierten Takt</td><td>A-151 nicht auf vier Schritte, OFFSET B zu niedrig, kein Takt am TRIG IN</td><td>Schrittzahl, OFFSET B am ZeroScope über 2,3 V, LED am A-160-2</td></tr>
-<tr><td>Modus wechselt nur jedes zweite Mal</td><td>ROBOT-Buchse schaltet um statt zu halten</td><td>so lassen (vier Takte je Modus) oder Taster einmal drücken</td></tr>
+<tr><td>Kein Wechsel im vierten Takt</td><td>Spur DRUM 7 leer, stumm oder kürzer als 64 Schritte</td><td>Hits auf Step 49 und Step 1, Spurlänge 64</td></tr>
+<tr><td>Robot-Modus einen Durchlauf an, einen aus</td><td>nur ein Impuls pro Durchlauf; ROBOT schaltet um und hält nicht</td><td>zweiten Hit setzen, der wieder ausschaltet</td></tr>
+<tr><td>Robot-Modus genau verkehrt herum</td><td>im falschen Modus gestartet oder mitten in der Runde gestoppt</td><td>Taster ROBOT einmal drücken</td></tr>
+<tr><td>Snare geht in der Schicht unter</td><td>zu viele oder zu lange Quellen im A-138m</td><td>Zusatzquellen zurück, dann IN LVL</td></tr>
 <tr><td>Pitch-Folge tut nichts</td><td>Robot-Modus an oder Halbtonschritte statt Oktaven</td><td>Pitch-Modus; Folge in Oktaven, ATTEN A weiter auf</td></tr>
 <tr><td>Nasse Schicht dauerhaft ganz tief</td><td>PITCH CV gesteckt, OFFSET A zu</td><td>OFFSET A auf den Ruhepunkt</td></tr>
 <tr><td>Vibrato bleibt hängen</td><td>ungerade Zahl von Hits pro Durchlauf</td><td>Hits zählen, eine Spur mit gerader Zahl</td></tr>
@@ -670,8 +790,9 @@
 <div><b>Band 1 · 2</b><span class="id"><a href="#k8">B1-08</a></span> Effekte als Rhythmus<br><span class="id"><a href="#k9">B1-09</a></span> Arrangement<br><span class="id"><a href="#b2-e05">B2-E-05</a></span> Roboto im Pult<br><span class="id"><a href="#b2-a04">B2-A-04</a></span> Attenuverter und Offset</div>
 <div><b>Band 3</b><span class="id"><a href="#b3-03">B3-03</a></span> Experimental<br><span class="id"><a href="#b3-05">B3-05</a></span> Hypnotische Sequenzen</div>
 <div><b>Standard-Patches</b><span class="id"><a href="#stp-02">PW-BB-02</a></span> Sanfter Sidechain (Drums als Kick-Quelle)<br><span class="id"><a href="#stp-01">PW-BB-01</a></span> Der 258-Bass (Variante 1)</div>
-<div><b>Module</b><span class="id"><a href="#mod-roboto">MOD-Roboto</a></span> · <span class="id"><a href="#mp-a-151">MOD-A-151</a></span><br><span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span> · <span class="id"><a href="#mp-programm">MOD-Programm</a></span><br><span class="id"><a href="#mp-samples-ii">MOD-Samples-II</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
+<div><b>Module</b><span class="id"><a href="#mod-roboto">MOD-Roboto</a></span> · <span class="id"><a href="#mp-a-151">MOD-A-151</a></span><br><span class="id"><a href="#mp-attenuverter">MOD-Attenuverter</a></span> · <span class="id"><a href="#mp-a-138m">MOD-A-138m</a></span> · <span class="id"><a href="#mp-programm">MOD-Programm</a></span><br><span class="id"><a href="#mp-samples-ii">MOD-Samples-II</a></span> · <span class="id"><a href="#mp-l6">MOD-L6</a></span></div>
 </div>
+<p class="aus">Herkunft: Add-on <a href="#ao-a2">„Roboter-Drums, zweite Runde“</a>. Aus demselben Zusammenhang: <a href="#b2-e05">B2-E-05</a>.</p>
 {{BACK}}
 </article>
 </section>

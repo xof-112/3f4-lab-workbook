@@ -555,6 +555,7 @@
 {"h": "fdf7242cf8", "k": "js", "de": " · Fill", "en": " · Fill"},
 {"h": "a205c94be4", "k": "js", "de": "▶ Start", "en": "▶ Start"},
 {"h": "7f4a013c8b", "k": "js", "de": "Gestoppt.", "en": "Stopped."},
+{"h": "c89b8b2a8a", "k": "js", "de": "input[data-note]", "en": "input[data-note]"},
 {"h": "36fbb08428", "k": "js", "de": "svg.pp", "en": "svg.pp"},
 {"h": "433dacc48f", "k": "js", "de": "g.mod", "en": "g.mod"},
 {"h": "b53c87d5c8", "k": "js", "de": "rect.m", "en": "rect.m"},

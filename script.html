@@ -1472,6 +1472,11 @@
   });
 })();
 
+/* Fassung 3.26: Notizfelder (input[data-note]); Schlüssel wie im früheren Add-on, damit Notizen erhalten bleiben */
+document.querySelectorAll("input[data-note]").forEach(i=>{const k="wb-addon-addon-berlin-"+i.dataset.note;
+  try{i.value=localStorage.getItem(k)||"";}catch(e){}
+  i.addEventListener("input",()=>{try{localStorage.setItem(k,i.value);}catch(e){}});});
+
 /* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
 (function(){
   const pps=[...document.querySelectorAll("svg.pp")];

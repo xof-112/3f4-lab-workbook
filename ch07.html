@@ -299,6 +299,74 @@
 <p class="muted" style="font-size:13.5px;margin:0">Die Klänge sind einfache Nachbildungen im Browser, keine Aufnahmen des Blck_Noir. Wie das Arythmatik bei einem neuen Hits-Wert intern rundet und in welche Richtung Offset dreht, kann vom Spielplatz abweichen. <span class="tag tag-p" id="pr-80">am Gerät prüfen</span></p>
 </div>
 
+<h4 id="mc-takt">Welche Unterteilungen sich vertragen</h4>
+<p>Zwei Linien klingen verwoben, wenn ihre Anschläge ein gemeinsames Raster haben, das man noch als Puls hört. Rechne in Impulsen bei 24 PPQN: Der größte gemeinsame Teiler ist der kleinste Abstand, der zwischen beiden Linien vorkommt.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Paar</th><th>Impulse</th><th>kleinster Abstand bei 112 BPM</th><th>gemeinsame Eins</th><th>Wirkung</th></tr></thead><tbody>
+<tr><td>gerade + punktierte Achtel</td><td>12 + 18</td><td>6 = eine Sechzehntel, 134 ms</td><td>nach 1½ Vierteln</td><td><b>sauber verzahnt</b></td></tr>
+<tr><td>gerade Achtel + Achteltriolen</td><td>12 + 8</td><td>4 = 89 ms</td><td>jede Viertel</td><td>klassisch 2 gegen 3</td></tr>
+<tr><td>punktierte Achtel + Achteltriolen</td><td>18 + 8</td><td>2 = 45 ms</td><td>nach 3 Vierteln</td><td><b>stolpert</b>: 45 ms klingen wie ein verrutschter Schlag, nicht wie ein Rhythmus</td></tr>
+</tbody></table></div>
+<p><b>Faustregel:</b> gerade und punktiert mischen, Triolen und Punktierte nicht zugleich. Stolpern darf sein, wenn es das Ziel ist. Läuft das Echo in derselben Punktierung wie die Folge, trifft jede Wiederholung genau auf den nächsten Ton: Aus einer Stimme werden Zweiklänge (<a class="xref" href="#pw-bb-15">PW-BB-15</a>, Stufe 4). Punktiertes Echo auf gerader Folge füllt dagegen die Lücken (<a class="xref" href="#pw-kl-07">PW-KL-07</a>).</p>
+<p class="mh">3/4 im Pult</p>
+<p>Ein Dreiertakt macht auch eine schlichte, wiederholte Folge zur Szene: Die Eins kommt früher, als der Vierer-Kopf sie erwartet.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Gerät</th><th>Einstellung</th></tr></thead><tbody>
+<tr><td>Programm</td><td>Alle Spuren auf Länge 12 (Sechzehntel). Kick auf 1, leise Hi-Hat auf 5 und 9</td></tr>
+<tr><td>A-160-2</td><td>Der Satz der Zweierpotenzen kennt keine Drei. Integer, mit Achteln getaktet (Programm-Spur, Länge 2, Hit auf 1): ÷ 2 = Viertel, ÷ 6 = ein Takt</td></tr>
+<tr><td>A-151</td><td>Schalter auf 3 Schritte, mit Vierteln getaktet</td></tr>
+<tr><td>Leo Leo</td><td>Stufe 4 auf SKIP</td></tr>
+<tr><td>Morphor Echo</td><td>Zählspur mit Länge 6 (punktierte Viertel): zwei Echos pro Takt, 2 gegen 3</td></tr>
+</tbody></table></div>
+<h4 id="mc-groove">Ein Pattern ist noch kein Groove</h4>
+<p>Ein volles Muster kann beeindrucken und trotzdem niemanden bewegen, wie ein Drum-Solo. Ein Groove braucht ein Fundament, das sich nicht bewegt, und genau eine Sache, die lebt. Kick auf jede Viertel und Bass bleiben starr; Leben bekommt nur die Hi-Hat.</p>
+<p class="mh">Hi-Hat neben dem Raster</p>
+<p>Der 281t ist hier keine Hüllkurve, sondern eine Verzögerung: Die Viertel startet ihn, am Ende des Decays schlägt die Hi-Hat an. Wie lang das Decay ist, entscheidet, wo sie sitzt.</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 4</span> → 281t <span class="jack">TRIG 3</span></div><div class="why">Sechzehntel aus Programm <span class="jack">CLOCK OUT</span> am <span class="jack">CLOCK</span>-Eingang. Die Kick kommt weiter direkt vom Programm.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">281t <span class="jack">PULSE OUT 3</span> → Blck_Noir, Closed-Hi-Hat-Trigger</div><div class="why">Kanal 3 auf Attack/Decay, ATTACK ganz links. DECAY so, dass die Hi-Hat genau zwischen zwei Kicks liegt: 268 ms bei 112 BPM.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-118-2 <span class="jack">RND</span> → Attenuverter 2 <span class="jack">IN A</span></div><div class="why">RATE rechts, also langsam.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Attenuverter 2 <span class="jack">OUT A</span> → 281t <span class="jack">DECAY CV 3</span></div><div class="why">ATTEN A 12 Uhr, dann nur einen Hauch auf. Ziel: Du merkst, dass es atmet, kannst aber keinen Schlag als falsch benennen. Richtwert: ±10 bis 20 ms. <span class="tag tag-p" id="pr-458">am Gerät prüfen</span></div></div></li>
+</ol>
+<p>Weniger ist mehr: erst nur das Timing, dann statt dessen nur die Velocity der Hi-Hat bewegen, nie beides plus Kick. Mit dem Samples II geht es genauso.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a5">„Modular Composing“</a>, nach Cinematic Laboratory. Aus demselben Zusammenhang: <a href="#pw-bb-15">PW-BB-15</a> · <a href="#pw-bb-16">PW-BB-16</a> · <a href="#mc-ged">B1-09</a> · <a href="#mc-note">B1-10</a> · <a href="#mc-chance">B2-C-03</a> · <a href="#mc-rings">B2-C-04</a> · <a href="#mc-mono">B2-F-01</a> · <a href="#mc-frei">B3-04</a>.</p>
+
+<h4 id="lw-dichte">Drei Regeln, damit es tanzbar bleibt</h4>
+<ul>
+<li><b>Nur eine Stimme darf oft kommen.</b> Der häufigste Fehler im Jam sind mehrere Leads, die alle durchlaufen. Zähl bei jeder Stimme die Ereignisse pro Takt: Eine liegt hoch, alle anderen kommen selten. Was selten kommt, darf dafür laut und seltsam sein.</li>
+<li><b>Acht Schritte statt sechzehn.</b> Ein Muster von einem halben Takt schiebt, weil das Ohr es sofort kennt. Am Arythmatik Steps auf 8. Die Abwechslung kommt vom Filter und von den Mutes, nicht vom Muster.</li>
+<li><b>Eine Stimme zählt anders.</b> Gib genau einer Spur fünf Schritte, am besten der Percussion. Gegen acht Schritte trifft sie sich erst nach 40 Sechzehnteln wieder, also nach zweieinhalb Takten.</li>
+</ul>
+<h4 id="lw-pitchclock">Euklid taktet die Tonhöhe</h4>
+<p>Ton und Anschlag müssen nicht denselben Takt haben. Ein Kanal des Arythmatik schaltet den Sequencer weiter, ein anderer schlägt an. So klingt eine kurze Folge jedes Mal anders, obwohl sich keine Note ändert.</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 3</span>, E(3,8) → µTuring <span class="jack">CLOCK</span></div><div class="why">Ebenso gut Leo Leo <span class="jack">RIGHT</span>.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Arythmatik <span class="jack">OUT 4</span>, E(2,5) → 281t <span class="jack">TRIG 1</span></div><div class="why">Der Anschlag. Steckfertig in <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</div></div></li>
+</ol>
+<h4 id="lw-einton">Percussion mit nur einem Ton</h4>
+<p>Ein Oszillator, ein Filter, eine kurze Hüllkurve, dahinter ein Echo im Takt. Kein Kabel an der Tonhöhe: Die Stimme ist Trommel, nicht Melodie. Dann die zweite Hüllkurve: 281t <span class="jack">OUT 2</span> → Cali <span class="jack">LOG FM</span>, Abschwächer am Cali ganz zu. Im Jam drehst Du ihn auf, und aus dem Klopfen wird ein Tom. Drehst Du ihn wieder zu, ist nichts kaputt.</p>
+<h4 id="lw-kick">Kick von Grund auf</h4>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Mult B → 281t <span class="jack">TRIG 2</span></div><div class="why">Beide Kanäle auf Transient, ATTACK ganz links.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → Cali <span class="jack">LOG FM</span></div><div class="why">Der Sturz der Tonhöhe, das ist der Klick.</div></div></li>
+<li><span class="n cv">5</span><div class="r"><div class="route">281t <span class="jack">OUT 2</span> → Attenuverter 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → A-130-8 <span class="jack">CV 1</span></div><div class="why">Halbiert 10 V auf 5 V, mehr braucht der A-130-8 nicht <span class="tag tag-h">Hersteller</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">Cali <span class="jack">OUT</span>, Sinus → A-130-8 <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">A-130-8 <span class="jack">OUT 1</span> → Lyra8-FX <span class="jack">IN</span></div><div class="why">Ohne Schmutz geht es direkt an den Fader.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Lyra8-FX <span class="jack">MAIN OUT</span> → Passivfader → L6</div></div></li>
+</ol>
+<div class="tbl w"><table>
+<thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Der Boden: Du spürst ihn, ohne einen Ton zu nennen</td><td>Cali COARSE</td><td>etwa 50 Hz</td></tr>
+<tr><td>Ein Klick, kein Laser</td><td>281t DECAY 1 · Cali LOG FM</td><td>30 bis 60 ms · zwei bis drei Oktaven</td></tr>
+<tr><td>Aus, bevor die nächste kommt</td><td>281t DECAY 2</td><td>250 bis 400 ms</td></tr>
+<tr><td>Drückt auf kleinen Boxen</td><td>Lyra8-FX, Verzerrung</td><td>erst ganz am Schluss, bis Obertöne kommen</td></tr>
+</tbody></table></div>
+<p>Der Cali läuft frei durch, darum fällt der Klick jedes Mal etwas anders aus <span class="tag tag-p" id="pr-477">am Gerät prüfen</span>. Stört Dich das, pfeif auf den Oszillator: SURGES mit voller Resonanz schwingt selbst <span class="tag tag-h">Hersteller</span> und klingt nach, wenn eine kurze Hüllkurve es an <span class="jack">FREQ CV IN</span> anstößt.</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-bb-19">PW-BB-19</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
+
 <h4 id="k7-logik">6 · Logik: Muster aus Mustern</h4>
 <p>Logikmodule vergleichen zwei oder mehr Signale und geben aus, ob eine Bedingung erfüllt ist. Für Rhythmen heißt das: Aus zwei Mustern wird ein drittes, das keines von beiden allein enthält. Jedes Signal über einer Schwelle zählt als „an“.</p>
 <figure>

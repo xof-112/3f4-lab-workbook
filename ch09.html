@@ -165,6 +165,18 @@
 <li><b>Vorab transponieren.</b> Du kopierst die Sequenz auf einen freien Speicherplatz, verschiebst die Kopie mit dem Pitch-Regler oder spielst sie neu ein, und setzt sie im Song-Modus als eigenen Schritt. Das ist reproduzierbar, aber starr. Und: Wird später der Platz der Kopie überschrieben, ändert sich der Song mit. <span class="tag tag-h">Hersteller</span></li>
 </ol>
 
+<h4 id="mc-ged">Transponieren mit festen Spannungen</h4>
+<p>Statt einen Song-Modus zu programmieren, läuft ein kurzes Motiv einfach durch. Daneben stehen ein paar feste Spannungen, zwischen denen Du umschaltest. Der A-185-2 addiert sie auf das Motiv.</p>
+<div class="tbl w"><table>
+<thead><tr><th>Weg</th><th>Kabel</th><th>Wann</th></tr></thead><tbody>
+<tr><td><b>Leo Leo</b></td><td>Steht in <a class="xref" href="#ms-var">PW-KL-07, Variante 1</a></td><td>Erste Wahl: jeder Grundton auf Knopfdruck, in jeder Reihenfolge</td></tr>
+<tr><td><b>A-151</b></td><td>Attenuverter 1 + 2, vier Ausgänge ohne Eingang → A-151 <span class="jack">I/O 1</span>–<span class="jack">4</span> · A-151 <span class="jack">O/I</span> → A-156 <span class="jack">Q1 CV IN</span> · <span class="jack">Q1 CV OUT</span> → A-185-2 <span class="jack">IN 3</span> <span class="tag tag-p" id="pr-459">am Gerät prüfen</span></td><td>Wenn der Leo Leo spielt. Feste Reihenfolge; weiter per Trigger oder Taster</td></tr>
+<tr><td><b>Gate als Intervall</b></td><td>A-160-2 <span class="jack">÷ 128</span> → Attenuverter 2 <span class="jack">IN A</span> · <span class="jack">OUT A</span> → A-156 <span class="jack">Q1 CV IN</span> · <span class="jack">Q1 CV OUT</span> → A-185-2 <span class="jack">IN 3</span></td><td>Zwei Zustände, ganz von selbst: Aus Sechzehnteln wechselt es alle 4 Takte. ATTEN A bestimmt das Intervall, etwa +5</td></tr>
+<tr><td><b>Unquantisiert</b></td><td>øchd → Attenuverter 2 <span class="jack">IN A</span> · <span class="jack">OUT A</span> → A-185-2 <span class="jack">IN 3</span></td><td>Als Effekt: Die Folge verstimmt sich wie ein Band. Hub winzig, am Ende zurück auf null</td></tr>
+</tbody></table></div>
+<p>Auch beim Chaos führt der Weg über den Addierer: X-Ausgang → A-185-2 → Oszillator. Der BIAS-Eingang klingt ähnlich, tut aber etwas anderes (<a class="xref" href="#mc-chaos">B2-C-03</a>).</p>
+<p class="aus">Herkunft: Add-on <a href="#ao-a5">„Modular Composing“</a>, nach Cinematic Laboratory. Aus demselben Zusammenhang: <a href="#pw-bb-15">PW-BB-15</a> · <a href="#pw-bb-16">PW-BB-16</a> · <a href="#mc-takt">B1-07</a> · <a href="#mc-note">B1-10</a> · <a href="#mc-chance">B2-C-03</a> · <a href="#mc-rings">B2-C-04</a> · <a href="#mc-mono">B2-F-01</a> · <a href="#mc-frei">B3-04</a>.</p>
+
 <h4 id="k9-ueber">7 · Übergänge zwischen Patch-Zuständen</h4>
 <p>Jeder Teil ist ein <b>Zustand</b> des Patches: welche Stimmen klingen, wie hell, wie viel Raum. Ein Übergang ist der Weg zwischen zwei Zuständen. Es gibt drei Grundformen:</p>
 <ul>

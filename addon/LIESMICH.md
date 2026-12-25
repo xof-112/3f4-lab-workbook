@@ -3,6 +3,8 @@
 Vorläufige Ergänzungen, die neben dem Buch entstehen, damit die laufende Übersetzung ungestört bleibt.
 Kein Add-on ändert eine Hauptdatei, build.py oder i18n/. Später werden sie gesammelt übernommen.
 
+**Stand 25.12.2026: A1 bis A7 sind mit Fassung 3.26 ins Buch übernommen** (Anhang D, `addonregister.html`, zeigt wohin). Die Quellen hier bleiben als Archiv mit den Prüfberichten stehen; Änderungen an übernommenen Teilen nur noch in den Hauptdateien. Nächste freie Nummern: Marke pr-494, Karte #48, PW-BB-20, PW-KL-09, Add-on A8.
+
 | Add-on | Inhalt | Stand |
 |---|---|---|
 | `pads/` (A1) | Pads nach The Unperson: Prüfbericht, Karte PW-BB-14 (#39), Einschübe B1-04, B1-08, B2-F-01, B3-01, PW-LBE-04, PW-LBE-07, Prüfmarken pr-408–419 | 21.12.2026, Basis Fassung 3.24 |
