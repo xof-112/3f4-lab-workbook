@@ -154,7 +154,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Vorlage“ → “the original”, das Vorbild-Yarns → “the original Yarns”; „Tonhöhen-Anschlag“ → “pitch strike”; „schiefe Quinte“ → “crooked fifth”; Tonname H → B.
 - „Takt“ als Tabellenkopf bei den drei Modulationsquellen heißt “Timing”, „Größe“ in der Referenztabelle von PW-LMO-01 “Parameter”.
 - Einige Reglertexte gekürzt, damit sie nicht über die Grafik hinausragen („carrier depth“, „stream density“, „2 of 3 on top“).
-- Im Deutschen aufgefallen: Die Kurzverweise „PW-LNT-01 bis 38“ bzw. „PW-LNT-02 bis 38“ im NT-Exkurs, beim Joker und in PW-LNT-01 stammen noch aus der alten Nummerierung; die Reihe endet bei PW-LNT-06. Englisch vorerst genauso.
+- Im Deutschen aufgefallen: Die Kurzverweise „PW-LNT-01 bis 38“ bzw. „PW-LNT-02 bis 38“ im NT-Exkurs, beim Joker und in PW-LNT-01 stammen noch aus der alten Nummerierung; die Reihe endet bei PW-LNT-06. In beiden Sprachen berichtigt (68da3b3).
 
 ## Offene Punkte
 
