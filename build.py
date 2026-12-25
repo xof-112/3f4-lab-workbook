@@ -1,7 +1,7 @@
 # 3F4-Lab Workbook · Bausatz – setzt alle Teile zu 3f4-lab-workbook.html zusammen.
 # Seit Fassung 2.5 aus der veröffentlichten Seite 2.4 zurückgewonnen: Texte, Tabellen, Register und die meisten
 # Grafiken stehen fertig im HTML. Nur die Grafiken im Dict F (grafiken.py) kommen noch aus Python (figs*.py).
-import re, sys, figs
+import os, re, sys, figs
 from grafiken import F
 # Sprache: python3 build.py (Deutsch) oder python3 build.py --lang en (Englisch aus i18n/en/*.json → docs/en/index.html)
 LANG = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "de"
@@ -19,6 +19,15 @@ SWITCH = {
 }
 ALTERNATE = (f'<link rel="alternate" hreflang="de" href="{SITE}">\n'
              f'<link rel="alternate" hreflang="en" href="{SITE}en/">\n')
+# Dateipaar zum Selbstablegen (Ordner export/): beide Fassungen nebeneinander, der Sprachknopf zeigt auf die andere Datei
+PAIR = {"de": "3f4-lab-workbook.html", "en": "3f4-lab-workbook-en.html"}
+def write_pair(page):
+    other = "en" if LANG == "de" else "de"
+    old = SWITCH[LANG].split(" hreflang")[0]
+    assert page.count(old) == 1
+    page = page.replace(old, f'<a class="xof-lang-btn" href="{PAIR[other]}"').replace(ALTERNATE, "")
+    os.makedirs("export", exist_ok=True)
+    open(f"export/{PAIR[LANG]}", "w", encoding="utf-8").write(page)
 if LANG != "de":
     sys.path.insert(0, "tools")
     import i18n
@@ -40,24 +49,26 @@ html = re.sub(r"\{\{KNOB:([\d.]+)\|([^|]*)\|([^|}]*)(?:\|(b))?\}\}", kn, html)
 html = html.replace("{{READER}}", tr(SNIPPETS["READER"])).replace("{{BACK}}", tr(SNIPPETS["BACK"]))
 html = html.replace("{{LANG}}", SWITCH[LANG])
 assert "{{" not in html, re.findall(r"\{\{[^}]*\}\}", html)
-import os
 if LANG != "de":
     # Englische (oder andere) Fassung: nur docs/<lang>/index.html, die deutsche Seite bleibt unberührt
     html = html.replace('<div class="shell" lang="de">', f'<div class="shell" lang="{LANG}">', 1)
     os.makedirs(f"docs/{LANG}", exist_ok=True)
-    open(f"docs/{LANG}/index.html", "w", encoding="utf-8").write(
+    page = (
         f'<!DOCTYPE html>\n<html lang="{LANG}">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
         + ALTERNATE + html + '\n</html>\n')
+    open(f"docs/{LANG}/index.html", "w", encoding="utf-8").write(page)
+    write_pair(page)
     print(LANG, len(html))
     sys.exit(0)
 open("3f4-lab-workbook.html", "w", encoding="utf-8").write(html)
 # GitHub Pages (Ordner docs/): dieselbe Seite als vollständiges HTML-Dokument
-import os
 os.makedirs("docs", exist_ok=True)
-open("docs/index.html", "w", encoding="utf-8").write(
+page = (
     '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
     + ALTERNATE + html + '\n</html>\n')
+open("docs/index.html", "w", encoding="utf-8").write(page)
+write_pair(page)
 open("docs/.nojekyll", "w").close()
 print(len(html))
