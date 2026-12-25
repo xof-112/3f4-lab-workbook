@@ -500,3 +500,19 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Streichen, gestrichen (Elements BOW) | bow, bowed („the bow keeps moving“) | 13 |
 | Vorbild-Module | model modules | 13 |
 | 8-Takt-Trigger / Takt-Trigger | 8-bar trigger / clock trigger, bar trigger | 13 |
+| Tonhöhen-Anschlag | pitch strike | 14 |
+| schiefe Quinte / schiefes Intervall | crooked fifth / crooked interval | 14 |
+| Selbstrückkopplung (Krell) | self-feedback | 14 |
+| Münzwurf-Modus | coin toss mode | 14 |
+| Triller | trill | 14 |
+| MIDI-Zentrale | MIDI hub | 14 |
+| Sparregel (NT) | thrift rule | 14 |
+| Exkurs (NT, in Band 4) | side note | 14 |
+| Ausgangsbelegung | output assignment | 14 |
+| reine Stimmung / gleichstufige Stimmung | just intonation, just tuning / equal temperament | 14 |
+| nachstimmen, nachregeln | retune, correct | 14 |
+| Stimme „sucht“ | voice “hunts” | 14 |
+| Formteil (Songform) | section | 14 |
+| Bewertungsbogen | scoring sheet | 14 |
+| Umbau (Zeitangabe im Kartenkopf) | rebuild | 14 |
+| Fell (Trommel) | skin | 14 |

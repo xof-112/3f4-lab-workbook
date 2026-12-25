@@ -20,7 +20,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ✅ 25.12.2026, Commits cb1a501 und der Abschluss-Commit danach |
 | 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ✅ 25.12.2026, Commit der Etappe 12 |
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ✅ 25.12.2026, Commit der Etappe 13 |
-| 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ☐ |
+| 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ✅ 25.12.2026, Commit der Etappe 14 |
 | 15 | `beads`, `stp` | 14.100 | ☐ |
 | 16 | `pruefen` | 11.600 | ☐ |
 | 17 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung | – | ☐ |
@@ -147,6 +147,14 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Das EuroPi-Skript in PW-NB-01C ist eine einzige Zeile in der Liste; in der Übersetzung müssen die Zeilenumbrüche und Einrückungen erhalten bleiben.
 - Knopfbeschriftungen im Browser auf Überstand geprüft und einige gekürzt („energy up, space down“, „window width“).
 - Im Deutschen behoben (25.12.2026): Auf 13 Karten nannte der Kopf zwei verschiedene Kabelzahlen. Die Gesamtzahl passte überall zur nummerierten Kabelliste, die Zahl beim Aufbau war veraltet und ist angeglichen (deutsch und englisch).
+
+## Etappe 14: Hinweise
+
+- 1021 offene Zeilen von „Klassiker“ (PW-KL-01) bis PW-LNT-06 übersetzt, samt den Modul-Laboren Modulation und disting NT und dem NT-Exkurs (rund 14.600 Wörter); `werkstatt` ist damit komplett.
+- „Vorlage“ → “the original”, das Vorbild-Yarns → “the original Yarns”; „Tonhöhen-Anschlag“ → “pitch strike”; „schiefe Quinte“ → “crooked fifth”; Tonname H → B.
+- „Takt“ als Tabellenkopf bei den drei Modulationsquellen heißt “Timing”, „Größe“ in der Referenztabelle von PW-LMO-01 “Parameter”.
+- Einige Reglertexte gekürzt, damit sie nicht über die Grafik hinausragen („carrier depth“, „stream density“, „2 of 3 on top“).
+- Im Deutschen aufgefallen: Die Kurzverweise „PW-LNT-01 bis 38“ bzw. „PW-LNT-02 bis 38“ im NT-Exkurs, beim Joker und in PW-LNT-01 stammen noch aus der alten Nummerierung; die Reihe endet bei PW-LNT-06. Englisch vorerst genauso.
 
 ## Offene Punkte
 
