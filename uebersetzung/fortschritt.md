@@ -18,7 +18,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ✅ 25.12.2026, Commit der Etappe 9 |
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ✅ 25.12.2026, Commit der Etappe 10 |
 | 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ✅ 25.12.2026, Commits cb1a501 und der Abschluss-Commit danach |
-| 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ☐ |
+| 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ✅ 25.12.2026, Commit der Etappe 12 |
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ☐ |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ☐ |
 | 15 | `beads`, `stp` | 14.100 | ☐ |
@@ -128,6 +128,14 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Aus anderen Teilen übernommene Einzelwörter passen nicht immer: In `band3` heißen Form, Anschlag, Mischen und Ebene jetzt “Form”, “Strike”, “Mixing” und “Layer” (vorher “Shape”, “Hit”, “mixing”, “Level”). Spätere Etappen sollten die übernommenen Einwort-Zeilen kurz mitlesen.
 - `tools/i18n.py`: Beim Bauen geht jetzt die Übersetzung im eigenen Teil vor der Gesamttabelle. Vorher galt für gleiche deutsche Zeilen überall die erste Fassung, auch wenn ein Teil eine eigene hatte.
 - Im Deutschen aufgefallen: B3-03 kündigt „vier eigene Varianten“ an, es sind aber fünf. Englisch vorerst genauso (“four variations”).
+
+## Etappe 12: Hinweise
+
+- 539 offene Zeilen in B3-04, B3-05 und im Stilvergleich übersetzt (rund 6.800 Wörter); `band3` ist damit komplett. Die `german`-Prüfung meldet im Abschnitt nichts.
+- „Rahmen und Inhalt“ → “frame and content” mit den Abschnitten Locked, Flipping, Density, Frost, Drifting, Crowded, Thinning, Locked; „kippen“ (Bits der Turing) → “flip”. Teile der additiven Form: Motif, Accent, Kick, Hi-hat, Echo, Shift, Teardown, Motif.
+- Übernommene Einzelwörter berichtigt: „Takt“ heißt in `band3` “Beat” (vorher “Clock”), „Teiler“ als Tabellenzeile “Divider”.
+- Grafiktexte auf Überstand geprüft und einige gekürzt („Quantizer 2, minor“, „− BD, HH“, „Ch 2 short, 3 loop“).
+- Im Deutschen aufgefallen: B3-04 kündigt „vier eigene Varianten“ an, es sind aber fünf (wie in B3-03). In der Rastergrafik von B3-05 heißt es „schwarze Striche“, in der dunklen Ansicht sind sie weiß. Englisch vorerst genauso.
 
 ## Offene Punkte
 

@@ -475,3 +475,14 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | None (Intervall) | ninth | 11 |
 | stufenlos (Sync, Gegenteil von quantisiert) | continuous | 11 |
 | Nicht anfassen (Merksatz) | Hands off | 11 |
+| Rahmen und Inhalt | frame and content | 12 |
+| Abschnitte in B3-04: fest, Kippen, Dichte, Frost, Wandern, Gedränge, Lösen | Locked, Flipping, Density, Frost, Drifting, Crowded, Thinning | 12 |
+| kippen, Kipp-Wahrscheinlichkeit (Turing) | flip, flip probability | 12 |
+| einrasten (Folge) | lock | 12 |
+| eine Folge ernten / Ernte | harvest a sequence / harvest | 12 |
+| leiser Grund (unter den Anschlägen) | quiet floor | 12 |
+| Teile der additiven Form: Versatz, Abbau | Shift, Teardown | 12 |
+| Dreiergruppe | group of three | 12 |
+| Auslassungen | gaps | 12 |
+| Regelsprung | rule jump | 12 |
+| Stilvergleich | style comparison | 12 |
