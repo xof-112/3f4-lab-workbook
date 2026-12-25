@@ -17,7 +17,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 8 | `band2` Teil 2: `--start b2-c --stop b2-f` (Techniken C–E) | 11.200 | ✅ 21.12.2026, Commit der Etappe 8 |
 | 9 | `band2` Teil 3: `--start b2-f --stop mp-` (F-Seiten, Modulübersicht, Register, Funktion statt Modul) | 9.400 | ✅ 25.12.2026, Commit der Etappe 9 |
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ✅ 25.12.2026, Commit der Etappe 10 |
-| 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ☐ |
+| 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ✅ 25.12.2026, Commits cb1a501 und der Abschluss-Commit danach |
 | 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ☐ |
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ☐ |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ☐ |
@@ -117,6 +117,15 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Die Auszüge mit „↗ Stelle“ zitieren Prüfstellen aus Band 1 bis 4. Zitate aus schon übersetzten Kapiteln haben denselben Wortlaut wie dort. Zitate aus Band 3, `werkstatt` und `stp` sind hier zuerst übersetzt: Etappen 11–15 sollten den Wortlaut aus `band2.json` übernehmen (Zeile suchen, in der der deutsche Satz vorkommt).
 - „[prüfen]“ im Fließtext der Auszüge → „[check]“ (nicht „check on hardware“, das ist die Marke).
 - „0 Stil-Lektionen“ → “no style lessons”; „1 Seiten“ → “1 page”.
+
+## Etappe 11: Hinweise
+
+- 1053 offene Zeilen von der Einleitung zu Teil IV bis B3-03 übersetzt (rund 14.000 Wörter). Die `german`-Prüfung meldet im Abschnitt nichts.
+- „Dynamik-Weiche“ → “dynamics switch” mit den Stellungen “note” und “drone” (wie schon in der Patchkarten-Vorlage im Script); „Krepp-Marke“ → “tape mark”, „Kipp-Marke“ → “tipping mark”. Etappe 12 sollte dieselben Begriffe nehmen.
+- Tonnamen: das deutsche h heißt im Englischen b (h' → b'); die übrigen bleiben klein mit Strichen wie im Deutschen.
+- Teile des Ambient-Bogens und der Techno-Form heißen wie in der Formleiste (`script`): Void, Breath, Pad …, Intro, Groove, Theme ….
+- Grafik- und Reglertexte in B3-00 bis B3-03 gegen das Deutsche auf Überstand geprüft; einige sind deshalb kürzer („passive faders“, „3 or 4 echoes“, „shortest“).
+- Im Deutschen aufgefallen: B3-03 kündigt „vier eigene Varianten“ an, es sind aber fünf. Englisch vorerst genauso (“four variations”).
 
 ## Offene Punkte
 

@@ -460,3 +460,18 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Haifischzahn (Egressus-Form) | shark tooth | 10 |
 | gleichspannungsfest | passes DC | 10 |
 | noch nicht eingebaut | not installed yet | 10 |
+| Dynamik-Weiche (Stellung „Ton“ / „Drone“) | dynamics switch (“note” / “drone”) | 11 |
+| Andockpunkt / andocken | docking point / dock | 11 |
+| Grundpatch-Rückbau (Übungsschritt) | teardown | 11 |
+| Kipp-Marke / Krepp-Marke | tipping mark / tape mark | 11 |
+| Techno-Form / Blockform / Ambient-Bogen | techno form / block form / ambient arc | 11 |
+| Teile des Ambient-Bogens (wie Formleiste) | Void, Breath, Pad, Pulse, Light, Height, Afterglow, Silence | 11 |
+| Blöcke in B3-03: Ton, Reibung, Schnitt, Spiegel, Schleife, Kipp, Bruch, Rest | Tone, Friction, Cut, Mirror, Loop, Tip, Break, Remains | 11 |
+| Bremse (Feedback) | brake | 11 |
+| Fetzen | shreds | 11 |
+| umstecken, umgesteckt / gezogen (Kabel) | repatch, repatched / pulled | 11 |
+| Spielweise (Abschnitt) | How to play it | 11 |
+| Tonnamen: h, h' / a, a', c'' … | b, b' / unverändert (a, a', c'' …) | 11 |
+| None (Intervall) | ninth | 11 |
+| stufenlos (Sync, Gegenteil von quantisiert) | continuous | 11 |
+| Nicht anfassen (Merksatz) | Hands off | 11 |
