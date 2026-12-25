@@ -12,5 +12,8 @@
 {"file": "addonregister.html", "de": "/addon/mondsequenz/\"", "en": "/addon/mondsequenz/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
 {"file": "addonregister.html", "de": "/addon/modular-composing/\"", "en": "/addon/modular-composing/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
 {"file": "addonregister.html", "de": "/addon/monotrail/\"", "en": "/addon/monotrail/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
-{"file": "addonregister.html", "de": "/addon/live-westcoast/\"", "en": "/addon/live-westcoast/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"}
+{"file": "addonregister.html", "de": "/addon/live-westcoast/\"", "en": "/addon/live-westcoast/en/\"", "count": 1, "why": "englische Add-on-Seite (Etappe 16)"},
+{"file": "script.html", "de": "\"wb-form9\"", "en": "\"wb-form9-en\"", "count": 2, "why": "Formleiste speichert die Teilnamen mit; sonst stünden nach dem Umschalten deutsche Namen in der englischen Leiste (Etappe 18)"},
+{"file": "script.html", "de": "[\"K1\",\"K2\",\"K3 L\",\"K3 R\",\"K4 L\",\"K4 R\",\"K5\",\"K6\",\"MASTER\"]", "en": "[\"CH 1\",\"CH 2\",\"CH 3 L\",\"CH 3 R\",\"CH 4 L\",\"CH 4 R\",\"CH 5\",\"CH 6\",\"MASTER\"]", "count": 1, "why": "L6-Kanäle auf der Patchkarte (Etappe 18)"},
+{"file": "script.html", "de": "[0.5,\"0,5\"]", "en": "[0.5,\"0.5\"]", "count": 1, "why": "Dezimalpunkt an der Achse (Etappe 18)"}
 ]

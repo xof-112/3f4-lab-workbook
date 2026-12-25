@@ -24,7 +24,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 15 | `beads`, `stp` | 14.100 | ✅ 25.12.2026, Commit der Etappe 15 |
 | 16 | Add-ons A1–A7 ins Buch eingebaut (deutsch und englisch), `addonregister` neu | 31.200 | ✅ 25.12.2026, Fassung 3.26, be64960 |
 | 17 | `pruefen` (bis 25.12. Nr. 16) | 11.600 | ✅ 25.12.2026, Commit der Etappe 17 |
-| 18 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung (bis 25.12. Nr. 17) | – | ☐ |
+| 18 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung (bis 25.12. Nr. 17) | 3.200 (635 Zeilen) | ✅ 25.12.2026, Fassung 3.27, Commit der Etappe 18 |
 
 Die Wörter sind mit `python3 tools/i18n.py stats` bzw. `words` gezählt, ohne Doppelungen innerhalb eines Teils, aber mit dem Text in Inline-SVGs, Attributen und Scripts (gesamt rund 207.700). Gleiche Zeilen in mehreren Teilen werden nur einmal übersetzt: Nach jedem `apply` übernimmt `extract` sie in alle anderen Teile, die offene Zahl sinkt dort mit.
 
@@ -40,7 +40,7 @@ python3 tools/i18n.py extract                     # Übersetzungen in andere Tei
 python3 tools/i18n.py check                       # alle en-Zeilen prüfen
 python3 build.py --lang en                        # → docs/en/index.html
 python3 tools/i18n.py links docs/en/index.html    # tote #-Links, doppelte IDs
-python3 tools/i18n.py german docs/en/index.html   # deutsche Reste (bis Etappe 18 auch aus figs*.py)
+python3 tools/i18n.py german docs/en/index.html   # deutsche Reste
 ```
 
 Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Bedarf committen. Eine halbe Datei ist kein Problem: Offene Zeilen bleiben im Build deutsch.
@@ -184,8 +184,16 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - In `ch09` vier Seitenangaben berichtigt („S. 20“ → “p. 20”).
 - Berichtigt 25.12.2026 (xof: disting NT und øchd sind im Rack), deutsch und englisch: pr-211 (kein „geplanter disting NT“ mehr), MOD-øchd, Porträt-Einleitung, Einleitung Beads-Labor, PW-LBE-08, PW-LMO-01.
 
+## Etappe 18: Hinweise
+
+- Neuer Teil `figs` im Werkzeug: `i18n/en/figs.json` ist die Wörterliste für alle 38 Grafiken aus `figs*.py` (Beschriftungen und aria-Texte). Übersetzt wird das fertige SVG beim Bauen, der Python-Code bleibt deutsch. Die Liste `F` der Grafiken steht jetzt in `grafiken.py`, damit `build.py` und das Werkzeug dieselbe lesen. `todo figs`, `apply figs` wie bei jedem anderen Teil.
+- Bisher unbemerkt deutsch geblieben, weil nur Großbuchstaben oder Zahlen: KANAL 1 → CH 1, SUMME 5-8 → SUM 5-8, KURVE, GLANZ, RAUM, DRUCK, RESONANZ, L6-Kanäle K1–K6 → ch 1–6 (wie im Glossar; K1/K2 am EuroPi sind Knöpfe und bleiben), Dezimalkommas wie 0,17 V. `keepable` und `has_text` in `tools/i18n.py` erkennen solche Stellen jetzt und melden sie als offen.
+- Sprachumschalter: Knopf „EN“/„DE“ oben rechts (`{{LANG}}` in `body1.html`, Adressen in `build.py`, Verhalten in `script.html`). Er öffnet die andere Fassung an der gerade gelesenen Stelle. Haken, Notizen, Lesemarken und Ansicht gelten für beide, weil sie im selben Browserspeicher liegen; die Formleiste speichert je Sprache getrennt (`wb-form9-en`), weil sie Teilnamen enthält. Dazu `hreflang`-Angaben im Kopf beider Webseiten.
+- Endprüfung: 0 Zeilen offen, 1773 IDs in beiden Fassungen, keine doppelt, keine toten #-Links; keine Fehler im Browser; alle 605 SVGs gegen das Deutsche auf Überstand geprüft und zu lange Texte gekürzt. `german` meldet noch 9 Wörter, alle gewollt (deutsche Titel in Anführungszeichen, englisches „die“).
+- Weiter offen im Deutschen: PW-BB-01 „drei Rollen“ (nennt zwei, siehe Etappe 15). In zwei Grafiken steht „Schwarz“ bzw. „schwarze Striche“, in der dunklen Ansicht sind sie hell (Echo-Grafik in Kapitel 08, Raster in B3-05).
+
 ## Offene Punkte
 
 - Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
-- Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) erfasst das Werkzeug nicht; sie kommen in Etappe 18 (bis 25.12.2026 als 17 geführt). Inline-SVGs im HTML und Regler-Texte (`{{KNOB}}`) dagegen werden mit ihrer Datei übersetzt.
+- Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) stehen seit Etappe 18 im Teil `figs` (`i18n/en/figs.json`).
 - Drei JS-Strings mit angeschnittenem Tag sind als `jsfrag` erfasst (z. B. „ halten (PLAY STEP)">“): beim Übersetzen nur die Wörter ändern.

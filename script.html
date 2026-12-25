@@ -1472,6 +1472,27 @@
   });
 })();
 
+/* Sprachumschalter: in der anderen Fassung an derselben Stelle weiterlesen (IDs sind in beiden gleich) */
+(function(){
+  const a=document.querySelector(".xof-lang-btn"); if(!a)return;
+  const base=a.href.split("#")[0], away=new URL(base).origin!==location.origin;
+  if(away){a.target="_blank";a.rel="noopener";}
+  const here=()=>{
+    if(window.scrollY<300)return "";
+    let id="";
+    for(const el of document.querySelectorAll("main [id]")){
+      if(el.closest("svg")||!el.getClientRects().length)continue;
+      if(el.getBoundingClientRect().top>120)break;
+      id=el.id;
+    }
+    return id?"#"+id:"";
+  };
+  const aim=()=>{
+    const th=document.documentElement.getAttribute("data-xof-theme")==="ebook"?"ebook":"dark";
+    a.href=base+(away?"?theme="+th:"")+here();
+  };
+  a.addEventListener("pointerdown",aim); a.addEventListener("click",aim);
+})();
 /* Fassung 3.26: Notizfelder (input[data-note]); Schlüssel wie im früheren Add-on, damit Notizen erhalten bleiben */
 document.querySelectorAll("input[data-note]").forEach(i=>{const k="wb-addon-addon-berlin-"+i.dataset.note;
   try{i.value=localStorage.getItem(k)||"";}catch(e){}

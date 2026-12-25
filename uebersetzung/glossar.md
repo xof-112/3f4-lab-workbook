@@ -549,3 +549,8 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Qualitätsstufe (Beads) | quality setting | 17 |
 | Firmware-Stand | firmware version | 17 |
 | ab Werk | by default, factory | 17 |
+| KANAL 1 / SUMME 1-4 (Patchplan) | CH 1 / SUM 1-4 | 18 |
+| Lesart, Faltgrenze, Schwelle (Grafiken) | way to read, folding limit, threshold | 18 |
+| Umkehrung (Motiv) | inversion | 18 |
+| Fund, Sichern, Reduzieren, Fixieren, Proben, Aufführen | Find, Save, Reduce, Fix, Rehearse, Perform | 18 |
+| Buchsen vorläufig | jacks provisional | 18 |

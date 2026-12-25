@@ -1,7 +1,8 @@
 # 3F4-Lab Workbook · Bausatz – setzt alle Teile zu 3f4-lab-workbook.html zusammen.
 # Seit Fassung 2.5 aus der veröffentlichten Seite 2.4 zurückgewonnen: Texte, Tabellen, Register und die meisten
-# Grafiken stehen fertig im HTML. Nur die Grafiken im Dict F kommen noch aus Python (figs*.py).
-import re, sys, figs, figs2, figs3, figs4, figs5, figs6, figs7, figs8
+# Grafiken stehen fertig im HTML. Nur die Grafiken im Dict F (grafiken.py) kommen noch aus Python (figs*.py).
+import re, sys, figs
+from grafiken import F
 # Sprache: python3 build.py (Deutsch) oder python3 build.py --lang en (Englisch aus i18n/en/*.json → docs/en/index.html)
 LANG = sys.argv[sys.argv.index("--lang") + 1] if "--lang" in sys.argv else "de"
 # Feste Bausteine mit Text (tools/i18n.py liest sie hier aus und übersetzt sie wie die HTML-Teile)
@@ -9,6 +10,15 @@ SNIPPETS = {
     "READER": '<div class="reader" data-reader hidden><button type="button" class="rd-play">▶ Vorlesen</button><button type="button" class="rd-stop">■ Stopp</button><label>Tempo <select class="rd-rate"><option value="0.85">langsam</option><option value="1" selected>normal</option><option value="1.2">schneller</option></select></label><span class="rs" aria-live="polite"></span></div>',
     "BACK": '<a class="back toc-back" href="#inhalt">↑ zum Inhaltsverzeichnis</a>',
 }
+# Sprachumschalter ({{LANG}} in body1.html): je Fassung die Adresse der anderen. Vollständige Adressen, damit der
+# Knopf auch auf der Artifact-Seite funktioniert; script.html hängt die gerade gelesene Stelle als #Anker an.
+SITE = "https://xof-112.github.io/3f4-lab-workbook/"
+SWITCH = {
+    "de": f'<a class="xof-lang-btn" href="{SITE}en/" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>',
+    "en": f'<a class="xof-lang-btn" href="{SITE}" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen" aria-label="Deutsche Fassung">DE</a>',
+}
+ALTERNATE = (f'<link rel="alternate" hreflang="de" href="{SITE}">\n'
+             f'<link rel="alternate" hreflang="en" href="{SITE}en/">\n')
 if LANG != "de":
     sys.path.insert(0, "tools")
     import i18n
@@ -23,22 +33,12 @@ ORDER = ("head.html", "body1.html", "body2.html", "ch02.html", "ch03.html", "ch0
          "band2.html", "band3.html", "werkstatt.html", "kwp-register.html", "pruefen.html", "anhang.html", "script.html")
 html = "\n".join(rd(p) for p in ORDER)
 html = re.sub(r"\{\{INC:([\w.]+)\}\}", lambda m: rd(m.group(1)), html)
-F = {"signals": figs.fig_signals, "arch": figs.fig_arch, "levels": figs.fig_levels,
-     "timeline": figs.fig_timeline, "modes": figs.fig_modes, "pp_ch2": figs2.pp_ch2,
-     "eastwest": figs2.fig_eastwest, "waves": figs2.fig_waves, "fold": figs2.fig_fold,
-     "leopanel": figs3.fig_leopanel, "readings": figs3.fig_readings,
-     "fxroute": figs4.fig_fxroute, "echoes": figs4.fig_echoes, "comb": figs4.fig_comb, "shift": figs4.fig_shift,
-     "loopgain": figs4.fig_loopgain, "safety": figs4.fig_safety, "pan": figs4.fig_pan,
-     "zeitebenen": figs5.fig_zeitebenen, "matrix9": figs5.fig_matrix9, "riser": figs5.fig_riser, "boegen": figs5.fig_boegen,
-     "motiv": figs6.fig_motiv, "ctrl10": figs6.fig_ctrl10, "pegel": figs6.fig_pegel, "weg": figs6.fig_weg,
-     "suche": figs6.fig_suche, "pp_ch10": figs6.pp_ch10,
-     "a01": figs7.fig_a01, "a02clip": figs7.fig_a02clip, "a02route": figs7.fig_a02route,
-     "pp_stp01": figs8.pp_stp01, "pp_stp01_groove": figs8.pp_stp01_groove, "pp_stp01_drywet": figs8.pp_stp01_drywet, "pp_stp01_lpg": figs8.pp_stp01_lpg, "stp01_spek": figs8.fig_stp01_spek, "pp_stp02": figs8.pp_stp02, "pp_stp03": figs8.pp_stp03}
-html = re.sub(r"\{\{FIG:(\w+)\}\}", lambda m: F[m.group(1)](), html)
+html = re.sub(r"\{\{FIG:(\w+)\}\}", lambda m: tr(F[m.group(1)](), "figs"), html)
 def kn(m):
     return figs.knob(float(m.group(1)), m.group(2), m.group(3), bip=bool(m.group(4)))
 html = re.sub(r"\{\{KNOB:([\d.]+)\|([^|]*)\|([^|}]*)(?:\|(b))?\}\}", kn, html)
 html = html.replace("{{READER}}", tr(SNIPPETS["READER"])).replace("{{BACK}}", tr(SNIPPETS["BACK"]))
+html = html.replace("{{LANG}}", SWITCH[LANG])
 assert "{{" not in html, re.findall(r"\{\{[^}]*\}\}", html)
 import os
 if LANG != "de":
@@ -48,7 +48,7 @@ if LANG != "de":
     open(f"docs/{LANG}/index.html", "w", encoding="utf-8").write(
         f'<!DOCTYPE html>\n<html lang="{LANG}">\n<head>\n<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        + html + '\n</html>\n')
+        + ALTERNATE + html + '\n</html>\n')
     print(LANG, len(html))
     sys.exit(0)
 open("3f4-lab-workbook.html", "w", encoding="utf-8").write(html)
@@ -58,6 +58,6 @@ os.makedirs("docs", exist_ok=True)
 open("docs/index.html", "w", encoding="utf-8").write(
     '<!DOCTYPE html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n'
     '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-    + html + '\n</html>\n')
+    + ALTERNATE + html + '\n</html>\n')
 open("docs/.nojekyll", "w").close()
 print(len(html))

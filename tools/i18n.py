@@ -36,7 +36,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 I18N = os.path.join(ROOT, "i18n")
 
 def parts():
-    """Alle Quellteile in Build-Reihenfolge (ORDER aus build.py, dazu {{INC}}-Dateien) und 'build' (SNIPPETS)."""
+    """Alle Quellteile in Build-Reihenfolge (ORDER aus build.py, dazu {{INC}}-Dateien) 'build' (SNIPPETS)
+    und 'figs' (fertige Grafiken aus figs*.py, Liste in grafiken.py)."""
     src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
     order = None
     for node in ast.parse(src).body:
@@ -47,7 +48,7 @@ def parts():
         out.append(p)
         for inc in re.findall(r"\{\{INC:([\w.]+)\}\}", open(os.path.join(ROOT, p), encoding="utf-8").read()):
             out.append(inc)
-    return out + ["build"]
+    return out + ["build", "figs"]
 
 def snippets():
     src = open(os.path.join(ROOT, "build.py"), encoding="utf-8").read()
@@ -62,6 +63,12 @@ def part_name(p):
 def read_part(p):
     if p == "build":
         return "\n".join(snippets().values())
+    if p == "figs":
+        # Beschriftungen der Python-Grafiken: übersetzt wird das fertige SVG, der Code bleibt deutsch
+        if ROOT not in sys.path:
+            sys.path.insert(0, ROOT)
+        from grafiken import F
+        return "\n".join(f'<div id="fig-{name}">{fig()}</div>' for name, fig in F.items())
     return open(os.path.join(ROOT, p), encoding="utf-8").read()
 
 # ---------------------------------------------------------------- Zerlegen
@@ -76,6 +83,7 @@ TOKEN = re.compile(
     r"|(?P<placeholder>\{\{[^}]*\}\})", re.S | re.I)
 ATTR = re.compile(r"([\w:.-]+)\s*=\s*(\"[^\"]*\"|'[^']*')")
 LETTER = re.compile(r"[A-Za-zÄÖÜäöüß]")
+DE_CAPS = re.compile(r"[ÄÖÜ]|\b(KANAL|SUMME|KURVE|RAUM|GLANZ|DRUCK|AUSDRUCK|RESONANZ|K[1-6])\b")
 WS = re.compile(r"\s+")
 TRANS_ATTR = re.compile(r'\s(?:title|aria-label|alt|placeholder|msg|aria-description|data-cap-[\w-]+)\s*=\s*("[^"]*"|\'[^\']*\')')
 
@@ -100,11 +108,17 @@ def plain_text(text):
     return re.sub(r"<[^>]*>|&\w+;|&#\d+;|\{\{[^}]*\}\}|\$\{[^}]*\}", " ", text) + " " + attrs
 
 def keepable(text):
-    """Texte ohne Kleinbuchstaben (CUTOFF, OUT 1, B1-04, VCO 2) bleiben automatisch stehen."""
-    return not re.search(r"[a-zäöüß]", plain_text(text))
+    """Texte ohne Kleinbuchstaben (CUTOFF, OUT 1, B1-04, VCO 2) bleiben automatisch stehen.
+    Ausnahmen seit Etappe 18: deutsche Versalien (KANAL 1), L6-Kanäle (K1 → CH 1), Dezimalkomma (0,5 V)."""
+    t = plain_text(text)
+    if re.search(r"[a-zäöüß]", t) or DE_CAPS.search(t):
+        return False
+    return not re.search(r"\d,\d", re.sub(r"E\(\d+,\d+\)", "", t))   # E(3,8) = euklidisch, bleibt
 
 def has_text(text):
-    return bool(LETTER.search(plain_text(text)))
+    """Text mit Buchstaben, dazu reine Zahlen mit Dezimalkomma (0,5): die brauchen im Englischen einen Punkt."""
+    t = plain_text(text)
+    return bool(LETTER.search(t) or re.search(r"\d,\d", t))
 
 def units(text):
     """Liefert (start, end, kind, raw, ctx) für jede übersetzbare Stelle, nicht überlappend, aufsteigend."""
@@ -159,7 +173,7 @@ def units(text):
                 # Regler: Beschriftung (Feld 2) und Untertitel (Feld 3) einzeln übersetzbar
                 flush()
                 for g in (1, 2):
-                    if km.group(g) and re.search(r"[a-zäöüß]", km.group(g)):
+                    if km.group(g) and not keepable(km.group(g)):
                         out.append((m.start() + km.start(g), m.start() + km.end(g), "knob", km.group(g), ctx() + " {{KNOB}}"))
             else:
                 seg.append((m.start(), m.end(), "p"))

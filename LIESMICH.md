@@ -2,7 +2,7 @@
 
 Quellen der HTML-Seite „3F4-Lab Workbook“
 Veröffentlicht: https://claude.ai/artifact/WLhQ4AnPvsSz9kW7jgHpFR
-Stand: Fassung 3.26, 25. Dezember 2026 (Add-ons A1 bis A7 übernommen, Anhang D Add-on-Register, neun neue Karten bis #47; 3.25 vom 21. Dezember 2026: PW-BB-01 mit Zusatz „Elements durch das DPLPG“; Porträts im Inhaltsverzeichnis mit Kategorie; Porträts mit Punkten, meta charset utf-8; Porträts im Inhaltsverzeichnis mit Hersteller und Funktion; seit 3.21 Bauplan Band 4; seit 3.13 Band 4 Patch-Werkstatt (werkstatt.html, stp.html, beads.html), KWP-Register Anhang A, Prüfliste Anhang B; seit 3.18 Kartenkürzel PW-BB/NB/KL/NE/LBE/LMO/LNT und Kartennummer #1–47; keine Rack-Positionen, HP-Breiten oder Gehäuseangaben; Prüfliste 402 Marken, pr-408–419 gehören zum Add-on pads, nächste freie pr-422. Einzelheiten je Fassung in „Was sich geändert hat“ (body1.html).)
+Stand: Fassung 3.27, 25. Dezember 2026 (englische Fassung komplett, Sprachumschalter DE/EN; 3.26: Add-ons A1 bis A7 übernommen, Anhang D Add-on-Register, neun neue Karten bis #47; 3.25 vom 21. Dezember 2026: PW-BB-01 mit Zusatz „Elements durch das DPLPG“; Porträts im Inhaltsverzeichnis mit Kategorie; Porträts mit Punkten, meta charset utf-8; Porträts im Inhaltsverzeichnis mit Hersteller und Funktion; seit 3.21 Bauplan Band 4; seit 3.13 Band 4 Patch-Werkstatt (werkstatt.html, stp.html, beads.html), KWP-Register Anhang A, Prüfliste Anhang B; seit 3.18 Kartenkürzel PW-BB/NB/KL/NE/LBE/LMO/LNT und Kartennummer #1–47; keine Rack-Positionen, HP-Breiten oder Gehäuseangaben; Prüfliste 402 Marken, pr-408–419 gehören zum Add-on pads, nächste freie pr-422. Einzelheiten je Fassung in „Was sich geändert hat“ (body1.html).)
 
 ## So geht es in einem neuen Gespräch weiter
 1. Dieses ZIP anhängen und den Artifact-Link oben nennen.
@@ -17,7 +17,7 @@ Fassung 2.8 wurde am 5.12.2026 aus der veröffentlichten Seite 2.8 zurückgewonn
 
 Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite wurde wortgetreu in die Dateien unten zerlegt, `build.py` baut sie Byte für Byte nach (geprüft). Folgen:
 - Texte, Tabellen, Modulübersicht, Rezeptverzeichnis, Verweisregister, Patch-Anker und Querverweis-Links stehen **fertig im HTML**. `register.py` gibt es nicht mehr: Die Fassung aus 1.11 kannte die Seiten aus 1.12–2.4 nicht (Modulporträts, B3-00 … B3-05, KWP) und brach daran ab. Neue IDs, Register-Zeilen und Fundstellen deshalb von Hand eintragen, Links als `<a class="xref" href="#…">`.
-- Aus Python kommen nur noch die 31 Grafiken im Dict `F` in `build.py` (figs*.py, Stand 1.11, deren Ausgabe noch exakt der Seite entsprach). Alle anderen Grafiken, auch die Patchpläne der Kapitel 08 und 09, A-03 und alle neueren, stehen als fertiges SVG im HTML. Änderungen daran direkt im SVG oder neu in einer figsN.py.
+- Aus Python kommen nur noch die 31 Grafiken im Dict `F` in `grafiken.py` (figs*.py, Stand 1.11, deren Ausgabe noch exakt der Seite entsprach). Alle anderen Grafiken, auch die Patchpläne der Kapitel 08 und 09, A-03 und alle neueren, stehen als fertiges SVG im HTML. Änderungen daran direkt im SVG oder neu in einer figsN.py.
 
 ## Aufbau
 | Datei | Inhalt |
@@ -38,14 +38,17 @@ Fassung 2.5 wurde aus der veröffentlichten Seite 2.4 zurückgewonnen: Die Seite
 | script.html | gesamtes JavaScript: Spielplätze (u. a. fbplay, Formleiste Kap. 09 `formplay` mit Ton, localStorage „wb-form9“; Pegelrechner `pegelplay`; Duo-Spielplatz Programm/OTF mit Ton (Kap. 10, B2-D-05); Patchkarte `pcard`, localStorage „wb-card10“), Vorlesefunktion, Seitenleiste |
 | figs.py … figs7.py | Grafik-Generatoren (siehe „Herkunft“), Regler `knob()`, Patchplan-Generator `patchplan()` in figs2.py |
 | figs8.py | Standard-Patches: `pp_stp01` (Patchplan, Stufen G satt · W wobbelig · F fies · S spacig), `fig_stp01_spek` (Spektrum und Schwebung), `pp_stp01_groove` (Groove-Zusatz, Stufen T Groove · M Groove + Melodie), `pp_stp01_drywet` (Jam-Verfeinerung E, Stufen L LFO · H von Hand), `pp_stp01_lpg` (Elements durch das DPLPG, Stufen A kurz und trocken · R zweiter Rhythmus); Marker-Präfix `s01`; `pp_stp02` (Sidechain-Baustein, Stufen G sanft · S 909 · P pumpend · N nur nass); `pp_stp03` (Roboter-Drums, Stufen G glitch · M Bruch · P Pitch-Folge · V Vibrato) |
-| build.py | setzt alles zusammen → 3f4-lab-workbook.html (für das Artifact) und docs/index.html (GitHub Pages, mit DOCTYPE, charset, viewport; dazu docs/.nojekyll) |
+| grafiken.py | Liste `F` aller Grafiken für `{{FIG:name}}`; build.py und tools/i18n.py lesen sie hier |
+| build.py | setzt alles zusammen → 3f4-lab-workbook.html (für das Artifact) und docs/index.html (GitHub Pages, mit DOCTYPE, charset, viewport; dazu docs/.nojekyll). `python3 build.py --lang en` baut die englische Fassung docs/en/index.html aus i18n/en/*.json. Der Sprachumschalter (`{{LANG}}`, `SWITCH`) steht auch hier |
+| tools/i18n.py, i18n/ | Übersetzung: Texte je Teil in i18n/en/*.json, Grafikbeschriftungen aus figs*.py in i18n/en/figs.json, Code-Ersetzungen in _code.json. Nach jeder Änderung am Deutschen `extract`, `todo`, `apply`, beide Fassungen bauen (uebersetzung/plan.md, „Nachziehen“) |
 | shot.js | Playwright-Prüfung (Bildschirmfotos, Konsolenfehler) |
 
-Neue Kapitel oder Teile: als eigene .html anlegen und in `build.py` in ORDER eintragen; neue Grafiken in einer `figsN.py` und in das Dict `F`. SVG-Marker-IDs müssen auf der ganzen Seite eindeutig sein.
+Neue Kapitel oder Teile: als eigene .html anlegen und in `build.py` in ORDER eintragen; neue Grafiken in einer `figsN.py` und in das Dict `F` in `grafiken.py`. SVG-Marker-IDs müssen auf der ganzen Seite eindeutig sein.
 
 ## Platzhalter (von build.py ersetzt)
 - `{{FIG:name}}` → SVG aus figs*.py
 - `{{KNOB:stunde|Beschriftung|Untertitel}}`, mit `|b` für bipolar
+- `{{LANG}}` (Sprachumschalter, am Anfang von body1.html)
 - `{{READER}}` (Vorlese-Leiste), `{{BACK}}` (Rücksprung zum Inhaltsverzeichnis)
 - `{{INC:datei.html}}` → Inhalt der Datei (zuerst ersetzt)
 
