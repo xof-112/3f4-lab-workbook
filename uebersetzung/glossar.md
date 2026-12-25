@@ -448,3 +448,15 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Rack-Schema | rack plan | 9 |
 | Leiern (Bandecho) | wobble | 9 |
 | Falter (Wavefolder) | folder | 9 |
+| Im Pult auch / Allgemein (Kasten „Geht auch mit“) | Also in my rack / In general | 10 |
+| Kommt vor in … | Appears in … | 10 |
+| ↗ Stelle | ↗ see | 10 |
+| [prüfen] (im Auszug) | [check] | 10 |
+| Am Pult zu prüfen | Still to check on the rack | 10 |
+| Patchkarte / Stil-Lektion | patch card / style lesson | 10 |
+| Zeile in der Modulübersicht | Row in the module overview | 10 |
+| Vorlage (Ausgangstext einer Karte) | the original | 10 |
+| Münzwurf (Chaos, Marbles) | coin toss | 10 |
+| Haifischzahn (Egressus-Form) | shark tooth | 10 |
+| gleichspannungsfest | passes DC | 10 |
+| noch nicht eingebaut | not installed yet | 10 |
