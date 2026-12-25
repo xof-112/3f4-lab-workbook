@@ -182,7 +182,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Gut zwei Drittel der Einträge zitieren das Buch. Ihr Wortlaut kommt aus den schon übersetzten Teilen (Zuordnung über `id="pr-N"`), damit Eintrag und Stelle gleich klingen. Ändert sich dort eine Übersetzung, den Eintrag hier mitziehen.
 - „[prüfen]“ → “[check]”, „Am Pult zu prüfen“ → “Still to check on the rack”, „zur Stelle 12“ → “to item 12”.
 - In `ch09` vier Seitenangaben berichtigt („S. 20“ → “p. 20”).
-- Im Deutschen aufgefallen: pr-211 in der Prüfliste nennt noch den „geplanten disting NT“ unter den Modulen, die nicht im Pult sind; im Buchtext steht er dort nicht mehr. Im Englischen weggelassen, Deutsch unverändert.
+- Berichtigt 25.12.2026 (xof: disting NT und øchd sind im Rack), deutsch und englisch: pr-211 (kein „geplanter disting NT“ mehr), MOD-øchd, Porträt-Einleitung, Einleitung Beads-Labor, PW-LBE-08, PW-LMO-01.
 
 ## Offene Punkte
 
