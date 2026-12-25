@@ -486,3 +486,17 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Auslassungen | gaps | 12 |
 | Regelsprung | rule jump | 12 |
 | Stilvergleich | style comparison | 12 |
+| Vorlage (Klangwege-Karte) / Vorlage öffnen | the original / Open the original | 13 |
+| Wenn es nicht klingt | If it doesn’t sound right | 13 |
+| Umstecken (Kabelschritt) / Fassung A–D | Repatch / version A–D | 13 |
+| Neuwürfeln | reroll | 13 |
+| Phrasen-Spur / Songpult (Karte PW-BB-09) | phrase track / song desk | 13 |
+| Kreuzungsregler, Punkte (A-138m, 8×8) | crosspoint knobs, points | 13 |
+| Grunddichte | base density | 13 |
+| Grundwert (Regler) | base value | 13 |
+| Aufblühen (Wolke, Spirale) | bloom | 13 |
+| Fenster / Morph-Achse (Morph 4) | window / morph axis | 13 |
+| Unteroktave / Duodezime / 4-Fuß-, 8-Fuß-Register | suboctave / twelfth / 4-foot, 8-foot register | 13 |
+| Streichen, gestrichen (Elements BOW) | bow, bowed („the bow keeps moving“) | 13 |
+| Vorbild-Module | model modules | 13 |
+| 8-Takt-Trigger / Takt-Trigger | 8-bar trigger / clock trigger, bar trigger | 13 |

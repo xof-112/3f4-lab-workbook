@@ -1,5 +1,5 @@
 [
-{"h": "cd28cda74c", "k": "html", "de": "<span class=\"pn\">Teil V</span>", "en": ""},
+{"h": "cd28cda74c", "k": "html", "de": "<span class=\"pn\">Teil V</span>", "en": "<span class=\"pn\">Part V</span>"},
 {"h": "ad2305fee0", "k": "html", "de": "Modul-Labor · Beads", "en": ""},
 {"h": "e05ddf015a", "k": "html", "de": "Mit Fassung 3.0 ersetzt der Beads den Skies. Der Beads ist der Nachfolger des Clouds, auf dem der Skies beruhte: dieselbe Idee, aber jede Funktion mit eigenem Regler, ein Hall hinter der Granular-Stufe, ein Delay-Modus und ein Wavetable-Oszillator, wenn nichts im Eingang steckt. Kurz nach ihm kommt der <a class=\"xref\" href=\"#mp-ochd\">Instruo øchd</a>, und der EuroPi läuft wieder mit <a class=\"xref\" href=\"#mp-europi\">Egressus Melodiam</a> als zweiter, freierer LFO-Fächer neben dem FOUR LFO. Wie die drei sich unterscheiden, steht im <a href=\"#pw-mod\">Modul-Labor Modulation</a>; hier geht es um den Beads, die Labore 08 und 09 setzen øchd und Egressus auf ihn an.", "en": ""},
 {"h": "3364486009", "k": "html", "de": "Herkunft", "en": ""},
@@ -85,7 +85,7 @@
 {"h": "cab1e0ce66", "k": "html", "de": "Karte #30 · seit 20.12.2026", "en": ""},
 {"h": "23b0194bc8", "k": "html", "de": "Beads ohne Eingang, Körner als Akkord", "en": ""},
 {"h": "d52462ce70", "k": "html", "de": "<span class=\"st st-o\">noch nicht gespielt</span> Video: <a href=\"https://www.youtube.com/watch?v=Nzg7r947m8U\" target=\"_blank\" rel=\"noopener\">BEADS IS AN OSCILLATOR!!</a> (The Unperson)", "en": ""},
-{"h": "f51890de2b", "k": "html", "de": "Kern-Idee", "en": ""},
+{"h": "f51890de2b", "k": "html", "de": "Kern-Idee", "en": "Core idea"},
 {"h": "137fad904d", "k": "html", "de": "Steckt nichts in den Audio-Eingängen, schaltet der Beads nach zehn Sekunden auf seine internen Wavetables. <span class=\"tag tag-h\">Hersteller</span> TIME tastet die Wellenformen ab, FEEDBACK wählt die Bank. DRY ist der einfache Oszillator, WET legt überlappende Körner dazu, die verschieden weit durch die Tabelle gewandert sind: Es klingt wie mehrere Stimmen.", "en": ""},
 {"h": "7be315567e", "k": "html", "de": "Lernziel", "en": "Learning goal"},
 {"h": "4921749b11", "k": "html", "de": "Den versteckten Oszillator kennen und den Gate-Verzögerungs-Griff an SEED.", "en": ""},

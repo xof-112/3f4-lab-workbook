@@ -19,7 +19,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 10 | `band2` Teil 4: `--start mp-` (Modulporträts) | 14.000 | ✅ 25.12.2026, Commit der Etappe 10 |
 | 11 | `band3` Teil 1: `--stop b3-04` (Grundpatch, B3-01 bis B3-03) | 14.800 | ✅ 25.12.2026, Commits cb1a501 und der Abschluss-Commit danach |
 | 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ✅ 25.12.2026, Commit der Etappe 12 |
-| 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ☐ |
+| 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ✅ 25.12.2026, Commit der Etappe 13 |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ☐ |
 | 15 | `beads`, `stp` | 14.100 | ☐ |
 | 16 | `pruefen` | 11.600 | ☐ |
@@ -136,6 +136,17 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Übernommene Einzelwörter berichtigt: „Takt“ heißt in `band3` “Beat” (vorher “Clock”), „Teiler“ als Tabellenzeile “Divider”.
 - Grafiktexte auf Überstand geprüft und einige gekürzt („Quantizer 2, minor“, „− BD, HH“, „Ch 2 short, 3 loop“).
 - Im Deutschen aufgefallen: B3-04 kündigt „vier eigene Varianten“ an, es sind aber fünf (wie in B3-03). In der Rastergrafik von B3-05 heißt es „schwarze Striche“, in der dunklen Ansicht sind sie weiß. Englisch vorerst genauso.
+
+## Etappe 13: Hinweise
+
+- 1071 offene Zeilen von der Einleitung zu Band 4 bis zum Ende von „Brot und Butter + · nachgebaut“ übersetzt (rund 13.400 Wörter). **Letzte fertige Karte: PW-NB-02 (Die endlose Spirale). Etappe 14 beginnt mit der Reihe Klassiker, PW-KL-01:** `todo werkstatt --start pw-klassik`.
+- Wiederkehrende Bausteine, bitte in Etappe 14 gleich halten: „Vorlage“ → “the original”, „Vorlage öffnen“ → “Open the original”, „Wenn es nicht klingt“ → “If it doesn’t sound right”, „Kontrollpunkt“ → “Checkpoint”, „Alle Module stecken“ → “Every module is in”, „Umstecken“ → “Repatch”, „Fassung B“ → “version B”, „Band 3 · KWP“ → “Volume 3 · KWP”.
+- In Kabelzeilen: “2×4 mult section A”, “1×8 mult”, “passive fader → L6 ch 3”, “echo”/“mixer” klein, am Zeilenanfang groß.
+- In der Einleitung zu Band 4 steht auf Englisch zusätzlich, dass PW für Patch Workshop steht und die Buchstaben dahinter von den deutschen Reihennamen kommen (so im Plan vorgesehen).
+- „Rings aus dem Pad lösen“ bleibt in PW-BB-06 einmal deutsch: Dort ist es der Titel des externen Detailblatts.
+- Das EuroPi-Skript in PW-NB-01C ist eine einzige Zeile in der Liste; in der Übersetzung müssen die Zeilenumbrüche und Einrückungen erhalten bleiben.
+- Knopfbeschriftungen im Browser auf Überstand geprüft und einige gekürzt („energy up, space down“, „window width“).
+- Im Deutschen aufgefallen: Auf mehreren Karten nennt der Kopf zwei verschiedene Kabelzahlen (z. B. PW-BB-04: „21 Kabel“ und „Aufbau, 20 Kabel“; ebenso PW-BB-06, 07, 08, 09, 11, 13). Englisch vorerst genauso.
 
 ## Offene Punkte
 
