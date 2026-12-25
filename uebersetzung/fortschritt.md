@@ -21,7 +21,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 12 | `band3` Teil 2: `--start b3-04` (B3-04, B3-05, Stilvergleich) | 6.900 | ✅ 25.12.2026, Commit der Etappe 12 |
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ✅ 25.12.2026, Commit der Etappe 13 |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ✅ 25.12.2026, Commit der Etappe 14 |
-| 15 | `beads`, `stp` | 14.100 | ☐ |
+| 15 | `beads`, `stp` | 14.100 | ✅ 25.12.2026, Commit der Etappe 15 |
 | 16 | `pruefen` | 11.600 | ☐ |
 | 17 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung | – | ☐ |
 
@@ -155,6 +155,15 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Takt“ als Tabellenkopf bei den drei Modulationsquellen heißt “Timing”, „Größe“ in der Referenztabelle von PW-LMO-01 “Parameter”.
 - Einige Reglertexte gekürzt, damit sie nicht über die Grafik hinausragen („carrier depth“, „stream density“, „2 of 3 on top“).
 - Im Deutschen aufgefallen: Die Kurzverweise „PW-LNT-01 bis 38“ bzw. „PW-LNT-02 bis 38“ im NT-Exkurs, beim Joker und in PW-LNT-01 stammen noch aus der alten Nummerierung; die Reihe endet bei PW-LNT-06. In beiden Sprachen berichtigt (68da3b3).
+
+## Etappe 15: Hinweise
+
+- 900 offene Zeilen in `beads` (300) und `stp` (600) übersetzt (rund 14.700 Wörter); beide Teile sind damit komplett. Die `german`-Prüfung meldet im Beads-Labor nichts, in den Standard-Patches nur Grafiktexte aus `figs*.py` (Etappe Grafikbeschriftungen).
+- „Learning“ → “Lesson”; Stufen des 258-Basses: rich, wobbly, nasty, spacey; Sidechain: gentle, 909, pumping, wet only; Roboter-Drums: glitch, break, pitch sequence, vibrato. „Grundbaustein“ → “basic block”, „Summenbuchse 1-4“ → “sum jack 1-4”.
+- „Drehen auf 15 Uhr“ usw. steht im Englischen in 12-Stunden-Form (“3 o’clock”).
+- Übernommene Einzelwörter berichtigt: „Aufbau“ heißt in `stp` “Structure”, „Ablauf“ in `beads` “Steps”.
+- Vier Reglertexte gekürzt, damit sie nicht über die Grafik hinausragen (z. B. “12:00 · 12:30 fat”, “until VCA is open”).
+- Im Deutschen aufgefallen: Das Learning zur Melodie in PW-BB-01 sagt „Ein Schieberegister, drei Rollen“, nennt aber nur zwei (Pulses: Rhythmus, Volts: Tonhöhe). Englisch steht “two roles”; der deutsche Text ist unverändert.
 
 ## Offene Punkte
 

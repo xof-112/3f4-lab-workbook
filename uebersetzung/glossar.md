@@ -516,3 +516,22 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Bewertungsbogen | scoring sheet | 14 |
 | Umbau (Zeitangabe im Kartenkopf) | rebuild | 14 |
 | Fell (Trommel) | skin | 14 |
+| Learning 1 (Abschnitt in PW-BB) | Lesson 1 | 15 |
+| satt / wobbelig / fies / spacig (Stufen als Text) | rich / wobbly / nasty / spacey | 15 |
+| Grundbaustein / Baustein | basic block / building block | 15 |
+| Sidechain-Bus, ducken | sidechain bus, duck | 15 |
+| Delle (Hüllkurve) / Ruhepegel | dip / resting level | 15 |
+| Phasenspiel | phase play | 15 |
+| abwechselnd / gleichzeitig durchschlagen | punch through in turn / together | 15 |
+| gegenphasig | in opposite phase | 15 |
+| Umschalten / Überblenden | switching / crossfading | 15 |
+| Jam-Verfeinerung / Grundton-Wechsler | jam refinement / root changer | 15 |
+| Rückung (live am OTF) | key change | 15 |
+| gekoppelt / entkoppelt (Gate) | coupled / decoupled | 15 |
+| Bruch / Pitch-Folge (Stufen PW-BB-03) | break / pitch sequence | 15 |
+| Körnung, körnig | grain, grainy | 15 |
+| Korn, Körner (Granular) | grain, grains | 15 |
+| Klangquelle (Beads-Labor) | sound source | 15 |
+| Organisches Leben | organic life | 15 |
+| Gate-Verzögerung | gate delay | 15 |
+| rastet (Taster) / Rastpunkte | latches / detents | 15 |
