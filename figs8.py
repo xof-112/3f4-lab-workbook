@@ -133,23 +133,23 @@ def pp_stp01_groove():
         {"p1": ("PULSE OUT 1", 160, 95, "o", "l")})
     mod("div", 220, 20, 130, 110, "A-160-2", "optional", A,
         {"clk": ("CLOCK", 235, 85, "i", "r"), "d2": ("÷ 2", 335, 110, "o", "l")})
-    mod("tur", 400, 20, 190, 300, "µTuring", "+ Pulses · Volts", A,
+    mod("tur", 400, 20, 190, 340, "µTuring", "+ Pulses · 2× Volts", A,
         {"clk": ("CLOCK", 415, 85, "i", "r"), "pa": ("PULSES 1", 575, 100, "o", "l"),
          "pb": ("PULSES 1+2", 575, 145, "o", "l"), "pc": ("PULSES 4", 575, 190, "o", "l"),
-         "p2": ("PULSES 2", 575, 245, "o", "l"), "volts": ("VOLTS", 575, 290, "o", "l")})
+         "p2": ("PULSES 2", 575, 245, "o", "l"), "volts": ("VOLTS 1", 575, 290, "o", "l"), "volts2": ("VOLTS 2", 575, 335, "o", "l")})
     mod("bn", 650, 20, 160, 215, "Samples II", "909-Kit", A,
         {"bd": ("TRIG 1 · BD", 665, 100, "i", "r"), "sd": ("TRIG 2 · SD", 665, 145, "i", "r"),
          "hh": ("TRIG 3 · HH", 665, 190, "i", "r"), "out": ("OUT 5", 795, 215, "o", "l")})
-    mod("otf", 20, 360, 150, 120, "Stylophone OTF", "Transpose live", "M",
-        {"cv": ("CV OUT", 160, 425, "o", "l")})
-    mod("q", 650, 340, 150, 140, "A-156", "Q1 · Dur", "M",
-        {"in": ("Q1 CV IN", 665, 395, "i", "r"), "tr": ("TRANSPOSE", 665, 445, "i", "r"),
-         "out": ("Q1 OUT", 785, 395, "o", "l")})
-    mod("el", 850, 270, 170, 210, "Elements", "STRIKE · perkussiv", "M",
-        {"gate": ("GATE", 865, 325, "i", "r"), "voct": ("V/OCT", 865, 395, "i", "r"),
-         "out": ("OUT L", 1005, 455, "o", "l")})
-    mod("l6", 1070, 20, 120, 460, "Fader·L6", "", A,
-        {"k5": ("KANAL 5", 1085, 215, "i", "r"), "k6": ("KANAL 6", 1085, 455, "i", "r")})
+    mod("otf", 20, 390, 150, 120, "Stylophone OTF", "Transpose live", "M",
+        {"cv": ("CV OUT", 160, 455, "o", "l")})
+    mod("q", 650, 375, 150, 135, "A-156", "Q1 · Dur", "M",
+        {"in": ("Q1 CV IN", 665, 430, "i", "r"), "tr": ("TRANSPOSE", 665, 480, "i", "r"),
+         "out": ("Q1 OUT", 785, 430, "o", "l")})
+    mod("el", 850, 270, 170, 240, "Elements", "STRIKE · perkussiv", "M",
+        {"gate": ("GATE", 865, 325, "i", "r"), "bri": ("BRIGHTNESS", 865, 368, "i", "r"), "voct": ("V/OCT", 865, 420, "i", "r"),
+         "out": ("OUT L", 1005, 455, "o", "l"), "outr": ("OUT R", 1005, 490, "o", "l")})
+    mod("l6", 1070, 20, 120, 490, "Fader·L6", "", A,
+        {"k5": ("KANAL 5", 1085, 215, "i", "r"), "k6": ("KANAL 6 L", 1085, 455, "i", "r"), "k6r": ("KANAL 6 R", 1085, 490, "i", "r")})
     C = [
         (15, "trig", ("env", "p1"), ("div", "clk"), A),
         (16, "trig", ("div", "d2"), ("tur", "clk"), A),
@@ -162,11 +162,14 @@ def pp_stp01_groove():
         (23, "cv", ("q", "out"), ("el", "voct"), "M"),
         (24, "cv", ("otf", "cv"), ("q", "tr"), "M"),
         (25, "audio", ("el", "out"), ("l6", "k6"), "M"),
+        (58, "audio", ("el", "outr"), ("l6", "k6r"), "M"),
+        (59, "cv", ("tur", "volts2"), ("el", "bri"), "M"),
     ]
-    return patchplan(1200, 500, M, C, "T",
+    return patchplan(1200, 530, M, C, "T",
                      "Patchplan Groove zu STP-01: PULSE OUT 1 des 281t, wahlweise über den Teiler A-160-2, taktet die µTuring Machine; "
                      "drei Pulses-Ausgänge spielen 909-Bassdrum, -Snare und -Hi-Hat am Samples II. In der Stufe Melodie spielt Volts über den Quantizer A-156 "
-                     "eine Melodie auf Elements, angeschlagen von Pulses 2; der Stylophone OTF transponiert sie über TRANSPOSE.")
+                     "eine Melodie auf Elements, angeschlagen von Pulses 2; der Stylophone OTF transponiert sie über TRANSPOSE. "
+                     "Ein zweiter Volts-Expander moduliert BRIGHTNESS an Elements, das stereo über OUT L und OUT R in den L6 läuft.")
 
 
 # STP-02 „Sanfter Sidechain“ · Stufen G (Grundbaustein) · S (Samples-II-Kick) · P (Pumpen) · N (nur das Nasse)
@@ -314,13 +317,17 @@ def pp_stp01_lpg():
     mod("ary", 230, 230, 130, 130, "Arythmatik", "E(5,8)", "R",
         {"clk": ("CLK", 245, 300, "i", "r"), "o2": ("OUT 2", 345, 325, "o", "l")})
     mod("el", 640, 20, 160, 130, "Elements", "DAMPING lang", ALL,
-        {"gate": ("GATE", 655, 75, "i", "r"), "out": ("OUT L", 785, 115, "o", "l")})
+        {"gate": ("GATE", 655, 75, "i", "r"), "out": ("OUT L", 785, 95, "o", "l"), "outr": ("OUT R", 785, 130, "o", "l")})
+    mod("mult2", 640, 230, 130, 130, "2×4 Mult 2", "Teil A", ALL,
+        {"in": ("IN", 655, 325, "i", "r"), "a": ("OUT", 755, 290, "o", "l"), "b": ("OUT", 755, 335, "o", "l")})
     mod("env", 430, 230, 160, 130, "281t", "Kanal 2 · AD", ALL,
         {"t": ("TRIG 2", 445, 285, "i", "r"), "o": ("OUT 2", 575, 325, "o", "l")})
-    mod("lpg", 860, 190, 150, 170, "DPLPG", "Kanal 1", ALL,
-        {"in": ("IN 1", 875, 245, "i", "r"), "t": ("TRIG 1", 875, 325, "i", "r"), "o": ("OUT 1", 995, 285, "o", "l")})
+    mod("lpg", 860, 130, 150, 230, "DPLPG", "Kanal 1 und 2", ALL,
+        {"in": ("IN 1", 875, 190, "i", "r"), "in2": ("IN 2", 875, 230, "i", "r"),
+         "t": ("TRIG 1", 875, 295, "i", "r"), "t2": ("TRIG 2", 875, 340, "i", "r"),
+         "o": ("OUT 1", 995, 250, "o", "l"), "o2": ("OUT 2", 995, 318, "o", "l")})
     mod("l6", 1070, 190, 110, 170, "Fader·L6", "", ALL,
-        {"k6": ("KANAL 6", 1085, 285, "i", "r")})
+        {"k6": ("KANAL 6 L", 1085, 250, "i", "r"), "k6r": ("KANAL 6 R", 1085, 318, "i", "r")})
     C = [
         (51, "trig", ("tur", "p2"), ("mult", "in"), "A"),
         (52, "trig", ("mult", "a"), ("el", "gate"), "A"),
@@ -328,11 +335,15 @@ def pp_stp01_lpg():
         (21, "trig", ("tur", "p2"), ("el", "gate"), "R"),
         (29, "trig", ("div", "d2"), ("ary", "clk"), "R"),
         (57, "trig", ("ary", "o2"), ("env", "t"), "R"),
-        (54, "cv", ("env", "o"), ("lpg", "t"), ALL),
+        (54, "cv", ("env", "o"), ("mult2", "in"), ALL),
+        (62, "cv", ("mult2", "a"), ("lpg", "t"), ALL),
+        (63, "cv", ("mult2", "b"), ("lpg", "t2"), ALL),
         (55, "audio", ("el", "out"), ("lpg", "in"), ALL),
+        (60, "audio", ("el", "outr"), ("lpg", "in2"), ALL),
         (56, "audio", ("lpg", "o"), ("l6", "k6"), ALL),
+        (61, "audio", ("lpg", "o2"), ("l6", "k6r"), ALL),
     ]
     return patchplan(1200, 380, M, C, "A",
                      "Patchplan Elements durch das DPLPG: Pulses 2 schlägt über einen Mult Elements an und startet Kanal 2 des 281t, dessen Hüllkurve "
-                     "das DPLPG öffnet; Elements läuft durch das DPLPG über einen Passivfader in den L6. Im zweiten Rhythmus schlägt Pulses 2 nur Elements an, "
+                     "über einen zweiten Mult beide Kanäle des DPLPG öffnet; Elements läuft stereo durch das DPLPG und über zwei Passivfader in den L6. Im zweiten Rhythmus schlägt Pulses 2 nur Elements an, "
                      "und das Arythmatik startet den 281t.")

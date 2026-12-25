@@ -141,7 +141,6 @@
 {"h": "387120fe9a", "k": "html", "c": "ao-a7 > td", "de": "<a class=\"xref\" href=\"#lw-berlin\">B3-05</a>"},
 {"h": "2922341d00", "k": "html", "c": "ao-offen > h4", "de": "Noch offen"},
 {"h": "54b7ca1b4d", "k": "html", "c": "ao-offen > li", "de": "<b>Ungespielt.</b> Alle neun neuen Karten sind nach Handbuch und Videobeschreibung entworfen. Ihre Marken stehen in der <a href=\"#teil6\">Prüfliste</a>."},
-{"h": "eddd963ef1", "k": "html", "c": "ao-offen > li", "de": "<b>Elements in <a class=\"xref\" href=\"#stp-01\">PW-BB-01</a>.</b> Kabel 25 und 55 nehmen <span class=\"jack\">OUT L</span>. Bei kleinem SPACE liegt dort vor allem der Erreger, der Resonator steckt in <span class=\"jack\">OUT R</span>. Welcher Ausgang besser passt, entscheidet das Ohr am Pult."},
-{"h": "e916dd5c7c", "k": "html", "c": "ao-offen > li", "de": "<b>Beads oder Skies.</b> Das Buch führt den Beads. Steckt noch der Skies, gelten die Hinweise auf den Karten."},
+{"h": "6c87a1cbf3", "k": "html", "c": "ao-offen > li", "de": "<b>Beads.</b> Das Buch plant mit dem Beads, er kommt bald ins Pult. Bis dahin gelten die Hinweise zum Skies auf den Karten."},
 {"h": "4f0a914b67", "k": "html", "c": "ao-offen > li", "de": "<b>A-156.</b> Quantizer 1 steht ab Werk auf chromatisch. Wo eine Karte dort Moll verlangt, muss Jumper J1 gesetzt sein."}
 ]

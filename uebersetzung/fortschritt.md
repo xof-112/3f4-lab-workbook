@@ -174,7 +174,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - „Herkunft“ → “Origin”, „Aus demselben Zusammenhang“ → “From the same context”, „Add-on-Register“ → “add-on register”.
 - Die Links im Register auf die ursprünglichen Seiten zeigen im Englischen auf deren `en/`-Fassung (sieben Einträge in `_code.json`).
 - `pp_stp03` in `figs8.py` ist neu gezeichnet; der aria-Text und die Untertitel „Ruhepunkt, Hub“, „am Takt“ gehören in Etappe 18.
-- Offen im Deutschen: PW-BB-01, Kabel 25 und 55, Elements OUT L oder OUT R (entscheidet xof am Pult; steht im Register unter „Noch offen“).
+- PW-BB-01, Kabel 25 und 55, Elements OUT L oder OUT R: beantwortet mit Fassung 3.28 (beide).
 
 ## Etappe 17: Hinweise
 
@@ -190,7 +190,12 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Bisher unbemerkt deutsch geblieben, weil nur Großbuchstaben oder Zahlen: KANAL 1 → CH 1, SUMME 5-8 → SUM 5-8, KURVE, GLANZ, RAUM, DRUCK, RESONANZ, L6-Kanäle K1–K6 → ch 1–6 (wie im Glossar; K1/K2 am EuroPi sind Knöpfe und bleiben), Dezimalkommas wie 0,17 V. `keepable` und `has_text` in `tools/i18n.py` erkennen solche Stellen jetzt und melden sie als offen.
 - Sprachumschalter: Knopf „EN“/„DE“ oben rechts (`{{LANG}}` in `body1.html`, Adressen in `build.py`, Verhalten in `script.html`). Er öffnet die andere Fassung an der gerade gelesenen Stelle. Haken, Notizen, Lesemarken und Ansicht gelten für beide, weil sie im selben Browserspeicher liegen; die Formleiste speichert je Sprache getrennt (`wb-form9-en`), weil sie Teilnamen enthält. Dazu `hreflang`-Angaben im Kopf beider Webseiten.
 - Endprüfung: 0 Zeilen offen, 1773 IDs in beiden Fassungen, keine doppelt, keine toten #-Links; keine Fehler im Browser; alle 605 SVGs gegen das Deutsche auf Überstand geprüft und zu lange Texte gekürzt. `german` meldet noch 9 Wörter, alle gewollt (deutsche Titel in Anführungszeichen, englisches „die“).
-- Weiter offen im Deutschen: PW-BB-01 „drei Rollen“ (nennt zwei, siehe Etappe 15). In zwei Grafiken steht „Schwarz“ bzw. „schwarze Striche“, in der dunklen Ansicht sind sie hell (Echo-Grafik in Kapitel 08, Raster in B3-05).
+- PW-BB-01 „drei Rollen“ ist seit 3.28 geklärt. In zwei Grafiken steht „Schwarz“ bzw. „schwarze Striche“, in der dunklen Ansicht sind sie hell (Echo-Grafik in Kapitel 08, Raster in B3-05).
+
+## Fassung 3.28: Nachgezogen
+
+- Antworten von xof vom 25.12.2026, deutsch und englisch: PW-BB-01 mit Elements stereo (OUT L und OUT R, neue Kabel 58, 60 bis 63), zweiter Volts-Expander als dritte Rolle (Kabel 59, Marke 494), zwei Varianten (OTF spielt die Melodie, Rings statt Elements); PW-BB-03 Variante 5 im Ausbau mit PITCH nur auf Schritt 2; Beads „kommt bald“. Damit ist „drei Rollen“ auch im Englischen “three roles”.
+- `pp_stp01_groove` und `pp_stp01_lpg` in `figs8.py` neu gezeichnet. Nächste freie Marke: pr-495.
 
 ## Offene Punkte
 
