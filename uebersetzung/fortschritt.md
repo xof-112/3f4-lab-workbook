@@ -22,7 +22,7 @@ Plan: [plan.md](plan.md) · Begriffe: [glossar.md](glossar.md) · Werkzeug: `too
 | 13 | `werkstatt` Teil 1: `--stop pw-klassik` (Übersicht, Brot und Butter, + nachgebaut) | 14.100 | ✅ 25.12.2026, Commit der Etappe 13 |
 | 14 | `werkstatt` Teil 2: `--start pw-klassik` (Klassiker, Nachempfunden, Labore, NT-Exkurs) | 15.100 | ✅ 25.12.2026, Commit der Etappe 14 |
 | 15 | `beads`, `stp` | 14.100 | ✅ 25.12.2026, Commit der Etappe 15 |
-| 16 | Add-ons A1–A7 ins Buch eingebaut (deutsch und englisch), `addonregister` neu | 31.200 | ✅ 25.12.2026, Fassung 3.26, Commit der Etappe 16 |
+| 16 | Add-ons A1–A7 ins Buch eingebaut (deutsch und englisch), `addonregister` neu | 31.200 | ✅ 25.12.2026, Fassung 3.26, be64960 |
 | 17 | `pruefen` (bis 25.12. Nr. 16) | 11.600 | ☐ |
 | 18 | Grafiktexte aus `figs*.py` (Wörterliste), Sprachumschalter DE/EN, Endprüfung (bis 25.12. Nr. 17) | – | ☐ |
 
