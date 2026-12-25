@@ -500,6 +500,10 @@ def code_fixes(p, text, lang):
     return text
 
 def localize(p, text, table, lang):
+    # Eigene Übersetzung des Teils geht vor der Gesamttabelle ("Form" heißt je nach Teil Shape oder Form)
+    if lang != "de":
+        own = {r["h"]: r["en"] for r in load(lang_path(p, lang)) if r.get("en") and not r.get("stale")}
+        table = {**table, **own}
     """Ein Quellteil in der Zielsprache: erst Text übersetzen, dann Code-Ersetzungen."""
     return code_fixes(p, translate(text, table), lang)
 

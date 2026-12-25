@@ -466,7 +466,7 @@ Die Buchstaben sind Knopfbeschriftungen und Schlüssel (`data-stage`, `data-cap-
 | Kipp-Marke / Krepp-Marke | tipping mark / tape mark | 11 |
 | Techno-Form / Blockform / Ambient-Bogen | techno form / block form / ambient arc | 11 |
 | Teile des Ambient-Bogens (wie Formleiste) | Void, Breath, Pad, Pulse, Light, Height, Afterglow, Silence | 11 |
-| Blöcke in B3-03: Ton, Reibung, Schnitt, Spiegel, Schleife, Kipp, Bruch, Rest | Tone, Friction, Cut, Mirror, Loop, Tip, Break, Remains | 11 |
+| Blöcke in B3-03: Ton, Reibung, Schnitt, Spiegel, Schleife, Kipp, Bruch, Rest | Tone, Friction, Cut, Mirror, Loop, Tip, Break, Trace | 11 |
 | Bremse (Feedback) | brake | 11 |
 | Fetzen | shreds | 11 |
 | umstecken, umgesteckt / gezogen (Kabel) | repatch, repatched / pulled | 11 |

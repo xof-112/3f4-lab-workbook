@@ -125,6 +125,8 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Tonnamen: das deutsche h heißt im Englischen b (h' → b'); die übrigen bleiben klein mit Strichen wie im Deutschen.
 - Teile des Ambient-Bogens und der Techno-Form heißen wie in der Formleiste (`script`): Void, Breath, Pad …, Intro, Groove, Theme ….
 - Grafik- und Reglertexte in B3-00 bis B3-03 gegen das Deutsche auf Überstand geprüft; einige sind deshalb kürzer („passive faders“, „3 or 4 echoes“, „shortest“).
+- Aus anderen Teilen übernommene Einzelwörter passen nicht immer: In `band3` heißen Form, Anschlag, Mischen und Ebene jetzt “Form”, “Strike”, “Mixing” und “Layer” (vorher “Shape”, “Hit”, “mixing”, “Level”). Spätere Etappen sollten die übernommenen Einwort-Zeilen kurz mitlesen.
+- `tools/i18n.py`: Beim Bauen geht jetzt die Übersetzung im eigenen Teil vor der Gesamttabelle. Vorher galt für gleiche deutsche Zeilen überall die erste Fassung, auch wenn ein Teil eine eigene hatte.
 - Im Deutschen aufgefallen: B3-03 kündigt „vier eigene Varianten“ an, es sind aber fünf. Englisch vorerst genauso (“four variations”).
 
 ## Offene Punkte
