@@ -211,3 +211,7 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
 - Grafiktexte aus `figs*.py` (Platzhalter `{{FIG}}`) stehen seit Etappe 18 im Teil `figs` (`i18n/en/figs.json`).
 - Drei JS-Strings mit angeschnittenem Tag sind als `jsfrag` erfasst (z. B. „ halten (PLAY STEP)">“): beim Übersetzen nur die Wörter ändern.
+
+## Fassung 3.36: Nachgezogen
+
+- 26.12.2026: neuer Teil `daw` (Anhang E, DAW 2 Eurorack) und der Hinweiskasten am Anfang, 0 Zeilen offen. „Session-Ansicht“ = Session View, „Denkfallen“ = thinking traps, „Griff“ = move.
