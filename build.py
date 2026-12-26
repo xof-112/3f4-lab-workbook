@@ -12,15 +12,15 @@ SNIPPETS = {
 }
 # Sprachumschalter ({{LANG}} in body1.html): je Fassung die Adresse der anderen. Vollständige Adressen, damit der
 # Knopf auch auf der Artifact-Seite funktioniert; script.html hängt die gerade gelesene Stelle als #Anker an.
-SITE = "https://xof-112.github.io/3f4-lab-workbook/"
-SWITCH = {
-    "de": f'<a class="xof-lang-btn" href="{SITE}en/" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>',
-    "en": f'<a class="xof-lang-btn" href="{SITE}" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen" aria-label="Deutsche Fassung">DE</a>',
-}
-ALTERNATE = (f'<link rel="alternate" hreflang="de" href="{SITE}">\n'
-             f'<link rel="alternate" hreflang="en" href="{SITE}en/">\n')
-# Dateipaar zum Selbstablegen (Ordner export/): beide Fassungen nebeneinander, der Sprachknopf zeigt auf die andere Datei
+SITE = "https://3rdfloor4.rocks/lab-workbook/"  # xofs eigene Seite; GitHub Pages bleibt aus (xof, 26.12.2026)
 PAIR = {"de": "3f4-lab-workbook.html", "en": "3f4-lab-workbook-en.html"}
+SWITCH = {
+    "de": f'<a class="xof-lang-btn" href="{SITE}{PAIR["en"]}" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>',
+    "en": f'<a class="xof-lang-btn" href="{SITE}{PAIR["de"]}" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen" aria-label="Deutsche Fassung">DE</a>',
+}
+ALTERNATE = (f'<link rel="alternate" hreflang="de" href="{SITE}{PAIR["de"]}">\n'
+             f'<link rel="alternate" hreflang="en" href="{SITE}{PAIR["en"]}">\n')
+# Dateipaar zum Selbstablegen (Ordner export/): beide Fassungen nebeneinander, der Sprachknopf zeigt auf die andere Datei
 def write_pair(page):
     other = "en" if LANG == "de" else "de"
     old = SWITCH[LANG].split(" hreflang")[0]
