@@ -1,0 +1,223 @@
+<!-- ======================= MODUL-LABOR · MESA ======================= -->
+<section class="part" id="pw-lme">
+<div class="part-h"><span class="pn">Teil V</span><h2>Modul-Labor · MESA</h2></div>
+{{READER}}
+<p>Der <a class="xref" href="#mp-mesa">MESA</a> von 4ms und Valley ist ein Plattenhall, der mehr kann als Raum: Er lässt sich im Takt leeren, einfrieren, rückwärts füttern und als gestimmter Resonator spielen. Fünf Rezepte loten das aus. Regler, Buchsen und die zwei umschaltbaren Taster stehen im <a href="#mp-mesa">Porträt</a>.</p>
+<div class="box-c"><dl class="goal">
+<dt>Herkunft</dt><dd>Nach den Videos von <a href="https://www.youtube.com/watch?v=oL2bdXDm6WE" target="_blank" rel="noopener">DivKid</a> und <a href="https://www.youtube.com/watch?v=X55h1xe3Btw" target="_blank" rel="noopener">Omri Cohen</a>. Die Übertragung auf das Pult und alle Startwerte sind Vorschläge des Buchs.</dd>
+<dt>Status</dt><dd><span class="st st-o">noch nicht gespielt</span> Offenes steht als <span class="tag tag-p">am Gerät prüfen</span> in der <a href="#teil6">Prüfliste</a>.</dd>
+<dt>Grundstellung</dt><dd>INPUT LEVEL 12 Uhr, INPUT FILTER und REVERB FILTER 12 Uhr (kein Filter), PRE-DELAY und MOD DEPTH 7 Uhr, MOD SHAPE 12 Uhr (Dreieck), DIFFUSE INPUT an, TUNED SIZE aus. Jedes Rezept nennt nur, was davon abweicht.</dd>
+</dl></div>
+<div class="tbl w"><table class="reg"><thead><tr><th>Lab</th><th>Titel</th><th>Kern</th><th>Video</th></tr></thead><tbody>
+<tr><td class="mono"><a href="#lme-01">PW-LME-01</a></td><td>Gated Reverb und Gegenmelodie</td><td>Ein Takt an REV/CLEAR schneidet die Hallfahne ab.</td><td>DivKid 26:42, 29:14 · Cohen 9:13</td></tr>
+<tr><td class="mono"><a href="#lme-02">PW-LME-02</a></td><td>Der eingefrorene Akkord</td><td>FREEZE sammelt Töne, das DPLPG zerhackt sie.</td><td>DivKid 23:16 · Cohen 11:49</td></tr>
+<tr><td class="mono"><a href="#lme-03">PW-LME-03</a></td><td>Der Sägezahn dehnt die Zeit</td><td>Säge an PRE-DLY.: langsamer, tiefer, rückwärts.</td><td>Cohen 7:41</td></tr>
+<tr><td class="mono"><a href="#lme-04">PW-LME-04</a></td><td>Der Hall weicht aus</td><td>Umgedrehte Hüllkurve an DRY/WET: klingt wie ein Kompressor.</td><td>DivKid 40:25</td></tr>
+<tr><td class="mono"><a href="#lme-05">PW-LME-05</a></td><td>Der Hall als Saite, Bass und Rückkopplung</td><td>TUNED SIZE macht aus Klicks Töne.</td><td>DivKid 43:58, 53:25, 57:17 · Cohen 17:45</td></tr>
+</tbody></table></div>
+{{BACK}}
+
+<!-- ======================= PW-LME-01 ======================= -->
+<article class="sample" id="lme-01">
+<span class="sid">PW-LME-01 · Modul-Labor MESA · Rhythmus</span>
+<h3>Gated Reverb und Gegenmelodie</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #48 · seit 26.12.2026</p>
+<p class="kwp-sub">Ein großer Hall, den der Takt abschneidet</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Jeder Impuls leert den Hallspeicher schlagartig. <span class="tag tag-h">Hersteller</span> Auf Drums entsteht der abgehackte Hall der Achtziger. Auf einer Melodie bleiben je nach Takt andere Töne stehen, bis der nächste Impuls kommt: Aus den Resten wird eine zweite Melodie.</dd>
+<dt>Vorher</dt><dd>Der Taster REV/CLEAR steht ab Werk auf Rückwärts. Etwa zwei Sekunden halten, bis sein Licht ausgeht: Jetzt leert er. <span class="tag tag-h">Hersteller</span></dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Impuls zum Leeren</td><td>A-160-2</td><td>A-RYTH-MATIK für ungerade Muster, Programm DRUM, mGrids</td></tr>
+<tr><td>Drums · Melodie</td><td>Blck_Noir · 258t über DPLPG</td><td>Samples II · Rings, Elements</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <span class="jack">MONO OUT</span> → MESA <span class="jack">IN L</span></div><div class="why">Der trockene Weg läuft weiter über den Stereoausgang auf den L6.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">MESA <span class="jack">OUT L</span> und <span class="jack">OUT R</span> → Passivfader → L6</div><div class="why">Gilt für alle fünf Rezepte, wenn nichts anderes dasteht.</div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Sechzehntel-Clock vom Programm → A-160-2 <span class="jack">CLOCK</span></div><div class="why">Läuft dort eine Clock mit 24 PPQN, vorher auf Sechzehntel stellen.</div></div></li>
+<li><span class="n gate">4</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 4</span> → MESA <span class="jack">REV/CLEAR</span></div><div class="why">Einmal pro Viertel leeren. Die Buchse schaltet ab etwa 2 V. <span class="tag tag-h">Hersteller</span> Ob sie nur auf die steigende Flanke hört und ob es knackt, <span class="tag tag-p" id="pr-497">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ul>
+<li><b>Ziel: eine dichte, laute Fahne, die plötzlich fehlt.</b> SIZE 2 Uhr, DECAY 3 Uhr, DIFFUSION 5 Uhr, DRY/WET 5 Uhr (ganz nass).</li>
+<li><b>Ziel: Der Schnitt sitzt hinter dem Schlag, nicht auf ihm.</b> Statt ÷ 4 einen Ausgang des A-RYTH-MATIK nehmen und das Muster um einen Schritt verschieben.</li>
+<li><b>Gegenmelodie:</b> Kabel 1 durch eine ruhige Melodie ersetzen, DRY/WET 12 Uhr, sonst alles lassen.</li>
+</ul>
+<p><b>Kontrollpunkt.</b> Kabel 4 ziehen: Der Hall läuft zu einer Wolke zusammen. Wieder stecken: Er atmet im Takt.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lme01a"><label for="lme01a">Gegenmelodie mit <span class="jack">÷ 4</span>, dann mit fünf Schlägen auf acht Schritte: Welche Töne bleiben jeweils stehen?</label></li>
+<li><input type="checkbox" id="lme01b"><label for="lme01b">Den Impuls der Bassdrum zusätzlich an <span class="jack">FREEZE</span>: Wie verändert sich der Raum zwischen den Schnitten?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= PW-LME-02 ======================= -->
+<article class="sample" id="lme-02">
+<span class="sid">PW-LME-02 · Modul-Labor MESA · Fläche</span>
+<h3>Der eingefrorene Akkord</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #49 · seit 26.12.2026</p>
+<p class="kwp-sub">Eine einstimmige Quelle, ein stehender Akkord, zwei LPGs</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Bei FREEZE klingt der Hall endlos weiter, nimmt aber noch neue Töne an. <span class="tag tag-h">Hersteller</span> Du legst Ton auf Ton, schließt den Eingang und hast einen Akkord, der steht. Das DPLPG macht daraus Anschläge.</dd>
+<dt>Vorher</dt><dd>FREEZE und DIFFUSE INPUT zusammen drücken: Der Taster rastet jetzt ein, statt nur beim Halten zu wirken. Das gilt auch für die Buchse. <span class="tag tag-h">Hersteller</span></dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Einzelne Töne</td><td>Rings am µYarns</td><td>258t, Cali, Elements</td></tr>
+<tr><td>Zerhacken, stereo</td><td>DPLPG, zwei Kanäle</td><td>FOUR PLAY, A-130-8</td></tr>
+<tr><td>Anschlag</td><td>281t im AD-Modus</td><td>Volcan, NANO SERRA</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n cv">1</span><div class="r"><div class="route">µYarns <span class="jack">CV 1</span> → Rings <span class="jack">V/OCT</span></div><div class="why">Tonhöhe von der Tastatur.</div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">µYarns <span class="jack">GATE 1</span> → Rings <span class="jack">STRUM</span></div><div class="why">Jede Taste zupft einmal.</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Rings <span class="jack">ODD</span> → MESA <span class="jack">IN L</span></div><div class="why">INPUT LEVEL ist hier Dein Aufnahmeregler.</div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">MESA <span class="jack">OUT L</span> → DPLPG <span class="jack">IN 1</span> · <span class="jack">OUT R</span> → <span class="jack">IN 2</span></div><div class="why">Beide Seiten einzeln, dann bleibt das Bild breit.</div></div></li>
+<li><span class="n trig">5</span><div class="r"><div class="route">A-RYTH-MATIK <span class="jack">OUT 1</span> → 281t <span class="jack">TRIG 1</span> · <span class="jack">OUT 2</span> → <span class="jack">TRIG 2</span></div><div class="why">Zwei Muster, links und rechts verschieden.</div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span> · <span class="jack">OUT 2</span> → <span class="jack">TRIG 2</span></div><div class="why">Das passive LPG braucht die 10 V des 281t. Ob der Pegel dahinter gegen Drums reicht, <span class="tag tag-p" id="pr-498">am Gerät prüfen</span>.</div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> und <span class="jack">OUT 2</span> → Passivfader → L6</div><div class="why">Ersetzt den direkten Weg vom MESA zum L6.</div></div></li>
+</ol>
+<h4>Spielweise und Startwerte</h4>
+<ol>
+<li><b>Ziel: ein ruhiger, voller Ton.</b> SIZE 2 Uhr, DECAY 2 Uhr, DIFFUSION 4 Uhr, DRY/WET 5 Uhr. Einen Ton spielen, FREEZE drücken.</li>
+<li><b>Ziel: ein Akkord ohne Zerren.</b> INPUT LEVEL auf 7 Uhr, nächsten Ton spielen, langsam bis etwa 11 Uhr einblenden, wieder schließen. Mit jedem Ton wiederholen.</li>
+<li>INPUT LEVEL geschlossen lassen und den A-RYTH-MATIK starten.</li>
+</ol>
+<p>DECAY und REVERB FILTER sind bei FREEZE ohne Wirkung. <span class="tag tag-h">Hersteller</span> Die Klangfarbe legst Du also vorher fest.</p>
+<p class="ochd-note"><b>Mit dem øchd.</b> Ein langsamer Ausgang über einen Attenuverter an MESA <span class="jack">MOD DEPTH</span>: Der stehende Akkord schwebt mal mehr, mal weniger. MOD DEPTH bei 8 Uhr beginnen.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lme02a"><label for="lme02a">Drei Töne sammeln, dann einen vierten, der nicht zur Tonart passt: Wie leise darf er sein, damit er nur färbt?</label></li>
+<li><input type="checkbox" id="lme02b"><label for="lme02b">Denselben Akkord mit dem Beads einfrieren (<a class="xref" href="#lab-04">PW-LBE-04</a>): Was bleibt beim Hall stehen, was beim Granular?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= PW-LME-03 ======================= -->
+<article class="sample" id="lme-03">
+<span class="sid">PW-LME-03 · Modul-Labor MESA · Zeit</span>
+<h3>Der Sägezahn dehnt die Zeit</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #50 · seit 26.12.2026</p>
+<p class="kwp-sub">Eine Rampe an der Vorverzögerung: tiefer, stehend, rückwärts</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>PRE-DELAY ist ein Puffer vor dem Hall. Wächst die Verzögerung, während er spielt, läuft der Klang langsamer und tiefer; schrumpft sie, schneller und höher. Eine Säge macht daraus eine Schleife mit gleichbleibender Verstimmung. Wächst die Verzögerung schneller als die Zeit vergeht, läuft der Klang rückwärts.</dd>
+<dt>Unterschied</dt><dd>Das ist nicht die Rückwärts-Funktion von REV/CLEAR. Die dreht feste Stücke um, hier regelst Du Tempo und Richtung stufenlos.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Säge mit wählbarer Richtung</td><td>281t im Loop</td><td>FOUR LFO <span class="jack">ASSIGN</span> auf Säge oder Rampe, Volcan im Loop</td></tr>
+<tr><td>Hub begrenzen</td><td>Attenuverter 1</td><td>A-138m</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <span class="jack">MONO OUT</span> → MESA <span class="jack">IN L</span></div><div class="why">Drums zeigen Tempo und Richtung am deutlichsten. Danach eine Melodie versuchen.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → Attenuverter 1 <span class="jack">IN A</span></div><div class="why">Kanal 1 auf Loop, ATTACK lang, DECAY ganz kurz: eine steigende Säge von 0 bis 10 V.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → MESA <span class="jack">PRE-DLY.</span></div><div class="why">Regler und CV addieren sich; 5 V sind der volle Weg. <span class="tag tag-h">Hersteller</span> Bei welcher ATTEN-Stellung der ganze Hub erreicht ist und ob der Rücksprung klickt, <span class="tag tag-p" id="pr-499">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ul>
+<li><b>Ziel: den Puffer hören, nicht den Raum.</b> SIZE 9 Uhr, DECAY 8 Uhr, DIFFUSION 9 Uhr, DRY/WET 5 Uhr, PRE-DELAY 7 Uhr.</li>
+<li><b>Ziel: ein deutlicher Zug nach unten.</b> ATTEN an Attenuverter 1 bei 12 Uhr (null) beginnen und nach rechts bis etwa 3 Uhr, dann das Tempo am 281t suchen.</li>
+</ul>
+<p>Eine Rechnung zur Orientierung, für einen Hub von 500 ms. Tempo = 1 − Hub ÷ Dauer der Säge.</p>
+<div class="tbl"><table><thead><tr><th>Dauer einer Säge</th><th>steigend</th><th>fallend</th></tr></thead><tbody>
+<tr><td>2 s</td><td>¾ Tempo, eine Quarte tiefer</td><td>1¼ Tempo, eine Terz höher</td></tr>
+<tr><td>1 s</td><td>halbes Tempo, eine Oktave tiefer</td><td>1½ Tempo, eine Quinte höher</td></tr>
+<tr><td>0,5 s</td><td>steht</td><td>doppeltes Tempo, eine Oktave höher</td></tr>
+<tr><td>0,25 s</td><td>rückwärts im Originaltempo</td><td>dreifaches Tempo</td></tr>
+</tbody></table></div>
+<p>Fallend wird die Säge, wenn ATTACK ganz kurz und DECAY lang ist. Nimmst Du den FOUR LFO, gilt der ASSIGN-Schalter für alle vier Kanäle; ob seine Säge steigt oder fällt, <span class="tag tag-p" id="pr-500">am Gerät prüfen</span>.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lme03a"><label for="lme03a">Die Dauer suchen, bei der eine Melodie genau eine Oktave tiefer läuft. Stellung von ATTACK 1 notieren.</label></li>
+<li><input type="checkbox" id="lme03b"><label for="lme03b">DRY/WET auf 12 Uhr: Ab welchem Tempo hörst Du zwei Stimmen statt eines Effekts?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= PW-LME-04 ======================= -->
+<article class="sample" id="lme-04">
+<span class="sid">PW-LME-04 · Modul-Labor MESA · Dynamik</span>
+<h3>Der Hall weicht aus</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #51 · seit 26.12.2026</p>
+<p class="kwp-sub">Pumpen ohne Kompressor</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Ein Hüllkurvenfolger misst, wie laut die Drums sind. Umgedreht zieht er DRY/WET bei jedem Schlag auf trocken. Der Schlag bleibt klar, der Hall strömt in die Lücke. Das klingt nach Kompression, obwohl nichts komprimiert wird.</dd>
+<dt>Unterschied</dt><dd>Der <a class="xref" href="#stp-02">sanfte Sidechain</a> senkt die Lautstärke mit einer festen Hüllkurve. Hier folgt die Mischung dem wirklichen Pegel.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Hüllkurvenfolger</td><td>Ears</td><td>disting NT <b>Envelope Follower</b> (ein Eingang, ein Ausgang)</td></tr>
+<tr><td>Umdrehen und dosieren</td><td>Attenuverter 1</td><td>A-138m</td></tr>
+</tbody></table></div>
+<h4>Patch</h4>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">Blck_Noir <span class="jack">MONO OUT</span> → Ears, externer Eingang</div><div class="why">Die Ears geben das Signal weiter und messen es zugleich. So braucht es keinen Mult.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Ears <span class="jack">OUT</span> → MESA <span class="jack">IN L</span></div><div class="why">Verstärkung an den Ears niedrig beginnen.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Ears, Hüllkurvenausgang → Attenuverter 1 <span class="jack">IN A</span></div><div class="why">Aus laut wird eine hohe Spannung.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → MESA <span class="jack">DRY/WET</span></div><div class="why">ATTEN links von 12 Uhr dreht um, OFFSET bleibt auf 12 Uhr. Wie viel Volt der Nachbau abgibt und welche Stellung gut pumpt, <span class="tag tag-p" id="pr-501">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ul>
+<li>Den Fader des trockenen Blck_Noir-Stereoausgangs schließen. Der trockene Anteil kommt hier aus dem MESA, sonst hörst Du ihn doppelt.</li>
+<li><b>Ziel: ein kurzer, dichter Raum.</b> SIZE 11 Uhr, DECAY 12 Uhr, DIFFUSION 4 Uhr.</li>
+<li><b>Ziel: in den Pausen fast nur Hall, auf dem Schlag fast keiner.</b> DRY/WET 3 Uhr, dann ATTEN von 12 Uhr langsam bis etwa 9 Uhr.</li>
+</ul>
+<p><b>Kontrollpunkt.</b> Kabel 4 ziehen: Die Bassdrum versinkt im Hall. Stecken: Sie steht wieder vorn.</p>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lme04a"><label for="lme04a">Einen Zufallstrigger vom Chaos an <span class="jack">FREEZE</span> (rastend wie in <a class="xref" href="#lme-02">PW-LME-02</a>): Blühen die gefrorenen Stellen zwischen den Schlägen auf?</label></li>
+<li><input type="checkbox" id="lme04b"><label for="lme04b">ATTEN auf 3 Uhr statt 9 Uhr: Jetzt öffnet jeder Schlag den Hall. Wofür wäre das besser?</label></li>
+</ul>
+{{BACK}}
+</article>
+
+<!-- ======================= PW-LME-05 ======================= -->
+<article class="sample" id="lme-05">
+<span class="sid">PW-LME-05 · Modul-Labor MESA · Klangquelle</span>
+<h3>Der Hall als Saite, Bass und Rückkopplung</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #52 · seit 26.12.2026</p>
+<p class="kwp-sub">Ein Klick rein, ein Ton raus</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>TUNED SIZE verkürzt die Verzögerungen im Hall bis in den Hörbereich. Ein Klick am Eingang klingt dann wie eine gezupfte Saite oder ein Rohr: SIZE ist die Tonhöhe, DECAY die Länge, REVERB FILTER die Helligkeit.</dd>
+<dt>Grenze</dt><dd>Die Tonhöhe folgt der Spannung nur ungefähr, eine genaue 1-V/Okt.-Spur ist es nicht. <span class="tag tag-h">Hersteller</span> Für Basslinien und Percussion reicht das, für Melodien neben einem gestimmten Oszillator nimm <a class="xref" href="#mp-rings">Rings</a>.</dd>
+</dl></div>
+<div class="tbl"><table><thead><tr><th>Funktion</th><th>bei mir</th><th>geht auch mit</th></tr></thead><tbody>
+<tr><td>Klick</td><td>A-RYTH-MATIK</td><td>Programm DRUM, Rauschstoß aus A-118-2 und VCA</td></tr>
+<tr><td>Tonfolge</td><td>µTuring über A-156</td><td>Programm, Leo Leo, Stylophone OTF</td></tr>
+<tr><td>Filter im Rückweg</td><td>A-106-5 SEM</td><td>A-124 Wasp, SURGES</td></tr>
+</tbody></table></div>
+<h4>Stufe A · Saite und Bass</h4>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">A-RYTH-MATIK <span class="jack">OUT 1</span> → Mixer 1 <span class="jack">IN 1</span></div><div class="why">Der Trigger ist hier das Audiosignal; der Regler am Mixer bestimmt, wie hart er anschlägt.</div></div></li>
+<li><span class="n audio">2</span><div class="r"><div class="route">Mixer 1 <span class="jack">OUT</span> → MESA <span class="jack">IN L</span></div><div class="why">Ob der kurze 5-V-Impuls laut genug anregt, <span class="tag tag-p" id="pr-502">am Gerät prüfen</span>. Sonst eine kurze 281t-Hüllkurve nehmen.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">A-156 <span class="jack">Q1 CV OUT</span> → Attenuverter 1 <span class="jack">IN A</span></div><div class="why">An <span class="jack">Q1 CV IN</span> liegt die Tonfolge der µTuring.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → MESA <span class="jack">SIZE</span></div><div class="why">ATTEN stellt den Tonabstand, OFFSET die Lage. Bei welcher Stellung eine Oktave eine Oktave ist, <span class="tag tag-p" id="pr-503">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<ul>
+<li><b>Ziel: ein klarer gezupfter Ton.</b> TUNED SIZE an, DIFFUSE INPUT aus, DIFFUSION 7 Uhr, MOD DEPTH 7 Uhr, SIZE 12 Uhr, DECAY 2 Uhr, DRY/WET 5 Uhr.</li>
+<li><b>Ziel: ein tiefer, etwas unheimlicher Bass.</b> Mit SIZE und OFFSET nach Gehör in die Tiefe, REVERB FILTER 10 Uhr, DECAY 3 Uhr. MOD DEPTH auf 8 Uhr gibt ein Leiern.</li>
+<li><b>Ziel: Metall und Rohr.</b> DIFFUSION langsam bis 10 Uhr aufziehen.</li>
+</ul>
+<h4>Stufe B · Rückkopplung über den SEM</h4>
+<div class="box-c"><p><b>Vor dem Stecken:</b> Kopfhörer ab, Passivfader fast zu, INPUT LEVEL 9 Uhr, Mixer 1 Regler 2 ganz zu. Der Kreis kann in einem Augenblick sehr laut werden.</p></div>
+<ol class="cables">
+<li><span class="n audio">5</span><div class="r"><div class="route">MESA <span class="jack">OUT R</span> → A-106-5 <span class="jack">AUDIO IN</span></div><div class="why">OUT R kommt dafür vom L6 weg; Du hörst mono über <span class="jack">OUT L</span>.</div></div></li>
+<li><span class="n audio">6</span><div class="r"><div class="route">A-106-5 <span class="jack">MIX-OUT</span> → Mixer 1 <span class="jack">IN 2</span></div><div class="why">Regler 2 ist die Rückkopplung. Das Filter bestimmt, welcher Ton sich durchsetzt. Ab welcher Stellung der Kreis heult, <span class="tag tag-p" id="pr-504">am Gerät prüfen</span>.</div></div></li>
+</ol>
+<ul>
+<li><b>Ziel: kurz vor dem Heulen.</b> SEM Cutoff 11 Uhr, Mischregler 7 Uhr (Tiefpass), Regler 2 in kleinen Schritten öffnen. Leuchtet Clip am MESA, erst INPUT LEVEL zurück.</li>
+<li>Der Kreis klingt am besten in Stücken: Den Ausgang durch das DPLPG zerhacken wie in <a class="xref" href="#lme-02">PW-LME-02</a>.</li>
+</ul>
+<h4>Workbook-Aufgaben</h4>
+<ul class="todo">
+<li><input type="checkbox" id="lme05a"><label for="lme05a">Dieselbe Tonfolge auf Rings und auf dem MESA: Welche Töne liegen daneben, und stört es im Bass?</label></li>
+<li><input type="checkbox" id="lme05b"><label for="lme05b">Stufe B mit TUNED SIZE an und aus: Wo wird aus der Rückkopplung ein spielbarer Ton?</label></li>
+</ul>
+{{BACK}}
+</article>
+</section>
