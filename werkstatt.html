@@ -38,6 +38,7 @@
 <tr><td class="mono"><a class="xref" href="#pw-bb-19">PW-BB-19</a></td><td>Rings in den Granular, offen und versteckt</td><td>Der Beads hält fest, was vom Anschlag übrig bleibt</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-20">PW-BB-20</a></td><td>Der Drone, der auf Klopfen hört</td><td>Immer eingefroren, nur Deine Hand lässt neues Material herein</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-21">PW-BB-21</a></td><td>Sechzehn Schritte aus einer Matrix</td><td>Zwei A-151 machen aus der A-138m einen Sequencer mit sechzehn Reglern</td></tr>
+<tr><td class="mono"><a class="xref" href="#pw-bb-22">PW-BB-22</a></td><td>Aus einer Note vier Stimmen</td><td>Zwei Teiler bauen den Akkord, zwei A-151 tauschen die Stimmen</td></tr>
 </tbody></table></div>
 
 <article class="sample" id="kwp-02">
@@ -2426,6 +2427,94 @@
 </ol></details>
 </div>
 <p class="refs-line">Verweise: <a class="xref" href="#mp-a-138m">MOD-A-138m</a> · <a class="xref" href="#mp-a-151">MOD-A-151</a> · <a class="xref" href="#mp-a-160-2">MOD-A-160-2</a> · <a class="xref" href="#b2-d01">B2-D-01</a> · <a class="xref" href="#b2-d03">B2-D-03</a> · <a class="xref" href="#b2-a03">B2-A-03</a></p>
+{{BACK}}
+</article>
+<article class="sample" id="pw-bb-22">
+<span class="sid">PW-BB-22 · Brot und Butter · Mehrstimmigkeit</span>
+<h3>Aus einer Note vier Stimmen</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #55 · seit 26.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Omri Cohen „Building a beautiful pad from scratch in VCV 2“ und Travis Kennedy; das Festhalten im zweiten Quantizer, Startwerte und Varianten vom Buch</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Du hältst eine Taste. Zwei Stimmen liegen fest auf Grundton und Quinte, zwei wandern durch einen Mollseptakkord. Zwei Teiler entscheiden, welche Intervalle gerade dazukommen.</dd>
+<dt>Unterschied</dt><dd>Der disting NT spielt in <a class="xref" href="#kwp-21">PW-LNT-01</a> einen echten Akkord vom Keyboard. Hier spielt niemand den Akkord, er entsteht aus einem Ton und zählt weiter, wenn Du die Hand wegnimmst.</dd>
+<dt>Belegt</dt><dd>Beide A-151, beide Quantizer des A-156, A-185-2, A-160-2, alle Mults. 34 Kabel, etwa 35 Minuten.</dd>
+</dl></div>
+<h4>Vier Zustände, ein Akkord</h4>
+<div class="tbl w"><table><thead><tr><th>÷ 3</th><th>÷ 8</th><th>Summe</th><th>Über C</th></tr></thead><tbody>
+<tr><td>aus</td><td>aus</td><td>Grundton</td><td>C</td></tr>
+<tr><td>an</td><td>aus</td><td>+3, kleine Terz</td><td>Es</td></tr>
+<tr><td>aus</td><td>an</td><td>+7, Quinte</td><td>G</td></tr>
+<tr><td>an</td><td>an</td><td>+10, kleine Septime</td><td>B</td></tr>
+</tbody></table></div>
+<p>Spur „jetzt“ läuft durch diese vier Töne. Spur „vorhin“ hält den Ton fest, der beim letzten <span class="jack">÷ 5</span> dran war. So klingen meist zwei verschiedene Akkordtöne zugleich. <span class="jack">÷ 7</span> tauscht beide Spuren zwischen Cali und Big-O, dann wechselt derselbe Ton die Klangfarbe.</p>
+<h4 id="p-pwbb22">Patch</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Cali, Big-O</b>: Rings, Elements · <b>A-156 als Halteglied</b>: disting NT (Sample and Hold) · <b>FOUR LFO als Takt</b>: Programm, øchd · <b>FOUR PLAY</b>: A-130-8, dann die Hüllkurve halbieren · <b>Milky Way</b>: MESA, Beads</p>
+<ol class="cables">
+<li><span class="n cv">1</span><div class="r"><div class="route">µYarns <span class="jack">CV 1</span> → 2×4 Mult Teil A <span class="jack">IN</span></div><div class="why">Layout 1M, eine Taste genügt.</div></div></li>
+<li><span class="n cv">2</span><div class="r"><div class="route">Mult A → 258t OSC 1 <span class="jack">1V/OCT</span></div><div class="why">Stimme 1, der Grundton.</div></div></li>
+<li><span class="n cv">3</span><div class="r"><div class="route">Mult A → 258t OSC 2 <span class="jack">1V/OCT</span></div><div class="why">Stimme 2, am Regler eine Quinte höher gestimmt.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Mult A → A-185-2 <span class="jack">IN 2</span></div><div class="why">Von hier an wird gerechnet.</div></div></li>
+<li><span class="n gate">5</span><div class="r"><div class="route">FOUR LFO <span class="jack">SQUARE</span> 1 → A-160-2 <span class="jack">CLOCK</span></div><div class="why">Etwa ein Impuls pro Sekunde. Der Akkord muss zu keinem Raster passen.</div></div></li>
+<li><span class="n gate">6</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 3</span> → A-185-2 <span class="jack">IN 1</span></div><div class="why">Lev.1 macht aus dem Gate eine kleine Terz, 0,25 V.</div></div></li>
+<li><span class="n gate">7</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 8</span> → Attenuverter 1 <span class="jack">IN A</span></div><div class="why">Rund 10 V sind für ein Intervall viel zu viel. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">8</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → <span class="jack">IN B</span></div><div class="why">Zwei Kanäle hintereinander, sonst entscheidet ein Haar am Regler.</div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT B</span> → A-185-2 <span class="jack">IN 3</span></div><div class="why">Hier kommt die Quinte an, 0,583 V.</div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">A-185-2, nicht invertierter Ausgang → A-156 <span class="jack">Q2 CV IN</span></div><div class="why">Der Quantizer rundet, was die beiden Regler nicht genau treffen. <span class="tag tag-p" id="pr-571">am Gerät prüfen</span></div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">A-156 <span class="jack">Q2 CV OUT</span> → 2×4 Mult Teil B <span class="jack">IN</span></div><div class="why">Spur „jetzt“.</div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">Mult B → A-151 #1 <span class="jack">I/O 1</span></div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">Mult B → A-151 #2 <span class="jack">I/O 2</span></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">Mult B → A-156 <span class="jack">Q1 CV IN</span></div></div></li>
+<li><span class="n gate">15</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 5</span> → A-156, Trigger-Eingang von Quantizer 1</div><div class="why">Er hält jetzt einen Ton fest, während Q2 weiterläuft. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n cv">16</span><div class="r"><div class="route">A-156 <span class="jack">Q1 CV OUT</span> → 1×8 Mult <span class="jack">IN</span></div><div class="why">Spur „vorhin“.</div></div></li>
+<li><span class="n cv">17</span><div class="r"><div class="route">1×8 Mult → A-151 #1 <span class="jack">I/O 2</span></div></div></li>
+<li><span class="n cv">18</span><div class="r"><div class="route">1×8 Mult → A-151 #2 <span class="jack">I/O 1</span></div><div class="why">Über Kreuz: Was die eine Stimme bekommt, fehlt der anderen.</div></div></li>
+<li><span class="n trig">19</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 7</span> → Mitch</div><div class="why">Ein passiver Mult genügt für zwei Trigger.</div></div></li>
+<li><span class="n trig">20</span><div class="r"><div class="route">Mitch → A-151 #1 <span class="jack">TRIG IN</span></div></div></li>
+<li><span class="n trig">21</span><div class="r"><div class="route">Mitch → A-151 #2 <span class="jack">TRIG IN</span></div><div class="why">Beide Schalter tauschen im selben Moment.</div></div></li>
+<li><span class="n cv">22</span><div class="r"><div class="route">A-151 #1 <span class="jack">O/I</span> → Cali <span class="jack">V/OCT</span></div><div class="why">Stimme 3.</div></div></li>
+<li><span class="n cv">23</span><div class="r"><div class="route">A-151 #2 <span class="jack">O/I</span> → Big-O <span class="jack">V/OCT</span></div><div class="why">Stimme 4.</div></div></li>
+<li><span class="n audio">24</span><div class="r"><div class="route">258t OSC 1 <span class="jack">OUT</span> → 4× Mixer <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">25</span><div class="r"><div class="route">258t OSC 2 <span class="jack">OUT</span> → 4× Mixer <span class="jack">IN 2</span></div></div></li>
+<li><span class="n audio">26</span><div class="r"><div class="route">Cali <span class="jack">OUT</span> → 4× Mixer <span class="jack">IN 3</span></div></div></li>
+<li><span class="n audio">27</span><div class="r"><div class="route">Big-O, Dreieck oder Sinus → 4× Mixer <span class="jack">IN 4</span></div></div></li>
+<li><span class="n audio">28</span><div class="r"><div class="route">4× Mixer <span class="jack">OUT</span> → SEM <span class="jack">AUDIO IN</span></div><div class="why">Ein gemeinsames Filter macht aus vier Oszillatoren einen Akkord.</div></div></li>
+<li><span class="n audio">29</span><div class="r"><div class="route">SEM <span class="jack">MIX-OUT</span> → FOUR PLAY <span class="jack">IN 1</span></div></div></li>
+<li><span class="n gate">30</span><div class="r"><div class="route">µYarns <span class="jack">GATE 1</span> → 281t <span class="jack">TRIG 1</span></div><div class="why">Kanal 1 auf Attack/Hold/Decay.</div></div></li>
+<li><span class="n cv">31</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → FOUR PLAY <span class="jack">CV IN 1</span></div></div></li>
+<li><span class="n audio">32</span><div class="r"><div class="route">FOUR PLAY <span class="jack">OUT 1</span> → Milky Way <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">33</span><div class="r"><div class="route">Milky Way <span class="jack">OUT 1</span> → Passivfader → L6 <span class="jack">K1</span></div></div></li>
+<li><span class="n audio">34</span><div class="r"><div class="route">Milky Way <span class="jack">OUT 2</span> → Passivfader → L6 <span class="jack">K2</span></div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ol>
+<li><b>Ziel: vier Oszillatoren im Einklang, dann einer auf der Quinte.</b> Kabel 6 und 9 ziehen, C halten. OSC 1, Cali und Big-O auf denselben Ton stimmen, OSC 2 eine reine Quinte darüber.</li>
+<li><b>Ziel: ÷ 3 hebt um eine kleine Terz.</b> Kabel 6 stecken, Schalter 1 und 2 der A-185-2 nach rechts, Schalter 4 in die Mitte, sonst springt alles eine Oktave. Lev.1 von ganz links langsam auf, bis der Ton zwischen C und Es pendelt. A-160-2 auf ganze Zahlen 2 bis 8, Gate-Modus; nur dieser Satz hat 3, 5, 7 und 8 zugleich. <span class="tag tag-h">Hersteller</span></li>
+<li><b>Ziel: ÷ 8 hebt um eine Quinte.</b> Kabel 9 stecken, Schalter 3 nach rechts. Beide OFFSET auf 12 Uhr, ATTEN A etwa 2 Uhr, dann ATTEN B von 12 Uhr nach rechts, bis G erscheint.</li>
+<li><b>Ziel: ein Pad, kein Arpeggio.</b> A-156, Quantizer 2 auf Moll (Tonleiter, kein Akkord). 281t: ATTACK um 1 s, DECAY um 3 s. SEM zwischen 10 und 11 Uhr, Milky Way Hall lang.</li>
+<li><b>Ziel: Keine Stimme führt.</b> Mixer: Grundton 12 Uhr, Quinte 10 Uhr, die zwei wandernden 11 Uhr.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt</b> Beide A-151 auf zwei Schritte, beide LEDs auf derselben Nummer. Eine Taste halten: Unten liegt C und G still, darüber wechselt etwa jede Sekunde höchstens ein Ton. Zieh Kabel 19, und die Klangfarben tauschen nicht mehr. Stehen die LEDs verschieden, bekommen Cali und Big-O denselben Ton. <span class="tag tag-p" id="pr-572">am Gerät prüfen</span></div>
+<h4>Varianten</h4>
+<ol>
+<li><b>Andere Grundtöne.</b> In C-Moll passen C, Es, F, G, As und B zur festen Quinte. Nur D nicht, seine Quinte A liegt außerhalb der Tonleiter. Nach einem Wechsel klingt „vorhin“ noch bis zum nächsten <span class="jack">÷ 5</span> nach, wie ein Vorhalt.</li>
+<li><b>Ohne Hände.</b> Statt der Taste eine sehr langsame Folge aus zwei Grundtönen vom Programm, acht Takte pro Ton. Dann <span class="jack">CLOCK OUT</span> statt FOUR LFO, damit alles im Takt bleibt.</li>
+<li><b>Als Puls.</b> Clock auf Sechzehntel, 281t vom Takt: Aus dem Pad wird ein Arpeggio, das sich erst nach 840 Schritten wiederholt.</li>
+<li><b>Mit Atem.</b> øchd → Attenuverter 2 → SEM <span class="jack">CV2 IN</span>. Die Töne wechseln in Stufen, die Farbe nicht.</li>
+</ol>
+<div class="fault">
+<details><summary>Alle Stimmen bleiben auf Grundton und Quinte</summary><ol>
+<li>Läuft der Takt? Die LEDs des A-160-2 müssen wechseln.</li>
+<li>Stehen Schalter 1 und 3 der A-185-2 rechts? In der Mitte sind sie aus.</li>
+</ol></details>
+<details><summary>Statt der Terz kommt die Sekunde oder die Quarte</summary><ol>
+<li>Lev.1 liegt am Rand des Fensters. Etwas auf oder zu, bis der Ton sicher einrastet.</li>
+</ol></details>
+<details><summary>Die Töne wechseln, aber alles klingt unruhig</summary><ol>
+<li>Takt langsamer, Hall länger, die wandernden Stimmen leiser. Zuletzt <span class="jack">÷ 7</span> ziehen.</li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#mp-a-185-2">MOD-A-185-2</a> · <a class="xref" href="#mp-a-151">MOD-A-151</a> · <a class="xref" href="#mp-a-156">MOD-A-156</a> · <a class="xref" href="#b2-b04">B2-B-04</a> · <a class="xref" href="#b2-f01">B2-F-01</a> · <a class="xref" href="#uk-seq">B1-06</a></p>
 {{BACK}}
 </article>
 </section>
