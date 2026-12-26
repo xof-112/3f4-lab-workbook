@@ -1,8 +1,8 @@
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Anhang B</span><h2>Prüfliste · alle offenen Marken am Pult</h2></div>
 {{READER}}
-<p>Hier stehen alle 497 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 497 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 506 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 506 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -546,6 +546,11 @@
 <li><label><input type="checkbox" data-pr="492"><span>Rings, zweite Engine: Läuft ein fremdes Signal an IN durch Formant, Chorus und Hall?</span></label> <a class="pr-go" href="#pr-492" aria-label="zur Stelle 492">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="493"><span>øchd an Rings STRUM: Löst eine so langsame Flanke sauber aus, oder prellt sie?</span></label> <a class="pr-go" href="#pr-493" aria-label="zur Stelle 493">↗&nbsp;Stelle</a></li>
 </ol>
+<h4 class="pr-h"><a href="#pw-bb-20">PW-BB-20</a> Der Drone, der auf Klopfen hört</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="515"><span>Ears-Gate umgedreht an Beads FREEZE: Reicht der OFFSET des Attenuverters, um FREEZE in Ruhe zu halten?</span></label> <a class="pr-go" href="#pr-515" aria-label="zur Stelle 515">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="516"><span>Ears-Gate öffnet FREEZE: Wie viel vom Anschlag fehlt, und welcher Jumper hält das Gate länger?</span></label> <a class="pr-go" href="#pr-516" aria-label="zur Stelle 516">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="517"><span>Rings IN: Verschluckt die Rauschsperre eine leise Wolke aus dem Beads?</span></label> <a class="pr-go" href="#pr-517" aria-label="zur Stelle 517">↗&nbsp;Stelle</a></li>
+</ol>
 <h4 class="pr-h"><a href="#kwp-19">PW-NE-02</a> Ottes Buch der Klänge</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="319"><span>„8× Mult“ für die Master-Clock → 2×4 Mult Teil B. Der 1×8 Mult verteilt t1, die Mitch (passiv) t3; für Trigger reicht ein passiver Mult [prüfen].</span></label> <a class="pr-go" href="#pr-319" aria-label="zur Stelle 319">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="320"><span>… Freie Mux-I/Os folgen über ALL IN der Fader-Spannung; welche ALL-IN-Spannung eingestellt ist und ob Fader ganz oben sie voll durchlässt; in welche Richtung BIAS t1 bevorzugt; Polyphonie 4 am Rings-Nachbau; REVERB- und FEEDBACK-Anteil am Beads [prüfen].</span></label> <a class="pr-go" href="#pr-320" aria-label="zur Stelle 320">↗&nbsp;Stelle</a></li>
@@ -556,6 +561,18 @@
 </ol>
 <h4 class="pr-h"><a href="#kwp-20">PW-NB-02</a> Die endlose Spirale</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="325"><span>… Der Bode hat SQUELCH THRESHOLD (−60 bis 0 dBu); die CTRL-Eingänge folgen SCALE, in EXP mit 1 V/Oct. Wie stark die CV in den linearen Stellungen wirkt [prüfen]. …</span></label> <a class="pr-go" href="#pr-325" aria-label="zur Stelle 325">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-rings">MOD-Rings</a> Rings (Tunefish)</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="509"><span>Rings, Sequenz in STRUCTURE bei Sympathetic Strings: Stellung des CV-Reglers, die alle Rastpunkte erreicht.</span></label> <a class="pr-go" href="#pr-509" aria-label="zur Stelle 509">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="510"><span>Rings als Echo: Wie viel negative Spannung verträgt V/OCT, und wie lang wird die Verzögerung?</span></label> <a class="pr-go" href="#pr-510" aria-label="zur Stelle 510">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-elements">MOD-Elements</a> Elements (Tunefish)</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="511"><span>Elements SPACE: Bei wie viel Volt friert der interne Hall ein?</span></label> <a class="pr-go" href="#pr-511" aria-label="zur Stelle 511">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="512"><span>Elements-Nachbau: Schaltet der PLAY-Handgriff die Saiten-Modelle und die Ominous Voice?</span></label> <a class="pr-go" href="#pr-512" aria-label="zur Stelle 512">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-skies">MOD-Skies</a> Behringer Skies (nur falls er zurückkommt)</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="513"><span>Skies, Looping Delay mit POSITION ganz links: Wie sauber klingt er als reines Effektgerät?</span></label> <a class="pr-go" href="#pr-513" aria-label="zur Stelle 513">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="514"><span>Skies mit zwei Monosignalen: Hört man die eine Seite auf der anderen?</span></label> <a class="pr-go" href="#pr-514" aria-label="zur Stelle 514">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#mp-mesa">MOD-MESA</a> 4ms &amp; Valley MESA</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="495"><span>MESA PRE-DELAY: längste Vorverzögerung 500 ms oder eine Sekunde.</span></label> <a class="pr-go" href="#pr-495" aria-label="zur Stelle 495">↗&nbsp;Stelle</a></li>

@@ -36,6 +36,7 @@
 <tr><td class="mono"><a class="xref" href="#pw-bb-17">PW-BB-17</a></td><td>Generativer Zwei-Stimmen-Patch aus Grundbausteinen</td><td>Drei Bewegungen in drei Tempi, ein Pluck wandert zwischen zwei Stimmen</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-18">PW-BB-18</a></td><td>Live-Jam-Techno mit zwei Schaltern</td><td>Vier Rollen, ein gemeinsamer DJ-Filter; gespielt wird mit Schaltern</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-19">PW-BB-19</a></td><td>Rings in den Granular, offen und versteckt</td><td>Der Beads hält fest, was vom Anschlag übrig bleibt</td></tr>
+<tr><td class="mono"><a class="xref" href="#pw-bb-20">PW-BB-20</a></td><td>Der Drone, der auf Klopfen hört</td><td>Immer eingefroren, nur Deine Hand lässt neues Material herein</td></tr>
 </tbody></table></div>
 
 <article class="sample" id="kwp-02">
@@ -2302,6 +2303,51 @@
 </div>
 <p class="refs-line">Verweise: <a class="xref" href="#lw-rings">B2-B-04</a> · <a class="xref" href="#lab-04">PW-LBE-04</a> · <a class="xref" href="#pw-bb-14">PW-BB-14</a> · <a class="xref" href="#mp-rings">MOD-Rings</a> · <a class="xref" href="#mp-beads">MOD-Beads</a></p>
 <p class="aus">Herkunft: Add-on <a href="#ao-a7">„Live-Jam und West Coast“</a>, nach The Unperson, Stazma, Nero Di Seppia und anderen. Aus demselben Zusammenhang: <a href="#pw-bb-18">PW-BB-18</a> · <a href="#pw-kl-08">PW-KL-08</a> · <a href="#lw-wellen">B1-02</a> · <a href="#lw-dichte">B1-07</a> · <a href="#lw-hall">B1-08</a> · <a href="#lw-morph">B2-A-03</a> · <a href="#lw-west">B2-B-02</a> · <a href="#lw-rings">B2-B-04</a> · <a href="#lw-schalter">B2-D-03</a> · <a href="#lw-jam">B3-02</a> · <a href="#lw-mikro">B3-03</a> · <a href="#lw-berlin">B3-05</a>.</p>
+{{BACK}}
+</article>
+
+<article class="sample" id="pw-bb-20">
+<span class="sid">PW-BB-20 · Brot und Butter · Stimmen und Flächen</span>
+<h3>Der Drone, der auf Klopfen hört</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #53 · seit 26.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Leafcutter John, Comparative Irrelevance und Cinematic Laboratory; Umkehrung und Startwerte vom Buch</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Der Granular-Prozessor ist immer eingefroren. Nur solange Du auf den Ears klopfst oder kratzt, taut er auf und nimmt neues Material an. Lässt Du los, steht der Klang wieder. Rings dahinter gibt dem Geräusch eine Tonhöhe.</dd>
+<dt>Unterschied</dt><dd>In <a class="xref" href="#pw-bb-19">PW-BB-19</a> schlägt Rings an und der Granular hält fest. Hier ist die Reihenfolge umgedreht, und die Hand steuert das Einfrieren.</dd>
+</dl></div>
+<h4 id="p-pwbb20">Patch</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Beads</b>: Skies mit denselben Kabeln · <b>Rings</b>: Elements, zweiter Audioeingang · <b>Attenuverter</b>: Inverter der Dual Logic</p>
+<ol class="cables">
+<li><span class="n audio">1</span><div class="r"><div class="route">Ears <span class="jack">OUT</span> → Beads <span class="jack">IN L</span></div><div class="why">Verstärkung so, dass Kratzen die rote LED gerade nicht auslöst.</div></div></li>
+<li><span class="n gate">2</span><div class="r"><div class="route">Ears <span class="jack">GATE</span> → Attenuverter 1 <span class="jack">IN A</span></div></div></li>
+<li><span class="n gate">3</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → Beads <span class="jack">FREEZE</span></div><div class="why">ATTEN ganz links dreht um, OFFSET rechts hebt an: in Ruhe hoch, beim Klopfen unter null. Reicht der OFFSET, um FREEZE zu halten? <span class="tag tag-p" id="pr-515">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">4</span><div class="r"><div class="route">Beads <span class="jack">OUT L</span> → Rings <span class="jack">IN</span></div><div class="why">Rings hat am Eingang eine Rauschsperre. <span class="tag tag-h">Hersteller</span> Ob sie eine leise Wolke verschluckt: <span class="tag tag-p" id="pr-517">am Gerät prüfen</span></div></div></li>
+<li><span class="n audio">5</span><div class="r"><div class="route">Rings <span class="jack">ODD</span> → Passivfader → L6 <span class="jack">K1</span> · <span class="jack">EVEN</span> → <span class="jack">K2</span></div><div class="why"><span class="jack">STRUM</span> bleibt frei.</div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ol>
+<li><b>Ziel: FREEZE leuchtet in Ruhe und erlischt beim Klopfen.</b> ATTEN 7 Uhr, OFFSET von 12 Uhr langsam nach rechts, bis das Licht angeht. Dann ein kleines Stück weiter.</li>
+<li><b>Ziel: ein stehender Klang ohne erkennbare Schleife.</b> Beads SIZE 2 Uhr, DENSITY 2 Uhr, SHAPE 2 Uhr, DRY/WET 5 Uhr, FEEDBACK und REVERB 7 Uhr.</li>
+<li><b>Ziel: Tonhöhe ohne Pfeifen.</b> Rings Modal, eine Stimme, STRUCTURE 10 Uhr, BRIGHTNESS 10 Uhr, DAMPING 2 Uhr, POSITION 12 Uhr.</li>
+<li>Den Puffer füllen: zehn Sekunden kratzen und reiben. Einzelne Klopfer reichen am Anfang nicht, der Puffer ist noch leer.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt</b> Hände weg: Der Ton steht. Mit dem Fingernagel kratzen: Er bekommt eine neue Farbe und bleibt danach so. Zieh Kabel 3, und der Klang läuft nach wenigen Sekunden leer.</div>
+<h4>Varianten</h4>
+<ol>
+<li><b>Bewegung ohne Hände.</b> øchd, langsamer Ausgang → Beads <span class="jack">TIME</span>, kleiner Hub. Die Wolke wandert durch den eingefrorenen Puffer.</li>
+<li><b>Melodie.</b> Eine ruhige Sequenz → Rings <span class="jack">V/OCT</span>. Das Geräusch bleibt, der Grundton wandert.</li>
+</ol>
+<div class="fault">
+<details><summary>Es friert nie ein</summary><ol>
+<li>OFFSET steht auf 12 Uhr oder links davon: umgedreht liegt das Gate dann nie über null.</li>
+<li>Die Ears melden dauernd ein Gate. Verstärkung zurück, bis ihre orange LED in Ruhe aus ist.</li>
+</ol></details>
+<details><summary>Klopfen kommt nicht an</summary><ol>
+<li>Das Gate öffnet erst, wenn der Schlag schon klingt; sein Anfang fehlt. Kratzen statt klopfen. Wie viel fehlt und ob ein Jumper der Ears das Gate länger hält: <span class="tag tag-p" id="pr-516">am Gerät prüfen</span></li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#mp-ears">MOD-Ears</a> · <a class="xref" href="#mp-beads">MOD-Beads</a> · <a class="xref" href="#mp-rings">MOD-Rings</a> · <a class="xref" href="#lab-04">PW-LBE-04</a> · <a class="xref" href="#lme-02">PW-LME-02</a></p>
 {{BACK}}
 </article>
 </section>
