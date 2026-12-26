@@ -1,8 +1,8 @@
 <section class="part" id="teil6">
 <div class="part-h"><span class="pn">Anhang B</span><h2>Prüfliste · alle offenen Marken am Pult</h2></div>
 {{READER}}
-<p>Hier stehen alle 506 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
-<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 506 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
+<p>Hier stehen alle 516 Stellen, die im Buch mit <span class="tag tag-p">am Gerät prüfen</span> markiert sind, geordnet nach Kapitel, Seite und Karte. Jeder Eintrag zeigt den Satz oder die Tabellenzeile, in der die Marke steht; „↗&nbsp;Stelle“ springt genau dorthin. Wer am Pult eine Frage geklärt hat, hakt sie hier ab. Die Haken bleiben in diesem Browser gespeichert, das Buch selbst ändert sich dadurch nicht: Bestätigtes wandert mit der nächsten Fassung als <span class="tag tag-ok">verifiziert</span> in den Text.</p>
+<div class="pr-bar" id="prBar"><span class="rs" id="prCount" aria-live="polite">0 von 516 abgehakt</span> <label><input type="checkbox" id="prHide"> Abgehakte ausblenden</label> <button type="button" class="btn" id="prReset">Haken zurücksetzen</button> <button type="button" class="btn" id="prText">Offene als Text</button></div>
 <pre class="kwp-code" id="prOut" hidden></pre>
 <h4 class="pr-h"><a href="#k1">B1-01</a> Grundlagen und Signalwege · die erste Stimme</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="1"><span>Der CatSynth-Mixer ist aktiv, aber wie stark er pro Kanal abschwächt, ist nicht dokumentiert. Halbe Stellung ist ein vorsichtiger Start gegen die 20-Vpp-Spitzen. Häng den ZeroScope an den Mixer-Ausgang: Bleiben die Spitzen unter ±5 V, ist alles im grünen Bereich.</span></label> <a class="pr-go" href="#pr-1" aria-label="zur Stelle 1">↗&nbsp;Stelle</a></li>
@@ -569,6 +569,28 @@
 <h4 class="pr-h"><a href="#mp-elements">MOD-Elements</a> Elements (Tunefish)</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="511"><span>Elements SPACE: Bei wie viel Volt friert der interne Hall ein?</span></label> <a class="pr-go" href="#pr-511" aria-label="zur Stelle 511">↗&nbsp;Stelle</a></li>
 <li><label><input type="checkbox" data-pr="512"><span>Elements-Nachbau: Schaltet der PLAY-Handgriff die Saiten-Modelle und die Ominous Voice?</span></label> <a class="pr-go" href="#pr-512" aria-label="zur Stelle 512">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-281t">MOD-281t</a> Tiptop Audio Buchla 281t</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="518"><span>281t OR-Regler: Schwächt er Kanal B oder Kanal A, und kommt der andere voll durch?</span></label> <a class="pr-go" href="#pr-518" aria-label="zur Stelle 518">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="519"><span>281t ATTACK CV und DECAY CV: Wirkt auch negative Spannung, und biegt die Rückführung die Kurve wie gerechnet?</span></label> <a class="pr-go" href="#pr-519" aria-label="zur Stelle 519">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="520"><span>281t CYCLE: Ab wie viel Volt läuft der Loop, und endet der letzte Durchlauf vollständig?</span></label> <a class="pr-go" href="#pr-520" aria-label="zur Stelle 520">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-258t">MOD-258t</a> Tiptop Audio Buchla 258t</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="521"><span>258t PROCESSING: Nimmt der Eingang Audiofrequenz an, und wie tief geht die exponentielle FM?</span></label> <a class="pr-go" href="#pr-521" aria-label="zur Stelle 521">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-cali">MOD-Cali</a> Dannysound Cali</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="522"><span>Cali: Panelnamen aller Buchsen; verträgt Wave-Shape CV den PULSE OUT direkt?</span></label> <a class="pr-go" href="#pr-522" aria-label="zur Stelle 522">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="523"><span>Big-O F.IN → FOLD mit einem LFO von einem Takt: Kommt die langsame Spannung durch (ZeroScope)?</span></label> <a class="pr-go" href="#pr-523" aria-label="zur Stelle 523">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-big-o">MOD-Big-O</a> Cre8audio Capt’n Big-O</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="524"><span>Big-O: Aufschrift von Drive-Eingang, Drive-Ausgang, Sync und PWM; genügt der PULSE OUT des 281t als Sync?</span></label> <a class="pr-go" href="#pr-524" aria-label="zur Stelle 524">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-serra">MOD-SERRA</a> NANO SERRA</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="525"><span>SERRA in Norm: Welche CV-Buchse steuert alle Phasen, und verlängert positive Spannung?</span></label> <a class="pr-go" href="#pr-525" aria-label="zur Stelle 525">↗&nbsp;Stelle</a></li>
+</ol>
+<h4 class="pr-h"><a href="#mp-dplpg">MOD-DPLPG</a> Meng Qi DPLPG</h4><ol class="pruef">
+<li><label><input type="checkbox" data-pr="526"><span>DPLPG mit stehender Spannung: Reicht der OFFSET des Attenuverters, und wie weich öffnet es bis 10 V?</span></label> <a class="pr-go" href="#pr-526" aria-label="zur Stelle 526">↗&nbsp;Stelle</a></li>
+<li><label><input type="checkbox" data-pr="527"><span>DPLPG: Lässt es Gleichspannung von IN nach OUT durch, und mit welchem Verlust?</span></label> <a class="pr-go" href="#pr-527" aria-label="zur Stelle 527">↗&nbsp;Stelle</a></li>
 </ol>
 <h4 class="pr-h"><a href="#mp-skies">MOD-Skies</a> Behringer Skies (nur falls er zurückkommt)</h4><ol class="pruef">
 <li><label><input type="checkbox" data-pr="513"><span>Skies, Looping Delay mit POSITION ganz links: Wie sauber klingt er als reines Effektgerät?</span></label> <a class="pr-go" href="#pr-513" aria-label="zur Stelle 513">↗&nbsp;Stelle</a></li>
