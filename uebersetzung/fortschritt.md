@@ -197,6 +197,11 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - Antworten von xof vom 25.12.2026, deutsch und englisch: PW-BB-01 mit Elements stereo (OUT L und OUT R, neue Kabel 58, 60 bis 63), zweiter Volts-Expander als dritte Rolle (Kabel 59, Marke 494), zwei Varianten (OTF spielt die Melodie, Rings statt Elements); PW-BB-03 Variante 5 im Ausbau mit PITCH nur auf Schritt 2; Beads „kommt bald“. Damit ist „drei Rollen“ auch im Englischen “three roles”.
 - `pp_stp01_groove` und `pp_stp01_lpg` in `figs8.py` neu gezeichnet. Nächste freie Marke: pr-495.
 
+## Fassung 3.29 bis 3.34: Nachgezogen
+
+- 26.12.2026, in einem Zug: rund 25.000 Wörter in zwölf Teilen (neu dabei: `mesa`), danach 0 Zeilen offen. 1949 IDs in beiden Fassungen gleich, keine toten #-Links, keine doppelten IDs.
+- Neue Festlegungen: „Übergreifende Konzepte“ → “Overarching concepts”, „Vertiefung je Modul“ → “More by module”, „Weiter am Modul“ → “More on the module”, „Nach <Name>“ (Video-Quelle) → “After <Name>”, „Worauf es ankommt“ → “What matters”, „Umdrehen“ (Spannung) → “invert”, „Handgriff“ (Tastenkombination) → “button combination”, „knapp vor dem Heulen“ → “just short of howling”.
+
 ## Offene Punkte
 
 - Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
