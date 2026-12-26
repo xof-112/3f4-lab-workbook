@@ -1,4 +1,4 @@
-# Band 0 als eigenes Dateipaar (python3 build_band0.py): export/3f4-band-0.html und export/3f4-band-0-en.html.
+# Historybook (Band 0) als eigenes Dateipaar (python3 build_band0.py): export/3f4-historybook.html und export/3f4-historybook-en.html.
 # Texte: band0.html (deutsch) und band0-en.html (englisch), beide direkt bearbeiten und gleich halten. Zeitstrahl: band0_zeit.py.
 # Verweise auf Karten und Module führen ins Workbook derselben Sprache; build.py kennt Band 0 nicht.
 import os, re, sys, band0_zeit as z
@@ -15,14 +15,14 @@ CSS = """<style>
 .plan tr,.pult tr{border-bottom:1px solid var(--line);padding:10px 0}.plan td,.pult td{border:0!important;padding:2px 0}}
 </style>"""
 T = {
- "de": dict(quelle="band0.html", datei="3f4-band-0.html", andere="3f4-band-0-en.html", buch="3f4-lab-workbook.html", ids="3f4-lab-workbook.html",
-   titel="Band 0 · 3F4-Lab Workbook", inhalt="Inhalt", grp="Band 0", h1="Band 0", werk="Zum Lab-Workbook ↗",
-   nav=["Einstieg", "Die dreizehn Stationen", "Zeitstrahl"], eyebrow=f"Begleitband zum 3F4-Lab Workbook · Fassung {FASSUNG} · 26. Dezember 2026",
+ "de": dict(quelle="band0.html", datei="3f4-historybook.html", andere="3f4-historybook-en.html", buch="3f4-lab-workbook.html", ids="3f4-lab-workbook.html",
+   titel="Historybook Band 0 · 3F4-Lab", inhalt="Inhalt", grp="Historybook", h1="Historybook Band 0", werk="Zum Lab-Workbook ↗",
+   nav=["Einstieg", "Die dreizehn Stationen", "Zeitstrahl"], eyebrow=f"Begleitheft zum 3F4-Lab Workbook · Fassung {FASSUNG} · 26. Dezember 2026",
    lede="Die Geschichte des modularen Synthesizers, erzählt an den Modulen im Pult: ein Zeitstrahl und dreizehn Stationen. Verweise auf Karten und Module öffnen das",
    suche="Die Geschichte des modularen Synthesizers in dreizehn Stationen: Moog, Buchla, Serge, Berliner Schule, Doepfer, Mutable Instruments, Selbstbau, Superbooth, Behringer.",
    knopf='hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>'),
- "en": dict(quelle="band0-en.html", datei="3f4-band-0-en.html", andere="3f4-band-0.html", buch="3f4-lab-workbook-en.html", ids="docs/en/index.html",
-   titel="Volume 0 · 3F4 Lab Workbook", inhalt="Contents", grp="Volume 0", h1="Volume 0", werk="To the Lab Workbook ↗",
+ "en": dict(quelle="band0-en.html", datei="3f4-historybook-en.html", andere="3f4-historybook.html", buch="3f4-lab-workbook-en.html", ids="docs/en/index.html",
+   titel="History Book Volume 0 · 3F4 Lab", inhalt="Contents", grp="History Book", h1="History Book Volume 0", werk="To the Lab Workbook ↗",
    nav=["Introduction", "The thirteen stations", "Timeline"], eyebrow=f"Companion to the 3F4 Lab Workbook · Version {FASSUNG} · December 26, 2026",
    lede="The history of the modular synthesizer, told through the modules in the rack: a timeline and thirteen stations. Links to cards and modules open the",
    suche="The history of the modular synthesizer in thirteen stations: Moog, Buchla, Serge, Berlin School, Doepfer, Mutable Instruments, DIY, Superbooth, Behringer.",
