@@ -1,0 +1,156 @@
+<!-- ======================= ANHANG E · DAW 2 EURORACK ======================= -->
+<section class="part" id="daw">
+<div class="part-h"><span class="pn">Anhang E</span><h2>DAW 2 Eurorack · von Ableton Live ans Pult</h2></div>
+{{READER}}
+<p>In der DAW legst Du ein Stück an. Am Eurorack baust Du ein Instrument und spielst es. Wer von Live kommt, weiß über Musik und Klang längst genug. Neu ist, wo die Arbeit anfängt und was am Ende davon übrig bleibt.</p>
+<div class="box-c"><dl class="goal">
+<dt>Für wen</dt><dd>Du kennst Clips, Szenen, Sends und Automation, aber am Rack weißt Du nicht, womit Du beginnen sollst.</dd>
+<dt>Vorher</dt><dd><a class="xref" href="#k1">B1-01</a>, damit Audio, CV, Gate und Trigger keine Fremdwörter sind.</dd>
+<dt>Ablauf</dt><dd>Zuerst die Brücke, dann ein Patch mit vier Stimmen, daran fünf Übungen. Wörterbuch und Denkfallen sind zum Nachschlagen.</dd>
+<dt>Prüfstatus</dt><dd>Angaben zu Live nach dem Handbuch zu Live 12 (<a class="xref" href="#daw-quellen">Quellen</a>). Der Patch ist <span class="st st-o">noch nicht gespielt</span>, Noten und Startwerte sind Vorschläge des Buchs.</dd>
+</dl></div>
+
+<h3 id="daw-bruecke">1 · Die Brücke: Du kennst das aus der Session-Ansicht</h3>
+<p>Live hat zwei Ansichten. Das Arrangement ist eine Zeitachse von links nach rechts. Die Session ist ein Baukasten: Jede Spur hält mehrere Clips bereit, von denen immer nur einer läuft, und eine Szene startet eine ganze Zeile auf einmal. Die Reihenfolge entsteht beim Spielen. Wer so arbeitet, denkt schon halb wie am Pult.</p>
+<figure>
+  <div class="sv">{{FIG:daw_session}}</div>
+  <figcaption><b>Dieselben vier Stimmen, zwei Arten zu spielen.</b> Links wechselst Du von einer fertigen Zeile zur nächsten. Rechts gibt es keine Zeilen, nur vier Stimmen, die Du lauter, heller oder dichter machst.</figcaption>
+</figure>
+<div class="tbl w"><table><thead><tr><th></th><th>Session-Ansicht</th><th>Pult</th></tr></thead><tbody>
+<tr><td>Gleich</td><td>Bausteine laufen im Kreis, Du kombinierst sie live.</td><td>Genauso.</td></tr>
+<tr><td>Wiederkehr</td><td>Ein Clip kommt jedes Mal so zurück, wie Du ihn abgelegt hast.</td><td>Noten kommen aus dem Sequencer genau zurück, der Klang nur ungefähr: Er hängt an Reglern.</td></tr>
+<tr><td>Vorrat</td><td>Zwanzig Clips pro Spur sind kein Problem.</td><td>Pro Stimme läuft ein Zustand. Der nächste entsteht aus ihm.</td></tr>
+<tr><td>Wechsel</td><td>Die Startquantisierung wartet für Dich auf den Takt.</td><td>Ein Mute am L6 schaltet sofort. Die Eins triffst Du selbst.</td></tr>
+</tbody></table></div>
+<p><b>Der eigentliche Schritt:</b> In der Session wechselst Du <b>zwischen</b> Bausteinen. Am Pult veränderst Du <b>einen</b> Baustein so lange, bis er ein anderer geworden ist.</p>
+
+<h3 id="daw-patch">2 · Der Patch: vier Clips, vier Stimmen</h3>
+<p>Bau zuerst in Live eine kleine Session: vier Spuren mit je einem Clip von einem Takt, 110 BPM, a-Moll. Nimm einfache Klänge, es geht um die Rollen. Danach steckst Du dieselben vier Clips als Stimmen.</p>
+<div class="tbl w"><table><thead><tr><th>Rolle</th><th>Steps von 16</th><th>Am Pult</th></tr></thead><tbody>
+<tr><td>Drums</td><td>Kick 1, 5, 9, 13 · Hi-Hat 3, 7, 11, 15</td><td>Blck_Noir</td></tr>
+<tr><td>Bass</td><td>1 = A · 4 = A · 7 = C · 11 = G</td><td>258t durch das DPLPG</td></tr>
+<tr><td>Fläche</td><td>ein liegendes A</td><td>Cali durch den SEM</td></tr>
+<tr><td>Motiv</td><td>1 = E · 5 = G · 8 = A · 11 = D</td><td>Rings</td></tr>
+</tbody></table></div>
+<div class="stages" role="group" aria-label="Ausbaustufe anzeigen" data-for="ppdaw">
+  <button type="button" data-stage="V" aria-pressed="true">Vier Stimmen</button>
+  <button type="button" data-stage="B" aria-pressed="false">mit Bewegung</button>
+</div>
+<figure id="ppdaw">
+<div class="sv">{{FIG:pp_daw}}</div>
+<div class="legend"><span><i style="background:var(--audio)"></i>Audio</span><span><i style="background:var(--cv)"></i>CV</span><span><i style="background:var(--gate)"></i>Gate</span><span><i style="background:var(--trig)"></i>Trigger</span><span>○ Eingang · ● Ausgang</span></div>
+<figcaption><b>Vier Quellen, vier Kanäle am L6.</b> Jede Stimme lässt sich einzeln wegnehmen. „Mit Bewegung“ zeigt Kabel 14 aus Übung 3.</figcaption>
+</figure>
+<h4 id="p-daw">Aufbau</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>Programm</b>: Leo Leo, OTF · <b>Blck_Noir</b>: Samples II · <b>258t, Cali</b>: Big-O · <b>281t</b>: Volcan, NANO SERRA · <b>SEM</b>: A-124 Wasp, SURGES · <b>Rings</b>: Elements · <b>øchd</b>: FOUR LFO, Egressus · mehr in <a class="xref" href="#fsm">Funktion statt Modul</a></p>
+<ol class="cables">
+<li><span class="n zero">0</span><div class="r"><div class="route">Vorbereitung · alle Passivfader zu · Programm auf 110 BPM, vier Spuren mit Länge 16 nach der Tabelle oben · 281t Kanal 1 auf Attack/Decay · Cali auf das tiefe A gestimmt</div></div></li>
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">DRUM 1</span> → Blck_Noir, Bassdrum-Trigger</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Programm <span class="jack">DRUM 2</span> → Blck_Noir, Closed-Hi-Hat-Trigger</div></div></li>
+<li><span class="n audio">3</span><div class="r"><div class="route">Blck_Noir <span class="jack">STEREO OUT</span> → Passivfader → L6 <span class="jack">K5</span></div><div class="why">Stimme 1, die Drums.</div></div></li>
+<li><span class="n cv">4</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 PITCH</span> → 258t OSC 1 <span class="jack">1V/OCT</span></div></div></li>
+<li><span class="n gate">5</span><div class="r"><div class="route">Programm <span class="jack">SEQ.1 GATE</span> → 281t <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n cv">6</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div><div class="why">Die 10 V des 281t öffnen das passive LPG sicher. <span class="tag tag-h">Hersteller</span></div></div></li>
+<li><span class="n audio">7</span><div class="r"><div class="route">258t OSC 1 <span class="jack">OUT</span> → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">8</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → Passivfader → L6 <span class="jack">K3</span></div><div class="why">Stimme 2, der Bass.</div></div></li>
+<li><span class="n audio">9</span><div class="r"><div class="route">Cali <span class="jack">OUT</span> → A-106-5 <span class="jack">AUDIO IN</span></div><div class="why">Kein Gate, keine Hüllkurve: Die Fläche klingt, sobald das Rack an ist.</div></div></li>
+<li><span class="n audio">10</span><div class="r"><div class="route">A-106-5 <span class="jack">MIX-OUT</span> → Passivfader → L6 <span class="jack">K4</span></div><div class="why">Stimme 3, die Fläche.</div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">Programm <span class="jack">SEQ.2 PITCH</span> → Rings <span class="jack">V/OCT</span></div></div></li>
+<li><span class="n gate">12</span><div class="r"><div class="route">Programm <span class="jack">SEQ.2 GATE</span> → Rings <span class="jack">STRUM</span></div><div class="why">An <span class="jack">IN</span> steckt nichts, Rings schlägt sich selbst an.</div></div></li>
+<li><span class="n audio">13</span><div class="r"><div class="route">Rings <span class="jack">ODD</span> → Passivfader → L6 <span class="jack">K6</span></div><div class="why">Stimme 4, das Motiv.</div></div></li>
+</ol>
+<h4>Startwerte (Vorschlag)</h4>
+<div class="tbl w"><table><thead><tr><th>Ziel</th><th>Regler</th><th>Richtwert</th></tr></thead><tbody>
+<tr><td>Der Bass ist kurz und rund</td><td>281t ATTACK · DECAY 1</td><td>7 Uhr · 10 Uhr</td></tr>
+<tr><td>Die Fläche liegt dunkel hinter allem</td><td>SEM CUTOFF · RESONANCE</td><td>10 Uhr · 10 Uhr</td></tr>
+<tr><td>Das Motiv klingt bis zum nächsten Ton aus</td><td>Rings DAMPING · BRIGHTNESS</td><td>1 Uhr · 11 Uhr</td></tr>
+<tr><td>Vier Stimmen, keine sticht heraus</td><td>Passivfader einpegeln, dann LEVEL am L6</td><td>wie in <a class="xref" href="#k10-pegel">B1-10</a></td></tr>
+</tbody></table></div>
+<div class="check"><b>Kontrollpunkt</b> Zieh die Kanäle einzeln auf. K4 brummt durchgehend, auch wenn das Programm steht. K3, K5 und K6 laufen im selben Takt. Stimm 258t und Rings bei laufender Sequenz auf den Cali: Auf Step 1 des Bass-Musters soll fast keine Schwebung mehr zu hören sein.</div>
+
+<h3 id="daw-uebungen">3 · Fünf Übungen</h3>
+<p>Jede Übung ersetzt eine Gewohnheit aus der DAW durch einen Griff am Pult. Mach sie an verschiedenen Tagen und lass den Patch dazwischen stecken.</p>
+
+<h4 id="daw-u1">Übung 1 · Szenen ohne Szenentaste</h4>
+<p><b>In Live:</b> Leg vier Szenen an wie in der Grafik oben und spiel sie zwei Minuten lang durch. <b>Am Pult:</b> Spiel denselben Ablauf nur mit den Mutes und LEVEL am L6. Aus der Szene werden zwei oder drei Griffe nacheinander, und genau darin liegt der Unterschied: Kommt der Bass einen Takt nach der Kick, ist das schon ein Übergang.</p>
+<p><b>Hör hin:</b> Welcher Wechsel klingt besser, weil er nicht auf einen Schlag passiert?</p>
+
+<h4 id="daw-u2">Übung 2 · Fünf Minuten, keine neue Note</h4>
+<p>Du fasst das Programm nicht an. Pro Minute gibt es einen Griff, den Du langsam ausfährst.</p>
+<div class="tbl w"><table><thead><tr><th>Minute</th><th>Zu hören</th><th>Dein Griff</th></tr></thead><tbody>
+<tr><td>1</td><td>Fläche, das Motiv leise dahinter</td><td>SEM CUTOFF von 9 bis 12 Uhr</td></tr>
+<tr><td>2</td><td>dazu die Drums</td><td>LEVEL K5 über acht Takte auf</td></tr>
+<tr><td>3</td><td>dazu der Bass</td><td>K3 frei auf die Eins, danach DECAY am 281t länger</td></tr>
+<tr><td>4</td><td>alles</td><td>nur Rings: BRIGHTNESS auf, am Ende zurück</td></tr>
+<tr><td>5</td><td>erst der Bass weg, dann die Drums</td><td>zwei Mutes, danach bleibt die Fläche stehen</td></tr>
+</tbody></table></div>
+<p><b>Hör hin:</b> Ab wann willst Du etwas Neues programmieren? Bleib dann noch eine Minute beim selben Griff. Mehr zu Fahrt, Sprung, Pendeln und Halten steht in <a class="xref" href="#k10-regler">B1-10</a>.</p>
+
+<h4 id="daw-u3">Übung 3 · Eine Automation wird ein Kabel</h4>
+<p><b>In Live:</b> Zeichne acht Takte Filterfahrt auf die Fläche. <b>Am Pult</b> kommt ein Kabel dazu:</p>
+<ol class="cables">
+<li><span class="n cv">14</span><div class="r"><div class="route">øchd Ausgang 8 → A-106-5 <span class="jack">CV2 IN</span></div><div class="why">Polarizer an CV2 zuerst auf 12 Uhr, dann langsam nach rechts. Ausgang 8 ist der langsamste.</div></div></li>
+</ol>
+<p>Die gezeichnete Kurve beginnt nach acht Takten von vorn. Der øchd weiß nichts vom Takt und steht bei jeder Wiederholung an einer anderen Stelle. Willst Du die Fahrt im Takt, nimm eine Hüllkurve; willst Du sie an einer bestimmten Stelle, nimm die Hand. Die Auswahl steht in <a class="xref" href="#k5">B1-05</a>.</p>
+<p><b>Hör hin:</b> Vermisst Du die genaue Kurve, oder nur das Gefühl, sie im Griff zu haben?</p>
+
+<h4 id="daw-u4">Übung 4 · Zwei Längen</h4>
+<p>Stell SEQ.2 am Programm auf Länge 12, SEQ.1 bleibt auf 16. Der Griff steht im <a class="xref" href="#wprogramm-live">Porträt des Programm</a>. Das Motiv verschiebt sich nun gegen den Bass, und erst nach 48 Steps, also drei Takten, beginnen beide wieder gemeinsam. Aus zwei kurzen Loops ist ein längerer geworden, ohne eine neue Note.</p>
+<p>In Live geht das ebenso, denn jeder Clip hat seine eigene Loop-Länge. Am Pult ist es oft der erste Griff statt der letzte, weil Du keine zwanzig Varianten ablegen kannst. Weiter mit <a class="xref" href="#b2-d04">B2-D-04</a>.</p>
+
+<h4 id="daw-u5">Übung 5 · Aufnehmen, dann schneiden</h4>
+<ol>
+<li>Spiel Übung 2 noch einmal und nimm sie mit dem L6 mehrspurig auf (<a class="xref" href="#k10-l6">B1-10, Aufnahme</a>).</li>
+<li>Schalte in Live <b>Auto-Warp Long Samples</b> aus, bevor Du die Spuren importierst. Es ist ab Werk an. <span class="tag tag-h">Hersteller</span> Ohne Warp laufen die Dateien in ihrem Originaltempo und bleiben untereinander synchron. Der ganze Ablauf steht im <a class="xref" href="#k10-export">Mehrspur-Export</a>.</li>
+<li>Such die acht besten Takte, nicht die acht fehlerfreien.</li>
+<li>Mach daraus Clips und zieh sie in die Session-Ansicht. Jetzt darf Warp wieder an sein, damit sie Lives Tempo folgen.</li>
+</ol>
+<p>Damit schließt sich der Kreis: Das Rack liefert Material, das Dir am Bildschirm nicht eingefallen wäre, und Live macht das, was es am besten kann.</p>
+
+<h3 id="daw-zeit">4 · Und die Zeitachse?</h3>
+<p>Das Arrangement zeigt Dir das ganze Stück auf einmal. Am Pult gibt es diesen Blick von oben nicht. Die Form steckt an drei anderen Orten:</p>
+<ul>
+<li><b>In Zählern.</b> Eine Spur im Programm zählt acht Takte und kündigt den Wechsel an: <a class="xref" href="#p-9a">Patch 9A</a>.</li>
+<li><b>In einem Reglerplan.</b> Matrix und Muxlicer springen von Teil zu Teil. Das ist die Szenenliste des Pults: <a class="xref" href="#p-9b">Patch 9B</a>. Ist der Muxlicer vergeben, trägt der Song-Modus im Programm die Form (<a class="xref" href="#k9-programm">B1-09</a>).</li>
+<li><b>Auf einem Zettel.</b> Sechs Zeilen mit Teil, Griff und Zeichen reichen für ein ganzes Stück: <a class="xref" href="#k10-set">Griffplan</a>.</li>
+</ul>
+<p>Fang mit dem Zettel an. Wenn Du ein festes Arrangement brauchst, in dem jede Stelle sitzt, dann bau es in Live aus Deinen Aufnahmen. Auch das ist eine gute Entscheidung.</p>
+
+<h3 id="daw-woerter">5 · Wörterbuch Live – Pult</h3>
+<div class="tbl w"><table><thead><tr><th>In Live</th><th>Am Pult</th><th>Was anders ist</th><th>Mehr</th></tr></thead><tbody>
+<tr><td>Spur mit Instrument</td><td>Stimme aus Oszillator, Filter und VCA</td><td>Jedes Modul gibt es nur so oft, wie es eingebaut ist.</td><td style="white-space:nowrap"><a class="xref" href="#k2">B1-02</a></td></tr>
+<tr><td>MIDI-Clip</td><td>Sequenz im Programm oder Leo Leo</td><td>Tonhöhe und Gate sind zwei Kabel und dürfen getrennte Wege gehen.</td><td style="white-space:nowrap"><a class="xref" href="#k6">B1-06</a></td></tr>
+<tr><td>Szene</td><td>Mutes, L6-Szene oder ein Song-Schritt im Programm</td><td>Die L6-Szene speichert die Mischung, nicht den Klang.</td><td style="white-space:nowrap"><a class="xref" href="#k10-mutes">B1-10</a></td></tr>
+<tr><td>Follow Action, Chance</td><td>Step Condition, µTuring, Chaos</td><td>Der Zufall trifft auch Klang und Pegel, wenn Du ihn dorthin steckst.</td><td style="white-space:nowrap"><a class="xref" href="#b2-c03">B2-C-03</a></td></tr>
+<tr><td>Automation</td><td>Hüllkurve, LFO oder Hand</td><td>Eine Kurve entsteht jedes Mal neu.</td><td style="white-space:nowrap"><a class="xref" href="#k5">B1-05</a></td></tr>
+<tr><td>Clip-Hüllkurve mit eigener Länge</td><td>zweite Sequenz oder LFO am CV-Eingang</td><td>Derselbe Gedanke, nur mit Kabel.</td><td style="white-space:nowrap"><a class="xref" href="#b2-c04">B2-C-04</a></td></tr>
+<tr><td>Macro im Rack</td><td>eine Spannung, ein Mult, mehrere Attenuverter</td><td>Jedes Ziel bekommt seine eigene Stärke und Richtung.</td><td style="white-space:nowrap"><a class="xref" href="#p-5c">Patch 5C</a></td></tr>
+<tr><td>Return-Spur</td><td>Send am L6 oder VCA vor dem Hall</td><td>Der Weg in den Hall lässt sich selbst spielen.</td><td style="white-space:nowrap"><a class="xref" href="#p-8a">Patch 8A</a></td></tr>
+<tr><td>Sidechain</td><td>Hüllkurve auf den VCA</td><td>Du baust das Ducken, statt es einzuschalten.</td><td style="white-space:nowrap"><a class="xref" href="#stp-02">PW-BB-02</a></td></tr>
+<tr><td>Preset, Set speichern</td><td>Patchkarte, Foto, Aufnahme</td><td>Sequenzen und L6-Szenen lassen sich speichern, Regler und Kabel nicht.</td><td style="white-space:nowrap"><a class="xref" href="#k10-doku">B1-10</a></td></tr>
+<tr><td>Rückgängig</td><td>gibt es nicht</td><td>Merk Dir die Stellung, bevor Du drehst.</td><td style="white-space:nowrap"><a class="xref" href="#k10-regler">B1-10</a></td></tr>
+</tbody></table></div>
+
+<h3 id="daw-fallen">6 · Denkfallen</h3>
+<div class="tbl w"><table><thead><tr><th>Du merkst</th><th>Dahinter steckt</th><th>Versuch stattdessen</th></tr></thead><tbody>
+<tr><td>Du planst die siebte Stimme, bevor die erste klingt.</td><td>In Live kostet eine Spur nichts.</td><td>Höchstens vier Stimmen. Eine neue erst, wenn eine alte geht.</td></tr>
+<tr><td>Du suchst die perfekte Einstellung und hörst nicht mehr zu.</td><td>Ein Preset ist irgendwann fertig, ein Patch nicht.</td><td>Zehn Minuten stecken, dann zehn Minuten nur spielen.</td></tr>
+<tr><td>Du willst jeden Wert steuern.</td><td>Automation kann alles festlegen.</td><td>Leg pro Patch eine Sache fest, die Du nicht kontrollierst.</td></tr>
+<tr><td>Du lässt den Patch wochenlang stehen, weil er gut war.</td><td>In Live geht nichts verloren.</td><td>Aufnehmen, Patchkarte ausfüllen, Kabel ziehen.</td></tr>
+<tr><td>Dir fehlt ständig genau ein Modul.</td><td>Ein Plug-in ist in einer Minute geladen.</td><td>Erst in <a class="xref" href="#fsm">Funktion statt Modul</a> nachsehen, was die Aufgabe schon kann.</td></tr>
+<tr><td>Es klingt nach acht Takten fertig, aber es ist kein Stück.</td><td>Der Loop ist die Stärke beider Welten und ihre Falle.</td><td>Etwas wegnehmen statt dazulegen, dann <a class="xref" href="#k9">B1-09</a>.</td></tr>
+</tbody></table></div>
+
+<h3 id="daw-beides">7 · Beides zusammen</h3>
+<p>Live bleibt stark, wo Du Übersicht, exakte Wiederholung, viele Spuren und späte Änderungen brauchst. Das Pult ist stark, wo Klang beim Anfassen entsteht. Du musst Dich nicht entscheiden, aber trenn die Rollen für den Anfang: <b>am Pult spielen, in Live schneiden.</b></p>
+<p>Später kann Live auch mitspielen. Eine MIDI-Clock über den µYarns bringt Rack und Rechner auf dasselbe Tempo (<a class="xref" href="#k7">B1-07</a>). Mit den CV Tools gibt Live sogar Steuerspannungen aus. Dafür brauchst Du Live Suite oder Standard mit Max for Live und ein DC-gekoppeltes Audio-Interface. <span class="tag tag-h">Hersteller</span> Ob der L6 dafür taugt, ist hier nicht geprüft.</p>
+
+<h3 id="daw-weiter">8 · Wie es weitergeht</h3>
+<ul>
+<li><b>Mehr Klang aus einer Stimme:</b> <a class="xref" href="#k2">B1-02</a>, dann <a class="xref" href="#k3">B1-03</a>.</li>
+<li><b>Eine Note trägt ein Stück:</b> <a class="xref" href="#pw-bb-16">PW-BB-16</a>. Die beste Kur gegen zu viele Spuren.</li>
+<li><b>Ein ganzer Jam mit Schaltern:</b> <a class="xref" href="#pw-bb-18">PW-BB-18</a>.</li>
+<li><b>Aus dem Jam wird eine Form:</b> <a class="xref" href="#k9">B1-09</a> und <a class="xref" href="#k10">B1-10</a>.</li>
+</ul>
+{{BACK}}
+</section>
