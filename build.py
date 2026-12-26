@@ -48,6 +48,15 @@ def kn(m):
 html = re.sub(r"\{\{KNOB:([\d.]+)\|([^|]*)\|([^|}]*)(?:\|(b))?\}\}", kn, html)
 html = html.replace("{{READER}}", tr(SNIPPETS["READER"])).replace("{{BACK}}", tr(SNIPPETS["BACK"]))
 html = html.replace("{{LANG}}", SWITCH[LANG])
+# Zahlen im Text ({{N:karten}}, {{N:bb}}, {{N:mp}}): beim Bauen aus den deutschen Quellen gezählt, nie von Hand eintragen
+SRC = "\n".join(open(p, encoding="utf-8").read() for p in ORDER)
+SRC = re.sub(r"\{\{INC:([\w.]+)\}\}", lambda m: open(m.group(1), encoding="utf-8").read(), SRC)
+COUNT = {
+    "karten": len(set(re.findall(r'pw-born">Karte #(\d+)', SRC))),            # alle Karten der Patch-Werkstatt
+    "bb": max(map(int, re.findall(r'class="sid">PW-BB-(\d+)', SRC))),          # letzte Karte in Brot und Butter
+    "mp": len(re.findall(r'<article class="sample" id="mp-', SRC)),            # Modulporträts samt Kurzporträts
+}
+html = re.sub(r"\{\{N:(\w+)\}\}", lambda m: str(COUNT[m.group(1)]), html)
 assert "{{" not in html, re.findall(r"\{\{[^}]*\}\}", html)
 if LANG != "de":
     # Englische (oder andere) Fassung: nur docs/<lang>/index.html, die deutsche Seite bleibt unberührt
@@ -59,7 +68,7 @@ if LANG != "de":
         + ALTERNATE + html + '\n</html>\n')
     open(f"docs/{LANG}/index.html", "w", encoding="utf-8").write(page)
     write_pair(page)
-    print(LANG, len(html))
+    print(LANG, len(html), COUNT)
     sys.exit(0)
 open("3f4-lab-workbook.html", "w", encoding="utf-8").write(html)
 # GitHub Pages (Ordner docs/): dieselbe Seite als vollständiges HTML-Dokument
@@ -71,4 +80,4 @@ page = (
 open("docs/index.html", "w", encoding="utf-8").write(page)
 write_pair(page)
 open("docs/.nojekyll", "w").close()
-print(len(html))
+print(len(html), COUNT)

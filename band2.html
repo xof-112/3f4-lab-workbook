@@ -983,7 +983,7 @@
 <h4>Funktionsprinzip</h4>
 <ul>
 <li><b>Kennlinie.</b> Ein <i>linearer</i> VCA setzt die Steuerspannung proportional in Verstärkung um; ein <i>exponentieller</i> in Dezibel, also so, wie das Ohr Lautstärke hört. Linear ist richtig für CV und für Hüllkurven, die schon gekrümmt sind; exponentiell für natürlich klingende Ausklänge aus geraden Kurven. Siehe <a class="xref" href="#k3">B1-03</a>, <a href="#k3-kurve">Abschnitt 4</a>.</li>
-<li><b>Quadranten.</b> Beide VCAs im Pult verstärken nur zwischen 0 und 1: Negative Steuerspannung schließt, sie dreht das Signal nicht um. Umdrehen ist Aufgabe des Attenuverters. Ein Ringmodulator ist ein VCA, der beide Vorzeichen verarbeitet; den gibt es im Pult nicht als eigenes Modul.</li>
+<li><b>Quadranten.</b> Beide VCAs im Pult verstärken nur zwischen 0 und 1: Negative Steuerspannung schließt, sie dreht das Signal nicht um. Umdrehen ist Aufgabe des Attenuverters. Ein Ringmodulator ist ein VCA, der beide Vorzeichen verarbeitet; im Pult macht das der XDR (<a class="xref" href="#b2-b06">B2-B-06</a>).</li>
 <li><b>Grundöffnung.</b> Hat ein VCA einen Pegelregler wie der FOUR PLAY, addiert sich die CV zu dieser Grundöffnung. Für eine Hüllkurve muss die Grundöffnung zu sein; für ein Tremolo steht sie halb offen, und die CV wackelt um diesen Punkt.</li>
 <li><b>LPG als VCA.</b> Ein Low Pass Gate ist ein VCA, der beim Schließen zugleich dunkler wird. Kein reiner Lautstärkeregler, aber oft der schönere.</li>
 </ul>
@@ -2029,7 +2029,7 @@
 <div class="tbl w"><table>
 <thead><tr><th>Größe</th><th>Wert</th></tr></thead>
 <tbody>
-<tr><td>Dauer</td><td>1 Takt = 240 ÷ BPM s. 8 Takte: 90 BPM 21,3 s · 120 BPM 16 s · 125 BPM 15,4 s · 140 BPM 13,7 s. 64 Takte bei 120 BPM 2:08, 128 Takte bei 125 BPM 4:06.</td></tr>
+<tr><td>Dauer</td><td>1 Takt (4/4) = 240 ÷ BPM s. 8 Takte: 90 BPM 21,3 s · 120 BPM 16 s · 125 BPM 15,4 s · 140 BPM 13,7 s. 64 Takte bei 120 BPM 2:08, 128 Takte bei 125 BPM 4:06.</td></tr>
 <tr><td>Programm-Spur</td><td>Takte = Steps × Division ÷ 16 (bei ÷ 6 am Clock-Eingang aus 24 PPQN). 8 Takte: 32 × 4 oder 64 × 2 · 16 Takte: 64 × 4 · 64 Takte: 64 × 16. Division 1–16, Länge bis 64, Änderung greift am ersten Step <span class="tag tag-h">Hersteller</span></td></tr>
 <tr><td>Programm Song</td><td>32 Songs × 12 Schritte, je Schritt eine Sequenz mit 1–16 Wiederholungen; 64 Sequenzplätze; ein überschriebener Platz ändert jeden Song, der ihn nutzt <span class="tag tag-h">Hersteller</span></td></tr>
 <tr><td>Programm Transpose</td><td>pro Seq-Spur über die Transpose-Tastatur (Kap. 19.02); Pitch-Regler Mono ±12; Oktave pro Keyboard, Sequenz, Step ±5; Tonart global, Skala pro Spur <span class="tag tag-h">Hersteller</span>. Per CV, MIDI oder Song-Schritt nicht beschrieben <span class="tag tag-p" id="pr-209">am Gerät prüfen</span></td></tr>
@@ -2532,7 +2532,7 @@
 <tr id="fsm-dplpg"><td>Lowpass-Gate</td><td><a href="#mp-dplpg">DPLPG</a></td><td>SEM + FOUR PLAY, Volcan an VCA und Cutoff</td><td>jedes LPG</td></tr>
 <tr id="fsm-fourplay"><td>VCA</td><td><a href="#mp-four-play">FOUR PLAY</a></td><td>A-130-8, DPLPG</td><td>jeder VCA</td></tr>
 <tr id="fsm-a1308"><td>lineare VCAs, Summen</td><td><a href="#mp-a-130-8">A-130-8</a></td><td>FOUR PLAY, DPLPG</td><td>jeder lineare VCA mit Mischbus</td></tr>
-<tr id="fsm-xdr"><td>Ringmodulation</td><td><a href="#mp-xdr">XDR</a></td><td>FOUR PLAY mit bipolarer CV</td><td>Doepfer A-114, jeder Ringmodulator</td></tr>
+<tr id="fsm-xdr"><td>Ringmodulation</td><td><a href="#mp-xdr">XDR</a></td><td>Bode (MIX OUT, MIXTURE auf 12 Uhr)</td><td>Doepfer A-114, jeder Ringmodulator</td></tr>
 <tr id="fsm-bode"><td>Frequenzschieber</td><td>Bode</td><td>XDR für Metall, disting NT (Frequency Shifter)</td><td>jeder Frequency Shifter</td></tr>
 <tr class="grp"><th colspan="4">Effekte</th></tr>
 <tr id="fsm-beads"><td>Granular, Delay, Freeze</td><td><a href="#mp-beads">Beads</a></td><td>disting NT Granulator, Morphor Echo als Delay</td><td>Mutable Clouds/Beads und Nachbauten</td></tr>
@@ -3778,7 +3778,7 @@
 <dt>Fundstellen</dt><dd>B1 <a href="#k2">02</a> <a href="#k5">05</a> <a href="#k7">07</a> <a href="#k8">08</a> · B2 <a href="#b2-b06">B-06</a> <a href="#b2-c03">C-03</a> <a href="#b2-e01">E-01</a></dd>
 <dt>Am Pult bestätigt</dt><dd><span class="muted">noch nichts eigens bestätigt</span></dd>
 <dt>Noch zu prüfen</dt><dd><ul><li>… Die Tiefe am Ziel stellst Du mit einem Attenuverter zwischen MIX OUT und SEM ein; der Schalter RANGE am XDR gilt nur für MIX CV. [prüfen] → <a class="xref" href="#b2-b06">B2-B-06</a> <a href="#pr-60">↗&nbsp;Stelle</a></li><li>Ringmodulieren. Zwei LFOs mit verschiedenen Tempi an X und Y des XDR, MIX OUT als neue Kurve: mal kräftig, mal fast still, lange ohne Wiederholung. Anders als im VCA zählen auch negative Werte. Siehe <a class="xref" href="#b2-b06">B2-B-06</a>. <a href="#pr-191">↗&nbsp;Stelle</a></li></ul></dd>
-<dt>Geht auch mit</dt><dd><b>Ringmodulation</b>. Im Pult auch: FOUR PLAY mit bipolarer CV. Allgemein: Doepfer A-114, jeder Ringmodulator. <a href="#fsm-xdr">Funktion statt Modul</a></dd>
+<dt>Geht auch mit</dt><dd><b>Ringmodulation</b>. Im Pult auch: Bode (MIX OUT, MIXTURE auf 12 Uhr). Allgemein: Doepfer A-114, jeder Ringmodulator. <a href="#fsm-xdr">Funktion statt Modul</a></dd>
 </dl>
 <p class="mono muted">Verweise: <a class="xref" href="#b2-f03">B2-F-03</a> · <a class="xref" href="#b2-f04">B2-F-04</a> · <a href="#mod-xdr">Zeile in der Modulübersicht</a></p>
 {{BACK}}

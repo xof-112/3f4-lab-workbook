@@ -274,7 +274,7 @@
 {"h": "af0a732081", "k": "html", "c": "k9-riser > td", "de": "Downlifter"},
 {"h": "22d029ab0f", "k": "html", "c": "k9-riser > td", "de": "nach der Grenze eine fallende Hüllkurve: der neue Teil kommt „von oben“"},
 {"h": "f43d859383", "k": "html", "c": "k9-riser > td", "de": "zweiter 281t-Kanal, Attack 0, Decay lang, auf Cutoff oder Send"},
-{"h": "8f2a1b89d2", "k": "html", "c": "k9-riser > p", "de": "<b>Die Länge des Risers</b> ist der Attack der Hüllkurve, und sie hängt am Tempo. Ein Takt dauert 240 ÷ BPM Sekunden. Startet der Trigger auf Step 29 einer 32-Step-Phrase in Vierteln, bleiben bis zur Eins vier Schläge: bei 120 BPM 2 Sekunden. Der 281t schafft Attack und Decay von 1 ms bis 10 s. <span class=\"tag tag-h\">Hersteller</span>"},
+{"h": "612a3d1831", "k": "html", "c": "k9-riser > p", "de": "<b>Die Länge des Risers</b> ist der Attack der Hüllkurve, und sie hängt am Tempo. Ein 4/4-Takt dauert 240 ÷ BPM Sekunden. Startet der Trigger auf Step 29 einer 32-Step-Phrase in Vierteln, bleiben bis zur Eins vier Schläge: bei 120 BPM 2 Sekunden. Der 281t schafft Attack und Decay von 1 ms bis 10 s. <span class=\"tag tag-h\">Hersteller</span>"},
 {"h": "b5d45a9ecc", "k": "html", "c": "k9-riser > th", "de": "Hit auf Step (von 32)"},
 {"h": "643f406a3b", "k": "html", "c": "k9-riser > th", "de": "Attack bei 90 BPM"},
 {"h": "0623e044eb", "k": "html", "c": "k9-riser > th", "de": "bei 120 BPM"},

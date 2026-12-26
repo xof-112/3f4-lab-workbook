@@ -202,6 +202,10 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 - 26.12.2026, in einem Zug: rund 25.000 Wörter in zwölf Teilen (neu dabei: `mesa`), danach 0 Zeilen offen. 1949 IDs in beiden Fassungen gleich, keine toten #-Links, keine doppelten IDs.
 - Neue Festlegungen: „Übergreifende Konzepte“ → “Overarching concepts”, „Vertiefung je Modul“ → “More by module”, „Weiter am Modul“ → “More on the module”, „Nach <Name>“ (Video-Quelle) → “After <Name>”, „Worauf es ankommt“ → “What matters”, „Umdrehen“ (Spannung) → “invert”, „Handgriff“ (Tastenkombination) → “button combination”, „knapp vor dem Heulen“ → “just short of howling”.
 
+## Fassung 3.35: Nachgezogen
+
+- 26.12.2026: Berichtigungen nach einer Durchsicht von außen, 37 Zeilen, danach 0 offen. Deutsche Notennamen (H, B, Cis, His) werden englisch zu B, B♭, C#, B#. „B′“ in PW-LNT-05 ist im Englischen B♭′.
+
 ## Offene Punkte
 
 - Entschieden 21.12.2026 (xof): amerikanisches Englisch, „das Pult“ = „the rack“. Steht im Glossar.
