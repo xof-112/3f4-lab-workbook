@@ -1,4 +1,5 @@
-# Band 0 · Zeitstrahl: Balkengrafik und Jahresliste (Entwurf). Jede Zeile der Liste trägt ihre Quelle.
+# Band 0 · Zeitstrahl: Balkengrafik und Jahresliste, deutsch und englisch. Jede Zeile der Liste trägt ihre Quelle.
+import re
 W = "https://en.wikipedia.org/wiki/"
 S = "https://www.synthtopia.com/content/"
 # (Jahr, Text, Quelle, Name der Quelle)
@@ -46,8 +47,38 @@ SPUREN = [
  ("Doepfer A-100", "c", [(1995, 2026, "ab 1995")]),
  ("Mutable", "a", [(2010, 2022, "2010–2022")]),
 ]
+# Englisch: Überschriften, dann die Texte in derselben Reihenfolge wie in LISTE
+EN_KOPF = ["Forerunners", "East Coast, West Coast", "DIY and sequences", "The collapse", "Eurorack"]
+EN_TEXT = [
+ "Friedrich Trautwein builds the <b>Trautonium</b> in Berlin. On June 20, Oskar Sala and Paul Hindemith play it in public for the first time.",
+ "In Cologne, the broadcaster Nordwestdeutscher Rundfunk decides to set up its <b>Studio for Electronic Music</b>. The official opening follows in May 1953, shortly after Karlheinz Stockhausen started there.",
+ "In England, Daphne Oram devises <b>Oramics</b>: sound is drawn onto strips of film.",
+ "Don Buchla starts designing his first system in San Francisco. Two years later the <b>100 Series</b> is in the studio. <a href=\"#b0-03\">Station 03</a>",
+ "In October, Robert Moog shows his <b>modular synthesizer</b> in New York. His rule of “one volt per octave” still applies in your rack today.",
+ "Morton Subotnick releases <b>“Silver Apples of the Moon,”</b> played on a Buchla.",
+ "Wendy Carlos makes the Moog world-famous with <b>“Switched-On Bach.”</b>",
+ "EMS in London releases the <b>VCS 3</b>: a pin matrix instead of cables, small enough to take along.",
+ "Buchla introduces the <b>200 Series</b>. The originals of the 258t and 281t come from it.",
+ "The <b>ARP 2600</b> is prewired but can be repatched with cables.",
+ "<b>PAiA</b> sells modular synthesizers as kits in the US.",
+ "Serge Tcherepnin, who teaches at CalArts near Los Angeles, builds the first twenty <b>Serge systems</b> with fellow builders. Later they’re available ready-made or as kits.",
+ "Tangerine Dream release <b>“Phaedra.”</b> The Moog sequencer takes over the bass, and the Berlin School has its sound.",
+ "From May, the magazine Elektor prints the plans for the <b>Formant</b>. Dieter Doepfer builds one too.",
+ "Moog discontinues its large modular systems.",
+ "Yamaha’s digital <b>DX7</b> comes out and becomes a massive success.",
+ "Doepfer starts the <b>A-100</b> with ten modules. It grows into the Eurorack format.",
+ "Émilie Gillet sells the <b>Shruthi-1</b> as a kit, the beginning of Mutable Instruments. <a href=\"#b0-09\">Station 09</a>",
+ "<b>Superbooth</b> takes place in Berlin as a show of its own for the first time, at the Funkhaus and with 96 exhibitors.",
+ "Buchla and Tiptop Audio announce the 200 Series for Eurorack.",
+ "With <b>Brains</b>, Behringer shows a clone of Mutable’s Plaits, whose plans are open.",
+ "<b>Mutable Instruments</b> closes in December.",
+ "Expert Sleepers releases the <b>disting NT</b>: a module whose job you choose in software.",
+ "In October, the plans for <b>Beads</b> are released as well.",
+]
+EN_BALKEN = {"Serie 100 bis 700": "100 to 700 Series", "Systeme 1964–1981": "systems 1964–1981", "ab 1973, später bei anderen Herstellern": "from 1973, later by other makers", "ab 1995": "from 1995"}
+EN_ARIA = "Production periods: Buchla 1965 to 1987 and again from 2004, Moog modular 1964 to 1981, Serge from 1973, Doepfer A-100 from 1995, Mutable Instruments 2010 to 2022. The gap lies between 1981 and 1995."
 FARBE = {"a": "var(--audio)", "c": "var(--cv)", "g": "var(--gate)"}
-def grafik():
+def grafik(lang="de"):
     x = lambda j: 128 + (j - 1960) * 9.3
     o = ['<svg viewBox="0 0 760 292" style="min-width:640px" role="img" aria-label="Laufzeiten: Buchla 1965 bis 1987 und wieder ab 2004, Moog modular 1964 bis 1981, Serge ab 1973, Doepfer A-100 ab 1995, Mutable Instruments 2010 bis 2022. Zwischen 1981 und 1995 liegt die Lücke.">']
     o.append(f'<rect x="{x(1981):.0f}" y="26" width="{x(1995)-x(1981):.0f}" height="226" style="fill:var(--box)"/>')
@@ -59,10 +90,19 @@ def grafik():
         o.append(f'<text x="0" y="{y+17}" class="t-lab">{n}</text>')
         for v, b, t in bal:
             o.append(f'<rect x="{x(v):.0f}" y="{y+2}" width="{x(b)-x(v):.0f}" height="9" style="fill:{FARBE[k]}"/><text x="{x(v):.0f}" y="{y+26}" class="t-sub">{t}</text>')
-    return "\n".join(o) + "</svg>"
-def liste():
-    o = []
-    for kopf, z in LISTE:
+    svg = "\n".join(o) + "</svg>"
+    if lang == "en":
+        svg = re.sub(r'aria-label="[^"]*"', f'aria-label="{EN_ARIA}"', svg, count=1).replace(">der Einbruch<", ">the collapse<")
+        for d, e in EN_BALKEN.items():
+            assert f">{d}<" in svg, d
+            svg = svg.replace(f">{d}<", f">{e}<")
+    return svg
+def liste(lang="de"):
+    o, en = [], iter(EN_TEXT)
+    assert len(EN_TEXT) == sum(len(z) for _, z in LISTE)
+    for i, (kopf, z) in enumerate(LISTE):
+        if lang == "en":
+            kopf, z = EN_KOPF[i], [(j, next(en), u, "SDIY wiki" if q == "SDIY-Wiki" else q) for j, t, u, q in z]
         o.append(f'<h4>{kopf}</h4>\n<ol class="zeit">')
         o += [f'<li><b class="j">{j}</b><span>{t} <a class="q" href="{u}" target="_blank" rel="noopener">{q}</a></span></li>' for j, t, u, q in z]
         o.append("</ol>")

@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Band 0 · 3F4-Lab Workbook</title>
+<meta name="claude:search" content="Die Geschichte des modularen Synthesizers in dreizehn Stationen: Moog, Buchla, Serge, Berliner Schule, Doepfer, Mutable Instruments, Selbstbau, Superbooth, Behringer.">
+<meta name="color-scheme" content="dark">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: Buch mit fester Inhaltsleiste links (Desktop), einspaltig auf dem Telefon.
+   Signalfarben sind das Farbsystem: Audio blau, CV orange, Gate grün, Trigger magenta. */
+:root{
+  /* Farben: 3F4-Gestaltung (Stand 18.12.2026), dunkle Ansicht als Standard */
+  --bg:#1C1D21; --surface:#24252A; --surface2:#24252A; --panel:#24252A;
+  --ink:#D0D1D6; --muted:#8E9099; --line:#303137;
+  --accent:#B4D3F7; --marine:#000041; --slate:#4D4E57;
+  /* Signalfarben, gedämpft: Audio = Akzent, CV = Schiefer hell, Gate/Trigger leise */
+  --audio:#8FC1FF; --cv:#E0B35A; --gate:#6FD08C; --trig:#F07FB8;
+  --audio-soft:#22303F; --cv-soft:#33291A; --gate-soft:#1E3326; --trig-soft:#3A2230;
+  --warn:#D9938F; --warn-soft:#2C2224; color-scheme:dark;
+  --f-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --f-body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;margin:0;
+  padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--audio);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--audio);outline-offset:2px}
+.shell{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px}
+@media (max-width:980px){.shell{grid-template-columns:minmax(0,1fr);gap:0}}
+/* ---------- Inhaltsleiste ---------- */
+.side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto;padding:36px 0 24px}
+.side details{border:0}
+.side summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:6px 0}
+.side summary::-webkit-details-marker{display:none}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.side .grp{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.side a{font-family:var(--f-display);font-weight:500;font-size:16px;letter-spacing:.02em;color:var(--ink);text-decoration:none;padding:3px 0 3px 10px;border-left:2px solid transparent;line-height:1.25}
+.side a:hover{color:var(--audio)}
+.side a.on{border-left-color:var(--cv);color:var(--cv)}
+.side a.sub{font-size:14.5px;padding-left:22px;color:var(--muted)}
+@media (max-width:980px){
+  .side{position:static;max-height:none;padding:16px 0 0}
+  .side details{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:6px 14px}
+}
+@media (min-width:981px){.side summary{pointer-events:none}}
+/* ---------- Haupttext ---------- */
+main{min-width:0;max-width:780px;padding-top:36px}
+.cover{padding:28px 0 36px;border-bottom:2px solid var(--ink)}
+.eyebrow{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(38px,8vw,78px);line-height:.92;overflow-wrap:break-word;hyphens:auto;letter-spacing:.005em;margin:0;text-transform:uppercase;text-wrap:balance}
+.cover .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:18px 0 0}
+.bands{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:26px}
+@media (max-width:640px){.bands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bands div{border-top:3px solid var(--ink);padding-top:8px}
+.bands b{display:block;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em}
+.bands span{font-family:var(--f-display);font-size:17px;line-height:1.15;display:block;margin-top:3px}
+.part{margin-top:64px}
+.part-h{display:flex;flex-wrap:wrap;gap:16px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:8px}
+.part-h .pn{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--cv);text-transform:uppercase;flex:none}
+.part-h h2{min-width:0;overflow-wrap:break-word;hyphens:auto}
+h2{font-family:var(--f-display);font-weight:700;font-size:clamp(30px,5vw,42px);line-height:1;margin:0;text-transform:uppercase;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:600;font-size:26px;line-height:1.1;margin:44px 0 10px;text-transform:uppercase;letter-spacing:.01em;text-wrap:balance}
+h4{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;margin:28px 0 8px;letter-spacing:.02em;text-wrap:balance}
+h3,h4,section,[id]{scroll-margin-top:16px}
+p{margin:0 0 14px;max-width:68ch}
+ul,ol{margin:0 0 14px;padding-left:22px;max-width:68ch}
+li{margin:3px 0}
+.muted{color:var(--muted)}
+.mono{font-family:var(--f-mono);font-size:.86em}
+.jack{font-family:var(--f-mono);font-size:.8em;letter-spacing:.03em;padding:1px 5px;border:1px solid var(--line);border-radius:2px;background:var(--surface2);white-space:nowrap}
+.bst{display:inline-block;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);margin-bottom:4px}
+.a{color:var(--audio);font-weight:600}.c{color:var(--cv);font-weight:600}.g{color:var(--gate);font-weight:600}.t{color:var(--trig);font-weight:600}
+/* Marken */
+.tag{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:1px 6px;border-radius:2px;border:1px solid;vertical-align:2px;white-space:nowrap}
+.tag-h{color:var(--audio);border-color:var(--audio)}
+.tag-p{color:var(--warn);border-color:var(--warn);border-style:dashed;background:var(--warn-soft)}
+.tag-d{color:var(--muted);border-color:var(--line)}
+.tag-ok{color:var(--gate);border-color:var(--gate)}
+/* Kästen */
+.box-c{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin:18px 0}
+.box-c>*:last-child{margin-bottom:0}
+.box-c h4{margin-top:0}
+.goal{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 18px;margin:0}
+.goal dt{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.goal dd{margin:0}
+@media (max-width:560px){.goal{grid-template-columns:minmax(0,1fr);gap:2px}.goal dd{margin-bottom:10px}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.facts div{padding:12px 14px;border-right:1px solid var(--line)}
+.facts div:last-child{border-right:none}
+.facts b{display:block;font-family:var(--f-display);font-size:26px;line-height:1;font-variant-numeric:tabular-nums}
+.facts span{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+@media (max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:nth-child(2){border-right:none}.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+.warn{background:var(--warn-soft);border:1px solid var(--warn);border-left-width:4px;border-radius:3px;padding:14px 18px;margin:18px 0}
+.warn>*:last-child{margin-bottom:0}
+.warn strong:first-child{font-family:var(--f-display);font-size:18px;letter-spacing:.03em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--warn)}
+.check{border-top:1px dashed var(--line);margin-top:14px;padding-top:12px;font-size:15.5px}
+.check b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gate);margin-right:6px}
+/* Tabellen */
+.tbl{overflow-x:auto;margin:16px 0;border:1px solid var(--line);border-radius:3px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45}
+.tbl th{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);text-align:left;background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td:first-child{font-weight:600}
+.tbl.w table{min-width:620px}
+/* Figuren */
+figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px 16px 12px}
+figure .sv{overflow-x:auto}
+figure svg{display:block;width:100%;height:auto;min-width:560px}
+figure.small svg{min-width:0}
+figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}
+figcaption b{color:var(--ink);font-weight:600}
+svg text{font-family:var(--f-mono);fill:var(--ink)}
+.t-lab{font-family:var(--f-display);font-weight:600;font-size:17px;letter-spacing:.02em}
+.t-sub{font-size:11.5px;fill:var(--muted)}
+.t-ax{font-size:11px;fill:var(--muted)}
+.t-zero{stroke:var(--muted);stroke-width:1}
+.t-grid{stroke:var(--line);stroke-width:1}
+.sig{fill:none;stroke-width:2;stroke-linejoin:round}
+.sig-audio{stroke:var(--audio)}.sig-cv{stroke:var(--cv)}.sig-gate{stroke:var(--gate)}.sig-trig{stroke:var(--trig)}
+.sig-step{stroke:var(--audio);stroke-width:2}
+.lab-cv{fill:var(--cv)}.lab-step{fill:var(--audio)}
+.anno{stroke:var(--ink);stroke-width:2}
+.box{fill:var(--surface2);stroke:var(--ink);stroke-width:1.2}
+.box-strong{fill:var(--cv-soft);stroke:var(--cv);stroke-width:2}
+.box-mod{fill:var(--cv-soft);stroke:var(--cv);stroke-width:1.2;stroke-dasharray:4 3}
+.wire-audio{stroke:var(--audio);stroke-width:2.5}.wire-cv{stroke:var(--cv);stroke-width:2;stroke-dasharray:5 4}
+.wire-ink{stroke:var(--ink);stroke-width:1.4}
+.fill-audio{fill:var(--audio)}.fill-cv{fill:var(--cv)}.fill-ink{fill:var(--ink)}
+.bar-mute{fill:var(--line)}.bar-lim{fill:var(--audio-soft);stroke:var(--audio);stroke-width:1}.bar-euro{fill:var(--cv)}
+.mark-euro{stroke:var(--cv);stroke-width:1.5;stroke-dasharray:4 3}
+.sec-a{fill:var(--surface2)}.sec-b{fill:var(--panel);opacity:.55}
+/* Patchplan */
+.pp .mod rect.m{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.pp .mod text.mt{font-family:var(--f-display);font-weight:700;font-size:17px;letter-spacing:.03em}
+.pp .mod text.ms{font-size:10.5px;fill:var(--muted)}
+.pp .jk{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.pp .jk.o{fill:var(--ink)}
+.pp .jl{font-size:10px}
+.pp .cab{fill:none;stroke-width:4;stroke-linecap:round;transition:opacity .25s}
+.pp .cab.audio{stroke:var(--audio)}.pp .cab.cv{stroke:var(--cv)}
+.pp .badge circle{stroke:var(--surface);stroke-width:2}
+.pp .badge.audio circle{fill:var(--audio)}.pp .badge.cv circle{fill:var(--cv)}
+.pp .badge text{fill:var(--surface);font-size:12px;font-weight:500}
+.pp .mod,.pp .cg{transition:opacity .25s}
+.pp .off{opacity:.13}
+@media (prefers-reduced-motion:reduce){.pp .cab,.pp .mod,.pp .cg{transition:none}}
+.stages{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.stages button{font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.04em;padding:6px 14px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:4px;vertical-align:middle;margin-right:6px;border-radius:2px}
+/* Kabelliste */
+.cables{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px;max-width:none}
+.cables li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:10px 14px;margin:0}
+.cables .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:12.5px;color:var(--surface);margin-top:2px}
+.cables .n.audio{background:var(--audio)}.cables .n.cv{background:var(--cv)}.cables .n.zero{background:var(--muted)}
+.cables .r{min-width:0}
+.cables .route{font-family:var(--f-mono);font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+.cables .route b{font-weight:500}
+.cables .why{font-size:15px;color:var(--muted);margin-top:3px}
+/* Regler */
+.knobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:4px 6px;margin:12px 0 4px}
+.knob{width:100%;height:auto}
+.knob .tick{stroke:var(--muted);stroke-width:1.3}
+.knob .tick-c{stroke:var(--ink);stroke-width:2.2}
+.knob .kn{fill:var(--panel);stroke:var(--ink);stroke-width:1.5}
+.knob .kp{stroke:var(--cv);stroke-width:3.2;stroke-linecap:round}
+.knob .k-lab{font-family:var(--f-display);font-weight:600;font-size:14px}
+.knob .k-sub{font-size:10.5px;fill:var(--muted)}
+.mh{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 0;border-top:1px solid var(--line);padding-top:10px}
+/* Spielplatz */
+.play{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:16px;margin:22px 0}
+.play h4{margin:0 0 4px}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 22px;margin:12px 0}
+.ctrls label{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctrls output{font-family:var(--f-mono);font-size:12.5px;color:var(--ink);float:right;text-transform:none;letter-spacing:0}
+.ctrls input[type=range]{width:100%;accent-color:var(--cv)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.btn{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.presets button:hover,.btn:hover{border-color:var(--cv);color:var(--cv)}
+.btn[aria-pressed="true"]{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.play svg{display:block;width:100%;height:auto}
+.play .hb{fill:var(--audio)}
+.play .fc{fill:none;stroke:var(--cv);stroke-width:2}
+.play .env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.play .wave{fill:none;stroke:var(--audio);stroke-width:1.2}
+.readout{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin-top:6px}
+/* Kapitel-Liste Band 1 */
+.chap{border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:8px 0}
+.chap>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 16px}
+.chap>summary::-webkit-details-marker{display:none}
+.chap .cn{font-family:var(--f-display);font-weight:700;font-size:26px;line-height:1;color:var(--cv);font-variant-numeric:tabular-nums}
+.chap .ct{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.15;display:block}
+.chap .cs{font-size:14.5px;color:var(--muted);display:block;font-style:italic}
+.chap .ph{font-family:var(--f-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.chap>summary::after{content:"+";font-family:var(--f-mono);color:var(--cv);grid-column:3;grid-row:1}
+.chap[open]>summary::after{content:"−"}
+.chap .cb{padding:0 16px 14px 72px;font-size:15.5px}
+@media (max-width:560px){.chap .cb{padding-left:16px}.chap .ph{display:none}}
+.chap .cb p{margin-bottom:8px}
+.chap.here{border-color:var(--cv);border-width:2px}
+.kv{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 14px;font-size:15px}
+.kv dt{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:minmax(0,1fr)}}
+/* Schablone */
+.tpl{counter-reset:t -1;list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:none}
+.tpl li{counter-increment:t;padding:10px 14px 10px 50px;position:relative;border-bottom:1px solid var(--line);margin:0;font-size:15px}
+.tpl li:nth-child(odd){border-right:1px solid var(--line)}
+.tpl li::before{content:counter(t,decimal-leading-zero);position:absolute;left:14px;top:9px;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tpl li b{font-family:var(--f-display);font-size:17px;font-weight:600;display:block;line-height:1.2}
+.tpl li.new b::after{content:"neu";font-family:var(--f-mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gate);border:1px solid var(--gate);padding:0 4px;border-radius:2px;margin-left:8px;vertical-align:3px}
+@media (max-width:640px){.tpl{grid-template-columns:minmax(0,1fr)}.tpl li:nth-child(odd){border-right:none}}
+/* Checkliste */
+.todo{list-style:none;padding:0;max-width:none}
+.todo li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.todo input{margin-top:6px;width:16px;height:16px;accent-color:var(--gate);flex:none}
+.todo label{cursor:pointer}
+/* Fehlercheck */
+.fault{display:grid;gap:10px;margin:14px 0}
+.fault details{background:var(--surface);border:1px solid var(--line);border-radius:3px}
+.fault summary{cursor:pointer;padding:10px 14px;font-family:var(--f-display);font-weight:600;font-size:18px;list-style:none}
+.fault summary::-webkit-details-marker{display:none}
+.fault summary::before{content:"?";font-family:var(--f-mono);font-size:12px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--trig);color:var(--surface);margin-right:10px;vertical-align:2px}
+.fault ol{padding:0 18px 12px 46px;font-size:15.5px;margin:0}
+/* Musterseiten */
+.sample{border:2px solid var(--ink);border-radius:3px;background:var(--surface);padding:20px 22px;margin:22px 0}
+.sample .sid{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--cv)}
+.sample h3{margin-top:4px}
+.sample h4{font-size:18px;margin-top:20px}
+.refs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:14px 0}
+.refs div{background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;font-size:15px}
+.refs b{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+.refs .id{font-family:var(--f-mono);font-size:12.5px;color:var(--cv)}
+.src{font-size:14.5px}
+.src li{margin:5px 0}
+.back{display:inline-block;margin-top:10px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+.back:hover{color:var(--audio)}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--muted)}
+
+/* Gate-Kabel */
+.pp .cab.gate{stroke:var(--gate)}.pp .badge.gate circle{fill:var(--gate)}
+.cables .n.gate{background:var(--gate)}
+/* Inhaltsverzeichnis */
+.tocgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 36px;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:8px 20px 18px}
+@media (max-width:700px){.tocgrid{grid-template-columns:minmax(0,1fr)}}
+.tg{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cv);margin:16px 0 6px}
+.tl{list-style:none;padding:0;margin:0;max-width:none}
+.tl li{margin:0;border-bottom:1px solid var(--line);padding:5px 0;font-size:15.5px;line-height:1.35}
+.tl li:last-child{border-bottom:none}
+.tl a{text-decoration:none;color:var(--ink);display:block}
+.tl a:hover{color:var(--audio)}
+.tl .ti{display:inline-block;min-width:3.6em;font-family:var(--f-mono);font-size:12px;color:var(--cv)}
+.tl .todo-i{color:var(--muted)}.tl .todo-i .ti{color:var(--muted)}
+.toc-back{display:inline-flex;gap:6px;align-items:center;margin-top:22px;padding:8px 12px;border:1px solid var(--line);border-radius:2px;background:var(--surface)}
+/* Vorlesen */
+.reader{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 18px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:var(--surface);max-width:max-content}
+.reader button{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.reader button:hover{border-color:var(--cv);color:var(--cv)}
+.reader button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.reader label{font-family:var(--f-mono);font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.reader select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:3px 4px}
+.reader .rs{font-family:var(--f-mono);font-size:11px;color:var(--muted)}
+.reading{background:var(--cv-soft);outline:2px solid var(--cv-soft);border-radius:2px}
+.reader .rd-jump{max-width:15em;font-family:var(--f-mono);font-size:11.5px;padding:5px 4px}
+.reader [hidden]{display:none}
+.rd-opt{position:relative}
+.rd-opt summary{list-style:none;cursor:pointer;font-family:var(--f-mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px}
+.rd-opt summary::-webkit-details-marker{display:none}
+.rd-opt summary::after{content:" ▾"}
+.rd-opt[open] summary{border-color:var(--cv);color:var(--cv)}
+.rd-optbox{position:absolute;z-index:45;top:calc(100% + 4px);left:0;min-width:230px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.18);display:grid;gap:5px}
+.reader .rd-optbox label{color:var(--ink);font-size:12px;cursor:pointer}
+.rd-optbox input{accent-color:var(--cv)}
+.rd-oh{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.reader .rd-optbox button{margin-top:6px;font-size:10.5px}
+[data-rd-active] .rd-item{cursor:pointer}
+[data-rd-active] .rd-item:hover:not(.reading){background:var(--surface2);border-radius:2px}
+.rd-dock{position:fixed;z-index:60;left:calc(50% + 144px);transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:6px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.22);font-family:var(--f-mono);font-size:11.5px;width:max-content;max-width:calc(100vw - 24px)}
+@media (max-width:980px){.rd-dock{left:max(12px,env(safe-area-inset-left,0px));right:auto;transform:none;max-width:calc(100vw - 88px)}}
+.rd-dock[hidden]{display:none}
+.rd-dock .rd-act{display:none}.rd-dock.active .rd-act{display:flex}.rd-dock.active .rd-idle{display:none}
+.rd-dock .rd-idle,.rd-dock .rd-act{align-items:center;gap:6px;flex-wrap:wrap}
+.rd-dock .rd-idle{display:flex}
+.rd-dock button{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;padding:6px 9px;min-width:34px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:2px;cursor:pointer}
+.rd-dock button[hidden]{display:none}
+.rd-dock button:hover{border-color:var(--cv);color:var(--cv)}
+.rd-dock button.on{background:var(--cv);border-color:var(--cv);color:var(--surface)}
+.rd-dock .rd-x{min-width:0;padding:6px 8px;background:transparent;border-color:transparent;color:var(--muted)}
+.rd-dock .rd-where{color:var(--muted);max-width:19em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-dock select{font:inherit;font-size:12px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px;padding:5px 4px}
+@media (max-width:560px){.rd-dock .rd-where{flex-basis:100%;max-width:none}}
+@media print{.rd-dock,.reader{display:none!important}}
+
+/* Leo-Leo-Panel und Simulator */
+.panel-bg{fill:var(--panel);stroke:var(--ink);stroke-width:1.2}
+.kn2{fill:var(--surface);stroke:var(--ink);stroke-width:1.4}.kp2{stroke:var(--cv);stroke-width:3;stroke-linecap:round}
+.sw{fill:var(--ink)}.btn-c{fill:var(--surface2);stroke:var(--ink);stroke-width:1.4}
+.jo{fill:var(--ink)}.ji{fill:var(--surface);stroke:var(--ink);stroke-width:1.6}
+.leo-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;margin:10px 0}
+@media (max-width:700px){.leo-wrap{grid-template-columns:minmax(0,1fr)}}
+.leo-grid{display:grid;grid-template-columns:28px repeat(4,minmax(0,1fr));gap:4px;font-family:var(--f-mono);font-size:11px;align-items:center;align-content:start}
+.leo-grid .lh{color:var(--muted);text-align:center;align-self:center}
+.leo-grid .cell{border:1px solid var(--line);border-radius:3px;padding:4px;background:var(--surface2);text-align:center}
+.leo-grid .cell.col{background:var(--cv-soft)}
+.leo-grid .cell.cur{outline:2px solid var(--cv);background:var(--cv-soft)}
+.leo-grid .cell input{width:100%;accent-color:var(--cv)}
+.leo-grid .cell span{display:block;color:var(--muted)}
+.leo-grid button{line-height:1.3;font-family:var(--f-mono);font-size:10.5px;padding:4px 2px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:2px;cursor:pointer;width:100%}
+.leo-grid button.r-skip{border-color:var(--warn);color:var(--warn)}
+.leo-grid button.r-stop{background:var(--trig);border-color:var(--trig);color:var(--surface)}
+.leo-grid button.muted{background:var(--ink);color:var(--surface)}
+.leo-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;font-family:var(--f-mono);font-size:12px;margin-top:10px}
+.leo-out b{font-weight:500;color:var(--muted)}
+.leo-led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-right:4px;vertical-align:0}
+.leo-led.on{background:var(--gate)}
+/* Trigger-Kabel und zweite Stimme im Spielplatz (Kap. 04) */
+.pp .cab.trig{stroke:var(--trig)}.pp .badge.trig circle{fill:var(--trig)}
+.cables .n.trig{background:var(--trig)}
+.play .hb2{fill:var(--cv)}
+.play .hit{fill:none;stroke:var(--trig);stroke-width:2}
+/* Kapitel 07: Gate- und Trigger-Farben in Abbildungen, Euklid-Spielplatz */
+.fill-gate{fill:var(--gate)}.fill-trig{fill:var(--trig)}
+.wire-gate{stroke:var(--gate);stroke-width:2}.wire-trig{stroke:var(--trig);stroke-width:2}
+.legend i{vertical-align:-1px}
+.eu-off{fill:var(--surface2);stroke:var(--line);stroke-width:1}
+.eu-on{fill:var(--trig);opacity:.55}.eu-acc{fill:var(--trig)}
+.eu-on.l1,.eu-acc.l1{fill:var(--audio)}.eu-on.l2,.eu-acc.l2{fill:var(--cv)}
+.eu-ph{fill:none;stroke:var(--ink);stroke-width:2}
+.eu-hit{opacity:1;stroke:var(--ink);stroke-width:1.5}
+/* Kapitel 09: MIDI-Kabel, Formleiste */
+.pp .cab.midi{stroke:var(--muted);stroke-dasharray:7 5}.pp .badge.midi circle{fill:var(--muted)}
+.cables .n.midi{background:var(--muted)}
+#formplay .btn:disabled{opacity:.45;cursor:not-allowed}
+#formplay #flParts .btn{font-size:11px;padding:5px 8px}
+#flSvg{min-width:640px}#flSvg text{user-select:none}
+#flTbl table{min-width:640px;font-size:13.5px}
+#flTbl td,#flTbl th{padding:5px 8px;text-align:center}
+#flTbl td:first-child,#flTbl th:first-child{text-align:left;white-space:nowrap}
+/* Kapitel 10 · Patchkarte und Pegelrechner */
+.pc-head,.pc-foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px 16px;margin:12px 0}
+.pc-f{display:block}
+.pc-f span{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+#pcard input[type=text],#pcard select{display:block;width:100%;height:auto;margin:2px 0 0;font:inherit;font-size:14px;padding:4px 6px;background:var(--surface2);color:var(--ink);border:1px solid var(--line);border-radius:2px}
+#pcard .tbl{margin:6px 0 8px}
+#pcard .tbl table{min-width:560px;font-size:14px}
+#pcard .tbl td{padding:4px 6px}
+#pcard .tbl td:first-child{font-weight:400}
+#pcCab td:first-child{width:58px}
+#pcCab td:nth-child(4){width:104px}
+#pcRec td:first-child{width:72px;font-family:var(--f-mono);font-size:12.5px;vertical-align:middle}
+#pcard td.pc-noprint{width:40px}
+#pcard .mh{margin-top:14px}
+/* ---------- Register (B2-F-03, F-04) ---------- */
+table.reg td a{white-space:nowrap}
+table.reg tr.grp td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--cv);background:var(--surface2);padding-top:10px}
+table.reg tr:target td{background:var(--cv-soft)}
+svg a rect{cursor:pointer}
+svg a:hover rect{stroke-width:2.2}
+
+/* Teil V · Patch-Bibliothek */
+.st{display:inline-block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;vertical-align:1px}
+.st-d{background:var(--gate-soft);color:var(--gate);border:1px solid var(--gate)}
+.st-a{background:var(--cv-soft);color:var(--cv);border:1px solid var(--cv)}
+.st-o{background:var(--surface2);color:var(--muted);border:1px dashed var(--muted)}
+.kwp-sub{font-size:17px;color:var(--muted);margin-top:-4px}
+.kwp-st{font-size:15.5px}
+ul.chg{margin:0;padding-left:18px}ul.chg li{margin:3px 0}
+ul.kwp-var{list-style:none;padding:0;margin:10px 0}ul.kwp-var li{margin:8px 0;font-size:15.5px}
+.kwp-code{font-family:var(--f-mono);font-size:12.5px;line-height:1.5;background:var(--surface);border:1px solid var(--line);border-radius:3px;padding:12px 14px;overflow-x:auto;white-space:pre;max-width:100%}
+
+/* Teil VI · Prüfliste, Modulporträts (2.0) */
+.pr-bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin:14px 0 6px;padding:10px 12px;border:1px dashed var(--warn);background:var(--warn-soft);border-radius:2px}
+.pr-bar label{font-size:15px;display:inline-flex;gap:6px;align-items:center}
+.pr-bar .rs{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+h4.pr-h{margin-top:26px}
+h4.pr-h a{font-family:var(--f-mono);margin-right:6px}
+ol.pruef{padding-left:0;list-style:none;margin:6px 0 0}
+ol.pruef li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px;line-height:1.45}
+ol.pruef li label{display:flex;gap:9px;align-items:flex-start;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ol.pruef li input{margin-top:4px;flex:0 0 auto;accent-color:var(--warn)}
+ol.pruef li.done label span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--muted)}
+ol.pruef .pr-go{flex:0 0 auto;font-family:var(--f-mono);font-size:12px;white-space:nowrap;padding-top:3px}
+:target.tag-p{outline:3px solid var(--warn);outline-offset:3px}
+#prOut{white-space:pre-wrap;max-height:420px;overflow:auto}
+a.xref{text-decoration-thickness:1px;text-underline-offset:2px}
+.modp{border:1px solid var(--line);background:var(--panel);border-radius:2px;padding:14px 16px;margin:18px 0}
+.modp h3{margin-top:0}
+.modp .mp-meta{font-family:var(--f-mono);font-size:12.5px;color:var(--muted);margin:2px 0 10px;overflow-wrap:anywhere}
+.modp .mp-use{font-size:15px;overflow-wrap:anywhere}
+@media (max-width:560px){ol.pruef li{flex-direction:column;gap:2px}ol.pruef .pr-go{padding-left:24px}}
+code.old{font-family:inherit;font-size:inherit;background:none;padding:0;color:var(--muted)}
+/* Standard-Patches (STP, seit 2.9) */
+.stp-steig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:3px;background:var(--surface);margin:18px 0}
+.stp-steig a{display:block;padding:12px 14px;border-right:1px solid var(--line);color:var(--ink);text-decoration:none}
+.stp-steig a:last-child{border-right:none}
+.stp-steig a:hover{background:var(--surface2)}
+.stp-steig b{display:block;font-family:var(--f-display);font-weight:600;font-size:18px;letter-spacing:.02em}
+.stp-steig span{font-size:14px;color:var(--muted)}
+.stp-steig .s1 b{color:var(--audio)}.stp-steig .s2 b{color:var(--cv)}.stp-steig .s3 b{color:var(--trig)}.stp-steig .s4 b{color:var(--gate)}
+.stp-learn{border:1px solid var(--line);border-left:4px solid var(--gate);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-learn>*:last-child{margin-bottom:0}
+.stp-learn h4{margin-top:0;color:var(--gate)}
+.stp-wave{fill:none;stroke:var(--audio);stroke-width:1.1}
+.stp-env{fill:none;stroke:var(--cv);stroke-width:1.6;stroke-dasharray:4 3}
+.stp-var{border:1px solid var(--line);border-left:4px solid var(--cv);background:var(--surface);border-radius:3px;padding:16px 20px;margin:18px 0}
+.stp-var.v2{border-left-color:var(--trig)}
+.stp-var.v3{border-left-color:var(--gate)}
+.stp-var.v4{border-left-color:var(--audio);border-left-style:dashed}
+.stp-var.gr{border-left-color:var(--trig);border-left-style:dashed}
+.stp-var>*:last-child{margin-bottom:0}
+.stp-var h4{margin-top:0}
+.stp-var.v1 h4{color:var(--cv)}.stp-var.v2 h4{color:var(--trig)}.stp-var.v3 h4{color:var(--gate)}.stp-var.v4 h4{color:var(--audio)}
+@media (max-width:900px){.stp-steig{grid-template-columns:repeat(2,minmax(0,1fr))}.stp-steig a:nth-child(2){border-right:none}.stp-steig a:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:560px){.stp-steig{grid-template-columns:1fr}.stp-steig a{border-right:none;border-bottom:1px solid var(--line)}.stp-steig a:last-child{border-bottom:none}}
+
+.ochd-note{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:12px 0;font-size:15.5px;color:var(--muted)}
+.gam{border-left:1px solid var(--slate,#5a6270);padding:2px 0 2px 14px;margin:10px 0 12px;font-size:15px;color:var(--muted)}
+.gam a:not(.xref){color:inherit}
+.gam .gam-h{font-family:ui-monospace,monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;margin-right:6px}
+.gam b{font-weight:600;color:var(--ink)}
+table.fsm tr.grp th{text-align:left;padding-top:14px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* ==================== 3F4-Gestaltung (Fassung 3.0) ====================
+   Schlicht und ruhig: Abschnitt = graue Mono-Versalien + Zeilen mit feinen Trennlinien.
+   Keine Kästen mit farbigen Rändern, keine gestrichelten Boxen, keine Deko-Symbole. */
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline-color:var(--accent)}
+.side a:hover,.tl a:hover,.back:hover,.presets button:hover,.btn:hover{color:var(--accent)}
+.side a.on{border-left-color:var(--accent);color:var(--accent)}
+.side .grp,.side summary{font-size:11px}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,table.reg tr.grp td,.mh,.goal dt,.kv dt{color:var(--muted)}
+.part-h .pn,.tg,.sample .sid{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.cover{border-bottom:0;padding-bottom:0}
+.cover::after{content:"";display:block;height:20px;background:var(--marine);margin:32px calc(50% - 50vw) 0}
+@media (min-width:981px){.cover::after{margin-left:0;margin-right:0}}
+.part{margin-top:56px}
+.bands div{border-top:1px solid var(--line)}
+/* Kästen auflösen: Zeilen mit Trennlinien */
+.box-c,.sample,.modp,.play,.tbl,figure,.facts,.tpl,.tocgrid,.refs div,.chap,.fault details,.stp-steig,.reader,.toc-back,.cables li,.pr-bar{background:none;border-radius:0;box-shadow:none}
+.box-c{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0}
+.sample{border:0;border-top:1px solid var(--line);padding:28px 0 0;margin:48px 0 0}
+.modp{border:0;border-top:1px solid var(--line);padding:16px 0}
+.play{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+figure{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0 10px}
+.tbl{border:0;border-top:1px solid var(--line)}
+.tbl th{background:none;color:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em}
+.tbl tr:last-child td{border-bottom:1px solid var(--line)}
+.tbl td:first-child{font-weight:500}
+table.reg tr.grp td{background:none}
+table.reg tr:target td{background:var(--audio-soft)}
+.facts{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts div{border-right:0}
+.tpl{border:0;border-top:1px solid var(--line)}
+.tpl li:nth-child(odd){border-right:0}
+.tpl li.new b::after{border:0;padding:0;color:var(--muted)}
+.tocgrid{border:0;padding:0}
+.refs div{border:0;border-top:1px solid var(--line);padding:10px 0}
+.chap{border:0;border-bottom:1px solid var(--line);margin:0}
+.chap:first-of-type{border-top:1px solid var(--line)}
+.chap.here{border-width:0 0 1px 0;border-color:var(--line)}.chap.here .ct{color:var(--accent)}
+.chap>summary{padding:12px 0}.chap>summary::after{color:var(--muted)}
+.fault details{border:0;border-bottom:1px solid var(--line)}
+.fault summary{padding:10px 0}.fault summary::before{display:none}
+.fault ol{padding-left:22px}
+.cables{gap:0;border-top:1px solid var(--line)}
+.cables li{border:0;border-bottom:1px solid var(--line);padding:11px 0}
+.kwp-code{border:0;border-radius:0}
+.stp-steig{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stp-steig a{border-right:0}
+.reader{border:0;padding:0}
+.toc-back{border:0;padding:0}
+.pr-bar{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0}
+@media (max-width:980px){.side details{background:none;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding:6px 0}}
+/* Hinweise und Warnungen: Absatz mit dünner Linie links */
+.warn{background:none;border:0;border-left:2px solid var(--warn);border-radius:0;padding:2px 0 2px 16px}
+.warn strong:first-child{color:var(--warn);font-family:var(--f-mono);font-size:12px;letter-spacing:.12em}
+.check{border-top:1px solid var(--line)}.check b{color:var(--muted)}
+/* Status-Marker: Mono-Versalien, gedämpft, ohne Hintergrund */
+.tag,.tag-h,.tag-p,.tag-d,.tag-ok,.st,.st-d,.st-a,.st-o{border:0;background:none;padding:0;color:var(--muted);font-size:11px;letter-spacing:.08em;border-radius:0}
+:target.tag-p{outline:1px solid var(--warn);outline-offset:3px}
+/* Bedienelemente flach */
+.stages button,.presets button,.btn,.reader button,.rd-opt summary,.reader select{background:none;border:1px solid var(--line);border-radius:2px}
+.stages button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn[aria-pressed="true"],.reader button.on,.rd-dock button.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.presets button:hover,.btn:hover,.reader button:hover,.rd-dock button:hover{border-color:var(--accent);color:var(--accent)}
+.ctrls input[type=range],.todo input,.rd-optbox input{accent-color:var(--accent)}
+.jack{background:none;border-color:var(--line)}
+.reading{background:var(--audio-soft);outline-color:var(--audio-soft)}
+/* Diagramme: CV-Wege gestrichelt, Zeiger in Akzent */
+.pp .cab.cv{stroke-dasharray:9 6}
+.knob .kp,.kp2{stroke:var(--accent)}
+.leo-grid .cell.cur{outline-color:var(--accent)}
+/* Umschalter Hell/Dunkel */
+.xof-theme-btn{font:500 11px/1 var(--f-mono)!important;letter-spacing:.12em!important;background:var(--bg)!important;color:var(--muted)!important;border:1px solid var(--line)!important;border-radius:2px!important}
+.xof-theme-btn:hover{color:var(--accent)!important}
+</style>
+<!-- ==== E-Book-Ansicht (xof-ebook) · umschaltbar per Knopf oben rechts, Taste E oder #ebook ==== -->
+<style id="xof-ebook-theme">
+html:root[data-xof-theme="ebook"]{--bg:#F3F3F5;--surface:#FFFFFF;--surface2:#FFFFFF;--panel:#FFFFFF;--ink:#141418;--muted:#55565F;--line:#D6D6DE;--accent:#1B1B8C;--audio:#2F6FD0;--cv:#A8701A;--gate:#2E8B4E;--trig:#C0407F;--audio-soft:#E3EDFB;--cv-soft:#F6EBDA;--gate-soft:#E2F2E7;--trig-soft:#F8E3EE;--warn:#9B3B3B;--warn-soft:#F6E9E9;}
+/* Fassung 3.7: Labels orange, Erklärkästen leicht abgesetzt, Akzent minimal dunkler */
+:root{--label:#E3A15C;--box:#26272D;--accent:#B4D3F7}
+html:root[data-xof-theme="ebook"]{--label:#A8571A;--box:#E9E9EE}
+.part-h .pn,.tg,.sample .sid,.bst,.tl .ti,.chap .cn,.refs .id,.tpl li::before,.mh,.goal dt,.side .grp,.eyebrow{color:var(--label)}
+.box-c,.check{background:var(--box);padding:14px 16px;border:0}
+/* Fassung 3.9: Fließtext gedämpft (Variante C), Prüfmarken als Fläche mit Pastellschrift (Variante D/F) */
+:root{--text:#A9ACB4;--tag-bg:#2A2C32;--tag-bg-box:#30333A;--tag-h:#A9D3FA;--tag-ok:#A2E6BA;--tag-p:#F7D78F}
+html:root[data-xof-theme="ebook"]{--text:#3A3B42;--tag-bg:#E4E5EA;--tag-bg-box:#D9DAE0;--tag-h:#1F5A8F;--tag-ok:#22663C;--tag-p:#7A5600}
+body{color:var(--text)}
+h1,h2,h3,h4,h5,b,strong,th,dt,summary,.facts b{color:var(--ink)}
+.tag{border:0;border-radius:3px;background:var(--tag-bg);padding:1px 7px}
+.box-c .tag,.check .tag{background:var(--tag-bg-box)}
+.tag-h{color:var(--tag-h)}.tag-ok{color:var(--tag-ok)}.tag-p{color:var(--tag-p);border-style:none}
+/* Fassung 3.10: Hover-Hervorhebung in den Patchplänen */
+.pp.hl .cg,.pp.hl .mod{opacity:.14}
+.pp.hl .cg.hl-on,.pp.hl .mod.hl-on{opacity:1}
+.pp.hl .cg.hl-on .cab{stroke-width:6}
+.pp .cg{cursor:pointer}
+.cables li.hl-on{background:var(--box);outline:4px solid var(--box)}
+
+/* ---- Gemeinsam: E-Ink-tauglich ---- */
+html:root[data-xof-theme="ebook"]{scroll-behavior:auto;color-scheme:light}
+html:root[data-xof-theme="ebook"] *,html:root[data-xof-theme="ebook"] *::before,html:root[data-xof-theme="ebook"] *::after{transition:none!important;animation:none!important;box-shadow:none!important;text-shadow:none!important;backdrop-filter:none!important}
+html:root[data-xof-theme="ebook"] body{font-size:19px;line-height:1.68;-webkit-font-smoothing:auto}
+html:root[data-xof-theme="ebook"] p a,html:root[data-xof-theme="ebook"] li a,html:root[data-xof-theme="ebook"] td a,html:root[data-xof-theme="ebook"] dd a,html:root[data-xof-theme="ebook"] figcaption a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+html:root[data-xof-theme="ebook"] img{filter:none}
+.xof-theme-btn{position:fixed;z-index:2147483000;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11.5px/1 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;
+  padding:8px 11px;border:1px solid rgba(128,128,128,.55);border-radius:3px;background:rgba(30,31,34,.92);color:#E6E7EA;cursor:pointer}
+
+/* Sprachumschalter DE/EN: eigener Knopf ganz rechts, die Ansicht rückt links daneben */
+.xof-lang-btn{position:fixed;z-index:2147483000;box-sizing:border-box;width:38px;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));
+  font:500 11px/1 var(--f-mono);letter-spacing:.12em;text-align:center;text-decoration:none;padding:8px 0;border:1px solid var(--line);border-radius:2px;background:var(--bg);color:var(--muted)}
+.xof-lang-btn:hover{color:var(--accent)}
+.xof-lang-btn~.xof-theme-btn{right:calc(max(10px,env(safe-area-inset-right,0px)) + 44px)}
+
+@media print{.xof-theme-btn,.xof-lang-btn{display:none!important}}
+
+/* ---- Workbook: einspaltig, keine klebende Leiste ---- */
+html:root[data-xof-theme="ebook"] .shell{grid-template-columns:minmax(0,1fr);gap:0;max-width:820px}
+html:root[data-xof-theme="ebook"] .side{position:static;max-height:none;overflow:visible;padding:16px 0 0}
+html:root[data-xof-theme="ebook"] .side details{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px 0}
+html:root[data-xof-theme="ebook"] .side summary{pointer-events:auto}
+html:root[data-xof-theme="ebook"] main{max-width:none}
+html:root[data-xof-theme="ebook"] .rd-dock{left:50%;transform:translateX(-50%);border-width:2px}
+@media (max-width:980px){html:root[data-xof-theme="ebook"] .rd-dock{left:max(12px,env(safe-area-inset-left,0px));transform:none}}
+html:root[data-xof-theme="ebook"] .reading{outline:2px solid var(--ink);background:var(--cv-soft)}
+html:root[data-xof-theme="ebook"] .eyebrow,html:root[data-xof-theme="ebook"] .tbl th,html:root[data-xof-theme="ebook"] .tag,html:root[data-xof-theme="ebook"] .goal dt,html:root[data-xof-theme="ebook"] .kv dt,html:root[data-xof-theme="ebook"] .facts span{font-size:12px;font-weight:500}
+html:root[data-xof-theme="ebook"] .tbl table{font-size:16px}html:root[data-xof-theme="ebook"] figcaption{font-size:15.5px}
+html:root[data-xof-theme="ebook"] .sig{stroke-width:2.4}
+/* Fassung 3.26: Herkunftshinweis der Add-on-Teile, Notizfelder */
+.aus{font-size:14px;line-height:1.55;color:var(--muted);border-left:2px solid var(--line);padding-left:12px;margin:14px 0 26px}
+.refs-line{font-size:14.5px;color:var(--muted)}
+.notes input[type=text]{display:block;width:100%;box-sizing:border-box;margin:2px 0 0;font:inherit;font-size:15px;padding:6px 8px;background:var(--box,var(--surface));color:var(--ink);border:1px solid var(--line);border-radius:2px}
+</style>
+<script id="xof-ebook-boot">
+(function(){var K="xof-theme",t=null;try{var q=location.search.match(/[?&]theme=(ebook|dark)\b/),h=location.hash;
+if(q)t=q[1];else if(h==="#ebook")t="ebook";else if(h==="#dark")t="dark";if(t)localStorage.setItem(K,t);else t=localStorage.getItem(K);}catch(e){}
+if(t==="ebook")document.documentElement.setAttribute("data-xof-theme","ebook");})();
+</script>
+<script id="xof-ebook-toggle">
+(function(){var K="xof-theme",R=document.documentElement;
+function isE(){return R.getAttribute("data-xof-theme")==="ebook";}
+function meta(){var m=document.querySelector('meta[name="color-scheme"]');if(!m)return;
+ if(!m.hasAttribute("data-orig"))m.setAttribute("data-orig",m.content);m.content=isE()?"light":m.getAttribute("data-orig");}
+function label(b){b.textContent=isE()?"Dunkle Ansicht":"Helle Ansicht";b.setAttribute("aria-pressed",isE()?"true":"false");
+ b.title=isE()?"Zur\u00fcck zur dunklen Ansicht (Taste E)":"Helle, E-Book-freundliche Ansicht (Taste E)";}
+function set(e,b){if(e)R.setAttribute("data-xof-theme","ebook");else R.removeAttribute("data-xof-theme");
+ try{localStorage.setItem(K,e?"ebook":"dark");}catch(x){}meta();label(b);
+ try{window.dispatchEvent(new CustomEvent("xof-theme",{detail:e?"ebook":"dark"}));}catch(x){}}
+function init(){if(document.querySelector(".xof-theme-btn"))return;var b=document.createElement("button");b.type="button";b.className="xof-theme-btn";
+ b.addEventListener("click",function(){var y=window.scrollY,a=document.documentElement.scrollHeight;set(!isE(),b);
+  var n=document.documentElement.scrollHeight;window.scrollTo(0,a?y*n/a:y);});
+ document.addEventListener("keydown",function(ev){if((ev.key==="e"||ev.key==="E")&&!ev.ctrlKey&&!ev.metaKey&&!ev.altKey){
+  var t=ev.target&&ev.target.tagName;if(t==="INPUT"||t==="TEXTAREA"||t==="SELECT"||(ev.target&&ev.target.isContentEditable))return;b.click();}});
+ document.body.appendChild(b);meta();label(b);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();
+</script>
+<!-- ==== Ende E-Book-Ansicht ==== -->
+
+<style>
+.zeit{list-style:none;padding:0;margin:0 0 28px;border-top:1px solid var(--line)}
+.zeit li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--line);margin:0}
+.zeit .j{font-family:var(--f-mono);font-size:15px;line-height:1.75;color:var(--label);font-variant-numeric:tabular-nums}
+.q{font-size:13px;color:var(--muted);white-space:nowrap}
+@media (max-width:560px){.plan thead,.pult thead{display:none}.plan,.pult,.plan tbody,.pult tbody,.plan tr,.pult tr,.plan td,.pult td{display:block;width:auto;min-width:0}
+.plan tr,.pult tr{border-bottom:1px solid var(--line);padding:10px 0}.plan td,.pult td{border:0!important;padding:2px 0}}
+</style></head><body>
+<a class="xof-lang-btn" href="3f4-band-0-en.html" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>
+<div class="shell" lang="de"><aside class="side"><details open><summary>Inhalt</summary><nav aria-label="Inhalt"><p class="grp">Band 0</p><a href="#b0">Einstieg</a><a href="#b0-plan">Die dreizehn Stationen</a><a href="#b0-zeit">Zeitstrahl</a><a href="#b0-01">01 · Vorläufer</a><a href="#b0-02">02 · Moog</a><a href="#b0-03">03 · Buchla</a><a href="#b0-04">04 · EMS und ARP</a><a href="#b0-05">05 · Serge</a><a href="#b0-06">06 · Berliner Schule</a><a href="#b0-07">07 · Der Einbruch</a><a href="#b0-08">08 · Doepfer</a><a href="#b0-09">09 · Mutable Instruments</a><a href="#b0-10">10 · Selber machen</a><a href="#b0-11">11 · Eine Szene, in der man sich kennt</a><a href="#b0-12">12 · Behringer und der Streit um Nachbauten</a><a href="#b0-13">13 · Was heute möglich ist</a><a href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html" target="_blank" rel="noopener">Zum Lab-Workbook ↗</a></nav></details></aside>
+<main><header class="cover"><p class="eyebrow">Begleitband zum 3F4-Lab Workbook · Fassung 1.0 · 26. Dezember 2026</p><h1>Band 0</h1><p class="lede">Die Geschichte des modularen Synthesizers, erzählt an den Modulen im Pult: ein Zeitstrahl und dreizehn Stationen. Verweise auf Karten und Module öffnen das <a href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html" target="_blank" rel="noopener">Lab-Workbook</a>.</p></header>
+<section class="part" id="b0">
+<div class="part-h"><span class="pn">Band 0</span><h2>Woher Dein Pult kommt</h2></div>
+<p>Fast jedes Modul in Deinem Pult hat eine Vorgeschichte. Der 258t geht auf Kalifornien um 1970 zurück, das Format auf eine kleine Firma bei München, und Rings gibt es als Nachbau, weil jemand die Baupläne freigegeben hat. Band 0 erzählt diese Geschichte in dreizehn Stationen. Jede endet am Pult: bei den Modulen, in denen sie weiterlebt, und bei den Karten, mit denen Du sie hörst.</p>
+<div class="box-c"><p><b>Du darfst das überspringen.</b> Band 0 ist ausführlich und setzt nichts voraus, und Band 1 setzt Band 0 nicht voraus. Wenn Du lieber gleich Kabel stecken willst, geh direkt zu <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k1" target="_blank" rel="noopener">B1-01</a>, der ersten Stimme. Die Stationen laufen Dir nicht weg, und jede lässt sich für sich lesen.</p></div>
+</section>
+
+<section class="part" id="b0-plan">
+<div class="part-h"><span class="pn">Band 0 · Gliederung</span><h2>Die dreizehn Stationen</h2></div>
+<p>Der Reihe nach sind sie eine Geschichte, einzeln sind sie Nachschlageseiten. Der <a href="#b0-zeit">Zeitstrahl</a> darunter zeigt alles auf einen Blick.</p>
+<div class="tbl"><table class="plan">
+<thead><tr><th>Station</th><th>Worum es geht</th><th>Am Pult</th></tr></thead>
+<tbody>
+<tr><td><b><a href="#b0-01">01 · Vorläufer</a></b></td><td>Trautonium und Oskar Sala, das Kölner Studio, Daphne Oram</td><td>der gemeinsame Gedanke: Klang aus Spannung</td></tr>
+<tr><td><b><a href="#b0-02">02 · Moog, Ostküste</a></b></td><td>Tastatur, Filter, ein Volt pro Oktave; Wendy Carlos</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k1" target="_blank" rel="noopener">B1-01</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-b01" target="_blank" rel="noopener">B2-B-01</a></td></tr>
+<tr><td><b><a href="#b0-03">03 · Buchla, Westküste</a></b></td><td>Ein Instrument ohne Klaviertasten; Morton Subotnick</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-258t" target="_blank" rel="noopener">258t</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-281t" target="_blank" rel="noopener">281t</a></td></tr>
+<tr><td><b><a href="#b0-04">04 · EMS und ARP</a></b></td><td>VCS 3 und ARP 2600: das Studio wird tragbar</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-swarm" target="_blank" rel="noopener">Quadrantid Swarm</a> als fertiges Instrument im Pult</td></tr>
+<tr><td><b><a href="#b0-05">05 · Serge</a></b></td><td>Bausätze vom Balkon einer Hochschule; ein Modul, viele Aufgaben</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-volcan" target="_blank" rel="noopener">Volcan</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-281t" target="_blank" rel="noopener">281t</a></td></tr>
+<tr><td><b><a href="#b0-06">06 · Berliner Schule</a></b></td><td>Tangerine Dream, Klaus Schulze und der Sequencer als Motor</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-kl-06" target="_blank" rel="noopener">PW-KL-06</a></td></tr>
+<tr><td><b><a href="#b0-07">07 · Der Einbruch</a></b></td><td>Digitale Synthesizer verdrängen die Schrankwände</td><td>warum es kaum Module aus dieser Zeit gibt</td></tr>
+<tr><td><b><a href="#b0-08">08 · Doepfer und Eurorack</a></b></td><td>Zehn Module werden zum gemeinsamen Format</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-106-5" target="_blank" rel="noopener">A-106-5</a> und die anderen A-1xx</td></tr>
+<tr><td><b><a href="#b0-09">09 · Mutable Instruments</a></b></td><td>Offene Baupläne, die ihre Firma überleben</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-rings" target="_blank" rel="noopener">Rings</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-elements" target="_blank" rel="noopener">Elements</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-beads" target="_blank" rel="noopener">Beads</a></td></tr>
+<tr><td><b><a href="#b0-10">10 · Selber machen</a></b></td><td>Vom Formant zum Bausatz: löten, Gehäuse bauen, Teile und Frontplatten aus dem 3D-Drucker, kleine Anbieter auf Etsy, Workshops wie die von Modulove</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-arythmatik" target="_blank" rel="noopener">A-RYTH-MATIK</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-europi" target="_blank" rel="noopener">EuroPi</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-leoleo" target="_blank" rel="noopener">Leo Leo</a>, Mitch als Beispiel für Eigenbau</td></tr>
+<tr><td><b><a href="#b0-11">11 · Eine Szene, in der man sich kennt</a></b></td><td>Kleine Werkstätten wie Make Noise, die Superbooth in Berlin, Foren und Treffen</td><td>die Hersteller hinter Deinen Modulen</td></tr>
+<tr><td><b><a href="#b0-12">12 · Behringer und der Streit um Nachbauten</a></b></td><td>Günstig für viele, Ärger für manche: was erlaubt ist, was als fair gilt, und warum das zwei Fragen sind</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-chaos" target="_blank" rel="noopener">Chaos</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-surges" target="_blank" rel="noopener">Surges</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-four-lfo" target="_blank" rel="noopener">FOUR LFO</a>, dazu die Nachbauten von Tunefish</td></tr>
+<tr><td><b><a href="#b0-13">13 · Was heute möglich ist</a></b></td><td>Module, deren Aufgabe Software bestimmt; eigene Algorithmen für disting NT und Daisy Seed, auch mit Hilfe von KI programmiert. Nur ein Ausblick, die Vertiefung wird ein eigenes Thema.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-nt" target="_blank" rel="noopener">disting NT</a></td></tr>
+</tbody></table></div>
+</section>
+
+<section class="part" id="b0-zeit">
+<div class="part-h"><span class="pn">Band 0 · Zeitstrahl</span><h2>Von 1930 bis heute</h2></div>
+<figure>
+  <div class="sv"><svg viewBox="0 0 760 292" style="min-width:640px" role="img" aria-label="Laufzeiten: Buchla 1965 bis 1987 und wieder ab 2004, Moog modular 1964 bis 1981, Serge ab 1973, Doepfer A-100 ab 1995, Mutable Instruments 2010 bis 2022. Zwischen 1981 und 1995 liegt die Lücke.">
+<rect x="323" y="26" width="130" height="226" style="fill:var(--box)"/>
+<text x="388" y="18" class="t-ax" text-anchor="middle">der Einbruch</text>
+<line x1="128" y1="26" x2="128" y2="252" style="stroke:var(--line)"/><text x="128" y="272" class="t-ax" text-anchor="middle">1960</text>
+<line x1="221" y1="26" x2="221" y2="252" style="stroke:var(--line)"/><text x="221" y="272" class="t-ax" text-anchor="middle">1970</text>
+<line x1="314" y1="26" x2="314" y2="252" style="stroke:var(--line)"/><text x="314" y="272" class="t-ax" text-anchor="middle">1980</text>
+<line x1="407" y1="26" x2="407" y2="252" style="stroke:var(--line)"/><text x="407" y="272" class="t-ax" text-anchor="middle">1990</text>
+<line x1="500" y1="26" x2="500" y2="252" style="stroke:var(--line)"/><text x="500" y="272" class="t-ax" text-anchor="middle">2000</text>
+<line x1="593" y1="26" x2="593" y2="252" style="stroke:var(--line)"/><text x="593" y="272" class="t-ax" text-anchor="middle">2010</text>
+<line x1="686" y1="26" x2="686" y2="252" style="stroke:var(--line)"/><text x="686" y="272" class="t-ax" text-anchor="middle">2020</text>
+<text x="0" y="55" class="t-lab">Buchla</text>
+<rect x="174" y="40" width="205" height="9" style="fill:var(--audio)"/><text x="174" y="64" class="t-sub">Serie 100 bis 700</text>
+<rect x="537" y="40" width="205" height="9" style="fill:var(--audio)"/><text x="537" y="64" class="t-sub">200e</text>
+<text x="0" y="98" class="t-lab">Moog modular</text>
+<rect x="165" y="83" width="158" height="9" style="fill:var(--cv)"/><text x="165" y="107" class="t-sub">Systeme 1964–1981</text>
+<text x="0" y="141" class="t-lab">Serge</text>
+<rect x="249" y="126" width="493" height="9" style="fill:var(--gate)"/><text x="249" y="150" class="t-sub">ab 1973, später bei anderen Herstellern</text>
+<text x="0" y="184" class="t-lab">Doepfer A-100</text>
+<rect x="454" y="169" width="288" height="9" style="fill:var(--cv)"/><text x="454" y="193" class="t-sub">ab 1995</text>
+<text x="0" y="227" class="t-lab">Mutable</text>
+<rect x="593" y="212" width="112" height="9" style="fill:var(--audio)"/><text x="593" y="236" class="t-sub">2010–2022</text></svg></div>
+  <figcaption><b>Erst zwei Küsten, dann eine Lücke, dann ein Format für alle.</b> Die Balken zeigen, wie lange es die Systeme gab. In den Achtzigern bricht das Modulare fast ganz weg, ab 1995 kommt es mit dem Eurorack zurück.</figcaption>
+</figure>
+<h4>Vorläufer</h4>
+<ol class="zeit">
+<li><b class="j">1930</b><span>Friedrich Trautwein baut in Berlin das <b>Trautonium</b>. Am 20. Juni spielen es Oskar Sala und Paul Hindemith zum ersten Mal öffentlich. <a class="q" href="https://en.wikipedia.org/wiki/Trautonium" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1951</b><span>In Köln beschließt der Nordwestdeutsche Rundfunk sein <b>Studio für Elektronische Musik</b>. Die offizielle Eröffnung folgt im Mai 1953, kurz nachdem Karlheinz Stockhausen dort angefangen hat. <a class="q" href="https://en.wikipedia.org/wiki/Studio_for_Electronic_Music_(WDR)" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1957</b><span>Daphne Oram entwirft in England <b>Oramics</b>: Klang wird auf Filmstreifen gezeichnet. <a class="q" href="https://en.wikipedia.org/wiki/Oramics" target="_blank" rel="noopener">Wikipedia</a></span></li>
+</ol>
+<h4>Ostküste, Westküste</h4>
+<ol class="zeit">
+<li><b class="j">1963</b><span>Don Buchla beginnt in San Francisco mit dem Entwurf seines ersten Systems. Zwei Jahre später steht die <b>Serie 100</b> im Studio. <a href="#b0-03">Station 03</a> <a class="q" href="https://en.wikipedia.org/wiki/Don_Buchla" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1964</b><span>Robert Moog zeigt im Oktober in New York seinen <b>modularen Synthesizer</b>. Seine Regel „ein Volt pro Oktave“ gilt in Deinem Pult bis heute. <a class="q" href="https://en.wikipedia.org/wiki/Moog_synthesizer" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1967</b><span>Morton Subotnick veröffentlicht <b>„Silver Apples of the Moon“</b>, gespielt auf einem Buchla. <a class="q" href="https://en.wikipedia.org/wiki/Silver_Apples_of_the_Moon_(Morton_Subotnick_album)" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1968</b><span>Wendy Carlos macht den Moog mit <b>„Switched-On Bach“</b> weltbekannt. <a class="q" href="https://en.wikipedia.org/wiki/Moog_synthesizer" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1969</b><span>EMS in London bringt den <b>VCS 3</b>: Steckfeld statt Kabel, klein genug zum Mitnehmen. <a class="q" href="https://en.wikipedia.org/wiki/EMS_VCS_3" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1970</b><span>Buchla stellt die <b>Serie 200</b> vor. Aus ihr stammen die Vorbilder von 258t und 281t. <a class="q" href="https://en.wikipedia.org/wiki/Don_Buchla" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1971</b><span>Der <b>ARP 2600</b> ist fest vorverdrahtet, lässt sich aber mit Kabeln umstecken. <a class="q" href="https://en.wikipedia.org/wiki/ARP_2600" target="_blank" rel="noopener">Wikipedia</a></span></li>
+</ol>
+<h4>Selbstbau und Sequenzen</h4>
+<ol class="zeit">
+<li><b class="j">1972</b><span><b>PAiA</b> verkauft in den USA modulare Synthesizer als Bausatz. <a class="q" href="https://en.wikipedia.org/wiki/Modular_synthesizer" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1973</b><span>Serge Tcherepnin, Dozent am CalArts bei Los Angeles, baut mit Mitstreitern die ersten zwanzig <b>Serge-Systeme</b>. Später gibt es sie fertig oder als Bausatz. <a class="q" href="https://en.wikipedia.org/wiki/Serge_synthesizer" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1974</b><span>Tangerine Dream veröffentlichen <b>„Phaedra“</b>. Der Moog-Sequencer übernimmt den Bass, die Berliner Schule hat ihren Klang. <a class="q" href="https://en.wikipedia.org/wiki/Phaedra_(album)" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1977</b><span>Die Zeitschrift Elektor druckt ab Mai den Bauplan des <b>Formant</b>. Auch Dieter Doepfer baut ihn. <a class="q" href="https://sdiy.info/wiki/Elektor_Formant" target="_blank" rel="noopener">SDIY-Wiki</a></span></li>
+</ol>
+<h4>Der Einbruch</h4>
+<ol class="zeit">
+<li><b class="j">1981</b><span>Moog stellt die großen Modularsysteme ein. <a class="q" href="https://en.wikipedia.org/wiki/Modular_synthesizer" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">1983</b><span>Yamahas digitaler <b>DX7</b> kommt heraus und wird zum Massenerfolg. <a class="q" href="https://en.wikipedia.org/wiki/Yamaha_DX7" target="_blank" rel="noopener">Wikipedia</a></span></li>
+</ol>
+<h4>Eurorack</h4>
+<ol class="zeit">
+<li><b class="j">1995</b><span>Doepfer beginnt das <b>A-100</b> mit zehn Modulen. Daraus wird das Eurorack-Format. <a class="q" href="https://en.wikipedia.org/wiki/Doepfer_A-100" target="_blank" rel="noopener">Wikipedia</a></span></li>
+<li><b class="j">2010</b><span>Émilie Gillet verkauft den <b>Shruthi-1</b> als Bausatz, der Anfang von Mutable Instruments. <a href="#b0-09">Station 09</a> <a class="q" href="https://cdm.link/2010/03/shruti-1-di" target="_blank" rel="noopener">CDM</a></span></li>
+<li><b class="j">2016</b><span>Die <b>Superbooth</b> findet zum ersten Mal als eigene Messe in Berlin statt, im Funkhaus und mit 96 Ausstellern. <a class="q" href="https://superbooth.com/en/history.html" target="_blank" rel="noopener">Superbooth</a></span></li>
+<li><b class="j">2021</b><span>Buchla und Tiptop Audio kündigen die Serie 200 fürs Eurorack an. <a class="q" href="https://www.soundonsound.com/news/buchla-200-series-returns" target="_blank" rel="noopener">Sound on Sound</a></span></li>
+<li><b class="j">2021</b><span>Behringer zeigt mit <b>Brains</b> einen Nachbau des Mutable Plaits, dessen Baupläne offen sind. <a class="q" href="https://www.synthtopia.com/content/2021/06/15/behringer-intros-brains-eurorack-module-a-mutable-instruments-plaits-clone/" target="_blank" rel="noopener">Synthtopia</a></span></li>
+<li><b class="j">2022</b><span><b>Mutable Instruments</b> schließt im Dezember. <a class="q" href="https://www.synthtopia.com/content/2022/12/11/mutable-instruments-r-i-p/" target="_blank" rel="noopener">Synthtopia</a></span></li>
+<li><b class="j">2024</b><span>Expert Sleepers veröffentlicht den <b>disting NT</b>: ein Modul, dessen Aufgabe Du per Software wählst. <a class="q" href="https://expert-sleepers.co.uk/news/files/disting-NT-released.php" target="_blank" rel="noopener">Expert Sleepers</a></span></li>
+<li><b class="j">2026</b><span>Im Oktober werden auch die Baupläne des <b>Beads</b> frei. <a class="q" href="https://cdm.link/beads-is-now-open-source/" target="_blank" rel="noopener">CDM</a></span></li>
+</ol>
+</section>
+
+<article class="sample" id="b0-01">
+<span class="sid">Band 0 · Station 01</span>
+<h3>Vorläufer: Klang aus Strom</h3>
+<div class="facts">
+  <div><b>1930</b><span>Trautonium</span></div>
+  <div><b>1951</b><span>Studio Köln</span></div>
+  <div><b>1957</b><span>Oramics</span></div>
+  <div><b>1960</b><span>Bodes Module</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Bevor es Synthesizer gab, gab es einzelne Menschen mit einer fixen Idee und einem Lötkolben. Vier davon führen direkt zu Deinem Pult.</p>
+<p><b>Berlin, 1930.</b> An der Musikhochschule baut Friedrich Trautwein ein Instrument ohne Tasten: das Trautonium. Man drückt einen Draht auf eine Schiene, und je nach Stelle ändert sich die Tonhöhe, stufenlos wie auf einer Geige. Am 20. Juni 1930 spielen es Oskar Sala und Paul Hindemith zum ersten Mal vor Publikum. Sala bleibt dem Instrument bis zu seinem Tod 2002 treu. 1952 stellt er sein Mixtur-Trautonium vor, das unter einem Ton ganze Reihen tieferer Töne erzeugt: geteilte Schwingungen, das Gegenstück zu den Obertönen. Berühmt wird er mit einem Klang, den kaum jemand mit ihm verbindet: den Vögeln in Alfred Hitchcocks „Die Vögel“.</p>
+<p><b>Köln, 1951.</b> Der Nordwestdeutsche Rundfunk genehmigt ein Studio, in dem Musik nur aus elektrischen Klängen entstehen soll. Herbert Eimert leitet es, Fritz Enkel entwirft die Technik. Karlheinz Stockhausen kommt im März 1953 dazu, im Mai folgt die öffentliche Eröffnung. Gearbeitet wird mit Messgeräten, Tonband und Schere. Jeder Klang wird einzeln erzeugt, aufgenommen und angeklebt.</p>
+<p><b>England, 1957.</b> Daphne Oram denkt sich Oramics aus: Formen, von Hand auf 35-mm-Film gemalt, steuern über Lichtzellen den Klang. 1958 gehört Oram zu den Gründern des Radiophonic Workshop der BBC. Schon im Jahr darauf geht sie und richtet in Kent ein eigenes Studio ein, um ihre Maschine zu bauen. Eine Kurve zeichnen, die einen Klang bewegt: Das ist im Kern eine Hüllkurve.</p>
+<p><b>USA, 1959 und 1960.</b> Harald Bode, ein Ingenieur aus Deutschland, baut ein Gerät aus einzelnen, frei verbindbaren Baugruppen. Robert Moog und Don Buchla greifen den Gedanken auf. Bodes Frequenzverschieber wird später Teil der Moog-Systeme, und in Deinem Pult steckt ein Nachfahre davon.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Klang ohne Körper.</b> Keine Saite, kein Rohr, kein Fell. Tonhöhe, Farbe und Lautstärke lassen sich zum ersten Mal getrennt bestimmen.</li>
+<li><b>Neue Wege, ihn zu spielen.</b> Draht, Film und Tonband statt Klaviatur. Die Frage, womit man einen elektrischen Klang spielt, zieht sich durch alle weiteren Stationen.</li>
+<li><b>Baugruppen statt Instrument.</b> Bode zerlegt die Klangbearbeitung in Einheiten, die Du neu verbinden kannst. Das ist die Idee „Modul“.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Karlheinz Stockhausen, „Gesang der Jünglinge“ (1955/56).</b> Eine Kinderstimme verschmilzt mit elektrischen Tönen. Denk beim Hören daran, wie viel davon mit Tonband und Schere gemacht ist.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-e01" target="_blank" rel="noopener">Bode 1630</a> (Behringer)</td><td>Frequenzverschieber nach Harald Bode. Er schiebt alle Teiltöne um dieselbe Zahl Hertz, deshalb klingen Töne schnell nach Glocke.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-20" target="_blank" rel="noopener">PW-NB-02</a> Die endlose Spirale</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-115" target="_blank" rel="noopener">A-115</a> (Doepfer)</td><td>Teilt eine Schwingung in tiefere Oktaven. Der Gedanke dahinter ist verwandt mit Salas Tonreihen nach unten.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-03" target="_blank" rel="noopener">PW-BB-05</a> Zwischen Glocke und Orgel</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-xdr" target="_blank" rel="noopener">XDR</a> (Rides in the Storm)</td><td>Ringmodulation, ein Grundwerkzeug der frühen Studios.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-b06" target="_blank" rel="noopener">B2-B-06</a> Ringmodulation und metallischer Klang</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Trautonium" target="_blank" rel="noopener">Wikipedia, Trautonium</a> · <a href="https://en.wikipedia.org/wiki/Oskar_Sala" target="_blank" rel="noopener">Oskar Sala</a> · <a href="https://en.wikipedia.org/wiki/Studio_for_Electronic_Music_(WDR)" target="_blank" rel="noopener">Studio für Elektronische Musik</a> · <a href="https://en.wikipedia.org/wiki/Daphne_Oram" target="_blank" rel="noopener">Daphne Oram</a> · <a href="https://en.wikipedia.org/wiki/Harald_Bode" target="_blank" rel="noopener">Harald Bode</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-02">
+<span class="sid">Band 0 · Station 02</span>
+<h3>Moog: der Synthesizer bekommt eine Tastatur</h3>
+<div class="facts">
+  <div><b>1964</b><span>erste Vorführung</span></div>
+  <div><b>1 V</b><span>pro Oktave</span></div>
+  <div><b>1968</b><span>Switched-On Bach</span></div>
+  <div><b>1969</b><span>Filterpatent</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Robert Moog verkauft schon als junger Mann Theremine, fertig oder als Bausatz. 1963 trifft er auf einer Messe in Rochester den Komponisten Herb Deutsch. Deutsch macht elektronische Musik, wie man sie damals macht: ein Oszillator, ein Tonbandgerät, viel Klebeband. Die beiden überlegen, wie ein Instrument aussehen müsste, das diese Arbeit abnimmt.</p>
+<p>Moogs Antwort ist ein Baukasten, in dem jede Einheit eine Aufgabe hat und <b>Spannung alles steuert</b>: die Tonhöhe, den Klang, die Lautstärke. Im Oktober 1964 zeigt er ihn auf der Tagung der Audio Engineering Society in New York. Das Wort „Synthesizer“ meidet er anfangs, weil es nach dem riesigen Gerät von RCA klingt. Er spricht lieber von einem System elektronischer Musikmodule. Mit rund 10.000 Dollar ist es teuer, aber viel billiger als alles, was es vorher gab.</p>
+<p>Viele Module gehen auf Wünsche aus der Musik zurück. Deutsch will Töne ein- und ausblenden, also baut Moog eine Hüllkurve, beim ersten Versuch mit einem Klingelknopf. Der Komponist Gustav Ciamaga schlägt ein Filter vor. Daraus wird die Kaskade aus Transistorpaaren, die als Leiterfilter berühmt wird. Sie ist das einzige Teil des Systems, das Moog patentieren lässt.</p>
+<p>Und dann ist da die Tastatur. Einige Avantgardisten halten sie für eine Bremse, auch Don Buchla (<a class="xref" href="#b0-03">Station 03</a>). Moog beobachtet, dass die meisten Kunden sie haben wollen. Das hat Folgen: Mit Klaviertasten wird aus dem Laborgerät ein Musikinstrument, das jeder sofort versteht.</p>
+<p>Den Durchbruch bringt 1968 Wendy Carlos mit „Switched-On Bach“. Der Moog kann nur einen Ton auf einmal und verstimmt sich ständig. Carlos nimmt die Stücke deshalb Stimme für Stimme auf einer selbst gebauten Achtspurmaschine auf, etwa tausend Stunden lang. Das Album steht drei Jahre an der Spitze der Klassik-Charts und gewinnt drei Grammys. Danach wollen plötzlich alle einen Synthesizer. 1970 kommt der Minimoog, fest verdrahtet und tragbar, und die großen Schränke bekommen Konkurrenz aus dem eigenen Haus.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Ein Volt pro Oktave.</b> Eine einfache Regel, an die sich alle Module halten. Dein 258t, der µYarns und der A-156 sprechen sie bis heute.</li>
+<li><b>Die Kette, die jeder kennt.</b> Oszillator, Filter, Verstärker, dazu Hüllkurven. Aus einer obertonreichen Welle wird weggenommen, was stört. Dafür hat sich später der Name „Ostküste“ eingebürgert.</li>
+<li><b>Spannung steuert Spannung.</b> Ein Modul weiß nicht, ob eine Taste, ein LFO oder ein anderes Modul es bewegt. Genau das macht Patchen möglich.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Wendy Carlos, „Switched-On Bach“ (1968).</b> Such Dir eine Stimme heraus und folge nur ihr. Jede ist einzeln eingespielt und hat ihren eigenen Klang.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<p>Ein Moog-Modul hast Du nicht. Seine Ordnung findest Du trotzdem überall.</p>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-uyarns" target="_blank" rel="noopener">µYarns</a> (Tunefish)</td><td>Übersetzt Tasten in 1 V/Oct und Gate, also in Moogs Sprache.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#p-2a" target="_blank" rel="noopener">Patch 2A</a> Die spielbare Stimme</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-surges" target="_blank" rel="noopener">Surges</a> (Behringer)</td><td>Tiefpass, wahlweise mit vier Polen. So steil filtert auch das Leiterfilter, die Schaltung ist aber eine andere.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#p-2b" target="_blank" rel="noopener">Patch 2B</a> Drei Filter, ein Ton</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-serra" target="_blank" rel="noopener">SERRA</a> (NANO)</td><td>Hüllkurven, die auf ein Gate hören, vom Anschlag bis zum Ausklang.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k3" target="_blank" rel="noopener">B1-03</a> Envelopes, VCAs und LPGs</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-130-8" target="_blank" rel="noopener">A-130-8</a> (Doepfer)</td><td>Acht spannungsgesteuerte Verstärker.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-b01" target="_blank" rel="noopener">B2-B-01</a> Klassische Voice-Architekturen</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Moog_synthesizer" target="_blank" rel="noopener">Wikipedia, Moog synthesizer</a> · <a href="https://en.wikipedia.org/wiki/Switched-On_Bach" target="_blank" rel="noopener">Switched-On Bach</a> · <a href="https://reverb.com/news/building-your-own-synth-then-and-now" target="_blank" rel="noopener">Reverb, Geschichte der Bausätze</a> (Theremin-Bausatz).</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-03">
+<span class="sid">Band 0 · Station 03</span>
+<h3>Buchla: ein Instrument ohne Klaviertasten</h3>
+<div class="facts">
+  <div><b>1963</b><span>erster Entwurf</span></div>
+  <div><b>500 $</b><span>Startgeld</span></div>
+  <div><b>1970</b><span>Serie 200</span></div>
+  <div><b>2</b><span>Buchla-Module im Pult</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Anfang der Sechziger betreiben die Komponisten Morton Subotnick und Ramon Sender das San Francisco Tape Music Center. Elektronische Musik entsteht dort, wie damals überall, mit Tonband und Schere. Don Buchla, der in Berkeley Physik studiert hat, besucht die Konzerte und fragt eines Tages schüchtern, ob er das Studio sehen darf. So hat er es selbst erzählt. Aus dem Besuch wird ein Auftrag: ein elektronisches Instrument, das man live spielen kann. Das Tape Music Center gibt ihm dafür 500 Dollar aus einer Förderung der Rockefeller-Stiftung.</p>
+<p>1963 beginnt der Entwurf, 1965 steht die Serie 100 im Studio. Fast gleichzeitig baut Robert Moog an der Ostküste seine ersten Module, und lange wissen beide wenig voneinander. Auf dem Papier ähneln sich die Systeme: Oszillatoren, Hüllkurven, Verstärker, alles über Spannung gesteuert. Der Unterschied liegt darin, wie man sie spielt.</p>
+<p>Buchla war mit dem Klavier aufgewachsen und wollte die schwarz-weiße Tastatur gerade deshalb nicht. Klaviertasten, so seine Erklärung, sagen einem, dass sie Tonhöhen sind. Er baute stattdessen Berührungsflächen, die auf Finger, Ort und Bewegung reagieren und nicht auf Tonhöhen festgelegt sind. Die Schaltpläne dafür verschenkte er.</p>
+<p>1967 erscheint Subotnicks „Silver Apples of the Moon“, die erste elektronische Komposition, die eine Plattenfirma in Auftrag gegeben hat. 1970 folgt die Serie 200, zu der die Module 258 und 281 gehören. Buchla stirbt 2016. Fünf Jahre später kündigen Buchla USA und Tiptop Audio auf der Superbooth an, die Serie 200 ins Eurorack zu holen.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Der Klang wächst, statt zu schrumpfen.</b> Die Ostküste nimmt eine obertonreiche Welle und filtert weg. Buchla beginnt oft mit einem einfachen Ton und formt Obertöne dazu.</li>
+<li><b>Laut und hell gehören zusammen.</b> Das Low Pass Gate regelt beides mit einer Spannung, wie bei einer Trommel, die lauter auch heller klingt. Die Vaktrole darin reagieren träge und lassen den Ton natürlich ausklingen.</li>
+<li><b>Der Zufall wird spielbar.</b> Die „Source of Uncertainty“ liefert Zufallsspannungen, für die Du die Regeln vorgibst.</li>
+<li><b>Klang und Steuerung sind getrennt.</b> In der Serie 200 haben Audio und Steuerspannung verschiedene Buchsen. Im Eurorack passt jedes Kabel überall; am 258t und 281t erinnern farbige Muttern an die alte Trennung.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Morton Subotnick, „Silver Apples of the Moon“ (1967).</b> Achte in Teil II auf die Stellen, an denen ein Puls entsteht: Dort spielt ein Sequencer, sieben Jahre vor „Phaedra“.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-258t" target="_blank" rel="noopener">258t</a></td><td>Neuauflage des Dual Oscillator 258. Geändert ist unter anderem die Tonhöhe: Der 258t folgt 1 V/Oct, das Original arbeitete mit 1,2 V/Oct.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#stp-01" target="_blank" rel="noopener">PW-BB-01</a> Der 258-Bass</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-281t" target="_blank" rel="noopener">281t</a></td><td>Neuauflage des vierfachen Function Generators 281. Hüllkurve, LFO und Taktgeber in einem.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-06" target="_blank" rel="noopener">PW-KL-02</a> Der Oszillator als Komponist</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-dplpg" target="_blank" rel="noopener">DPLPG</a></td><td>Kein Buchla-Nachbau, aber Buchlas Prinzip: ein doppeltes, passives Low Pass Gate von Meng Qi.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-08" target="_blank" rel="noopener">PW-KL-04</a> Buchla Bongos</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-cali" target="_blank" rel="noopener">Cali</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-big-o" target="_blank" rel="noopener">Big-O</a></td><td>Eigenständige Oszillatoren, die denselben Weg gehen: Wellen formen und falten.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-07" target="_blank" rel="noopener">PW-KL-03</a> Der komplexe Oszillator</td></tr>
+</tbody></table></div>
+<p>Alle drei zusammen, 258t, 281t und DPLPG, spielen in <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-kl-08" target="_blank" rel="noopener">PW-KL-08</a> eine Trommel. Die Technik dahinter erklärt <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-b02" target="_blank" rel="noopener">B2-B-02</a> West Coast.</p>
+<p class="refs-line">Quellen: <a href="https://www.redbullmusicacademy.com/lectures/don-buchla-passing-the-acid-test" target="_blank" rel="noopener">Don Buchla im Gespräch, Red Bull Music Academy</a> · <a href="https://en.wikipedia.org/wiki/Don_Buchla" target="_blank" rel="noopener">Wikipedia, Don Buchla</a> · <a href="https://en.wikipedia.org/wiki/Silver_Apples_of_the_Moon_(Morton_Subotnick_album)" target="_blank" rel="noopener">Wikipedia, Silver Apples</a> · <a href="https://www.perfectcircuit.com/signal/what-is-west-coast-synthesis" target="_blank" rel="noopener">Perfect Circuit, West Coast</a> · <a href="https://www.perfectcircuit.com/signal/tiptop-buchla-200-overview" target="_blank" rel="noopener">Perfect Circuit, Tiptop und Buchla</a> · <a href="https://www.soundonsound.com/news/buchla-200-series-returns" target="_blank" rel="noopener">Sound on Sound, 2021</a>. Zum Jahr der Serie 100 nennen die Quellen 1963 bis 1966, je nachdem, ob sie Entwurf, Aufbau oder Verkauf meinen.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-04">
+<span class="sid">Band 0 · Station 04</span>
+<h3>EMS und ARP: das Studio wird tragbar</h3>
+<div class="facts">
+  <div><b>1969</b><span>VCS 3</span></div>
+  <div><b>330 £</b><span>Preis des VCS 3</span></div>
+  <div><b>1971</b><span>ARP 2600</span></div>
+  <div><b>1981</b><span>ARP ist pleite</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Ende der Sechziger füllt ein großes Modularsystem eine Wand und kostet ein kleines Vermögen. Zwei Firmen fragen sich, ob es auch kleiner geht.</p>
+<p><b>London.</b> Peter Zinovieff, Tristram Cary und David Cockerell gründen 1969 im Stadtteil Putney EMS. Das Ziel ist ein Synthesizer für 100 Pfund. Das klappt nicht, aber der VCS 3 kommt für 330 Pfund heraus, und das ist immer noch sensationell wenig. Damit er in ein kleines Pultgehäuse passt, lässt Cockerell die Kabel weg. An ihrer Stelle sitzt ein <b>Steckfeld</b>: Quellen in den Zeilen, Ziele in den Spalten, und wo ein Stift steckt, fließt das Signal.</p>
+<p>Der VCS 3 ist weniger ein Tasteninstrument als eine Klangwerkstatt. Brian Eno, Hawkwind, Jean-Michel Jarre und Tangerine Dream arbeiten damit. Die Kofferversion mit Tastatur und Sequencer, der Synthi AKS von 1972, spielt die rasende Figur in „On the Run“ von Pink Floyd.</p>
+<p><b>Massachusetts.</b> Alan R. Pearlman gründet ebenfalls 1969 ARP. Der große ARP 2500 ersetzt Kabel durch Schieber in einer Matrix und bleibt für damalige Verhältnisse gut gestimmt. Im Film „Unheimliche Begegnung der dritten Art“ spielt er die fünf Töne, mit denen die Menschen die Außerirdischen begrüßen, bedient vom ARP-Techniker Phil Dodds.</p>
+<p>Einflussreicher wird 1971 der ARP 2600. Er ist für Schulen und Universitäten gedacht und hat eine kluge Eigenschaft: Alle Baugruppen sind <b>innen schon verbunden</b>. Du kannst sofort spielen, und jedes Kabel, das Du steckst, ersetzt eine dieser Verbindungen. Stevie Wonder lässt sich das Bedienfeld in Blindenschrift beschriften.</p>
+<p>Zehn Jahre später ist Schluss. ARP steckt viel Geld in den Avatar, einen Synthesizer für Gitarristen, der sich schlecht verkauft. Im Mai 1981 ist die Firma bankrott.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Die Matrix als Patch.</b> Statt einem Kabelknäuel siehst Du ein Raster. Der ganze Patch ist auf einen Blick lesbar.</li>
+<li><b>Normalisierung.</b> Eine Verbindung gilt, bis Du sie mit einem Stecker unterbrichst. Fast jedes Eurorack-Modul nutzt das heute, im Buch steht es gleich in <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k1" target="_blank" rel="noopener">B1-01</a>.</li>
+<li><b>Halb modular.</b> Zwischen Orgel und Schrankwand entsteht eine dritte Bauform: ein fertiges Instrument, das sich öffnen lässt.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Pink Floyd, „On the Run“ (1973).</b> Eine kurze Tonfolge läuft viel zu schnell, und die Hand dreht nur an Filter und Klang. Mehr passiert nicht, und mehr braucht es nicht.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-8x8" target="_blank" rel="noopener">8×8 Matrix Mixer</a> (CatSynth)</td><td>Das Steckfeld in groß, mit Reglern statt Stiften.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-13" target="_blank" rel="noopener">PW-BB-09</a> Songform auf dem Muxlicer</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-138m" target="_blank" rel="noopener">A-138m</a> (Doepfer)</td><td>Vier mal vier Kreuzungen, jede mit eigenem Pegel.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-21" target="_blank" rel="noopener">PW-BB-21</a> Sechzehn Schritte aus einer Matrix</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-swarm" target="_blank" rel="noopener">Quadrantid Swarm</a> (Eowave)</td><td>Ein Instrument, das allein spielt und sich trotzdem patchen lässt.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-b05" target="_blank" rel="noopener">B2-B-05</a> Acht Oszillatoren, ein Instrument</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-185-2" target="_blank" rel="noopener">A-185-2</a> (Doepfer)</td><td>Ein gutes Beispiel für Normalisierung: An jedem leeren Eingang liegt +1 V.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k1" target="_blank" rel="noopener">B1-01</a> Exkurs 1D</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Electronic_Music_Studios" target="_blank" rel="noopener">Wikipedia, EMS</a> · <a href="https://en.wikipedia.org/wiki/EMS_VCS_3" target="_blank" rel="noopener">VCS 3</a> · <a href="https://en.wikipedia.org/wiki/ARP_Instruments" target="_blank" rel="noopener">ARP Instruments</a> · <a href="https://en.wikipedia.org/wiki/ARP_2600" target="_blank" rel="noopener">ARP 2600</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-05">
+<span class="sid">Band 0 · Station 05</span>
+<h3>Serge: ein Synthesizer für die Leute</h3>
+<div class="facts">
+  <div><b>1973</b><span>erste Systeme</span></div>
+  <div><b>20</b><span>Stück zu Beginn</span></div>
+  <div><b>1974</b><span>eigene Firma</span></div>
+  <div><b>1986</b><span>Serge hört auf</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Serge Tcherepnin wächst in Frankreich auf, studiert in Harvard und arbeitet in Köln im Studio der Musikhochschule. 1970 kommt er als Dozent ans CalArts bei Los Angeles. Dort lehrt auch Morton Subotnick, und Tcherepnin lernt die Module von Don Buchla kennen. Sie beeindrucken ihn, sind aber für die meisten unerschwinglich.</p>
+<p>Mit Rich Gold und Randy Cohen beginnt Tcherepnin Ende 1972, ein eigenes System zu entwerfen. Es soll günstig sein und trotzdem alles können, ein Instrument „für die Leute“. 1973 bekommt das Vorhaben einen Namen, der das Programm gleich mitliefert: People’s Synthesizer Project. Die ersten zwanzig Systeme entstehen bei Tcherepnin zu Hause. Studierende bauen ihre eigenen Geräte, und ein Teil der Fertigung läuft, ohne die Hochschule groß zu fragen, auf einem Balkon im zweiten Stock.</p>
+<p>1974 verlässt er das CalArts und macht daraus eine Firma. Du kannst einen Serge fertig kaufen oder als Bausatz: Die Platinen sind bestückt und geprüft, die Frontplatte verdrahtest Du selbst. 1986 schließt Tcherepnin und geht zurück nach Frankreich. Rex Probe führt die Entwürfe unter dem Namen Sound Transform Systems weiter. Heute bauen mehrere Hersteller Serge-Module mit Lizenz, auch fürs Eurorack.</p>
+<p>Der eigentliche Unterschied zu Moog und Buchla liegt in der Denkweise. Buchlas Module machen eine Sache sehr gut. Serge führt möglichst viele Punkte der Schaltung nach vorn, damit Du ein Modul <b>gegen seinen Namen</b> benutzen kannst. Ein Slew, der eigentlich nur Spannungen glättet, wird zur Hüllkurve, zum Hüllkurvenfolger, zum einfachen Tiefpass, zum Teiler und schließlich selbst zum Oszillator.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Patchen macht das Modul.</b> Was ein Modul ist, entscheidet nicht das Etikett, sondern Dein Kabel. Das Buch nennt das <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#fsm" target="_blank" rel="noopener">Funktion statt Modul</a>.</li>
+<li><b>Keine Grenze zwischen Klang und Steuerung.</b> Alle Buchsen sind gleich. Die Farben der Bananenbuchsen sagen Dir, was üblich ist, sie verbieten nichts.</li>
+<li><b>Selber bauen gehört dazu.</b> Aus Käufern werden Mitbauende. Diese Haltung kommt in <a class="xref" href="#b0-10">Station 10</a> wieder.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Michael Stearns, „Planetary Unfolding“ (1981).</b> Weite, langsame Flächen. Stearns hat die Ideen dafür live auf seinem Serge entwickelt.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-volcan" target="_blank" rel="noopener">Volcan</a> (Eowave)</td><td>Zwei Funktionsgeneratoren, die Hüllkurve, LFO oder Slew sein können. Kein Serge-Nachbau, aber dieselbe Denkweise.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k3" target="_blank" rel="noopener">B1-03</a> Patch 3B, vier Hüllkurven, ein Ton</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-slew" target="_blank" rel="noopener">Slew Limiter</a> (CatSynth)</td><td>Der schlichte Verwandte: Anstieg und Abfall getrennt.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-a05" target="_blank" rel="noopener">B2-A-05</a> Slew, S&amp;H, Logik</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-leoleo" target="_blank" rel="noopener">Leo Leo</a> (Voxmachina)</td><td>Laut seinem Entwickler ein vom Serge-Programmer inspiriertes Modul „auf Steroiden“. Der Bauplan ist offen.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-d02" target="_blank" rel="noopener">B2-D-02</a> The Matrix Programmer</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-281t" target="_blank" rel="noopener">281t</a> (Tiptop)</td><td>Kommt von Buchla, lässt sich aber genauso zweckentfremden: Im Loop wird aus der Hüllkurve ein LFO.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k5" target="_blank" rel="noopener">B1-05</a> Patch 5A</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Serge_synthesizer" target="_blank" rel="noopener">Wikipedia, Serge synthesizer</a> · <a href="https://en.wikipedia.org/wiki/Serge_Tcherepnin" target="_blank" rel="noopener">Serge Tcherepnin</a> · <a href="https://sdiy.info/wiki/Serge_Tcherepnin?oldid=9016" target="_blank" rel="noopener">SDIY-Wiki</a> · <a href="https://en.wikipedia.org/wiki/Michael_Stearns" target="_blank" rel="noopener">Michael Stearns</a> · <a href="https://github.com/musicdevghost/eurorack" target="_blank" rel="noopener">Voxmachina, Repository</a>. Über das Ende der Firma sind die Quellen uneins: Wikipedia nennt 1986 und für die Übergabe an Rex Probe die frühen Neunziger, das SDIY-Wiki 1992.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-06">
+<span class="sid">Band 0 · Station 06</span>
+<h3>Berliner Schule: der Sequencer als Motor</h3>
+<div class="facts">
+  <div><b>1967</b><span>Tangerine Dream</span></div>
+  <div><b>1968</b><span>Zodiak</span></div>
+  <div><b>1974</b><span>Phaedra</span></div>
+  <div><b>1975</b><span>Timewind</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>West-Berlin, Frühjahr 1968. Conrad Schnitzler, Hans-Joachim Roedelius und Boris Schaak eröffnen das Zodiak Free Arts Lab. Es gibt den Laden nur ein paar Monate, aber fast alle spielen dort: Agitation Free, Klaus Schulze und vor allem Tangerine Dream, die Edgar Froese ein Jahr zuvor gegründet hat.</p>
+<p>Schulze sitzt 1969 noch bei Tangerine Dream am Schlagzeug, zieht weiter zu Ash Ra Tempel und macht ab 1972 allein weiter. Tangerine Dream finden mit Christopher Franke und Peter Baumann zu der Dreierbesetzung, die den Stil prägt.</p>
+<p>Mit dem Vorschuss ihrer neuen Plattenfirma Virgin kauft die Band einen <b>modularen Moog mit Sequencer</b>. Im November 1973 fahren die drei damit ins Studio The Manor in Oxfordshire. Es wird mühsam. Der Moog hat keinen Speicher und muss jeden Tag stundenlang gestimmt werden. Maschinen fallen aus. Am elften Tag sind kaum sechs Minuten Musik auf Band.</p>
+<p>Das Titelstück entsteht nebenbei. Franke probiert den neuen Sequencer aus, daraus wird das Stück, und während der Aufnahme verstimmt sich der Moog langsam. Man hört es, und es bleibt drin. „Phaedra“ erscheint am 20. Februar 1974 und kommt in Großbritannien in die Top 20. „Rubycon“ und „Ricochet“ folgen 1975, im selben Jahr veröffentlicht Klaus Schulze „Timewind“.</p>
+<p>Franke baut sein Gerät um, weil ihm der Moog-Sequencer nicht reicht. Dessen Regler sind stufenlos, jeden Ton muss man von Hand treffen. Franke lässt die Tonhöhen in <b>Stufen</b> einrasten und baut eine Steuerung für <b>Folgen mit verschiedener Länge</b>. Quantizer und Polymetrik, beides steckt heute in Deinem Pult.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Der Sequencer ist kein Ersatz für Hände.</b> Er wird zum Motor, über dem die Hände frei sind. Die Tonfolge bleibt, Filter und Hüllkurve wandern.</li>
+<li><b>Zeit wird lang.</b> Ein Stück darf eine ganze Plattenseite dauern. Spannung entsteht durch langsame Veränderung, nicht durch Strophe und Refrain.</li>
+<li><b>Fehler gehören dazu.</b> Das Verstimmen in „Phaedra“ war nicht geplant und ist trotzdem eine der schönsten Stellen.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Tangerine Dream, „Phaedra“ (1974), das Titelstück.</b> Warte auf den Bass und bleib dann bei ihm. Nach einigen Minuten merkst Du, wie die Stimmung weggleitet. Danach <b>Klaus Schulze, „Timewind“ (1975)</b>, am besten im Dunkeln.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-leoleo" target="_blank" rel="noopener">Leo Leo</a> (Voxmachina)</td><td>Schritte, deren Tonhöhe Du von Hand einstellst, wie am großen Moog-Sequencer.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-kl-06" target="_blank" rel="noopener">PW-KL-06</a> Drei Töne, zwei Uhren</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-156" target="_blank" rel="noopener">A-156</a> (Doepfer)</td><td>Rastet Spannungen auf Töne ein. Derselbe Gedanke wie Frankes Umbau.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-a03" target="_blank" rel="noopener">B2-A-03</a> V/Oct und Quantisierung</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-programm" target="_blank" rel="noopener">Programm</a> (Cre8audio)</td><td>Schritte, die Du beim Laufen umbaust.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-kl-07" target="_blank" rel="noopener">PW-KL-07</a> 16-Step-Mondsequenz</td></tr>
+<tr><td>Morphor Echo</td><td>Das Echo im Takt macht aus einer Stimme mehrere.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b3-05" target="_blank" rel="noopener">B3-05</a> Hypnotische Sequenzen</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Zodiak_Free_Arts_Lab" target="_blank" rel="noopener">Wikipedia, Zodiak Free Arts Lab</a> · <a href="https://en.wikipedia.org/wiki/Tangerine_Dream" target="_blank" rel="noopener">Tangerine Dream</a> · <a href="https://en.wikipedia.org/wiki/Phaedra_(album)" target="_blank" rel="noopener">Phaedra</a> · <a href="https://en.wikipedia.org/wiki/Klaus_Schulze" target="_blank" rel="noopener">Klaus Schulze</a> · <a href="https://www.udiscovermusic.com/stories/tangerine-dream-phaedra-making-of-feature/" target="_blank" rel="noopener">uDiscover Music, die Entstehung von „Phaedra“</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-07">
+<span class="sid">Band 0 · Station 07</span>
+<h3>Der Einbruch: Kabel sind plötzlich von gestern</h3>
+<div class="facts">
+  <div><b>1978</b><span>Prophet-5</span></div>
+  <div><b>1981</b><span>Moog-Modulare enden</span></div>
+  <div><b>1983</b><span>DX7</span></div>
+  <div><b>1987</b><span>Moog ist pleite</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Wer 1975 mit einem Modularsystem auf Tour geht, braucht starke Freunde und viel Zeit. Ein Klang, der gestern gut war, ist heute weg, wenn jemand die Kabel gezogen hat. Dann kommen Instrumente, die sich erinnern.</p>
+<p>1978 liefert Sequential Circuits den <b>Prophet-5</b> aus. Er spielt fünf Stimmen und hat etwas, das es bei mehrstimmigen Synthesizern so noch nicht gab: Jeder Klang lässt sich speichern und auf Knopfdruck zurückholen. Für die Bühne und das Studio ist das ein Segen. Es verschiebt aber auch die Erwartung, weg vom Klang, den man sucht, hin zum Klang, den man abruft.</p>
+<p>1983 folgt Yamahas <b>DX7</b>. Er ist digital, bleibt in Stimmung, klingt hell und klar und verkauft sich mehr als hunderttausendmal, so oft wie kein Synthesizer zuvor. Programmieren wollen ihn die wenigsten, denn hinter der glatten Folientastatur versteckt sich ein Menü. Drehregler verschwinden.</p>
+<p>Für die Modularen ist es das Ende. ARP ist schon 1981 bankrott, im selben Jahr laufen Moogs große Systeme aus. Serge schließt 1986, Moog Music meldet 1987 Konkurs an. Auch Dieter Doepfer, der damals mit analogen Stimmenkarten handelt, sattelt auf MIDI-Tastaturen um.</p>
+<p>Was dann passiert, plant niemand. Weil keiner die alten Geräte mehr will, sind sie billig. Rolands Basscomputer TB-303, 1981 erschienen und 1984 als Misserfolg eingestellt, landet gebraucht bei jungen Leuten in Chicago. 1987 drehen Phuture an seinen Reglern, während er läuft, und nennen das Ergebnis „Acid Tracks“. Eine Musik entsteht, die ohne Drehregler gar nicht denkbar wäre. Der Weg zurück zum Analogen beginnt auf dem Trödelmarkt.</p>
+<h4>Was verloren ging, und was blieb</h4>
+<ul>
+<li><b>Verloren: der Zufallsfund.</b> Wer Klänge abruft, verläuft sich seltener.</li>
+<li><b>Gewonnen: Verlässlichkeit.</b> Speicher, Stimmung und MIDI machen vieles erst möglich. Dein Pult nutzt das jeden Tag, sobald der µYarns eine Note übersetzt.</li>
+<li><b>Geblieben: das Problem.</b> Dein Pult hat kein Gedächtnis. Deshalb gibt es die Patchkarte in <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k10-karte" target="_blank" rel="noopener">B1-10</a>.</li>
+</ul>
+<h4>Hörtipp</h4>
+<p><b>Phuture, „Acid Tracks“ (1987).</b> Elf Minuten fast ohne Noten. Alles, was passiert, passiert an den Reglern.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-uyarns" target="_blank" rel="noopener">µYarns</a> (Tunefish)</td><td>Die Brücke zwischen MIDI und Spannung, also zwischen beiden Welten.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#p-2a" target="_blank" rel="noopener">Patch 2A</a> Die spielbare Stimme</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-samples-ii" target="_blank" rel="noopener">Samples II</a> (SoundForce)</td><td>Fertige Klänge auf Abruf, und trotzdem per Spannung verbiegbar.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k7" target="_blank" rel="noopener">B1-07</a> Drums und Clock</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-l6" target="_blank" rel="noopener">L6</a> (Zoom)</td><td>Das eigentliche Gedächtnis: Aufnehmen, bevor Du die Kabel ziehst.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k10-l6" target="_blank" rel="noopener">B1-10</a> Aufnahme</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Prophet-5" target="_blank" rel="noopener">Wikipedia, Prophet-5</a> · <a href="https://en.wikipedia.org/wiki/Yamaha_DX7" target="_blank" rel="noopener">Yamaha DX7</a> · <a href="https://en.wikipedia.org/wiki/ARP_Instruments" target="_blank" rel="noopener">ARP</a> · <a href="https://en.wikipedia.org/wiki/Moog_Music" target="_blank" rel="noopener">Moog Music</a> · <a href="https://en.wikipedia.org/wiki/Roland_TB-303" target="_blank" rel="noopener">Roland TB-303</a> · <a href="https://www.soundonsound.com/people/modular-profile-dieter-doepfer" target="_blank" rel="noopener">Sound on Sound, Dieter Doepfer</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-08">
+<span class="sid">Band 0 · Station 08</span>
+<h3>Doepfer: zehn Module werden ein Format</h3>
+<div class="facts">
+  <div><b>1977</b><span>Formant-Bauplan</span></div>
+  <div><b>1995</b><span>A-100</span></div>
+  <div><b>10</b><span>Module zum Start</span></div>
+  <div><b>11</b><span>A-100-Typen im Pult</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Ende der Siebziger hört der Physikstudent Dieter Doepfer einen modularen Moog und will so etwas haben. Bezahlen kann er es nicht. Da druckt die Zeitschrift Elektor den Bauplan des Formant, ein Modul pro Heft. Doepfer baut ihn, etwa ein Jahr lang, und entwirft bald eigene Module dazu: einen Phaser, einen Hüllkurvenfolger, einen Teiler.</p>
+<p>Daraus wird Schritt für Schritt eine Firma. Es folgen ein mehrstimmiges System, der Vertrieb der Synthesizer-Chips von Curtis und Stimmenkarten, die ein Commodore 64 steuert. Als die digitalen Geräte alles verdrängen, baut Doepfer MIDI-Tastaturen.</p>
+<p>Anfang der Neunziger kosten gebrauchte TB-303 auf einmal viel Geld. Doepfer bringt Ende 1994 einen kleinen analogen Synthesizer heraus, den <b>MS-404</b>, und er verkauft sich gut. Also teilt er dessen Schaltungen auf einzelne Frontplatten auf. 1995 ist das <b>A-100</b> da, mit zehn Modulen.</p>
+<p>Die Abmessungen erfindet er nicht neu. Er nimmt einen Industriestandard für Elektronikeinschübe, drei Höheneinheiten hoch. Das ist die klügste Entscheidung der ganzen Geschichte: Gehäuse, Schienen und Schrauben gibt es schon überall, und jeder kann passende Module bauen. Bald tun das auch andere, und aus dem Haussystem einer kleinen Firma wird „Eurorack“.</p>
+<p>2013 zählt man rund 80 Hersteller und 700 Module. 2022 sind es mehr als 600 Hersteller und über 15.000 Module. Doepfer selbst bleibt klein. Ein Bericht von 2019 nennt vier Beschäftigte. „Ohne Doepfer gäbe es kein Eurorack“, sagt darin Allan Hall von AJH Synth.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Klein und bezahlbar.</b> Ein System passt auf den Tisch, und Du kannst mit einer Reihe anfangen.</li>
+<li><b>Ein Format, das niemandem allein gehört.</b> Verschwindet ein Hersteller, spielt der Rest des Pults weiter. Doepfer nennt genau das als Grund, warum das Format so lange hält.</li>
+<li><b>Mischen erlaubt.</b> Buchla neben Moog neben Eigenbau. Ein Pult wie Deines wäre vorher nicht möglich gewesen.</li>
+</ul>
+<h4>Die Regeln in fünf Zeilen</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Regel</th><th>Wert</th><th>Warum es Dich betrifft</th></tr></thead>
+<tbody>
+<tr><td>Höhe</td><td>3 HE, 128,5 mm</td><td>Alles passt in dieselben Schienen.</td></tr>
+<tr><td>Breite</td><td>in TE, je 5,08 mm</td><td>Englisch HP. Danach planst Du den Platz.</td></tr>
+<tr><td>Strom</td><td>+12 V und −12 V, manchmal +5 V</td><td>Die rote Ader am Flachkabel ist bei Doepfer −12 V und zeigt am Busboard nach unten.</td></tr>
+<tr><td>Tonhöhe</td><td>1 V pro Oktave</td><td>Moogs Regel, siehe <a class="xref" href="#b0-02">Station 02</a>.</td></tr>
+<tr><td>Signale</td><td>Audio bis etwa 10 V von Spitze zu Spitze</td><td>Viel lauter als Studiotechnik, daher die Passivfader vor dem L6. Mehr in <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-a02" target="_blank" rel="noopener">B2-A-02</a>.</td></tr>
+</tbody></table></div>
+<h4>Hörtipp</h4>
+<p>Hör auf Dein eigenes Pult: <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#p-1a" target="_blank" rel="noopener">Patch 1A</a>, der Grundton. Ein Oszillator, das SEM-Filter und der A-130-8. Buchla-Erbe, Oberheim-Erbe und Doepfer in einer Stimme.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-106-5" target="_blank" rel="noopener">A-106-5</a></td><td>Filter nach dem SEM von Tom Oberheim.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-01" target="_blank" rel="noopener">PW-KL-01</a> Zwei Stimmen nach Oberheim</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-124" target="_blank" rel="noopener">A-124</a></td><td>Filter nach dem Wasp, einem schmutzig klingenden britischen Synthesizer der späten Siebziger.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-17" target="_blank" rel="noopener">PW-BB-12</a> Die kreisende Wolke</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-118-2" target="_blank" rel="noopener">A-118-2</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-156" target="_blank" rel="noopener">A-156</a></td><td>Zufall und Quantizer: aus Rauschen wird Melodie.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k5" target="_blank" rel="noopener">B1-05</a> Patch 5B</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-151" target="_blank" rel="noopener">A-151</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-160-2" target="_blank" rel="noopener">A-160-2</a></td><td>Schalter und Teiler, die unscheinbaren Helfer.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-18" target="_blank" rel="noopener">PW-BB-18</a> Live-Jam-Techno mit zwei Schaltern</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-130-8" target="_blank" rel="noopener">A-130-8</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-138m" target="_blank" rel="noopener">A-138m</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-138f" target="_blank" rel="noopener">A-138f</a></td><td>Verstärker, Matrix und Überblender.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-21" target="_blank" rel="noopener">PW-BB-21</a> Sechzehn Schritte aus einer Matrix</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-115" target="_blank" rel="noopener">A-115</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-a-185-2" target="_blank" rel="noopener">A-185-2</a></td><td>Teiler für Suboktaven und Addierer für Tonhöhen.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-03" target="_blank" rel="noopener">PW-BB-05</a> Zwischen Glocke und Orgel</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Doepfer_MS-404" target="_blank" rel="noopener">Wikipedia, MS-404</a> · <a href="https://ableton.com/de/blog/dieter-doepfer-completing-the-circuit" target="_blank" rel="noopener">Ableton, Dieter Doepfer</a> · <a href="https://www.soundonsound.com/people/modular-profile-dieter-doepfer" target="_blank" rel="noopener">Sound on Sound</a> · <a href="https://www.perfectcircuit.com/signal/doepfer-interview-2025-1" target="_blank" rel="noopener">Perfect Circuit, Gespräch</a> · <a href="https://en.wikipedia.org/wiki/Eurorack" target="_blank" rel="noopener">Wikipedia, Eurorack</a> · <a href="https://doepfer.de/a100_man/a100t_e.htm" target="_blank" rel="noopener">Doepfer, technische Angaben</a> · <a href="https://techcrunch.com/2019/09/28/meet-the-makers-of-modular/amp" target="_blank" rel="noopener">TechCrunch, 2019</a>. Als Startjahr nennt Doepfer 1995; Wikipedia datiert die ersten verkauften Systeme an einer Stelle auf 1996.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-09">
+<span class="sid">Band 0 · Station 09</span>
+<h3>Mutable Instruments: Baupläne, die ihre Firma überleben</h3>
+<div class="facts">
+  <div><b>2010</b><span>erster Bausatz</span></div>
+  <div><b>2013</b><span>erste Modulreihe</span></div>
+  <div><b>2022</b><span>Schluss</span></div>
+  <div><b>8</b><span>Verwandte im Pult</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Émilie Gillet arbeitet mit Signalverarbeitung und maschinellem Lernen, unter anderem bei Google und Last.fm, und beginnt 2009, nebenbei mit Arduino-Platinen zu basteln. Daraus wird der Shruthi-1, ein kleiner Synthesizer, halb digital, halb analog. Ab 2010 gibt es ihn als Bausatz zum Selberlöten, mit offenem Bauplan. Die Nachfrage wächst, bis aus dem Hobby eine Firma werden muss.</p>
+<p>2012 kauft Gillet ein kleines Doepfer-System, eigentlich als Messgerät, und bleibt daran hängen. Ein Jahr später stehen die ersten Module bereit, darunter der Oszillator Braids und der Drum-Sequencer Grids. Es folgen Clouds, Elements und Rings, später Marbles, Plaits und 2021 als letztes neues Modul der Beads.</p>
+<p>Im April 2022 kündigt Gillet an, dass nichts Neues mehr kommt und die Produktion ausläuft. Im Dezember schließt die Firma. Die Module verschwinden trotzdem nicht, denn ihre Baupläne sind frei. Nur beim Beads fehlten sie lange; seit Oktober 2026 sind auch sie veröffentlicht.</p>
+<h4>Was daran neu war</h4>
+<ul>
+<li><b>Schwierige Mathematik mit wenigen Reglern.</b> Rings rechnet das Schwingen von Saiten und klingenden Körpern nach. Du drehst nur an Struktur, Helligkeit, Dämpfung und Position.</li>
+<li><b>Das Modul denkt mit.</b> Steckt bei Rings nichts im Audioeingang, regt es sich selbst an. Steckst Du ein Kabel, nimmt es Dein Signal.</li>
+<li><b>Offen aus Überzeugung.</b> Teilen, sagt Gillet, gehöre zum wissenschaftlichen Hintergrund. Außerdem sollte niemand an geheime Zutaten glauben müssen.</li>
+</ul>
+<div class="box-c">
+<p><b>Was „offen“ hier heißt.</b> Du darfst die Schaltungen nachbauen, verändern und auch verkaufen, wenn Du die Urheberin nennst und Deine Fassung der Hardware unter denselben Bedingungen weitergibst. Der Programmcode steht je nach Modul unter MIT oder GPL 3. Nur der Name ist geschützt: „Mutable Instruments“ darf auf keinem Nachbau stehen. Gillet empfiehlt außerdem, einem Nachbau einen eigenen Modulnamen zu geben; der Marbles-Nachbau von Behringer etwa heißt Chaos.</p>
+</div>
+<h4>Hörtipp</h4>
+<p>Am besten hörst Du diese Station am eigenen Pult, mit einem einzigen Kabel zwischen zwei Mutable-Entwürfen: Ears <span class="jack">OUT</span> in Rings <span class="jack">IN</span>, Rings wie gewohnt über einen Passivfader in den L6. Klopf auf das Ears und dreh dabei langsam an STRUCTURE. Das Klopfen bleibt gleich, der Körper dahinter ändert sich. <span class="tag tag-p">am Gerät prüfen</span></p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Vorbild</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-rings" target="_blank" rel="noopener">Rings</a> (Tunefish)</td><td>Rings, 2015</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-05" target="_blank" rel="noopener">PW-BB-06</a> Rings aus dem Pad lösen</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-elements" target="_blank" rel="noopener">Elements</a> (Tunefish)</td><td>Elements, um den Jahreswechsel 2014/15</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-03" target="_blank" rel="noopener">PW-BB-05</a> Zwischen Glocke und Orgel</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-ears" target="_blank" rel="noopener">Ears</a> (Tunefish)</td><td>Ears, 2016</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-20" target="_blank" rel="noopener">PW-BB-20</a> Der Drone, der auf Klopfen hört (braucht den Beads oder den Skies)</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-uyarns" target="_blank" rel="noopener">µYarns</a> (Tunefish)</td><td>Yarns, 2014</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k2" target="_blank" rel="noopener">B1-02</a> Die spielbare Stimme</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-mgrids" target="_blank" rel="noopener">mGrids</a> (Tunefish)</td><td>Grids, 2013</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k7" target="_blank" rel="noopener">B1-07</a> Drums und Clock</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-chaos" target="_blank" rel="noopener">Chaos</a> (Behringer)</td><td>Marbles, 2018</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-15" target="_blank" rel="noopener">PW-BB-15</a> Chaos-Kontrapunkt</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-surges" target="_blank" rel="noopener">Surges</a> (Behringer)</td><td>Ripples, 2013, überarbeitet 2020</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-14" target="_blank" rel="noopener">PW-BB-14</a> Arp im Hall</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-four-play" target="_blank" rel="noopener">FOUR PLAY</a> (Behringer)</td><td>Veils, 2016, überarbeitet 2020</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k3" target="_blank" rel="noopener">B1-03</a> Envelopes, VCAs und LPGs</td></tr>
+</tbody></table></div>
+<p>Bald kommt der <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-beads" target="_blank" rel="noopener">Beads</a> dazu, ebenfalls als Nachbau; das <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#lab" target="_blank" rel="noopener">Beads-Labor</a> wartet schon. Er löst den <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-skies" target="_blank" rel="noopener">Skies</a> ab, Behringers Fassung des Clouds. Ein Stück Clouds steckt auch im <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-nt" target="_blank" rel="noopener">disting NT</a>: der Hall als Algorithmus „Reverb (Clouds)“.</p>
+<p class="refs-line">Quellen: <a href="https://en.clockfacemodular.com/blogs/waveguide/interview-with-designers-emilie-gillet-mutable-instruments" target="_blank" rel="noopener">Clockface Modular, Gespräch mit Émilie Gillet</a> · <a href="https://www.perfectcircuit.com/signal/mutable-instruments-retrospective" target="_blank" rel="noopener">Perfect Circuit, Rückblick</a> · <a href="https://pichenettes.github.io/mutable-instruments-documentation/" target="_blank" rel="noopener">Archiv der Dokumentation</a> (Jahreszahlen der Module) · <a href="https://github.com/pichenettes/eurorack" target="_blank" rel="noopener">Baupläne und Lizenzen</a> · <a href="https://www.synthtopia.com/content/2022/12/11/mutable-instruments-r-i-p/" target="_blank" rel="noopener">Synthtopia, Dezember 2022</a> · <a href="https://cdm.link/beads-is-now-open-source/" target="_blank" rel="noopener">CDM, Beads wird offen, Oktober 2026</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-10">
+<span class="sid">Band 0 · Station 10</span>
+<h3>Selber machen: Löten, Gehäuse, 3D-Druck</h3>
+<div class="facts">
+  <div><b>1960</b><span>Theremin-Bausatz</span></div>
+  <div><b>1972</b><span>PAiA</span></div>
+  <div><b>1977</b><span>Formant</span></div>
+  <div><b>2012</b><span>Turing Machine</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Selbstbau ist keine Nebensache dieser Geschichte, er ist einer ihrer Motoren. Moog verkauft Theremin-Bausätze, bevor er Synthesizer baut. Serge liefert seine Systeme zum Selberverdrahten. Doepfer beginnt mit einem Bauplan aus einer Zeitschrift, Mutable Instruments mit einem Bausatz.</p>
+<p>In den USA verschickt PAiA aus Oklahoma City ab 1972 modulare Synthesizer als Baukasten. Das kleine System 2720 kostet 269 Dollar, zu einer Zeit, in der ein großer Moog bei 10.000 liegt. In Europa druckt Elektor ab Mai 1977 den Formant, Teil für Teil über ein Jahr. 1978 folgt in England der Transcendent 2000. Einen davon baut Bernard Sumner zusammen und spielt ihn 1979 auf „Unknown Pleasures“ von Joy Division.</p>
+<p>Was früher eine Zeitschrift war, ist heute ein Repository. Im Juni 2012 veröffentlicht Music Thing Modular die <b>Turing Machine</b> mit Schaltplan, Platine und Frontplatte, alles offen. Fünf Tage später taucht die erste fremde Frontplatte auf. Den Bausatz verkauft Thonk aus Brighton und zahlt dem Entwickler eine Beteiligung, ähnlich wie ein Plattenlabel. Wer nicht löten mag, lässt es jemanden machen. Alle drei Wege sind ausdrücklich vorgesehen.</p>
+<h4>Wie tief willst Du einsteigen?</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Stufe</th><th>Was Du tust</th><th>Was Du brauchst</th></tr></thead>
+<tbody>
+<tr><td>Zusammenstecken</td><td>Fertige Module kaufen, Gehäuse selbst bestücken</td><td>Schraubendreher, Geduld beim Flachkabel</td></tr>
+<tr><td>Bausatz</td><td>Alle Teile liegen bei, Du lötest</td><td>Lötkolben, Multimeter, ein Abend</td></tr>
+<tr><td>Platine und Frontplatte</td><td>Bauteile selbst bestellen</td><td>Teileliste, Erfahrung mit einem Bausatz</td></tr>
+<tr><td>Aus offenen Dateien</td><td>Platine fertigen lassen, Schaltung anpassen</td><td>Schaltpläne lesen können</td></tr>
+<tr><td>Software</td><td>Auf fertiger Hardware eigene Funktionen schreiben</td><td>ein USB-Kabel, siehe <a class="xref" href="#b0-13">Station 13</a></td></tr>
+</tbody></table></div>
+<h4>Gehäuse: Kiste mit Schienen</h4>
+<p>Ein Eurorack-Gehäuse ist einfacher, als es aussieht: zwei Schienen im richtigen Abstand, Seitenteile, eine Stromversorgung. Weil die Maße genormt sind, geht fast alles als Hülle. Es gibt Anleitungen für Holz, für alte Koffer und sogar für Pappe. Kleine Anbieter verkaufen Schienen, Winkel und Busplatinen einzeln, viele davon auf Etsy, wo auch Frontplatten und Gehäuse aus Kleinserien angeboten werden. Ein Beispiel ist ModularSynthLab aus Haarlem, seit 2014 dort zu finden.</p>
+<div class="warn"><p><b>Netzspannung ist die Grenze.</b> Alles hinter dem Netzteil arbeitet mit 12 Volt und verzeiht viel. Alles davor kann Dich töten. Nimm für ein eigenes Gehäuse ein fertiges, geschlossenes Netzteil, das außen bleibt, und überlass Einbauten mit 230 Volt einer Fachkraft. Und prüf vor dem ersten Einschalten jedes Flachkabel: Verkehrt herum gesteckt, kann es ein Modul zerstören.</p></div>
+<h4>3D-Druck</h4>
+<p>Ein Drucker macht aus einer Lücke ein passendes Teil: Seitenwinkel, Blenden, Halter, Beschriftungsschilder, Knöpfe, kleine Gehäuse. Geert Bevin, der auch für Moog Software entwickelt hat, bietet mit <b>RackBlox</b> ein System aus gedruckten Boxen an. Module rasten ohne Schrauben ein, mehrere Boxen lassen sich verbinden. Er rechnet für eine Box mit 20 TE etwa acht Dollar Material.</p>
+<p>So ein kleines Gehäuse lohnt sich gerade für Einzelstücke. Der Mitch, ein passiver Schalter-Verteiler im Eigenbau, steht in diesem Pult in einem gedruckten Kästchen und lässt sich dorthin stellen, wo er gebraucht wird. Für Teile, die warm werden oder Last tragen, ist einfacher Kunststoff dagegen die falsche Wahl.</p>
+<h4>Workshops: der leichteste Einstieg</h4>
+<p>Das erste Modul lötet man am besten neben jemandem, der es schon kann. <b>Modulove</b> aus Hamburg betreibt seit 2021 „The Lab“, Werkstatt und Studio zugleich, und bietet dort und unterwegs Lötworkshops an. Auf der Superbooth 2026 ließ sich in rund zwei Stunden ein A-RYTH-MATIK bauen, dasselbe Modul, das in Deinem Pult die euklidischen Rhythmen macht. Ähnliche Kurse gab es dort auch von Making Sound Machines, Shakmat und Music Thing Modular. Man geht mit einem funktionierenden Modul nach Hause, und mit ein paar neuen Bekannten.</p>
+<h4>Hörtipp</h4>
+<p><b>Joy Division, „Unknown Pleasures“ (1979).</b> Der Synthesizer darauf ist ein selbst gebauter Bausatz.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-arythmatik" target="_blank" rel="noopener">A-RYTH-MATIK</a> (Modulove)</td><td>Offenes Modul, als Bausatz und im Workshop zu haben.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k7" target="_blank" rel="noopener">B1-07</a> Patch 7A, Clock-Baum und Euklid</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-leoleo" target="_blank" rel="noopener">Leo Leo</a> (Voxmachina)</td><td>Platinendaten, Teileliste und Bauanleitung liegen offen im Netz.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-d02" target="_blank" rel="noopener">B2-D-02</a> The Matrix Programmer</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-europi" target="_blank" rel="noopener">EuroPi</a> (Allen Synthesis)</td><td>Offene Hardware, die Du selbst programmieren kannst.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-12" target="_blank" rel="noopener">PW-NB-01</a> Morph 4 aus Bordmitteln</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-uturing" target="_blank" rel="noopener">µTuring Machine</a> (Tunefish)</td><td>Nachfahre der offenen Turing Machine von Music Thing.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k5" target="_blank" rel="noopener">B1-05</a> Patch 5B</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-f03" target="_blank" rel="noopener">Mitch</a></td><td>Eigenbau, ganz ohne Strom.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-22" target="_blank" rel="noopener">PW-BB-22</a> Aus einer Note vier Stimmen</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://reverb.com/news/building-your-own-synth-then-and-now" target="_blank" rel="noopener">Reverb, Selbstbau damals und heute</a> · <a href="https://en.wikipedia.org/wiki/PAiA_Electronics" target="_blank" rel="noopener">Wikipedia, PAiA</a> · <a href="https://sdiy.info/wiki/Elektor_Formant" target="_blank" rel="noopener">SDIY-Wiki, Formant</a> · <a href="https://medium.com/music-thing-modular-notes/why-open-source-music-hardware-works-for-music-thing-modular-6ac004ac4553" target="_blank" rel="noopener">Music Thing Modular, offene Hardware</a> · <a href="https://www.synthtopia.com/content/2023/09/17/rackblox-eurorack-case-system-is-free-open-source-will-hold-your-beer/" target="_blank" rel="noopener">Synthtopia, RackBlox</a> · <a href="https://musicradar.com/tuition/tech/how-to-build-your-own-cardboard-eurorack-modular-case-625196" target="_blank" rel="noopener">MusicRadar, Gehäuse aus Pappe</a> · <a href="https://www.etsy.com/shop/ModularSynthLab" target="_blank" rel="noopener">ModularSynthLab</a> · <a href="https://www.superbooth.com/en/messe-and-exhibitors/exhibitors/modulove.html" target="_blank" rel="noopener">Superbooth, Modulove</a> · <a href="https://www.superbooth.com/en/events/details/diy-workshop-modulove.html" target="_blank" rel="noopener">Workshop 2026</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-11">
+<span class="sid">Band 0 · Station 11</span>
+<h3>Eine Szene, in der man sich kennt</h3>
+<div class="facts">
+  <div><b>2001</b><span>Superbooth in Frankfurt</span></div>
+  <div><b>2016</b><span>Superbooth in Berlin</span></div>
+  <div><b>600+</b><span>Hersteller 2022</span></div>
+  <div><b>1</b><span>Person bei Mutable</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Wer eine Frage zu einem Modul hat, bekommt die Antwort oft von dem Menschen, der es gebaut hat. Das liegt an der Größe der Firmen. Ein Bericht von 2019 zählt auf: Doepfer vier Beschäftigte, Xaoc in Polen acht, AJH Synth in England drei und eine Teilzeitkraft. Mutable Instruments ist allein Émilie Gillet. In Kansas baut Jason Coates seine Module im Gästezimmer, sechs bis zwölf Stück pro Auflage. „Heimarbeit, und das mit Absicht“, sagt sinngemäß Ben Wilson dazu, bekannt als DivKid.</p>
+<p>Ben Wilson ist selbst ein gutes Beispiel. Er erklärt auf YouTube Module, und irgendwann entwirft er mit Instruō eines: den <b>øchd</b>, der in Deinem Pult acht langsame Wellen erzeugt. Zuschauer, Musiker, Entwickler, Händler: In dieser Szene wechselt man die Seite leicht.</p>
+<p><b>Make Noise</b> aus Asheville in North Carolina steht für die amerikanische Seite davon. Tony Rolando hatte ein A-100 und wollte die Lücken mit „seltsamen Schaltungen“ füllen. Das bekannteste Ergebnis ist Maths, ein Funktionsgenerator, der sich vor Buchla verneigt.</p>
+<h4>Die Superbooth</h4>
+<p>Sie fängt klein an. Auf der Musikmesse in Frankfurt teilen sich ab 2001 Hersteller, die sich keinen eigenen Stand leisten können, einen gemeinsamen Platz. Dahinter steckt Andreas Schneider, der in Berlin den Laden SchneidersLaden betreibt. 2002 sitzt Bob Moog in der Lounge. 2016 zieht die Superbooth als eigene Messe nach Berlin, zuerst ins Funkhaus mit 96 Ausstellern, ab 2017 ins FEZ in der Wuhlheide. 2019 sind es 230.</p>
+<p>Der Unterschied zu einer gewöhnlichen Messe: Du stehst nicht vor einem Vertreter, sondern vor der Person, die das Modul erfunden hat, und darfst daran drehen. Dazu kommen Konzerte, Lötkurse und ein Wald. Hier haben Buchla und Tiptop 2021 die Reihe angekündigt, aus der Dein 258t und Dein 281t stammen.</p>
+<h4>Foren, Läden, Raster</h4>
+<p>Den Rest des Jahres trifft man sich im Netz. Der Amerikaner Mike McGrath gründet das Forum <b>Muff Wiggler</b> (seit 2021 Mod Wiggler), benannt nach zwei Effektgeräten. CDM nennt es 2019, im Jahr seines Todes, die einflussreichste Gemeinschaft für modulare Synthese überhaupt. <b>ModularGrid</b> ist der Planungstisch der Szene: Fast jedes Modul ist dort eingetragen, und viele Pulte entstehen erst als Bild. Dazu kommen Läden, in denen Du alles anfassen kannst, und Treffen, zu denen man sein Köfferchen mitbringt.</p>
+<h4>Die andere Seite der Nähe</h4>
+<p>Klein sein heißt auch verletzlich sein. Hört eine Person auf, endet eine Marke, wie bei Mutable. Und wenn ein großer Hersteller dasselbe Modul für viel weniger Geld anbietet, trifft es keinen Konzern, sondern jemanden, den man vom Messestand kennt. Damit beginnt <a class="xref" href="#b0-12">Station 12</a>.</p>
+<h4>Hörtipp</h4>
+<p>Keine Platte, sondern ein Ausflug: Besuch ein Modulartreffen in Deiner Nähe oder einen Tag die Superbooth. Hör Dir an, wie verschieden drei Menschen dasselbe Modul benutzen.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-ochd" target="_blank" rel="noopener">øchd</a> (Instruō)</td><td>Entworfen zusammen mit DivKid.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#lab-08" target="_blank" rel="noopener">PW-LBE-08</a> øchd im Beads-Labor</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-muxlicer" target="_blank" rel="noopener">Muxlicer</a> (Befaco)</td><td>Ein Schalter, um den herum Du ein ganzes Stück bauen kannst.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-13" target="_blank" rel="noopener">PW-BB-09</a> Songform auf dem Muxlicer</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-milky-way" target="_blank" rel="noopener">Milky Way</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-blck-noir" target="_blank" rel="noopener">Blck_Noir</a> (Endorphin.es)</td><td>Hall und Trommeln aus einer Hand.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-14" target="_blank" rel="noopener">PW-BB-14</a> Arp im Hall</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-lyra8-fx" target="_blank" rel="noopener">Lyra8-FX</a> (SOMA)</td><td>Delay und Verzerrung mit eigenem Kopf.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#k8" target="_blank" rel="noopener">B1-08</a> Patch 8C, die Spirale</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-dplpg" target="_blank" rel="noopener">DPLPG</a> (Meng Qi)</td><td>Der Name auf der Frontplatte ist der des Entwicklers.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-08" target="_blank" rel="noopener">PW-KL-04</a> Buchla Bongos</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://techcrunch.com/2019/09/28/meet-the-makers-of-modular/amp" target="_blank" rel="noopener">TechCrunch, 2019</a> · <a href="https://superbooth.com/en/history.html" target="_blank" rel="noopener">Superbooth, Geschichte</a> · <a href="https://www.soundonsound.com/people/modular-profile-tony-rolando-make-noise" target="_blank" rel="noopener">Sound on Sound, Tony Rolando</a> · <a href="https://tapeop.com/interviews/104/make-noise-records" target="_blank" rel="noopener">Tape Op, Make Noise</a> · <a href="https://cdm.link/founder-of-music-tech-forum-has-died-outpourings-of-support-for-mike-mcgrath/" target="_blank" rel="noopener">CDM, Mike McGrath</a> · <a href="https://www.synthtopia.com/content/2021/04/24/muff-wiggler-now-mod-wiggler/" target="_blank" rel="noopener">Synthtopia, Mod Wiggler</a> · <a href="https://en.wikipedia.org/wiki/Eurorack" target="_blank" rel="noopener">Wikipedia, Eurorack</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-12">
+<span class="sid">Band 0 · Station 12</span>
+<h3>Behringer und der Streit um Nachbauten</h3>
+<div class="facts">
+  <div><b>1989</b><span>Firma gegründet</span></div>
+  <div><b>99 $</b><span>Preis des Chaos</span></div>
+  <div><b>5</b><span>Behringer-Typen im Pult</span></div>
+  <div><b>2</b><span>getrennte Fragen</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Kaum ein Thema spaltet die Szene so zuverlässig. Für die einen macht Behringer ein teures Hobby endlich bezahlbar. Für die anderen verdient ein Großer an den Ideen der Kleinen. In Deinem Pult stecken beide Seiten, denn hier läuft Behringer neben Boutique-Modulen. Diese Station sammelt, was belegt ist, und trennt zwei Fragen, die oft vermischt werden: <b>Ist es erlaubt? Und ist es fair?</b></p>
+<h4>Die Vorgeschichte</h4>
+<p>Uli Behringer gründet die Firma 1989 in Willich am Niederrhein. Früh gibt es Streit um Ähnlichkeiten. Mackie klagt 1997 in den USA wegen eines Mischpults. Die Urheberrechtsklage weist das Gericht 1999 ab, unter anderem weil Schaltungen nicht vom Urheberrecht geschützt sind. Roland klagt 2005 wegen der Gestaltung von Effektpedalen. Behringer ändert das Aussehen, und 2006 einigt man sich vertraulich.</p>
+<p>2017 kündigt Uli Behringer einen günstigen Nachbau des Minimoog an. Viele weitere Klassiker folgen, und bald auch Eurorack-Module.</p>
+<h4>Was Behringer sagt</h4>
+<ul>
+<li>Eine genaue Kopie sei klar verboten, erklärt die Firma 2018. Nachforschen, wie ein fremdes Produkt funktioniert, geschehe dagegen in jeder Branche und gehöre zum Wettbewerb.</li>
+<li>„Technik darf jeder frei nutzen, solange sie nicht geschützt ist“, schreibt Uli Behringer 2020 sinngemäß. Das Gesetz sei absichtlich so gemacht, damit Wettbewerb entsteht.</li>
+<li>Man wolle liefern, was Kundinnen und Kunden wünschen, und sich ans Gesetz halten.</li>
+</ul>
+<h4>Was die Kritik sagt</h4>
+<ul>
+<li><b>Kleine Firmen leben von wenigen Modulen.</b> 2023 erscheint der Abacus für 99 Dollar. Er macht, was Maths von Make Noise macht, und sieht ihm ähnlich. Der Blog Synth Anatomy kritisiert vor allem, dass das Vorbild kein vergriffener Klassiker ist, sondern ein aktuelles Produkt eines kleinen Herstellers. Behringer selbst verweist auf Buchla.</li>
+<li><b>Namen sind heikel.</b> Tom Oberheim stellt 2024 klar, dass es beim UB-Xa keine Zusammenarbeit gab. Die US-Markenbehörde hatte Behringer zuvor die Marke „Behringer Oberheim“ verweigert. Behringer nennt es bedauerlich, dass die Lage eskaliert sei.</li>
+<li><b>Der Umgang mit Kritik.</b> 2017 verklagt Behringers US-Firma den Hersteller Dave Smith Instruments, einen seiner Ingenieure und zwanzig anonyme Forenmitglieder wegen angeblich rufschädigender Aussagen. Ein Gericht in San Francisco gibt den Beklagten recht, nach einem Gesetz, das Meinungsäußerungen vor solchen Klagen schützt. Behringer erklärt, man habe sich gegen falsche Behauptungen wehren müssen.</li>
+</ul>
+<h4>Was die Fans sagen</h4>
+<p>Viele sagen, ohne Behringer hätten sie gar kein Pult. Wer mit günstigen Modulen anfängt, so ein häufiges Argument in den Foren, kauft später auch bei den Kleinen. Und bei vergriffenen Geräten, heißt es, nehme ein Nachbau niemandem etwas weg.</p>
+<h4>Vier Fälle, vier Antworten</h4>
+<p>Die Module in Deinem Pult zeigen, warum ein Pauschalurteil nicht hilft.</p>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Vorbild</th><th>Wie offen ist das Vorbild?</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-chaos" target="_blank" rel="noopener">Chaos</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-surges" target="_blank" rel="noopener">Surges</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-four-play" target="_blank" rel="noopener">FOUR PLAY</a></td><td>Mutable Marbles, Ripples, Veils</td><td>Baupläne frei, auch für den Verkauf, mit Bedingungen: Urheberin nennen, Hardware gleich lizenzieren. Beim Chaos nennt Behringer Mutable laut Synthtopia deutlich.</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-four-lfo" target="_blank" rel="noopener">FOUR LFO</a></td><td>Xaoc Batumi</td><td>Laut Synth Anatomy ist nur die Firmware frei, nicht Hardware und Gestaltung. Das Vorbild stammt von einer kleinen Firma aus Polen.</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#b2-e01" target="_blank" rel="noopener">Bode 1630</a></td><td>Frequenzverschieber von Harald Bode</td><td>Ein historisches Gerät aus der Zeit der großen Modularsysteme.</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-rings" target="_blank" rel="noopener">Rings</a>, <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-elements" target="_blank" rel="noopener">Elements</a> und andere von Tunefish</td><td>Mutable Instruments</td><td>Ebenfalls Nachbauten, aus derselben offenen Quelle, nur von einer kleinen Werkstatt.</td></tr>
+</tbody></table></div>
+<p>Die letzte Zeile ist aufschlussreich. Auch Tunefish baut nach, der Streit dreht sich aber fast immer um Behringer. Es geht also nicht nur ums Kopieren. Es geht um Größe, um Preis, um die Nennung des Vorbilds und darum, ob das Original noch jemanden ernährt.</p>
+<h4>Drei Fragen für Deine nächste Entscheidung</h4>
+<ul>
+<li>Gibt es das Original noch, und lebt jemand davon?</li>
+<li>Hat der Entwickler das Nachbauen erlaubt?</li>
+<li>Wird das Vorbild genannt?</li>
+</ul>
+<p>Die Antworten nimmt Dir das Buch nicht ab. Es benutzt alle Module in Deinem Pult gleich gern.</p>
+<h4>Hörtipp</h4>
+<p>Ein Vergleich am eigenen Pult: <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#p-2b" target="_blank" rel="noopener">Patch 2B</a> schickt denselben Ton durch das SEM und das Wasp von Doepfer und das Surges von Behringer. Hör zuerst mit geschlossenen Augen, und lies erst danach die Frontplatte.</p>
+<p class="refs-line">Quellen: <a href="https://en.wikipedia.org/wiki/Behringer" target="_blank" rel="noopener">Wikipedia, Behringer</a> · <a href="https://cdm.link/2018/06/behringer-responds-to-reports-defends-reverse-engineering/" target="_blank" rel="noopener">CDM, Stellungnahme 2018</a> · <a href="https://www.musicradar.com/news/uli-behringer-tackles-the-haters-head-on" target="_blank" rel="noopener">MusicRadar, Uli Behringer 2020</a> · <a href="https://cdm.link/2018/06/behringer-have-sued-dave-smith-instruments-forum-posters-for-defamation/" target="_blank" rel="noopener">CDM, Klage gegen Dave Smith Instruments</a> · <a href="https://synthtopia.com/?p=143346" target="_blank" rel="noopener">Synthtopia, Tom Oberheim 2024</a> · <a href="https://synthanatomy.com/2023/05/behringer-abacus-a-ripoff-of-the-all-time-favorite-make-noise-maths.html" target="_blank" rel="noopener">Synth Anatomy, Abacus</a> · <a href="https://synthanatomy.com/2023/04/behringer-four-lfo-a-ripoff-of-the-xaoc-devices-batumi-quad-lfo.html" target="_blank" rel="noopener">Synth Anatomy, FOUR LFO</a> · <a href="https://www.synthtopia.com/content/2023/09/29/behringer-brings-chaos-to-eurorack-with-mutable-instruments-marbles-clone/" target="_blank" rel="noopener">Synthtopia, Chaos</a> · <a href="https://github.com/pichenettes/eurorack" target="_blank" rel="noopener">Lizenzen der Mutable-Module</a>. Zusammengefasst nach Presseberichten, Stand Dezember 2026. Zitate sind übersetzt oder sinngemäß wiedergegeben.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+
+<article class="sample" id="b0-13">
+<span class="sid">Band 0 · Station 13</span>
+<h3>Was heute möglich ist</h3>
+<div class="facts">
+  <div><b>2020</b><span>Daisy Seed</span></div>
+  <div><b>2021</b><span>EuroPi</span></div>
+  <div><b>2024</b><span>disting NT</span></div>
+  <div><b>2025</b><span>eigene C++-Algorithmen</span></div>
+</div>
+<h4>Die Geschichte</h4>
+<p>Buchla brauchte ein Studio, Doepfer ein Jahr mit dem Lötkolben. Heute reichen ein Modul mit Prozessor, ein USB-Kabel und eine Idee. Die Hardware bleibt, wie sie ist. Was sie tut, steht in einer Datei.</p>
+<p>Diese Station zeigt nur, welche Türen offen stehen. Wie man hindurchgeht, wird ein eigenes Thema.</p>
+<h4>Module, die sich verwandeln</h4>
+<p><b>disting NT.</b> Seit 2024 trägt das Modul von Expert Sleepers eine ganze Sammlung von Algorithmen in sich, von Synthesizerstimmen über Effekte bis zu Quantizern. Kleine eigene Programme schreibst Du in der Skriptsprache Lua. Seit März 2025 lassen sich auch schnelle Algorithmen in C++ schreiben und laden.</p>
+<p><b>EuroPi.</b> Ein offenes Modul um den Raspberry Pi Pico, 2021 vorgestellt von Rory Allen. Programmiert wird es in MicroPython, und viele teilen ihre Skripte. Egressus Melodiam, das in Deinem Pult läuft, ist so eines.</p>
+<p><b>Daisy Seed.</b> Eine Platine, kaum größer als ein Streifen Kaugummi, 2020 für 29 Dollar gestartet. Sie ist für Klang gemacht und versteht C++, Arduino, Max und Pure Data. Damit baust Du ein eigenes Effektgerät oder ein Modul von Grund auf.</p>
+<h4>Programmieren mit KI</h4>
+<p>Bis vor Kurzem endete der Weg hier für alle, die nicht programmieren. Inzwischen kann man einem KI-Assistenten beschreiben, was ein Modul tun soll, und bekommt Code dafür: „Ein Sequencer mit acht Schritten, der bei jedem Durchlauf einen Ton austauscht.“ Man lädt ihn, hört zu, beschreibt den Fehler und versucht es noch einmal.</p>
+<p>Sound on Sound hat das Anfang 2026 mit einem Sequencer für den Computer ausprobiert. Das Ergebnis taugt als Erwartung auch fürs Modul:</p>
+<ul>
+<li><b>Es geht erstaunlich weit.</b> Kleine, klar beschriebene Werkzeuge kommen dabei tatsächlich heraus.</li>
+<li><b>Es klappt nicht alles.</b> Manche Funktion kam auch nach vielen Versuchen nicht zustande, und die KI erklärte Falsches mit großer Sicherheit.</li>
+<li><b>Das Ohr entscheidet.</b> Ob ein Algorithmus musikalisch ist, hörst nur Du. Dreh beim ersten Test die Lautstärke herunter, denn ein Rechenfehler kann sehr laut sein.</li>
+</ul>
+<p>Nicht alle heißen das gut. Das EuroPi-Projekt etwa nimmt keine Beiträge an, die erkennbar mit KI entstanden sind. Es begründet das mit der Gemeinschaft, von der offene Projekte leben. Wer für ein fremdes Projekt schreibt, fragt also vorher nach den Regeln.</p>
+<h4>Was das mit den anderen Stationen zu tun hat</h4>
+<p>Ein Kreis schließt sich. Serge wollte einen Synthesizer für die Leute. Gillet hat ihre Baupläne verschenkt. Elektor hat den Bauplan des Formant einfach abgedruckt. Jedes Mal wurde die Schwelle niedriger, und jedes Mal kamen Menschen dazu, an die vorher niemand gedacht hatte. Eine Idee musst Du immer noch selbst haben.</p>
+<h4>Hörtipp</h4>
+<p>Spiel <a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-24" target="_blank" rel="noopener">PW-LNT-04</a>, Ohne Tastatur. Ein einziges Modul übernimmt Aufgaben, für die Buchla mehrere Frontplatten gebraucht hätte.</p>
+<h4>Das steckt in Deinem Pult</h4>
+<div class="tbl"><table class="pult">
+<thead><tr><th>Modul</th><th>Verbindung</th><th>So hörst Du es</th></tr></thead>
+<tbody>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-nt" target="_blank" rel="noopener">disting NT</a> (Expert Sleepers)</td><td>Ein Joker, der je nach Patch etwas anderes ist. Auch eigene Algorithmen laufen darauf, in diesem Pult zum Beispiel Collagé.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-nt-live" target="_blank" rel="noopener">disting NT live</a></td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-europi" target="_blank" rel="noopener">EuroPi</a> (Allen Synthesis)</td><td>Tauscht seine Aufgabe mit dem Skript.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#kwp-14" target="_blank" rel="noopener">PW-LMO-01</a> Organische Modulation</td></tr>
+<tr><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#mp-arythmatik" target="_blank" rel="noopener">A-RYTH-MATIK</a> (Modulove)</td><td>Lässt sich mit anderer Firmware bespielen.</td><td><a class="xref" href="https://3rdfloor4.rocks/lab-workbook/3f4-lab-workbook.html#pw-bb-18" target="_blank" rel="noopener">PW-BB-18</a> Live-Jam-Techno</td></tr>
+</tbody></table></div>
+<p class="refs-line">Quellen: <a href="https://expert-sleepers.co.uk/news/files/disting-NT-released.php" target="_blank" rel="noopener">Expert Sleepers, disting NT</a> · <a href="https://synthtopia.com/content/2025/03/13/expert-sleepers-disting-nt-gets-c-support-so-you-can-code-run-custom-plugins" target="_blank" rel="noopener">Synthtopia, C++ für den disting NT</a> · <a href="https://www.expert-sleepers.co.uk/downloads/manuals/disting_NT_lua_scripting_1.18.pdf" target="_blank" rel="noopener">Lua-Handbuch</a> · <a href="https://www.tomshardware.com/news/raspberry-pi-pico-europi-synth-module" target="_blank" rel="noopener">Tom’s Hardware, EuroPi</a> · <a href="https://github.com/Allen-Synthesis/EuroPi" target="_blank" rel="noopener">EuroPi, Repository mit KI-Regel</a> · <a href="https://www.engadget.com/2020/02/27/daisy-29-computer-code-custom-musical-instruments/" target="_blank" rel="noopener">Engadget, Daisy</a> · <a href="https://www.soundonsound.com/techniques/vibe-coding-how-anyone-can-create-plug-ins?amp" target="_blank" rel="noopener">Sound on Sound, Programmieren mit KI</a>.</p>
+<p><a class="back" href="#b0-plan">↑ zu den Stationen</a></p>
+</article>
+</main></div></body></html>
