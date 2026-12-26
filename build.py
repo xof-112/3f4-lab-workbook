@@ -14,6 +14,8 @@ SNIPPETS = {
 # Knopf auch auf der Artifact-Seite funktioniert; script.html hängt die gerade gelesene Stelle als #Anker an.
 SITE = "https://3rdfloor4.rocks/lab-workbook/"  # xofs eigene Seite; GitHub Pages bleibt aus (xof, 26.12.2026)
 PAIR = {"de": "3f4-lab-workbook.html", "en": "3f4-lab-workbook-en.html"}
+# Band 0 ist ein eigenes Dateipaar im selben Ordner ({{BAND0}} in body1.html)
+BAND0 = {"de": "3f4-band-0.html", "en": "3f4-band-0-en.html"}
 SWITCH = {
     "de": f'<a class="xof-lang-btn" href="{SITE}{PAIR["en"]}" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>',
     "en": f'<a class="xof-lang-btn" href="{SITE}{PAIR["de"]}" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen" aria-label="Deutsche Fassung">DE</a>',
@@ -48,6 +50,7 @@ def kn(m):
 html = re.sub(r"\{\{KNOB:([\d.]+)\|([^|]*)\|([^|}]*)(?:\|(b))?\}\}", kn, html)
 html = html.replace("{{READER}}", tr(SNIPPETS["READER"])).replace("{{BACK}}", tr(SNIPPETS["BACK"]))
 html = html.replace("{{LANG}}", SWITCH[LANG])
+html = html.replace("{{BAND0}}", SITE + BAND0[LANG])
 # Zahlen im Text ({{N:karten}}, {{N:bb}}, {{N:mp}}): beim Bauen aus den deutschen Quellen gezählt, nie von Hand eintragen
 SRC = "\n".join(open(p, encoding="utf-8").read() for p in ORDER)
 SRC = re.sub(r"\{\{INC:([\w.]+)\}\}", lambda m: open(m.group(1), encoding="utf-8").read(), SRC)
