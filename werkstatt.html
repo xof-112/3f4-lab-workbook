@@ -37,6 +37,7 @@
 <tr><td class="mono"><a class="xref" href="#pw-bb-18">PW-BB-18</a></td><td>Live-Jam-Techno mit zwei Schaltern</td><td>Vier Rollen, ein gemeinsamer DJ-Filter; gespielt wird mit Schaltern</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-19">PW-BB-19</a></td><td>Rings in den Granular, offen und versteckt</td><td>Der Beads hält fest, was vom Anschlag übrig bleibt</td></tr>
 <tr><td class="mono"><a class="xref" href="#pw-bb-20">PW-BB-20</a></td><td>Der Drone, der auf Klopfen hört</td><td>Immer eingefroren, nur Deine Hand lässt neues Material herein</td></tr>
+<tr><td class="mono"><a class="xref" href="#pw-bb-21">PW-BB-21</a></td><td>Sechzehn Schritte aus einer Matrix</td><td>Zwei A-151 machen aus der A-138m einen Sequencer mit sechzehn Reglern</td></tr>
 </tbody></table></div>
 
 <article class="sample" id="kwp-02">
@@ -2348,6 +2349,83 @@
 </ol></details>
 </div>
 <p class="refs-line">Verweise: <a class="xref" href="#mp-ears">MOD-Ears</a> · <a class="xref" href="#mp-beads">MOD-Beads</a> · <a class="xref" href="#mp-rings">MOD-Rings</a> · <a class="xref" href="#lab-04">PW-LBE-04</a> · <a class="xref" href="#lme-02">PW-LME-02</a></p>
+{{BACK}}
+</article>
+
+<article class="sample" id="pw-bb-21">
+<span class="sid">PW-BB-21 · Brot und Butter · Sequenz und Takt</span>
+<h3>Sechzehn Schritte aus einer Matrix</h3>
+{{READER}}
+<p class="mono muted pw-born">Karte #54 · seit 26.12.2026</p>
+<p class="kwp-st"><span class="st st-o">noch nicht gespielt</span> nach Monotrail Tech Talk „A complete guide to patching a custom sequencer“; Reset-Bus, Startwerte und Varianten vom Buch</p>
+<div class="box-c"><dl class="goal">
+<dt>Kern-Idee</dt><dd>Eine Matrix mit sechzehn Reglern ist ein Sequencer, dem nur der Zeiger fehlt. Den bauen zwei A-151: Der eine wählt die Zeile, der andere die Spalte. Jeder Regler ist ein Ton, und Du siehst die ganze Melodie auf einen Blick.</dd>
+<dt>Unterschied</dt><dd>Das Programm kann sechzehn Schritte auch, und genauer. Hier änderst Du sie mit den Händen, während sie laufen, und die Reihenfolge ist selbst ein Kabel.</dd>
+<dt>Belegt</dt><dd>Beide A-151, die ganze A-138m und der 2×4 Mult. 23 Kabel, etwa 20 Minuten.</dd>
+</dl></div>
+<h4>Welcher Regler ist welcher Schritt?</h4>
+<div class="tbl w"><table><thead><tr><th>A-151 #1 wählt</th><th>Spalte A</th><th>Spalte B</th><th>Spalte C</th><th>Spalte D</th></tr></thead><tbody>
+<tr><td>Zeile 1</td><td>Schritt 1</td><td>Schritt 5</td><td>Schritt 9</td><td>Schritt 13</td></tr>
+<tr><td>Zeile 2</td><td>Schritt 2</td><td>Schritt 6</td><td>Schritt 10</td><td>Schritt 14</td></tr>
+<tr><td>Zeile 3</td><td>Schritt 3</td><td>Schritt 7</td><td>Schritt 11</td><td>Schritt 15</td></tr>
+<tr><td>Zeile 4</td><td>Schritt 4</td><td>Schritt 8</td><td>Schritt 12</td><td>Schritt 16</td></tr>
+</tbody></table></div>
+<p>Du liest von oben nach unten, dann eine Spalte weiter.</p>
+<h4 id="p-pwbb21">Patch</h4>
+<p class="gam"><span class="gam-h">Geht auch mit</span> <b>A-138m</b>: 8×8, vier Zeilen und Spalten davon · <b>Programm als Takt</b>: µYarns, Arythmatik · <b>A-156</b>: Penrose · <b>281t</b>: SERRA</p>
+<ol class="cables">
+<li><span class="n trig">1</span><div class="r"><div class="route">Programm <span class="jack">CLOCK OUT</span> → 2×4 Mult Teil A <span class="jack">IN</span></div><div class="why">Ein Impuls pro Sechzehntel.</div></div></li>
+<li><span class="n trig">2</span><div class="r"><div class="route">Mult A → A-151 #1 <span class="jack">TRIG IN</span></div><div class="why">Der erste Schalter läuft durch die vier Zeilen.</div></div></li>
+<li><span class="n trig">3</span><div class="r"><div class="route">Mult A → A-160-2 <span class="jack">CLOCK</span></div></div></li>
+<li><span class="n trig">4</span><div class="r"><div class="route">A-160-2 <span class="jack">÷ 4</span> → A-151 #2 <span class="jack">TRIG IN</span></div><div class="why">Der zweite Schalter wechselt nach jedem Durchlauf die Spalte.</div></div></li>
+<li><span class="n trig">5</span><div class="r"><div class="route">Programm <span class="jack">RESET OUT</span> → 2×4 Mult Teil B <span class="jack">IN</span></div></div></li>
+<li><span class="n trig">6</span><div class="r"><div class="route">Mult B → A-151 #1 <span class="jack">RES IN</span></div></div></li>
+<li><span class="n trig">7</span><div class="r"><div class="route">Mult B → A-151 #2 <span class="jack">RES IN</span></div></div></li>
+<li><span class="n trig">8</span><div class="r"><div class="route">Mult B → A-160-2 <span class="jack">RESET</span></div><div class="why">Alle drei Zähler beginnen gemeinsam. <span class="tag tag-p" id="pr-540">am Gerät prüfen</span></div></div></li>
+<li><span class="n cv">9</span><div class="r"><div class="route">Attenuverter 1 <span class="jack">OUT A</span> → A-151 #1 <span class="jack">O/I</span></div><div class="why"><span class="jack">IN A</span> bleibt leer: OFFSET ist die feste Spannung, die der Schalter herumreicht.</div></div></li>
+<li><span class="n cv">10</span><div class="r"><div class="route">A-151 #1 <span class="jack">I/O 1</span> → A-138m <span class="jack">IN 1</span></div></div></li>
+<li><span class="n cv">11</span><div class="r"><div class="route">A-151 #1 <span class="jack">I/O 2</span> → A-138m <span class="jack">IN 2</span></div></div></li>
+<li><span class="n cv">12</span><div class="r"><div class="route">A-151 #1 <span class="jack">I/O 3</span> → A-138m <span class="jack">IN 3</span></div></div></li>
+<li><span class="n cv">13</span><div class="r"><div class="route">A-151 #1 <span class="jack">I/O 4</span> → A-138m <span class="jack">IN 4</span></div></div></li>
+<li><span class="n cv">14</span><div class="r"><div class="route">A-138m <span class="jack">OUT A</span> → A-151 #2 <span class="jack">I/O 1</span></div></div></li>
+<li><span class="n cv">15</span><div class="r"><div class="route">A-138m <span class="jack">OUT B</span> → A-151 #2 <span class="jack">I/O 2</span></div></div></li>
+<li><span class="n cv">16</span><div class="r"><div class="route">A-138m <span class="jack">OUT C</span> → A-151 #2 <span class="jack">I/O 3</span></div></div></li>
+<li><span class="n cv">17</span><div class="r"><div class="route">A-138m <span class="jack">OUT D</span> → A-151 #2 <span class="jack">I/O 4</span></div></div></li>
+<li><span class="n cv">18</span><div class="r"><div class="route">A-151 #2 <span class="jack">O/I</span> → A-156 <span class="jack">Q2 CV IN</span></div><div class="why">Trigger-Eingang von Quantizer 2 bleibt leer, er folgt laufend.</div></div></li>
+<li><span class="n cv">19</span><div class="r"><div class="route">A-156 <span class="jack">Q2 CV OUT</span> → 258t OSC 1 <span class="jack">1V/OCT</span></div></div></li>
+<li><span class="n trig">20</span><div class="r"><div class="route">A-156, Trigger-Ausgang von Quantizer 2 → 281t <span class="jack">TRIG 1</span></div><div class="why">Er feuert nur bei einem neuen Ton. Zwei gleiche Regler hintereinander sind ein Haltebogen.</div></div></li>
+<li><span class="n cv">21</span><div class="r"><div class="route">281t <span class="jack">OUT 1</span> → DPLPG <span class="jack">TRIG 1</span></div></div></li>
+<li><span class="n audio">22</span><div class="r"><div class="route">258t OSC 1 <span class="jack">OUT</span> → DPLPG <span class="jack">IN 1</span></div></div></li>
+<li><span class="n audio">23</span><div class="r"><div class="route">DPLPG <span class="jack">OUT 1</span> → Passivfader → L6 <span class="jack">K1</span></div></div></li>
+</ol>
+<h4>Startwerte</h4>
+<ol>
+<li><b>Ziel: Jeder Regler reicht zwei Oktaven weit.</b> Alle vier Spalten auf unipolar, alle Regler zu. Regler 1A ganz auf, dann OFFSET von 12 Uhr nach rechts, bis der Ton zwei Oktaven über dem Grundton steht. Danach OFFSET nicht mehr anfassen.</li>
+<li><b>Ziel: Die Folge läuft geordnet.</b> Beide A-151 auf vier Schritte. A-160-2 auf ganze Zahlen, Trigger-Modus. Programm starten, die LEDs des zweiten Schalters wechseln einmal pro Viertel.</li>
+<li><b>Ziel: ein Motiv, keine Tonleiter.</b> Spalte A einstellen, B gleich einstellen. In C einen Ton ändern, in D zwei. So entsteht Frage und Antwort.</li>
+<li>A-156, Quantizer 2 auf Moll (Tonleiter, kein Akkord). 281t Kanal 1 auf Attack/Decay, ATTACK ganz links, DECAY um 10 Uhr.</li>
+</ol>
+<div class="check"><b>Kontrollpunkt</b> Alle Regler zu, nur 1A offen: Auf der Eins kommt der hohe Ton, gleich danach der Grundton, dann ist Ruhe bis zum nächsten Takt. Kommt er woanders, zählt der A-160-2 anders als gedacht. <a href="#pr-425">↗&nbsp;Stelle</a></div>
+<h4>Varianten</h4>
+<ol>
+<li><b>Zwölf gegen sechzehn.</b> Den zweiten A-151 auf drei Schritte stellen (Version 2). Die Melodie dreht sich gegen die Drums und trifft die Eins alle drei Takte.</li>
+<li><b>Die Melodie atmet.</b> FOUR LFO <span class="jack">SINE</span>, sehr langsam → Attenuverter 1 <span class="jack">IN A</span>, ATTEN A knapp rechts der Mitte. Alle Intervalle dehnen und stauchen sich gemeinsam, der Quantizer hält sie in der Skala.</li>
+<li><b>Vier kurze statt einer langen.</b> <span class="jack">OUT A</span> bis <span class="jack">OUT D</span> direkt an vier Ziele, etwa Tonhöhe, Filter, Wellenform und Hallanteil. Der zweite A-151 wird frei, jede Spalte ist eine eigene Folge aus vier Schritten.</li>
+<li><b>Spalten von Hand.</b> Kabel 4 ziehen und das Gate der Ears nehmen: Die Phrase wiederholt sich, bis Du tippst.</li>
+</ol>
+<div class="fault">
+<details><summary>Zwischen den Schritten blitzt der Grundton auf</summary><ol>
+<li>Beide Schalter wechseln auf jedem vierten Schritt fast gleichzeitig; dazwischen kann kurz 0 V liegen, und der Quantizer meldet einen neuen Ton.</li>
+<li>Den Sechzehntel-Takt zusätzlich in den Trigger-Eingang von Quantizer 2 stecken und den Trigger für den 281t vom Mult A nehmen. Dann gibt es keinen Haltebogen mehr, und die Töne können einen Schritt später kommen.</li>
+</ol></details>
+<details><summary>Der höchste Regler bringt keine zwei Oktaven</summary><ol>
+<li>OFFSET zu klein. Oder ein A-151 der Version 1 bekommt mehr als 8 V und arbeitet falsch: Schritt 1 der Startwerte wiederholen.</li>
+</ol></details>
+<details><summary>Zeile 1 klingt auch ohne Schalter</summary><ol>
+<li>Kabel 10 steckt nicht. Ohne Kabel wird die oberste Reglerreihe der A-138m zur eigenen Spannungsquelle, wenn der Jumper gesteckt ist. <span class="tag tag-h">Hersteller</span></li>
+</ol></details>
+</div>
+<p class="refs-line">Verweise: <a class="xref" href="#mp-a-138m">MOD-A-138m</a> · <a class="xref" href="#mp-a-151">MOD-A-151</a> · <a class="xref" href="#mp-a-160-2">MOD-A-160-2</a> · <a class="xref" href="#b2-d01">B2-D-01</a> · <a class="xref" href="#b2-d03">B2-D-03</a> · <a class="xref" href="#b2-a03">B2-A-03</a></p>
 {{BACK}}
 </article>
 </section>
