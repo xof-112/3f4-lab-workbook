@@ -214,4 +214,4 @@ Blockweise (150–300 Zeilen) übersetzen, nach jedem Block `apply` und bei Beda
 
 ## Fassung 3.36: Nachgezogen
 
-- 26.12.2026: neuer Teil `daw` (Anhang E, DAW 2 Eurorack) und der Hinweiskasten am Anfang, 0 Zeilen offen. „Session-Ansicht“ = Session View, „Denkfallen“ = thinking traps, „Griff“ = move. Dazu der Kasten zu Band 0 (`#band0-hinweis`): Band 0 = Volume 0, der Link zeigt je Sprache auf die eigene Datei.
+- 26.12.2026: neuer Teil `daw` (Anhang E, DAW 2 Eurorack) und der Hinweiskasten am Anfang, 0 Zeilen offen. „Session-Ansicht“ = Session View, „Denkfallen“ = thinking traps, „Griff“ = move. Dazu der Kasten zu Band 0 (`#band0-hinweis`): Band 0 = Volume 0, seit 27.12.2026 „Historybook“ = the History Book, der Link zeigt je Sprache auf die eigene Datei.

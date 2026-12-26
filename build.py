@@ -14,8 +14,8 @@ SNIPPETS = {
 # Knopf auch auf der Artifact-Seite funktioniert; script.html hängt die gerade gelesene Stelle als #Anker an.
 SITE = "https://3rdfloor4.rocks/lab-workbook/"  # xofs eigene Seite; GitHub Pages bleibt aus (xof, 26.12.2026)
 PAIR = {"de": "3f4-lab-workbook.html", "en": "3f4-lab-workbook-en.html"}
-# Band 0 ist ein eigenes Dateipaar im selben Ordner ({{BAND0}} in body1.html)
-BAND0 = {"de": "3f4-band-0.html", "en": "3f4-band-0-en.html"}
+# Das Historybook (Band 0) ist ein eigenes Dateipaar im selben Ordner ({{BAND0}} in body1.html)
+BAND0 = {"de": "3f4-historybook.html", "en": "3f4-historybook-en.html"}
 SWITCH = {
     "de": f'<a class="xof-lang-btn" href="{SITE}{PAIR["en"]}" hreflang="en" lang="en" title="Read this page in English" aria-label="English version">EN</a>',
     "en": f'<a class="xof-lang-btn" href="{SITE}{PAIR["de"]}" hreflang="de" lang="de" title="Diese Seite auf Deutsch lesen" aria-label="Deutsche Fassung">DE</a>',
